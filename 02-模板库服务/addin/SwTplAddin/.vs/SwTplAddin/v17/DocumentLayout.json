@@ -1,0 +1,23 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\09-\u529F\u80FD\u6D4B\u8BD5\uFF08\u4E34\u65F6\u6587\u4EF6\uFF09\\SW\u63D2\u4EF6\u7814\u7A76\\02-\u6A21\u677F\u5E93\u670D\u52A1\\addin\\SwTplAddin\\",
+  "Documents": [],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

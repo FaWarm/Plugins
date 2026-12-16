@@ -1,0 +1,55 @@
+[Version]
+SW990001
+
+[Layers]
+0 = 7, -2
+01粗实线层 = 7, -2
+02细实线层 = 3, -2
+03粗虚线层 = 7, 2
+04细虚线层 = 2, 2
+05中心线层 = 1, 7
+06粗点画线层 = 30, 7
+07细双点画线层 = 6, 9
+08标注层 = 3, -2
+09参考引线层 = 3, -2
+10剖面线层 = 3, -2
+11文本层 = 3, -2
+12文本粗线层 = 7, -2
+13用户层1 = 7, -2
+14用户层2 = 7, -2
+15用户层3 = 7, -2
+
+[Entities]
+几何体 [0] = BYLAYER, BYLAYER, 01粗实线层
+尺寸 = BYLAYER, BYLAYER, 08标注层
+注释 = BYLAYER, BYLAYER, 11文本层
+形位公差 = BYLAYER, BYLAYER, 08标注层
+中心符号线 = BYLAYER, BYLAYER, 05中心线层
+中心线 = BYLAYER, BYLAYER, 05中心线层
+剖面线 = BYLAYER, BYLAYER, 10剖面线层
+局部视图图标 = BYLAYER, BYLAYER, 09参考引线层
+符号 = BYLAYER, BYLAYER, 08标注层
+基准目标 = BYLAYER, BYLAYER, 08标注层
+基准目标符号 = BYLAYER, BYLAYER, 08标注层
+焊接符号 = BYLAYER, BYLAYER, 08标注层
+装饰螺纹线 = BYLAYER, BYLAYER, 02细实线层
+材料明细表 = BYLAYER, BYLAYER, 11文本层
+块 = BYLAYER, BYLAYER, 01粗实线层
+隐藏线 = BYLAYER, BYLAYER, 04细虚线层
+草图直线 = BYLAYER, BYLAYER, 02细实线层
+局部视图边界 = BYLAYER, BYLAYER, 02细实线层
+相切线 = BYLAYER, BYLAYER, 02细实线层
+用户 - 虚线 = BYLAYER, BYLAYER, 04细虚线层
+用户 - 双点画线 = BYLAYER, BYLAYER, 07细双点画线层
+用户 - 中心线 = BYLAYER, BYLAYER, 05中心线层
+多转折引线 = BYLAYER, BYLAYER, 09参考引线层
+销钉符号 = BYLAYER, BYLAYER, 08标注层
+折断线 = BYLAYER, BYLAYER, 02细实线层
+块实例 = BYLAYER, BYLAYER, 01粗实线层
+表格注解 = BYLAYER, BYLAYER, 11文本层
+孔表格原点 = BYLAYER, BYLAYER, 08标注层
+焊缝 = BYLAYER, BYLAYER, 08标注层
+边界框 = BYLAYER, BYLAYER, 13用户层1
+
+[Colors]
+0 -> 0

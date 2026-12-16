@@ -1,0 +1,50 @@
+Windows Registry Editor Version 5.00
+
+; SolidWorks Add-ins dialog reads HKLM only.
+; Double-click this file and confirm the UAC prompt to register the add-in.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\SolidWorks\AddIns\{7F3E2A7C-59B4-4E4B-9C1D-6C2A0B5D9E31}]
+@=dword:00000001
+"Title"="Part Template Library"
+"Description"="SW part template library TaskPane (C# direct): browse, open copy, parameters, M3 drawing sync."
+"Icon Path"="icons\\plugin_16.png"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{7F3E2A7C-59B4-4E4B-9C1D-6C2A0B5D9E31}]
+@="SwTplAddin.SwTplConnect"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{7F3E2A7C-59B4-4E4B-9C1D-6C2A0B5D9E31}\InprocServer32]
+@="mscoree.dll"
+"ThreadingModel"="Both"
+"Class"="SwTplAddin.SwTplConnect"
+"Assembly"="SwTplAddin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+"RuntimeVersion"="v4.0.30319"
+"CodeBase"="file:///C:/Users/yujia/AppData/Local/SwTplAddin/SwTplAddin.dll"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{7F3E2A7C-59B4-4E4B-9C1D-6C2A0B5D9E31}\ProgID]
+@="SwTplAddin.SwTplConnect"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SwTplAddin.SwTplConnect]
+@="SwTplAddin.SwTplConnect"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SwTplAddin.SwTplConnect\CLSID]
+@="{7F3E2A7C-59B4-4E4B-9C1D-6C2A0B5D9E31}"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{B3C9F1D2-8A44-4F6B-A1E0-2D7C5E9B4A63}]
+@="SwTplAddin.SwTplPane"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{B3C9F1D2-8A44-4F6B-A1E0-2D7C5E9B4A63}\InprocServer32]
+@="mscoree.dll"
+"ThreadingModel"="Both"
+"Class"="SwTplAddin.SwTplPane"
+"Assembly"="SwTplAddin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+"RuntimeVersion"="v4.0.30319"
+"CodeBase"="file:///C:/Users/yujia/AppData/Local/SwTplAddin/SwTplAddin.dll"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{B3C9F1D2-8A44-4F6B-A1E0-2D7C5E9B4A63}\ProgID]
+@="SwTplAddin.SwTplPane"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SwTplAddin.SwTplPane]
+@="SwTplAddin.SwTplPane"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SwTplAddin.SwTplPane\CLSID]
+@="{B3C9F1D2-8A44-4F6B-A1E0-2D7C5E9B4A63}"

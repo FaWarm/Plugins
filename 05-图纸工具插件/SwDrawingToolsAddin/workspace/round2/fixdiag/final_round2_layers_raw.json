@@ -1,0 +1,245 @@
+[
+ {
+  "Name": "0",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "01´ÖʵÏ߲ã",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "02ϸʵÏ߲ã",
+  "Color": 3,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "03´ÖÐéÏ߲ã",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "04ϸÐéÏ߲ã",
+  "Color": 2,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "05ÖÐÐÄÏ߲ã",
+  "Color": 1,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "06´ֵ㻭Ï߲ã",
+  "Color": 30,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "07ϸ˫µ㻭Ï߲ã",
+  "Color": 6,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "08±êע²ã",
+  "Color": 3,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "09²ο¼ÒýÏ߲ã",
+  "Color": 3,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "10ÆÊÃæÏ߲ã",
+  "Color": 3,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "11Îı¾²ã",
+  "Color": 3,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "12Îı¾´ÖÏ߲ã",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "13Óû§²ã1",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "14Óû§²ã2",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "15Óû§²ã3",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "´ÖʵÏ߲ã",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "ϸʵÏ߲ã",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "ÖÐÐÄÏ߲ã",
+  "Color": 1,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "ÐéÏ߲ã",
+  "Color": 102,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "ÆÊÃæÏ߲ã",
+  "Color": 161,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "Îı¾²ã",
+  "Color": 3,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "±êע²ã",
+  "Color": 161,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "˫µ㻮Ï߲ã",
+  "Color": 6,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "ͼ¿ò²ã",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": -3,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "Defpoints",
+  "Color": 7,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": -3,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "03ÐéÏ߲ã",
+  "Color": 8,
+  "Linetype": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD.Application', '对象已被永久删除'",
+  "Lineweight": -3,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ }
+]

@@ -1,0 +1,1791 @@
+{
+  "name": "GB_T 14665-2012 机械工程CAD制图规则-默认映射",
+  "profile_id": "GB14665-2012",
+  "standard": "GB/T 14665-2012 机械工程 CAD 制图规则",
+  "source_spec": "D:\\09-功能测试（临时文件）\\SW插件研究\\工程图模板\\GB_T 14665-2012 机械工程CAD制图规则.pdf",
+  "source_sha256": "f804e9735a1a36f8ca247b8226711195e7d7384d455577b44de86dc3280f676b",
+  "extracted_at": "2026-12-15T19:46:23+08:00",
+  "line_width_group": {
+    "selected_group": 5,
+    "thick_mm": 0.5,
+    "thin_mm": 0.25,
+    "ratio": 2,
+    "note": "规范表1给出5组线宽，未强制指定组别；本配置粗0.5/细0.25对应第5组。可按图幅/比例改为第4组（0.7/0.35）或第3组（1.0/0.5）。原记录selected_group=3为笔误，已更正。"
+  },
+  "export": {
+    "dwg_version": "swDxfFormat_R2010",
+    "fonts": 1,
+    "line_styles": 0,
+    "use_mapping": true,
+    "no_scale": true,
+    "output_font": ""
+  },
+  "lines": {
+    "Continuous": -2,
+    "HIDDEN": 2,
+    "CENTER": 7,
+    "PHANTOM": 9
+  },
+  "layers": [
+    {
+      "name": "0",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "CAD 默认层（不可删除）",
+      "lineweight": 0.25
+    },
+    {
+      "name": "01粗实线层",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-01 粗实线、剖切面的粗剖切线；表2 白色；线宽0.5",
+      "lineweight": 0.5
+    },
+    {
+      "name": "02细实线层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-02 细实线、细波浪线、细折断线；表2 绿色；线宽0.25",
+      "lineweight": 0.25
+    },
+    {
+      "name": "03粗虚线层",
+      "color": 7,
+      "linetype": "HIDDEN",
+      "description": "表6-03 粗虚线；表2 白色；线宽0.5",
+      "lineweight": 0.5
+    },
+    {
+      "name": "04细虚线层",
+      "color": 2,
+      "linetype": "HIDDEN",
+      "description": "表6-04 细虚线；表2 黄色；线宽0.25",
+      "lineweight": 0.25
+    },
+    {
+      "name": "05中心线层",
+      "color": 1,
+      "linetype": "CENTER",
+      "description": "表6-05 细点画线、剖切面的剖切线；表2 红色；线宽0.25",
+      "lineweight": 0.25
+    },
+    {
+      "name": "06粗点画线层",
+      "color": 30,
+      "linetype": "CENTER",
+      "description": "表6-06 粗点画线；表2 棕色（ACI 30）；线宽0.5",
+      "lineweight": 0.5
+    },
+    {
+      "name": "07细双点画线层",
+      "color": 6,
+      "linetype": "PHANTOM",
+      "description": "表6-07 细双点画线；表2 粉红色（ACI 6）；线宽0.25",
+      "lineweight": 0.25
+    },
+    {
+      "name": "08标注层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-08 尺寸线、投影连线、尺寸终端与符号细实线、尺寸和公差",
+      "lineweight": 0.25
+    },
+    {
+      "name": "09参考引线层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-09 参考圆、引出线及其终端（如箭头）",
+      "lineweight": 0.25
+    },
+    {
+      "name": "10剖面线层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-10 剖面符号",
+      "lineweight": 0.25
+    },
+    {
+      "name": "11文本层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-11 文本（细实线）",
+      "lineweight": 0.25
+    },
+    {
+      "name": "12文本粗线层",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-12 文本（粗实线）",
+      "lineweight": 0.5
+    },
+    {
+      "name": "13用户层1",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-13 用户选用",
+      "lineweight": 0.25
+    },
+    {
+      "name": "14用户层2",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-14 用户选用",
+      "lineweight": 0.25
+    },
+    {
+      "name": "15用户层3",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-15 用户选用",
+      "lineweight": 0.25
+    }
+  ],
+  "linetypes": [
+    {
+      "name": "ByBlock",
+      "description": "随块"
+    },
+    {
+      "name": "ByLayer",
+      "description": "随层"
+    },
+    {
+      "name": "Continuous",
+      "description": "A 实线（GB/T 17450）"
+    },
+    {
+      "name": "HIDDEN",
+      "description": "F 细虚线 / E 粗虚线（GB/T 17450）"
+    },
+    {
+      "name": "CENTER",
+      "description": "G 细点画线 / J 粗点画线（GB/T 17450）"
+    },
+    {
+      "name": "PHANTOM",
+      "description": "K 细双点画线（GB/T 17450）"
+    },
+    {
+      "name": "DIVIDE",
+      "description": "双点画线备用（SolidWorks 线型码 9 优先使用 PHANTOM）"
+    }
+  ],
+  "styles": [
+    {
+      "name": "GB-Standard",
+      "font": "gbenor.shx",
+      "bigfont": "gbcbig.shx",
+      "height": 0.0,
+      "width": 1.0,
+      "description": "数字/字母正体 + 汉字大字体，默认文字样式"
+    },
+    {
+      "name": "GB-Numerals-A3A4",
+      "font": "gbenor.shx",
+      "bigfont": "",
+      "height": 3.5,
+      "width": 1.0,
+      "description": "表3 A2/A3/A4 字母与数字高度 3.5"
+    },
+    {
+      "name": "GB-Chinese-A3A4",
+      "font": "gbenor.shx",
+      "bigfont": "gbcbig.shx",
+      "height": 5.0,
+      "width": 1.0,
+      "description": "表3 A2/A3/A4 汉字高度 5"
+    },
+    {
+      "name": "GB-Numerals-A0A1",
+      "font": "gbenor.shx",
+      "bigfont": "",
+      "height": 5.0,
+      "width": 1.0,
+      "description": "表3 A0/A1 字母与数字高度 5"
+    },
+    {
+      "name": "GB-Chinese-A0A1",
+      "font": "gbenor.shx",
+      "bigfont": "gbcbig.shx",
+      "height": 7.0,
+      "width": 1.0,
+      "description": "表3 A0/A1 汉字高度 7"
+    }
+  ],
+  "dimstyles": [
+    {
+      "name": "GB-A3A4",
+      "dimtxt": 3.5,
+      "dimasz": 3.5,
+      "dimexo": 0.625,
+      "dimexe": 1.25,
+      "dimtad": 1,
+      "dimtih": 0,
+      "dimtoh": 0,
+      "dimdec": 2,
+      "dimtxsty": "GB-Standard",
+      "dimgap": 1.0,
+      "dimcen": 2.5,
+      "dimlfac": 1.0,
+      "dimlunit": 2,
+      "dimblk": "CLOSED",
+      "description": "A2/A3/A4；实心箭头优先，尺寸线/界线细实线，尺寸和公差在08标注层"
+    },
+    {
+      "name": "GB-A0A1",
+      "dimtxt": 5.0,
+      "dimasz": 5.0,
+      "dimexo": 0.625,
+      "dimexe": 1.25,
+      "dimtad": 1,
+      "dimtih": 0,
+      "dimtoh": 0,
+      "dimdec": 2,
+      "dimtxsty": "GB-Standard",
+      "dimgap": 1.0,
+      "dimcen": 2.5,
+      "dimlfac": 1.0,
+      "dimlunit": 2,
+      "dimblk": "CLOSED",
+      "description": "A0/A1；实心箭头优先，尺寸线/界线细实线，尺寸和公差在08标注层"
+    }
+  ],
+  "entities": [
+    {
+      "entity": "几何体 [0]",
+      "layer": "01粗实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "尺寸",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "注释",
+      "layer": "11文本层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "形位公差",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "中心符号线",
+      "layer": "05中心线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "中心线",
+      "layer": "05中心线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "剖面线",
+      "layer": "10剖面线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "局部视图图标",
+      "layer": "09参考引线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "符号",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "基准目标",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "基准目标符号",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "焊接符号",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "装饰螺纹线",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "材料明细表",
+      "layer": "11文本层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "块",
+      "layer": "01粗实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "隐藏线",
+      "layer": "04细虚线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "草图直线",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "局部视图边界",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "相切线",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "用户 - 虚线",
+      "layer": "04细虚线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "用户 - 双点画线",
+      "layer": "07细双点画线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "用户 - 中心线",
+      "layer": "05中心线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "多转折引线",
+      "layer": "09参考引线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "销钉符号",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "折断线",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "块实例",
+      "layer": "01粗实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "表格注解",
+      "layer": "11文本层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "孔表格原点",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "焊缝",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "边界框",
+      "layer": "13用户层1",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    }
+  ],
+  "fonts": [
+    {
+      "cad_font": "hztxt",
+      "windows_font": "宋体",
+      "width": 1.0,
+      "description": "AutoCAD 自带 HZTXT.SHX，覆盖中文与数字"
+    },
+    {
+      "cad_font": "gbenor",
+      "windows_font": "宋体",
+      "width": 0.96,
+      "description": "数字/字母正体（规范5.1、5.3），对应 GBENOR.SHX"
+    },
+    {
+      "cad_font": "gbcbig",
+      "windows_font": "宋体",
+      "width": 1.0,
+      "description": "汉字大字体简化字（规范5.4），对应 GBCBIG.SHX"
+    },
+    {
+      "cad_font": "txt",
+      "windows_font": "SWTxt",
+      "width": 0.96,
+      "description": "SolidWorks 默认字体兼容，对应 TXT.SHX"
+    },
+    {
+      "cad_font": "simplex",
+      "windows_font": "SWSimp",
+      "width": 0.97,
+      "description": "SolidWorks 默认字体兼容"
+    },
+    {
+      "cad_font": "isoct",
+      "windows_font": "SWIsot1",
+      "width": 0.97,
+      "description": "SolidWorks 默认字体兼容"
+    }
+  ],
+  "text": {
+    "upright": true,
+    "simplified_chinese": true,
+    "height_mm": {
+      "A0_A1": {
+        "letters_digits": 5.0,
+        "chinese": 7.0
+      },
+      "A2_A3_A4": {
+        "letters_digits": 3.5,
+        "chinese": 5.0
+      }
+    },
+    "min_spacing_mm": {
+      "chinese": {
+        "character": 1.5,
+        "line": 2.0,
+        "to_reference_line": 1.0
+      },
+      "letters_digits": {
+        "character": 0.5,
+        "word": 1.5,
+        "line": 1.0,
+        "to_reference_line": 1.0
+      }
+    }
+  },
+  "dimension_terminals": {
+    "preferred_order": [
+      "实心箭头",
+      "开口箭头",
+      "空心箭头",
+      "斜线",
+      "圆点"
+    ],
+    "one_style_per_drawing": true,
+    "note": "规范第6章；本配置默认实心箭头（CLOSED）。"
+  },
+  "notes": [
+    "图层标识、描述依据 GB/T 14665-2012 第8章表6；颜色依据第4章表2（细实线绿色、细虚线黄色、细点画线红色、粗点画线棕色、细双点画线粉红、粗实线/粗虚线白色）。",
+    "线宽选用表1第5组（粗0.5/细0.25）；组号可在 line_width_group 中调整。",
+    "字高依据表3；最小字距/行距依据表4；2012版要求数字、字母一般为正体，汉字为简化字正体，故字体映射移除斜体 gbeitc.shx。",
+    "实体映射沿用 SolidWorks DXF/DWG 映射文件的实体名；图层已按标准表6重新归类。",
+    "SolidWorks 插件导出时仍采用‘导出前设置 IAnnotation.Layer + 保留 SW 图层’策略；实体映射表提供图层定义与兼容参考。",
+    "默认使用 TrueType 字体导出（swDxfOutputFonts=1），AutoCAD 直接读取 Windows 字体，避免 SHX 缺失乱码；如需 AutoCAD 标准 SHX 模式可改 fonts=0 并以管理员合并 drawfontmap。",
+    "插件 UI 的映射编辑器可直接选择图层 ACI 颜色、线型、Windows 字体和实体目标图层；每次有效修改都会写回活动配置并重新生成活动映射文件，下一次导出立即使用新配置。export.output_font 非空时，导出期间临时替换标注字体并在导出后还原。"
+  ],
+  "postprocess": {
+    "enabled": true,
+    "regroup_layer0_geometry": true,
+    "entity_lineweight_bylayer": true,
+    "keep_layer_lineweight": [
+      "图框层",
+      "Defpoints"
+    ],
+    "text": {
+      "font_kind": "ttf",
+      "prefer_source_font": true,
+      "compensate_text_height": true,
+      "fallback_fonts": [
+        "hyswlongfangsong.ttf",
+        "simfang.ttf"
+      ],
+      "font_file": "hyswlongfangsong.ttf",
+      "font_display": "汉仪长仿宋体",
+      "shx_font": "gbenor.shx",
+      "shx_bigfont": "gbcbig.shx",
+      "shx_search_paths": [],
+      "style_prefix": "SLDTEXTSTYLE"
+    },
+    "dim": {
+      "decimals": 2,
+      "zero_suppress": 10,
+      "color_mode": "fixed",
+      "text_color": 3,
+      "text_height": 3.5,
+      "fit_text_height": false,
+      "style_prefix": "SLDDIMSTYLE",
+      "text_style": "SLDTEXTSTYLE0",
+      "decimal_separator": 46,
+      "linear_unit": 2
+    }
+  },
+  "template_styles": {
+    "source_dwg": "C:\\Users\\yujia\\Desktop\\SW-Tpl-Test\\不要改\\CJ01012585转台主轴1.dwg",
+    "source_sha256": "072ad0890fb84148d2a187da92faa96118c363e51741c010ed556ce74702a18c",
+    "extracted_at": "2026-12-16T16:30:42+08:00",
+    "units": "mm",
+    "template_scale_factor": 1.5,
+    "template_ltscale": 1.5,
+    "default_text_style": "Standard",
+    "default_dim_style": "线性标注",
+    "default_leader_style": "Standard",
+    "default_table_style": "Standard",
+    "sync_dimscale_to_sheet": true,
+    "text_styles": [
+      {
+        "name": "Standard",
+        "flags": 0,
+        "height": 0.0,
+        "width": 1.0,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 2.5,
+        "font": "GBENOR.SHX",
+        "bigfont": "GBCBIG.SHX"
+      },
+      {
+        "name": "楷体",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.7,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 5.0,
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      {
+        "name": "宋体",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.7,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 2.5,
+        "font": "",
+        "bigfont": ""
+      },
+      {
+        "name": "仿宋",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.7,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 2.5,
+        "font": "simfang.ttf",
+        "bigfont": ""
+      },
+      {
+        "name": "黑体",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.7,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 2.5,
+        "font": "simhei.ttf",
+        "bigfont": ""
+      },
+      {
+        "name": "西文",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.7,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 2.5,
+        "font": "gbenor.shx",
+        "bigfont": "gbcbig.shx"
+      },
+      {
+        "name": "TemplText",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.7,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 2.5,
+        "font": "simfang.ttf",
+        "bigfont": ""
+      },
+      {
+        "name": "标题栏文字",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.7,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 3.0,
+        "font": "",
+        "bigfont": ""
+      },
+      {
+        "name": "DXFS",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.7,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 5.0,
+        "font": "gbenor.shx",
+        "bigfont": "gbcbig.shx"
+      },
+      {
+        "name": "00A-SCALE",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.8,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 4.5,
+        "font": "gbenor.shx",
+        "bigfont": "gbcbig.shx"
+      },
+      {
+        "name": "GB",
+        "flags": 0,
+        "height": 0.0,
+        "width": 1.0,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 2.5,
+        "font": "gbenor.shx",
+        "bigfont": "GBCBIG.SHX"
+      },
+      {
+        "name": "SLDTEXTSTYLE9",
+        "flags": 0,
+        "height": 0.0,
+        "width": 0.65,
+        "oblique": 0.0,
+        "generation_flags": 0,
+        "last_height": 3.5,
+        "font": "TXT",
+        "bigfont": "bigfont"
+      }
+    ],
+    "dim_styles": [
+      {
+        "name": "线性标注",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimdli": 8.0,
+        "dimexe": 2.0,
+        "dimtih": 0,
+        "dimtoh": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimtxt": 4.0,
+        "dimtfac": 0.7,
+        "dimgap": 1.0,
+        "dimtofl": 1,
+        "dimsah": 1,
+        "dimclrt": 2,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtolj": 0,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "单箭头标注",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimexo": 1.0,
+        "dimdli": 8.0,
+        "dimexe": 2.0,
+        "dimtih": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimtxt": 4.0,
+        "dimtfac": 0.7,
+        "dimgap": 1.0,
+        "dimtofl": 1,
+        "dimsah": 1,
+        "dimdec": 0,
+        "dimtdec": 0,
+        "dimtolj": 0,
+        "dimatfit": 0,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "直径标注",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimexo": 0.0,
+        "dimdli": 8.0,
+        "dimexe": 2.0,
+        "dimtih": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimtxt": 4.0,
+        "dimtfac": 0.7,
+        "dimgap": 1.0,
+        "dimtofl": 1,
+        "dimsah": 1,
+        "dimclrt": 2,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtmove": 1,
+        "dimtolj": 0,
+        "dimatfit": 0,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "坐标标注",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimexo": 1.0,
+        "dimdli": 8.0,
+        "dimexe": 2.0,
+        "dimtih": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimtxt": 4.0,
+        "dimtfac": 0.7,
+        "dimgap": 1.0,
+        "dimtofl": 1,
+        "dimsah": 1,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtolj": 0,
+        "dimatfit": 0,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "半径标注",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimexo": 1.0,
+        "dimdli": 8.0,
+        "dimexe": 2.0,
+        "dimtih": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimtxt": 4.0,
+        "dimtfac": 0.7,
+        "dimgap": 1.0,
+        "dimtofl": 1,
+        "dimsah": 1,
+        "dimclrt": 2,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtolj": 0,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "角度标注",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimexo": 0.0,
+        "dimdli": 8.0,
+        "dimexe": 2.0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimtxt": 4.0,
+        "dimtfac": 0.7,
+        "dimgap": 1.0,
+        "dimtofl": 1,
+        "dimsah": 1,
+        "dimclrt": 2,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtolj": 0,
+        "dimatfit": 0,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "连续单箭头标注",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimexo": 1.0,
+        "dimdli": 8.0,
+        "dimexe": 2.0,
+        "dimtih": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimtxt": 4.0,
+        "dimtfac": 0.7,
+        "dimgap": 1.0,
+        "dimtofl": 1,
+        "dimsah": 1,
+        "dimdec": 0,
+        "dimtdec": 0,
+        "dimtolj": 0,
+        "dimatfit": 0,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "AM_GB",
+        "flags": 0,
+        "dimapost": "\"",
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimexo": 0.0,
+        "dimdli": 10.0,
+        "dimexe": 1.0,
+        "dimtp": 0.1,
+        "dimtm": 0.1,
+        "dimfxl": 0.0,
+        "dimtih": 0,
+        "dimtoh": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimazin": 2,
+        "dimarcsym": 1,
+        "dimtxt": 3.5,
+        "dimcen": 0.0,
+        "dimaltf": 0.0393701,
+        "dimtfac": 0.71,
+        "dimgap": 1.5,
+        "dimtofl": 1,
+        "dimclrd": 256,
+        "dimclre": 256,
+        "dimclrt": 2,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtolj": 0,
+        "dimtzin": 8,
+        "dimlwd": -1,
+        "dimlwe": -1,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "AM_GB$3",
+        "flags": 0,
+        "dimapost": "\"",
+        "dimscale": 1.5,
+        "dimasz": 2.5,
+        "dimexo": 0.0,
+        "dimdli": 10.0,
+        "dimexe": 1.0,
+        "dimtp": 0.1,
+        "dimtm": 0.1,
+        "dimtih": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimazin": 2,
+        "dimtxt": 3.5,
+        "dimcen": 0.0,
+        "dimaltf": 0.0393701,
+        "dimtfac": 0.71,
+        "dimgap": 0.5,
+        "dimtofl": 1,
+        "dimclrd": 1,
+        "dimclre": 1,
+        "dimclrt": 3,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtmove": 1,
+        "dimtolj": 0,
+        "dimtzin": 8,
+        "dimupt": 1,
+        "dimatfit": 0,
+        "dimlwd": -1,
+        "dimlwe": -1,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "GB",
+        "dimltype": "ByBlock",
+        "dimltex1": "ByBlock",
+        "dimltex2": "ByBlock"
+      },
+      {
+        "name": "AM_GB$0",
+        "flags": 0,
+        "dimapost": "\"",
+        "dimscale": 1.5,
+        "dimasz": 2.5,
+        "dimexo": 0.0,
+        "dimdli": 10.0,
+        "dimexe": 1.0,
+        "dimtp": 0.1,
+        "dimtm": 0.1,
+        "dimtih": 0,
+        "dimtoh": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimazin": 2,
+        "dimtxt": 3.5,
+        "dimcen": 0.0,
+        "dimaltf": 0.0393701,
+        "dimtfac": 0.71,
+        "dimgap": 0.5,
+        "dimtofl": 1,
+        "dimclrd": 1,
+        "dimclre": 1,
+        "dimclrt": 3,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtolj": 0,
+        "dimtzin": 8,
+        "dimlwd": -1,
+        "dimlwe": -1,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "GB",
+        "dimltype": "ByBlock",
+        "dimltex1": "ByBlock",
+        "dimltex2": "ByBlock"
+      },
+      {
+        "name": "AM_GB$2",
+        "flags": 0,
+        "dimapost": "\"",
+        "dimscale": 1.5,
+        "dimasz": 2.5,
+        "dimexo": 0.0,
+        "dimdli": 10.0,
+        "dimexe": 1.0,
+        "dimtp": 0.1,
+        "dimtm": 0.1,
+        "dimtih": 0,
+        "dimtoh": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimazin": 2,
+        "dimtxt": 3.5,
+        "dimcen": 0.0,
+        "dimaltf": 0.0393701,
+        "dimtfac": 0.71,
+        "dimgap": 0.5,
+        "dimtofl": 1,
+        "dimclrd": 1,
+        "dimclre": 1,
+        "dimclrt": 3,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtolj": 0,
+        "dimtzin": 8,
+        "dimlwd": -1,
+        "dimlwe": -1,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "GB",
+        "dimltype": "ByBlock",
+        "dimltex1": "ByBlock",
+        "dimltex2": "ByBlock"
+      },
+      {
+        "name": "00A-SCAIL 1",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 2.5,
+        "dimexo": 1.0,
+        "dimdli": 8.0,
+        "dimexe": 1.5,
+        "dimtm": 1e-09,
+        "dimtih": 0,
+        "dimtoh": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimazin": 2,
+        "dimtxt": 4.5,
+        "dimcen": 0.1,
+        "dimaltf": 0.03937007874016,
+        "dimtfac": 0.5,
+        "dimgap": 0.75,
+        "dimaltd": 3,
+        "dimtofl": 1,
+        "dimclrd": 256,
+        "dimclre": 256,
+        "dimclrt": 4,
+        "dimadec": 1,
+        "dimdec": 1,
+        "dimtdec": 1,
+        "dimalttd": 3,
+        "dimtolj": 0,
+        "dimtzin": 8,
+        "dimlwd": -1,
+        "dimlwe": -1,
+        "dimblk": "_Open30",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "_Open30",
+        "dimtxsty": "00A-SCALE",
+        "dimltype": "ByLayer",
+        "dimltex1": "ByLayer",
+        "dimltex2": "ByLayer"
+      },
+      {
+        "name": "00A-SCAIL 1$2",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 2.5,
+        "dimexo": 1.0,
+        "dimdli": 8.0,
+        "dimexe": 1.5,
+        "dimtm": 1e-09,
+        "dimtih": 0,
+        "dimtoh": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimazin": 2,
+        "dimtxt": 4.5,
+        "dimcen": 0.1,
+        "dimaltf": 0.03937007874016,
+        "dimtfac": 0.5,
+        "dimgap": 0.75,
+        "dimaltd": 3,
+        "dimtofl": 1,
+        "dimclrd": 256,
+        "dimclre": 256,
+        "dimclrt": 4,
+        "dimadec": 1,
+        "dimdec": 1,
+        "dimtdec": 1,
+        "dimalttd": 3,
+        "dimtolj": 0,
+        "dimtzin": 8,
+        "dimlwd": -1,
+        "dimlwe": -1,
+        "dimblk": "_Open30",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "_Open30",
+        "dimtxsty": "00A-SCALE",
+        "dimltype": "ByLayer",
+        "dimltex1": "ByLayer",
+        "dimltex2": "ByLayer"
+      },
+      {
+        "name": "副本 AM_GB",
+        "flags": 0,
+        "dimapost": "\"",
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimexo": 0.0,
+        "dimdli": 10.0,
+        "dimexe": 1.0,
+        "dimtp": 0.1,
+        "dimtm": 0.1,
+        "dimfxl": 0.0,
+        "dimtih": 0,
+        "dimtoh": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimazin": 2,
+        "dimarcsym": 1,
+        "dimtxt": 3.5,
+        "dimcen": 0.0,
+        "dimaltf": 0.0393701,
+        "dimtfac": 0.71,
+        "dimgap": 1.5,
+        "dimtofl": 1,
+        "dimclrd": 256,
+        "dimclre": 256,
+        "dimclrt": 2,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimtolj": 0,
+        "dimtzin": 8,
+        "dimlwd": -1,
+        "dimlwe": -1,
+        "dimblk": "_Oblique",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "DIM1",
+        "flags": 0,
+        "dimscale": 1.5,
+        "dimasz": 3.0,
+        "dimexo": 0.0,
+        "dimdli": 8.0,
+        "dimexe": 2.5,
+        "dimtih": 0,
+        "dimtoh": 0,
+        "dimtad": 3,
+        "dimtxt": 5.0,
+        "dimtfac": 0.7,
+        "dimgap": 1.25,
+        "dimtofl": 1,
+        "dimclrd": 256,
+        "dimclre": 256,
+        "dimclrt": 256,
+        "dimdec": 0,
+        "dimtdec": 3,
+        "dimaunit": 1,
+        "dimtolj": 0,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "TemplText"
+      },
+      {
+        "name": "ISO-25",
+        "flags": 0,
+        "dimasz": 2.5,
+        "dimexo": 0.625,
+        "dimdli": 3.75,
+        "dimexe": 1.25,
+        "dimtih": 0,
+        "dimtoh": 0,
+        "dimtad": 1,
+        "dimzin": 8,
+        "dimtxt": 2.5,
+        "dimcen": 2.5,
+        "dimaltf": 0.03937007874016,
+        "dimgap": 0.625,
+        "dimaltd": 3,
+        "dimtofl": 1,
+        "dimdec": 2,
+        "dimtdec": 2,
+        "dimalttd": 3,
+        "dimdsep": 44,
+        "dimtolj": 0,
+        "dimtzin": 8,
+        "dimblk": "",
+        "dimblk1": "",
+        "dimblk2": "",
+        "dimldrblk": "",
+        "dimtxsty": "Standard"
+      },
+      {
+        "name": "Standard"
+      }
+    ],
+    "leader_styles": [
+      {
+        "name": "Annotative",
+        "unknown1": 2,
+        "content_type": 2,
+        "draw_mleader_order_type": 1,
+        "draw_leader_order_type": 0,
+        "max_leader_segments_points": 2,
+        "first_segment_angle_constraint": 0.0,
+        "second_segment_angle_constraint": 0.0,
+        "leader_type": 1,
+        "leader_line_color": -1056964608,
+        "leader_lineweight": -2,
+        "has_landing": 1,
+        "landing_gap_size": 2.0,
+        "has_dogleg": 1,
+        "dogleg_length": 8.0,
+        "arrow_head_size": 4.0,
+        "default_text_content": "",
+        "text_left_attachment_type": 1,
+        "text_right_attachment_type": 1,
+        "text_angle_type": 1,
+        "text_alignment_type": 0,
+        "text_color": -1056964608,
+        "char_height": 4.0,
+        "has_text_frame": 0,
+        "text_align_always_left": 0,
+        "align_space": 4.0,
+        "block_color": -1056964608,
+        "block_scale_x": 1.0,
+        "block_scale_y": 1.0,
+        "block_scale_z": 1.0,
+        "has_block_scaling": 1,
+        "block_rotation": 0.0,
+        "has_block_rotation": 1,
+        "block_connection_type": 0,
+        "scale": 1.0,
+        "overwrite_property_value": 0,
+        "is_annotative": 1,
+        "break_gap_size": 3.75,
+        "text_attachment_direction": 0,
+        "text_bottom_attachment_type": 9,
+        "text_top_attachment_type": 9,
+        "unknown2": 0,
+        "text_style": "Standard",
+        "leader_linetype": "ByBlock",
+        "arrow_block": "",
+        "block_record": ""
+      },
+      {
+        "name": "Standard",
+        "unknown1": 2,
+        "content_type": 2,
+        "draw_mleader_order_type": 1,
+        "draw_leader_order_type": 0,
+        "max_leader_segments_points": 2,
+        "first_segment_angle_constraint": 0.0,
+        "second_segment_angle_constraint": 0.0,
+        "leader_type": 1,
+        "leader_line_color": -1056964608,
+        "leader_lineweight": -2,
+        "has_landing": 1,
+        "landing_gap_size": 2.0,
+        "has_dogleg": 1,
+        "dogleg_length": 8.0,
+        "arrow_head_size": 4.0,
+        "default_text_content": "",
+        "text_left_attachment_type": 1,
+        "text_right_attachment_type": 1,
+        "text_angle_type": 1,
+        "text_alignment_type": 0,
+        "text_color": -1056964608,
+        "char_height": 4.0,
+        "has_text_frame": 0,
+        "text_align_always_left": 0,
+        "align_space": 4.0,
+        "block_color": -1056964608,
+        "block_scale_x": 1.0,
+        "block_scale_y": 1.0,
+        "block_scale_z": 1.0,
+        "has_block_scaling": 1,
+        "block_rotation": 0.0,
+        "has_block_rotation": 1,
+        "block_connection_type": 0,
+        "scale": 1.0,
+        "overwrite_property_value": 0,
+        "is_annotative": 0,
+        "break_gap_size": 3.75,
+        "text_attachment_direction": 0,
+        "text_bottom_attachment_type": 9,
+        "text_top_attachment_type": 9,
+        "unknown2": 0,
+        "text_style": "Standard",
+        "leader_linetype": "ByBlock",
+        "arrow_block": "",
+        "block_record": ""
+      }
+    ],
+    "table_styles": [
+      {
+        "name": "Standard",
+        "direction": 0,
+        "margins": [
+          1.5,
+          1.5
+        ],
+        "raw": [
+          [
+            100,
+            "AcDbTableStyle"
+          ],
+          [
+            280,
+            "     0"
+          ],
+          [
+            3,
+            "Standard"
+          ],
+          [
+            70,
+            "     0"
+          ],
+          [
+            71,
+            "     0"
+          ],
+          [
+            40,
+            "1.5"
+          ],
+          [
+            41,
+            "1.5"
+          ],
+          [
+            280,
+            "     0"
+          ],
+          [
+            281,
+            "     0"
+          ],
+          [
+            7,
+            "Standard"
+          ],
+          [
+            140,
+            "4.5"
+          ],
+          [
+            170,
+            "     2"
+          ],
+          [
+            62,
+            "     0"
+          ],
+          [
+            63,
+            "     7"
+          ],
+          [
+            283,
+            "     0"
+          ],
+          [
+            90,
+            "      512"
+          ],
+          [
+            91,
+            "        0"
+          ],
+          [
+            1,
+            ""
+          ],
+          [
+            274,
+            "    -2"
+          ],
+          [
+            284,
+            "     1"
+          ],
+          [
+            64,
+            "     0"
+          ],
+          [
+            275,
+            "    -2"
+          ],
+          [
+            285,
+            "     1"
+          ],
+          [
+            65,
+            "     0"
+          ],
+          [
+            276,
+            "    -2"
+          ],
+          [
+            286,
+            "     1"
+          ],
+          [
+            66,
+            "     0"
+          ],
+          [
+            277,
+            "    -2"
+          ],
+          [
+            287,
+            "     1"
+          ],
+          [
+            67,
+            "     0"
+          ],
+          [
+            278,
+            "    -2"
+          ],
+          [
+            288,
+            "     1"
+          ],
+          [
+            68,
+            "     0"
+          ],
+          [
+            279,
+            "    -2"
+          ],
+          [
+            289,
+            "     1"
+          ],
+          [
+            69,
+            "     0"
+          ],
+          [
+            7,
+            "Standard"
+          ],
+          [
+            140,
+            "6.0"
+          ],
+          [
+            170,
+            "     5"
+          ],
+          [
+            62,
+            "     0"
+          ],
+          [
+            63,
+            "     7"
+          ],
+          [
+            283,
+            "     0"
+          ],
+          [
+            90,
+            "      512"
+          ],
+          [
+            91,
+            "        0"
+          ],
+          [
+            1,
+            ""
+          ],
+          [
+            274,
+            "    -2"
+          ],
+          [
+            284,
+            "     1"
+          ],
+          [
+            64,
+            "     0"
+          ],
+          [
+            275,
+            "    -2"
+          ],
+          [
+            285,
+            "     1"
+          ],
+          [
+            65,
+            "     0"
+          ],
+          [
+            276,
+            "    -2"
+          ],
+          [
+            286,
+            "     1"
+          ],
+          [
+            66,
+            "     0"
+          ],
+          [
+            277,
+            "    -2"
+          ],
+          [
+            287,
+            "     1"
+          ],
+          [
+            67,
+            "     0"
+          ],
+          [
+            278,
+            "    -2"
+          ],
+          [
+            288,
+            "     1"
+          ],
+          [
+            68,
+            "     0"
+          ],
+          [
+            279,
+            "    -2"
+          ],
+          [
+            289,
+            "     1"
+          ],
+          [
+            69,
+            "     0"
+          ],
+          [
+            7,
+            "Standard"
+          ],
+          [
+            140,
+            "4.5"
+          ],
+          [
+            170,
+            "     5"
+          ],
+          [
+            62,
+            "     0"
+          ],
+          [
+            63,
+            "     7"
+          ],
+          [
+            283,
+            "     0"
+          ],
+          [
+            90,
+            "      512"
+          ],
+          [
+            91,
+            "        0"
+          ],
+          [
+            1,
+            ""
+          ],
+          [
+            274,
+            "    -2"
+          ],
+          [
+            284,
+            "     1"
+          ],
+          [
+            64,
+            "     0"
+          ],
+          [
+            275,
+            "    -2"
+          ],
+          [
+            285,
+            "     1"
+          ],
+          [
+            65,
+            "     0"
+          ],
+          [
+            276,
+            "    -2"
+          ],
+          [
+            286,
+            "     1"
+          ],
+          [
+            66,
+            "     0"
+          ],
+          [
+            277,
+            "    -2"
+          ],
+          [
+            287,
+            "     1"
+          ],
+          [
+            67,
+            "     0"
+          ],
+          [
+            278,
+            "    -2"
+          ],
+          [
+            288,
+            "     1"
+          ],
+          [
+            68,
+            "     0"
+          ],
+          [
+            279,
+            "    -2"
+          ],
+          [
+            289,
+            "     1"
+          ],
+          [
+            69,
+            "     0"
+          ]
+        ]
+      }
+    ],
+    "arrow_blocks": [
+      {
+        "name": "_Oblique",
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "entities": [
+          {
+            "type": "LINE",
+            "layer": "0",
+            "color": 0,
+            "linetype": "ByBlock",
+            "lineweight": -2,
+            "start": [
+              -0.5,
+              -0.5,
+              0.0
+            ],
+            "end": [
+              0.5,
+              0.5,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "_Open30",
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "entities": [
+          {
+            "type": "LINE",
+            "layer": "0",
+            "color": 256,
+            "linetype": "BYLAYER",
+            "lineweight": -2,
+            "start": [
+              -1.0,
+              0.26794919,
+              0.0
+            ],
+            "end": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "type": "LINE",
+            "layer": "0",
+            "color": 256,
+            "linetype": "BYLAYER",
+            "lineweight": -2,
+            "start": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "end": [
+              -1.0,
+              -0.26794919,
+              0.0
+            ]
+          },
+          {
+            "type": "LINE",
+            "layer": "0",
+            "color": 256,
+            "linetype": "BYLAYER",
+            "lineweight": -2,
+            "start": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "end": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "ACADVER": "24.0s (LMS Tech)",
+ "DWGCODEPAGE": "ANSI_936",
+ "INSUNITS": 4,
+ "LTSCALE": 5.0,
+ "LWDISPLAY": 1,
+ "EXTMIN": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "EXTMAX": [
+  8379.37082258542,
+  4372.851819866672,
+  0.0
+ ]
+}

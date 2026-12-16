@@ -1,0 +1,50 @@
+<Window x:Class="SwTplAddin.TplMessageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        MinWidth="380" MaxWidth="560"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="18,16,18,16" Background="{StaticResource CanvasBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <TextBlock x:Name="HeadIcon" Text="&#xE711;"
+                       FontFamily="{StaticResource IconFont}" FontSize="16"
+                       Foreground="{StaticResource DangerBrush}"
+                       Margin="0,0,8,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="HeadTitle" Text="" Style="{StaticResource TitleText}" FontSize="15"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" MaxHeight="280" Margin="0,14,0,0"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <TextBlock x:Name="MessageText" Text=""
+                       FontSize="13" Foreground="{StaticResource Text1Brush}"
+                       TextWrapping="Wrap" LineHeight="20"/>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right"
+                    Margin="0,16,0,0">
+            <Button x:Name="CancelButton" Content="取消" Style="{StaticResource SecondaryButton}"
+                    Width="88" Margin="0,0,8,0" Visibility="Collapsed"
+                    Click="CancelButton_Click"/>
+            <Button x:Name="OkButton" Content="知道了" Style="{StaticResource PrimaryButton}"
+                    Width="88" Click="OkButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

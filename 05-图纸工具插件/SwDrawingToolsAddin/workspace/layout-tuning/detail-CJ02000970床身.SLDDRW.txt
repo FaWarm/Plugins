@@ -1,0 +1,42 @@
+VIEW 0 图纸1 displayDims=0
+VIEW 1 工程图视图1 displayDims=0
+VIEW 2 工程图视图2 displayDims=0
+VIEW 3 工程图视图3 displayDims=49
+VIEW 4 工程图视图4 displayDims=70
+VIEW 5 工程图视图6 displayDims=16
+VIEW 6 工程图视图7 displayDims=26
+VIEW 7 剖面视图 C-C displayDims=15
+VIEW 8 剖面视图 D-D displayDims=6
+VIEW 9 剖面视图 E-E displayDims=26
+VIEW 10 剖面视图 A-A displayDims=12
+VIEW 11 工程图视图12 displayDims=0
+VIEW 12 工程图视图13 displayDims=0
+VIEW 13 工程图视图14 displayDims=38
+VIEW 14 工程图视图15 displayDims=0
+VIEW 15 剖面视图 B-B displayDims=15
+VIEW 16 工程图视图17 displayDims=34
+VIEW 17 工程图视图18 displayDims=4
+VIEW 18 局部视图 II (1 : 10) displayDims=11
+VIEW 19 局部视图 I (1 : 5) displayDims=5
+VIEW 20 局部视图 Ⅱ (1 : 5) displayDims=3
+VIEW 21 剖面视图 B-B displayDims=16
+--- PER VIEW ANALYSIS ---
+VIEW 0 工程图视图3 dims=49 moved=0 skipped=4
+VIEW 1 工程图视图4 dims=70 moved=0 skipped=20
+VIEW 2 工程图视图6 dims=16 moved=0 skipped=2
+VIEW 3 工程图视图7 dims=26 moved=0 skipped=3
+VIEW 4 剖面视图 C-C dims=15 moved=1 skipped=2
+  MOVED RD7 上 (205.1,154.5) -> (205.1,161.8) 为避免文字重叠，向外移动 7.3 mm
+  APPLY_UNDO applied=1 undone=1
+VIEW 5 剖面视图 D-D dims=6 moved=0 skipped=0
+VIEW 6 剖面视图 E-E dims=26 moved=0 skipped=13
+VIEW 7 剖面视图 A-A dims=12 moved=0 skipped=0
+VIEW 8 工程图视图14 dims=38 moved=0 skipped=4
+VIEW 9 剖面视图 B-B dims=15 moved=0 skipped=1
+VIEW 10 工程图视图17 dims=34 moved=0 skipped=4
+VIEW 11 工程图视图18 dims=4 moved=0 skipped=1
+VIEW 12 局部视图 II (1 : 10) dims=11 moved=0 skipped=1
+VIEW 13 局部视图 I (1 : 5) dims=5 moved=0 skipped=0
+VIEW 14 局部视图 Ⅱ (1 : 5) dims=3 moved=0 skipped=0
+VIEW 15 剖面视图 B-B dims=15 moved=0 skipped=1
+TOTAL views=16 dims=345 moved=1 skipped=56

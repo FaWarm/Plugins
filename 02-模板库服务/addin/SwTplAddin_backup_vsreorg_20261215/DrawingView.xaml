@@ -1,0 +1,97 @@
+<UserControl x:Class="SwTplAddin.DrawingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrushToken}"
+            BorderThickness="1" CornerRadius="8" Padding="14">
+        <StackPanel>
+            <TextBlock Text="图纸台账" Style="{StaticResource TitleText}" Margin="0,0,0,10"/>
+
+            <Border Style="{StaticResource BatchBar}">
+                <StackPanel x:Name="BatchBar" Orientation="Horizontal">
+                    <CheckBox x:Name="AllCheck" Content="全选" FontSize="12" VerticalAlignment="Center"
+                              Checked="AllCheck_Checked" Unchecked="AllCheck_Unchecked"/>
+                    <TextBlock x:Name="SelCount" Text="已选 0" FontSize="11.5"
+                               Foreground="{StaticResource Text2Brush}" Margin="12,0,12,0"
+                               VerticalAlignment="Center"/>
+                    <Button Content="校验文件" Tag="always" Style="{StaticResource SecondaryButton}" Height="28"
+                            FontSize="11.5" Click="BatchVerify_Click"/>
+                    <Button Content="修复 SHA" Style="{StaticResource SecondaryButton}" Height="28"
+                            FontSize="11.5" Margin="6,0,0,0" Click="BatchRepairSha_Click"/>
+                    <Button Content="清理失效路径" Style="{StaticResource DangerButton}" Height="28"
+                            FontSize="11.5" Margin="6,0,0,0" Click="BatchClearPath_Click"
+                            ToolTip="只清空台账中的图纸路径与 SHA256，磁盘文件保留"/>
+                </StackPanel>
+            </Border>
+
+            <Grid x:Name="Split">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="340"/>
+                </Grid.ColumnDefinitions>
+                <DataGrid x:Name="LedgerGrid" Grid.Column="0" Style="{StaticResource DataGridStyle}"
+                          SelectionChanged="LedgerGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Header="" Binding="{Binding [_selected]}" Width="34"
+                                                CanUserResize="False"/>
+                        <DataGridTextColumn Header="模板编码" Binding="{Binding [code]}" IsReadOnly="True" Width="1.0*"/>
+                        <DataGridTextColumn Header="名称" Binding="{Binding [name]}" IsReadOnly="True" Width="1.2*"/>
+                        <DataGridTextColumn Header="最近图号" Binding="{Binding [_lastNo]}" IsReadOnly="True" Width="0.8*"/>
+                        <DataGridTextColumn Header="文件状态" Binding="{Binding [drawingState]}" IsReadOnly="True" Width="0.6*"/>
+                        <DataGridTextColumn Header="最近同步" Binding="{Binding [_lastTime]}" IsReadOnly="True" Width="1.0*"/>
+                        <DataGridTextColumn Header="同步结果" Binding="{Binding [_syncState]}" IsReadOnly="True" Width="0.7*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource BorderBrushToken}" BorderThickness="1"
+                        CornerRadius="6" Padding="12" Margin="12,0,0,0">
+                    <ScrollViewer>
+                        <StackPanel>
+                            <TextBlock Text="最近同步详情" Style="{StaticResource TitleText}" Margin="0,0,0,10"
+                                       ToolTip="图号、时间与结果来自最近一次同步记录；原始报文可在下方折叠查看"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="图号" Style="{StaticResource CaptionText}" Margin="0,0,10,5"/>
+                                <TextBlock x:Name="DetailNo" Grid.Column="1" Text="—" FontSize="11.5"
+                                           Foreground="{StaticResource Text1Brush}" Margin="0,0,0,5"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="时间" Grid.Row="1" Style="{StaticResource CaptionText}" Margin="0,0,10,5"/>
+                                <TextBlock x:Name="DetailTime" Grid.Column="1" Grid.Row="1" Text="—" FontSize="11.5"
+                                           Foreground="{StaticResource Text1Brush}" Margin="0,0,0,5"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="结果" Grid.Row="2" Style="{StaticResource CaptionText}" Margin="0,0,10,5"/>
+                                <TextBlock x:Name="DetailState" Grid.Column="1" Grid.Row="2" Text="—" FontSize="11.5"
+                                           Foreground="{StaticResource Text1Brush}" Margin="0,0,0,5"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+                            <Expander Header="查看原始 JSON" Margin="0,12,0,0" FontSize="11.5"
+                                      ToolTip="仅在核对原始报文时展开；常规判断请查看上方结构化字段">
+                                <TextBox x:Name="JsonBox" IsReadOnly="True" AcceptsReturn="True"
+                                         TextWrapping="Wrap" Height="180" FontFamily="Consolas" FontSize="10.5"
+                                         Background="{StaticResource Surface2Brush}"
+                                         BorderBrush="{StaticResource BorderBrushToken}"/>
+                            </Expander>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

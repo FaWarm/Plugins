@@ -1,0 +1,32 @@
+13:42:15 connect
+13:42:15 connected app.Version=24.0s (LMS Tech)
+13:42:15 doc=C:\Users\yujia\Desktop\SW-Tpl-Test\CJ03000218滑座_20261216-125231.dwg
+13:42:15 sysvars done
+13:42:15 layers done: 27
+13:42:15 textstyles done: 10
+13:42:15 dimstyles done
+13:42:15 type DIMENSION ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:15 type TEXT ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:15 type MTEXT ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:15 type TOLERANCE ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:15 type LEADER ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:15 type INSERT ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:15 type LINE ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type CIRCLE ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type ARC ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type LWPOLYLINE ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type POLYLINE ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type SPLINE ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type ELLIPSE ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type HATCH ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type SOLID ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type POINT ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type ACAD_PROXY_ENTITY ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type 3DFACE ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type ATTRIB ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type ATTDEF ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type ACAD_TABLE ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 type MLEADER ERR (-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\SoftwareInstall\\AutoCAD2021\\AutoCAD 2021\\HELP\\OLE_ERR.CHM', -2145320939, -2147024809), None)
+13:42:16 dims done override_nonempty=None
+13:42:16 mtext done
+13:42:16 ALL COM READ DONE

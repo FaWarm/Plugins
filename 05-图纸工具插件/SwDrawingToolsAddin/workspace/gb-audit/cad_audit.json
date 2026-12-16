@@ -1,0 +1,422 @@
+{
+ "app_version": "24.0s (LMS Tech)",
+ "doc_name": "CJ03000218滑座_20261216-125231.dwg",
+ "doc_fullname": "C:\\Users\\yujia\\Desktop\\SW-Tpl-Test\\CJ03000218滑座_20261216-125231.dwg",
+ "doc_readonly": true,
+ "sysvars": {
+  "ACADVER": "24.0s (LMS Tech)",
+  "DWGCODEPAGE": "ANSI_936",
+  "INSUNITS": 4,
+  "MEASUREMENT": 1,
+  "LTSCALE": 5.0,
+  "PSLTSCALE": 1,
+  "DIMSCALE": 1.0,
+  "TEXTSTYLE": "STANDARD",
+  "CLAYER": "0",
+  "LWDISPLAY": 1,
+  "FONTALT": "simplex.shx",
+  "PROXYGRAPHICS": 1,
+  "EXTMIN": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "EXTMAX": [
+   8379.37082258542,
+   4372.851819866672,
+   0.0
+  ]
+ },
+ "layers": [
+  {
+   "name": "0",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "01´ÖʵÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.5,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "02ϸʵÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "03´ÖÐéÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.5,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "04ϸÐéÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "05ÖÐÐÄÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "06´ֵ㻭Ï߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.5,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "07ϸ˫µ㻭Ï߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "08±êע²ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "09²ο¼ÒýÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "10ÆÊÃæÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "11Îı¾²ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "12Îı¾´ÖÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.5,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "13Óû§²ã1",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "14Óû§²ã2",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "15Óû§²ã3",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "´ÖʵÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.5,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "ϸʵÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "ÖÐÐÄÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "ÐéÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "ÆÊÃæÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "Îı¾²ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "±êע²ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "˫µ㻮Ï߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": 0.25,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "ͼ¿ò²ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": -3,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "Defpoints",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": -3,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  },
+  {
+   "name": "03ÐéÏ߲ã",
+   "color": "<ERR:'<win32com.gen_py.AutoCAD 2021 Type Library.IAcadLayer insta>",
+   "linetype": "",
+   "lineweight_mm": -3,
+   "plottable": true,
+   "frozen": false,
+   "description": ""
+  }
+ ],
+ "text_styles": [
+  {
+   "name": "STANDARD",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  },
+  {
+   "name": "SLDTEXTSTYLE0",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  },
+  {
+   "name": "SLDTEXTSTYLE1",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  },
+  {
+   "name": "SLDTEXTSTYLE2",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  },
+  {
+   "name": "SLDTEXTSTYLE3",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  },
+  {
+   "name": "SLDTEXTSTYLE4",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  },
+  {
+   "name": "SLDTEXTSTYLE5",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  },
+  {
+   "name": "SLDTEXTSTYLE6",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  },
+  {
+   "name": "SLDTEXTSTYLE7",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  },
+  {
+   "name": "SLDTEXTSTYLE8",
+   "font": "simfang.ttf",
+   "bigfont": "",
+   "height": 0.0,
+   "width": 1.0,
+   "oblique": 0.0
+  }
+ ],
+ "dimstyles": [
+  "ISO-25",
+  "SLDDIMSTYLE0",
+  "SLDDIMSTYLE1",
+  "SLDDIMSTYLE2",
+  "SLDDIMSTYLE3",
+  "SLDDIMSTYLE4",
+  "SLDDIMSTYLE5",
+  "SLDDIMSTYLE6",
+  "SLDDIMSTYLE7",
+  "SLDDIMSTYLE8",
+  "SLDDIMSTYLE9",
+  "SLDDIMSTYLE10",
+  "SLDDIMSTYLE11",
+  "SLDDIMSTYLE12",
+  "SLDDIMSTYLE13",
+  "SLDDIMSTYLE14",
+  "SLDDIMSTYLE15",
+  "SLDDIMSTYLE16",
+  "SLDDIMSTYLE17",
+  "SLDDIMSTYLE18",
+  "SLDDIMSTYLE19",
+  "SLDDIMSTYLE20",
+  "SLDDIMSTYLE21",
+  "SLDDIMSTYLE22",
+  "SLDDIMSTYLE23",
+  "SLDDIMSTYLE24",
+  "SLDDIMSTYLE25",
+  "SLDDIMSTYLE26",
+  "SLDDIMSTYLE27",
+  "SLDDIMSTYLE28",
+  "SLDDIMSTYLE29",
+  "SLDDIMSTYLE30",
+  "SLDDIMSTYLE31",
+  "SLDDIMSTYLE32",
+  "SLDDIMSTYLE33",
+  "SLDDIMSTYLE34",
+  "Standard"
+ ],
+ "type_counts": {
+  "DIMENSION": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "TEXT": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "MTEXT": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "TOLERANCE": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "LEADER": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "INSERT": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "LINE": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "CIRCLE": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "ARC": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "LWPOLYLINE": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "POLYLINE": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "SPLINE": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "ELLIPSE": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "HATCH": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "SOLID": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "POINT": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "ACAD_PROXY_ENTITY": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "3DFACE": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "ATTRIB": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "ATTDEF": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "ACAD_TABLE": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA",
+  "MLEADER": "ERR:(-2147352567, '发生意外。', (0, 'AutoCAD', '参数 FilterType (位于 Select 中) 无效', 'C:\\\\SoftwareInstall\\\\AutoCA"
+ },
+ "dims_error": "Traceback (most recent call last):\n  File \"D:\\09-功能测试（临时文件）\\SW插件研究\\05-图纸工具插件\\SwDrawingToolsAddin\\workspace\\gb-audit\\audit_lite.py\", line 163, in <module>\n    ss.Select(5, None, None, 0, \"DIMENSION\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\yujia\\AppData\\Local\\Temp\\gen_py\\3.15\\AA9A2205-75AA-43AD-9138-1767F1BB5E0Cx0x1x0\\IAcadSelectionSet.py\", line 63, in Select\n    return self._oleobj_.InvokeTypes(10, LCID, 1, (24, 0), ((3, 1), (12, 17), (12, 17), (12, 17), (12, 17)),Mode\n    ",
+ "mtext_error": "Traceback (most recent call last):\n  File \"D:\\09-功能测试（临时文件）\\SW插件研究\\05-图纸工具插件\\SwDrawingToolsAddin\\workspace\\gb-audit\\audit_lite.py\", line 195, in <module>\n    ss = doc.SelectionSets.Add(\"AUD_MTEXT\")\n  File \"C:\\Users\\yujia\\AppData\\Local\\Temp\\gen_py\\3.15\\AA9A2205-75AA-43AD-9138-1767F1BB5E0Cx0x1x0\\IAcadSelectionSets.py\", line 34, in Add\n    ret = self._oleobj_.InvokeTypes(2, LCID, 1, (9, 0), ((8, 1),),Name\n    \t)\npywintypes.com_error: (-2147352567, '发生意外。', (0, 'AutoCAD', '命名选择集已存在', 'C:\\\\SoftwareIn"
+}

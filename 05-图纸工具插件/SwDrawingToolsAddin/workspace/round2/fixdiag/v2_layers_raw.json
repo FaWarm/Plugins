@@ -1,0 +1,236 @@
+[
+ {
+  "Name": "0",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "01粗实线层",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "02细实线层",
+  "Color": 3,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "03粗虚线层",
+  "Color": 7,
+  "Linetype": "HIDDEN",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "04细虚线层",
+  "Color": 2,
+  "Linetype": "HIDDEN",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "05中心线层",
+  "Color": 1,
+  "Linetype": "CENTERX2",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "06粗点画线层",
+  "Color": 30,
+  "Linetype": "CENTERX2",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "07细双点画线层",
+  "Color": 6,
+  "Linetype": "PHANTOM",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "08标注层",
+  "Color": 3,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "09参考引线层",
+  "Color": 3,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "10剖面线层",
+  "Color": 3,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "11文本层",
+  "Color": 3,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "12文本粗线层",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "13用户层1",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "14用户层2",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "15用户层3",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "粗实线层",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": 50,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "细实线层",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "中心线层",
+  "Color": 1,
+  "Linetype": "CENTERX2",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "虚线层",
+  "Color": 102,
+  "Linetype": "HIDDEN",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "剖面线层",
+  "Color": 161,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "文本层",
+  "Color": 3,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "标注层",
+  "Color": 161,
+  "Linetype": "Continuous",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "双点划线层",
+  "Color": 6,
+  "Linetype": "PHANTOM",
+  "Lineweight": 25,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "图框层",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": -3,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ },
+ {
+  "Name": "Defpoints",
+  "Color": 7,
+  "Linetype": "Continuous",
+  "Lineweight": -3,
+  "LayerOn": true,
+  "Freeze": false,
+  "Lock": false
+ }
+]

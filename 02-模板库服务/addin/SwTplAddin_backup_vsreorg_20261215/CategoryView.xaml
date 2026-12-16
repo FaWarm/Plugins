@@ -1,0 +1,73 @@
+<UserControl x:Class="SwTplAddin.CategoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrushToken}"
+            BorderThickness="1" CornerRadius="8" Padding="14">
+        <StackPanel>
+            <TextBlock Text="分类管理" Style="{StaticResource TitleText}" Margin="0,0,0,10"/>
+
+            <Border Style="{StaticResource BatchBar}">
+                <StackPanel x:Name="BatchBar" Orientation="Horizontal">
+                    <CheckBox x:Name="AllCheck" Content="全选" FontSize="12" VerticalAlignment="Center"
+                              Checked="AllCheck_Checked" Unchecked="AllCheck_Unchecked"/>
+                    <TextBlock x:Name="SelCount" Text="已选 0" FontSize="11.5"
+                               Foreground="{StaticResource Text2Brush}" Margin="12,0,12,0"
+                               VerticalAlignment="Center"/>
+                    <Button Content="上移" Style="{StaticResource SecondaryButton}" Height="28"
+                            FontSize="11.5" Click="BatchUp_Click"/>
+                    <Button Content="下移" Style="{StaticResource SecondaryButton}" Height="28"
+                            FontSize="11.5" Margin="6,0,0,0" Click="BatchDown_Click"/>
+                    <Button Content="批量删除" Style="{StaticResource DangerButton}" Height="28"
+                            FontSize="11.5" Margin="6,0,0,0" Click="BatchDelete_Click"
+                            ToolTip="仅删除没有模板引用的分类"/>
+                </StackPanel>
+            </Border>
+
+            <Grid x:Name="Split">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="280"/>
+                </Grid.ColumnDefinitions>
+                <DataGrid x:Name="CategoryGrid" Grid.Column="0" Style="{StaticResource DataGridStyle}"
+                          SelectionChanged="CategoryGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Header="" Binding="{Binding [_selected]}" Width="34"
+                                                CanUserResize="False"/>
+                        <DataGridTextColumn Header="编码" Binding="{Binding [code]}" IsReadOnly="True" Width="0.7*"/>
+                        <DataGridTextColumn Header="分类名称" Binding="{Binding [name]}" IsReadOnly="True" Width="1.4*"/>
+                        <DataGridTextColumn Header="排序" Binding="{Binding [sort_order]}" IsReadOnly="True" Width="0.5*"/>
+                        <DataGridTextColumn Header="模板数" Binding="{Binding [template_count]}" IsReadOnly="True" Width="0.5*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource BorderBrushToken}" BorderThickness="1"
+                        CornerRadius="6" Padding="12" Margin="12,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="分类编辑" Style="{StaticResource TitleText}" Margin="0,0,0,10"/>
+                        <TextBlock Text="编码" Style="{StaticResource CaptionText}" Margin="0,0,0,3"/>
+                        <TextBox x:Name="CodeBox" Style="{StaticResource InputBox}" Margin="0,0,0,9"/>
+                        <TextBlock Text="名称" Style="{StaticResource CaptionText}" Margin="0,0,0,3"/>
+                        <TextBox x:Name="NameBox" Style="{StaticResource InputBox}" Margin="0,0,0,9"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="新建" Style="{StaticResource SecondaryButton}" Height="30" Click="New_Click"/>
+                            <Button Content="保存" Style="{StaticResource PrimaryButton}" Height="30"
+                                    Margin="6,0,0,0" Click="Save_Click"/>
+                            <Button Content="删除" Style="{StaticResource DangerButton}" Height="30"
+                                    Margin="6,0,0,0" Click="Delete_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

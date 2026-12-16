@@ -1,0 +1,46 @@
+FILE CJ01006327防撞块2.SLDDRW
+TOTAL views=2 dims=19 moved=0 skipped=3
+FILE CJ02000970床身.SLDDRW
+TOTAL views=16 dims=345 moved=1 skipped=56
+FILE RP-11-1(直档）.SLDDRW
+TOTAL views=3 dims=15 moved=0 skipped=2
+FILE RP-11-10(气缸SCJ-50X125-50-S）.SLDDRW
+TOTAL views=3 dims=26 moved=0 skipped=12
+FILE RP-11-16(马达90W,1350转).SLDDRW
+TOTAL views=2 dims=11 moved=0 skipped=5
+FILE RP-11-16(马达90W,1350转)_20261214193204.SLDDRW
+TOTAL views=2 dims=7 moved=0 skipped=1
+FILE RP-11-17(尼龙刷).SLDDRW
+TOTAL views=1 dims=4 moved=0 skipped=0
+FILE RP-11-18(吸尘箱).SLDDRW
+TOTAL views=3 dims=9 moved=0 skipped=3
+FILE RP-11-18A(吸尘箱盖).SLDDRW
+TOTAL views=3 dims=10 moved=0 skipped=4
+FILE RP-11-18C(把手).SLDDRW
+TOTAL views=1 dims=4 moved=0 skipped=2
+FILE RP-11-18D(脚杯板).SLDDRW
+TOTAL views=2 dims=3 moved=0 skipped=0
+FILE RP-11-2(立柱）.SLDDRW
+TOTAL views=2 dims=22 moved=2 skipped=4
+FILE RP-11-21(连接轴).SLDDRW
+TOTAL views=2 dims=10 moved=0 skipped=5
+FILE RP-11-3A(横档）.SLDDRW
+TOTAL views=2 dims=15 moved=0 skipped=2
+FILE RP-11-5(支撑块）.SLDDRW
+TOTAL views=2 dims=18 moved=0 skipped=10
+FILE RP-11-5(脚杯块）.SLDDRW
+TOTAL views=2 dims=9 moved=0 skipped=3
+FILE RP-11-50(推块).SLDDRW
+TOTAL views=2 dims=79 moved=3 skipped=58
+FILE RP-11-51(导杆).SLDDRW
+TOTAL views=2 dims=7 moved=0 skipped=1
+FILE RP-11-58(导柱).SLDDRW
+TOTAL views=1 dims=2 moved=0 skipped=1
+FILE RP-11-6(15导轨).SLDDRW
+TOTAL views=2 dims=7 moved=0 skipped=1
+FILE RP-11-62(压板).SLDDRW
+TOTAL views=2 dims=11 moved=0 skipped=4
+FILE RP-11-63(导棒).SLDDRW
+TOTAL views=2 dims=4 moved=0 skipped=3
+FILE RP-11-64(LMF8UU).SLDDRW
+TOTAL views=2 dims=6 moved=0 skipped=4

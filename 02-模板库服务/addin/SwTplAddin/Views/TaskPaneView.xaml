@@ -1,0 +1,424 @@
+<UserControl x:Class="SwTplAddin.TaskPaneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- 模板卡片：数据来自 TemplateList 的 Dictionary（键含 code/name/metaLine/cardTip） -->
+            <DataTemplate x:Key="TemplateCardTemplate">
+                <Border Padding="10,8,10,8" Margin="0,0,0,7" CornerRadius="6"
+                        Cursor="Hand"
+                        Background="{Binding Background, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}"
+                        BorderBrush="{StaticResource BorderBrushToken}" BorderThickness="1"
+                        ToolTip="{Binding [cardTip]}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [code]}" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text1Brush}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding [name]}" FontSize="11.5" Foreground="{StaticResource Text2Brush}"
+                                   TextWrapping="Wrap" MaxHeight="32" Margin="0,2,0,0"
+                                   TextTrimming="CharacterEllipsis" ToolTip="{Binding [name]}"/>
+                        <TextBlock Text="{Binding [metaLine]}" FontSize="11" Foreground="{StaticResource Text3Brush}"
+                                   Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+
+            <!-- 参数行：绑定 ParamVm 属性 -->
+            <DataTemplate x:Key="ParamRowTemplate">
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="78"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding DisplayName}" FontSize="12" Foreground="{StaticResource Text1Brush}"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                               ToolTip="{Binding Hint}"/>
+                    <TextBox Grid.Column="1" Width="74" Height="27" FontSize="12.5"
+                             FontFamily="{StaticResource UiFont}"
+                             Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             IsReadOnly="{Binding IsReadOnly}"
+                             BorderBrush="{Binding BoxBorder}" BorderThickness="1"
+                             Padding="5,3,5,3" VerticalContentAlignment="Center"
+                             ToolTip="{Binding BoxTip}"/>
+                    <TextBlock Grid.Column="2" Text="{Binding Unit}" FontSize="11"
+                               Foreground="{StaticResource Text3Brush}" Margin="6,0,0,0"
+                               VerticalAlignment="Center"/>
+                    <Button Grid.Column="3" Content="&#xE81D;" FontFamily="{StaticResource IconFont}"
+                            FontSize="13" Width="26" Height="24" BorderThickness="0"
+                            Background="Transparent" Foreground="{StaticResource Text2Brush}"
+                            Click="LocateParam_Click" Tag="{Binding}"
+                            Visibility="{Binding LocateVisibility}"
+                            ToolTip="在模型中定位并高亮该尺寸"/>
+                </Grid>
+            </DataTemplate>
+
+            <!-- 参数分组：Expander + 参数行 -->
+            <DataTemplate x:Key="ParamGroupTemplate">
+                <Expander Header="{Binding Header}" IsExpanded="False" Margin="0,0,0,6"
+                          FontFamily="{StaticResource UiFont}" FontSize="12.5"
+                          Foreground="{StaticResource Text1Brush}"
+                          ToolTip="展开后修改该草图的尺寸；派生尺寸只读">
+                    <ItemsControl ItemsSource="{Binding Params}"
+                                  ItemTemplate="{StaticResource ParamRowTemplate}"/>
+                </Expander>
+            </DataTemplate>
+
+            <!-- 上下文卡：三个阶段共用 -->
+            <DataTemplate x:Key="ContextCardTemplate">
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10"
+                        ToolTip="{Binding Tip}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Code}" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text1Brush}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Name}" FontSize="11.5" Foreground="{StaticResource Text2Brush}"
+                                   Margin="0,2,0,0" Visibility="{Binding NameVisibility}"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding CategoryLine}" FontSize="11" Foreground="{StaticResource Text3Brush}"
+                                   Margin="0,3,0,0"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <Border Background="{StaticResource Surface2Brush}" CornerRadius="999"
+                                    BorderBrush="{StaticResource BorderBrushToken}" BorderThickness="1"
+                                    Padding="7,2,7,2" Margin="0,0,6,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE73E;" FontFamily="{StaticResource IconFont}"
+                                               FontSize="10" Foreground="{StaticResource SuccessBrush}"/>
+                                    <TextBlock Text="已打开工作副本" FontSize="10.5"
+                                               Foreground="{StaticResource SuccessBrush}" Margin="4,0,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource Surface2Brush}" CornerRadius="999"
+                                    BorderBrush="{StaticResource BorderBrushToken}" BorderThickness="1"
+                                    Padding="7,2,7,2" Margin="0,0,6,0"
+                                    Visibility="{Binding DirtyVisibility}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource IconFont}"
+                                               FontSize="10" Foreground="{StaticResource WarningBrush}"/>
+                                    <TextBlock Text="有未应用改动" FontSize="10.5"
+                                               Foreground="{StaticResource WarningBrush}" Margin="4,0,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid x:Name="RootGrid" Background="{StaticResource SurfaceBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 头部 -->
+        <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}" Padding="12,10,12,8"
+                BorderBrush="{StaticResource BorderBrushToken}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="模板工作台" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource Text1Brush}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                        <TextBlock Text="&#xE72C;" FontFamily="{StaticResource IconFont}" FontSize="10"
+                                   Foreground="{StaticResource SuccessBrush}"/>
+                        <TextBlock Text="直连服务就绪" FontSize="11" Foreground="{StaticResource Text3Brush}"
+                                   Margin="4,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="CloseEditButton" Content="关闭正在改动"
+                            Style="{StaticResource SecondaryButton}" Height="30" Margin="0,0,6,0"
+                            Click="CloseEdit_Click" Visibility="Collapsed"
+                            ToolTip="关闭当前工作副本并结束后面的步骤，回到「选模板」"/>
+                    <Button x:Name="ManageButton" Content="管理"
+                            Style="{StaticResource SecondaryButton}" Height="30" Click="ManageButton_Click"
+                            ToolTip="打开模板与图纸管理窗"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 步骤条 -->
+        <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrushToken}" BorderThickness="0,0,0,1">
+            <UniformGrid x:Name="Stepper" Columns="3" Rows="1" Margin="12,8,12,8">
+                <Grid x:Name="Step0" ToolTip="搜索并选择模板，确认后打开工作副本">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Border x:Name="Step0Circle" Width="20" Height="20" CornerRadius="10"
+                            HorizontalAlignment="Center" Background="{StaticResource Surface2Brush}"
+                            BorderBrush="{StaticResource BorderStrongBrush}" BorderThickness="1">
+                        <TextBlock x:Name="Step0Mark" Text="1" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text3Brush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="Step0Label" Grid.Row="1" Text="选模板" FontSize="11"
+                               Foreground="{StaticResource Text3Brush}" TextAlignment="Center"
+                               Margin="0,3,0,0"/>
+                </Grid>
+                <Grid x:Name="Step1" ToolTip="按草图分组展开参数，修改后应用，确认进入图纸同步">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Border x:Name="Step1Circle" Width="20" Height="20" CornerRadius="10"
+                            HorizontalAlignment="Center" Background="{StaticResource Surface2Brush}"
+                            BorderBrush="{StaticResource BorderStrongBrush}" BorderThickness="1">
+                        <TextBlock x:Name="Step1Mark" Text="2" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text3Brush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="Step1Label" Grid.Row="1" Text="改尺寸" FontSize="11"
+                               Foreground="{StaticResource Text3Brush}" TextAlignment="Center"
+                               Margin="0,3,0,0"/>
+                </Grid>
+                <Grid x:Name="Step2" ToolTip="预览差异，填写新图号与另存目录，确认后一次完成同步并保存">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Border x:Name="Step2Circle" Width="20" Height="20" CornerRadius="10"
+                            HorizontalAlignment="Center" Background="{StaticResource Surface2Brush}"
+                            BorderBrush="{StaticResource BorderStrongBrush}" BorderThickness="1">
+                        <TextBlock x:Name="Step2Mark" Text="3" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Text3Brush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock x:Name="Step2Label" Grid.Row="1" Text="同步交付" FontSize="11"
+                               Foreground="{StaticResource Text3Brush}" TextAlignment="Center"
+                               Margin="0,3,0,0"/>
+                </Grid>
+            </UniformGrid>
+        </Border>
+
+        <!-- 阶段内容 -->
+        <Grid x:Name="BodyHost" Grid.Row="2" Margin="12,10,12,10">
+            <!-- 阶段 0：选模板 -->
+            <ScrollViewer x:Name="Stage0" Visibility="Visible"
+                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <TextBlock Text="选择模板" Style="{StaticResource TitleText}"
+                           ToolTip="模板按编码排序；三阶段不可跳步，确认后自动打开工作副本并进入改尺寸"/>
+                <Grid Margin="0,10,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TemplateSearch" Style="{StaticResource InputBox}"
+                             ToolTip="按编码或名称搜索模板" TextChanged="TemplateSearch_TextChanged"/>
+                    <ComboBox x:Name="CategoryFilter" Grid.Column="1" Width="92" Height="32"
+                              Margin="6,0,0,0" FontSize="12" FontFamily="{StaticResource UiFont}"
+                              SelectionChanged="CategoryFilter_SelectionChanged"/>
+                </Grid>
+                <ListBox x:Name="TemplateList" BorderThickness="0" Background="Transparent"
+                         ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ItemTemplate="{StaticResource TemplateCardTemplate}"
+                         SelectionChanged="TemplateList_SelectionChanged">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource PrimarySoftBrush}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+                <TextBlock x:Name="NoTemplateText" Text="没有匹配的模板" FontSize="12"
+                           Foreground="{StaticResource Text3Brush}" HorizontalAlignment="Center"
+                           Margin="0,12,0,12" Visibility="Collapsed"/>
+                <Button x:Name="ConfirmTemplateButton" Content="确认模板 · 打开工作副本"
+                        Style="{StaticResource PrimaryButton}" Height="36" Margin="0,10,0,0"
+                        Click="ConfirmTemplate_Click"
+                        ToolTip="确认后自动进入「改尺寸」阶段；无关联图纸的模板无法走完三阶段流程"/>
+            </StackPanel>
+            </ScrollViewer>
+
+            <!-- 阶段 1：改尺寸（头部固定、仅参数列表滚动、底部按钮常驻） -->
+            <Grid x:Name="Stage1" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ContentControl x:Name="Context1" ContentTemplate="{StaticResource ContextCardTemplate}"/>
+                <TextBlock x:Name="ParamTitle" Grid.Row="1" Style="{StaticResource TitleText}" Margin="0,0,0,8"
+                           ToolTip="按草图或特征分组，默认折叠；展开后修改，派生尺寸只读"/>
+                <ScrollViewer x:Name="ParamScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled" Padding="0,0,4,0">
+                    <StackPanel>
+                        <ItemsControl x:Name="ParamGroups" ItemTemplate="{StaticResource ParamGroupTemplate}"/>
+                        <TextBlock x:Name="NoParamText" Text="该模板没有可编辑参数" FontSize="12"
+                                   Foreground="{StaticResource Text3Brush}" Margin="0,10,0,10"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Grid x:Name="ActionsWide" Grid.Row="3" Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="BackWide" Content="上一步" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,6,0"
+                            Click="BackStage_Click" ToolTip="返回「选模板」"/>
+                    <Button x:Name="UndoWide" Grid.Column="1" Content="撤销" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,6,0" Click="Undo_Click"/>
+                    <Button x:Name="SaveWide" Grid.Column="2" Content="保存副本" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,6,0" Click="Save_Click"/>
+                    <Button x:Name="ApplyWide" Grid.Column="3" Content="应用尺寸" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,6,0" Click="Apply_Click"/>
+                    <Button x:Name="NextWide" Grid.Column="4" Content="确认 · 同步图纸" Style="{StaticResource PrimaryButton}" Height="32" Click="ConfirmStage1_Click"/>
+                </Grid>
+
+                <Grid x:Name="ActionsNarrow" Grid.Row="3" Margin="0,12,0,0" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <UniformGrid Columns="3" Rows="1">
+                        <Button x:Name="UndoNarrow" Content="撤销" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,6,0" Click="Undo_Click"/>
+                        <Button x:Name="SaveNarrow" Content="保存" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,6,0" Click="Save_Click"/>
+                        <Button x:Name="ApplyNarrow" Content="应用" Style="{StaticResource SecondaryButton}" Height="32" Click="Apply_Click"/>
+                    </UniformGrid>
+                    <Grid Grid.Row="1" Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BackNarrow" Content="上一步" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,6,0"
+                                Click="BackStage_Click" ToolTip="返回「选模板」"/>
+                        <Button x:Name="NextNarrow" Grid.Column="1" Content="确认 · 同步图纸"
+                                Style="{StaticResource PrimaryButton}" Height="32"
+                                Click="ConfirmStage1_Click"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!-- 阶段 2：同步并交付（原第三、四步合并） -->
+            <ScrollViewer x:Name="Stage2" Visibility="Collapsed"
+                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <ContentControl x:Name="Context2" ContentTemplate="{StaticResource ContextCardTemplate}"/>
+                <TextBlock Text="图纸同步 · 交付" Style="{StaticResource TitleText}" Margin="0,0,0,8"
+                           ToolTip="先预览差异，填写新图号与另存目录，确认后一次完成同步并保存"/>
+
+                <Border x:Name="SyncBanner" Background="{StaticResource SuccessSoftBrush}"
+                        CornerRadius="5" Padding="10,8,10,8" Margin="0,0,0,10" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="SyncBannerIcon" Text="&#xE73E;" FontFamily="{StaticResource IconFont}"
+                                   FontSize="13" Foreground="{StaticResource SuccessBrush}"
+                                   VerticalAlignment="Center"/>
+                        <Border Width="6"/>
+                        <TextBlock x:Name="SyncBannerText" Text="图纸同步完成" FontSize="12"
+                                   Foreground="{StaticResource Text1Brush}" VerticalAlignment="Center"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="DiffSummary" Style="{StaticResource CardBorder}" Margin="0,0,0,10"
+                        Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock x:Name="DiffSummaryLine1" Text="" FontSize="12" Foreground="{StaticResource Text1Brush}"/>
+                        <TextBlock x:Name="DiffSummaryLine2" Text="" FontSize="11" Foreground="{StaticResource Text3Brush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="DiffPendingText" Text="正在准备差异预览…" FontSize="12"
+                           Foreground="{StaticResource Text3Brush}" Margin="0,10,0,10" Visibility="Collapsed"/>
+
+                <CheckBox x:Name="CheckInsert" Content="" FontSize="12" Margin="0,0,0,7"
+                          Foreground="{StaticResource Text1Brush}" IsChecked="True"
+                          ToolTip="勾选表示已核对该项；当前服务层按完整差异统一写入"/>
+                <CheckBox x:Name="CheckDelete" Content="" FontSize="12" Margin="0,0,0,7"
+                          Foreground="{StaticResource Text1Brush}" IsChecked="True"
+                          ToolTip="勾选表示已核对该项；当前服务层按完整差异统一写入"/>
+                <CheckBox x:Name="CheckFields" Content="" FontSize="12" Margin="0,0,0,7"
+                          Foreground="{StaticResource Text1Brush}" IsChecked="True"
+                          ToolTip="勾选表示已核对该项；当前服务层按完整差异统一写入"/>
+
+                <StackPanel x:Name="DeliveryPanel">
+                    <StackPanel Margin="0,10,0,10">
+                        <TextBlock Text="新图号（可选）" Style="{StaticResource SectionText}" FontSize="11.5" Margin="0,0,0,3"/>
+                        <TextBox x:Name="DeliveryNoBox" Style="{StaticResource InputBox}" Margin="0,4,0,0"
+                                 TextChanged="DeliveryNo_TextChanged"
+                                 ToolTip="填写后零件与图纸统一按图号命名，并写入图纸标题栏图号；留空沿用原文件名"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="另存目录" Style="{StaticResource SectionText}" FontSize="11.5" Margin="0,0,0,3"/>
+                        <Grid Margin="0,4,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="FolderBox" Style="{StaticResource InputBox}"
+                                     TextChanged="Folder_TextChanged"/>
+                            <Button Grid.Column="1" Content="浏览" Style="{StaticResource SecondaryButton}"
+                                    Height="32" Margin="6,0,0,0" Click="BrowseFolder_Click"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="保存文件名预览" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{StaticResource Text2Brush}"/>
+                            <TextBlock x:Name="PreviewPart" Text="零件：" FontSize="12"
+                                       Foreground="{StaticResource Text1Brush}" Margin="0,5,0,0"/>
+                            <TextBlock x:Name="PreviewDrawing" Text="图纸：" FontSize="12"
+                                       Foreground="{StaticResource Text1Brush}" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="BackStage2" Content="上一步" Style="{StaticResource SecondaryButton}"
+                            Height="36" Margin="0,0,6,0" Click="BackStage_Click" ToolTip="返回「改尺寸」"/>
+                    <Button x:Name="ConfirmSyncButton" Grid.Column="1" Content="确认同步并保存" Style="{StaticResource PrimaryButton}"
+                            Height="36" HorizontalAlignment="Stretch"
+                            Click="ConfirmSync_Click"
+                            ToolTip="一次完成差异同步、图纸改名与零件/图纸另存"/>
+                </Grid>
+            </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- 状态栏 -->
+        <Border x:Name="StatusBar" Grid.Row="3" Background="{StaticResource Surface2Brush}"
+                BorderBrush="{StaticResource BorderBrushToken}" BorderThickness="0,1,0,0"
+                Padding="12,7,12,7" MinHeight="34">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusIcon" Text="&#xE897;" FontFamily="{StaticResource IconFont}"
+                           FontSize="12" Foreground="{StaticResource PrimaryBrush}"
+                           Margin="0,1,6,0" VerticalAlignment="Top"/>
+                <TextBlock x:Name="StatusLabel" Grid.Column="1" Text="直连服务就绪 · 选择模板开始"
+                           FontSize="11.5" Foreground="{StaticResource Text2Brush}"
+                           TextWrapping="Wrap" MaxHeight="48" VerticalAlignment="Top"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

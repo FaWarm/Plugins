@@ -1,0 +1,503 @@
+{
+  "name": "GB_T 14665-2012 机械工程CAD制图规则-默认映射",
+  "profile_id": "GB14665-2012",
+  "standard": "GB/T 14665-2012 机械工程 CAD 制图规则",
+  "source_spec": "D:\\09-功能测试（临时文件）\\SW插件研究\\工程图模板\\GB_T 14665-2012 机械工程CAD制图规则.pdf",
+  "source_sha256": "f804e9735a1a36f8ca247b8226711195e7d7384d455577b44de86dc3280f676b",
+  "extracted_at": "2026-12-15T19:46:23+08:00",
+  "line_width_group": {
+    "selected_group": 5,
+    "thick_mm": 0.5,
+    "thin_mm": 0.25,
+    "ratio": 2,
+    "note": "规范表1给出5组线宽，未强制指定组别；本配置粗0.5/细0.25对应第5组。可按图幅/比例改为第4组（0.7/0.35）或第3组（1.0/0.5）。原记录selected_group=3为笔误，已更正。"
+  },
+  "export": {
+    "dwg_version": "swDxfFormat_R2010",
+    "fonts": 1,
+    "line_styles": 0,
+    "use_mapping": true,
+    "no_scale": false,
+    "output_font": "宋体"
+  },
+  "lines": {
+    "Continuous": -2,
+    "HIDDEN": 2,
+    "CENTER": 7,
+    "PHANTOM": 9
+  },
+  "layers": [
+    {
+      "name": "0",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "CAD 默认层（不可删除）"
+    },
+    {
+      "name": "01粗实线层",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-01 粗实线、剖切面的粗剖切线；表2 白色；线宽0.5"
+    },
+    {
+      "name": "02细实线层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-02 细实线、细波浪线、细折断线；表2 绿色；线宽0.25"
+    },
+    {
+      "name": "03粗虚线层",
+      "color": 7,
+      "linetype": "HIDDEN",
+      "description": "表6-03 粗虚线；表2 白色；线宽0.5"
+    },
+    {
+      "name": "04细虚线层",
+      "color": 2,
+      "linetype": "HIDDEN",
+      "description": "表6-04 细虚线；表2 黄色；线宽0.25"
+    },
+    {
+      "name": "05中心线层",
+      "color": 1,
+      "linetype": "CENTER",
+      "description": "表6-05 细点画线、剖切面的剖切线；表2 红色；线宽0.25"
+    },
+    {
+      "name": "06粗点画线层",
+      "color": 30,
+      "linetype": "CENTER",
+      "description": "表6-06 粗点画线；表2 棕色（ACI 30）；线宽0.5"
+    },
+    {
+      "name": "07细双点画线层",
+      "color": 6,
+      "linetype": "PHANTOM",
+      "description": "表6-07 细双点画线；表2 粉红色（ACI 6）；线宽0.25"
+    },
+    {
+      "name": "08标注层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-08 尺寸线、投影连线、尺寸终端与符号细实线、尺寸和公差"
+    },
+    {
+      "name": "09参考引线层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-09 参考圆、引出线及其终端（如箭头）"
+    },
+    {
+      "name": "10剖面线层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-10 剖面符号"
+    },
+    {
+      "name": "11文本层",
+      "color": 3,
+      "linetype": "Continuous",
+      "description": "表6-11 文本（细实线）"
+    },
+    {
+      "name": "12文本粗线层",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-12 文本（粗实线）"
+    },
+    {
+      "name": "13用户层1",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-13 用户选用"
+    },
+    {
+      "name": "14用户层2",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-14 用户选用"
+    },
+    {
+      "name": "15用户层3",
+      "color": 7,
+      "linetype": "Continuous",
+      "description": "表6-15 用户选用"
+    }
+  ],
+  "linetypes": [
+    {
+      "name": "ByBlock",
+      "description": "随块"
+    },
+    {
+      "name": "ByLayer",
+      "description": "随层"
+    },
+    {
+      "name": "Continuous",
+      "description": "A 实线（GB/T 17450）"
+    },
+    {
+      "name": "HIDDEN",
+      "description": "F 细虚线 / E 粗虚线（GB/T 17450）"
+    },
+    {
+      "name": "CENTER",
+      "description": "G 细点画线 / J 粗点画线（GB/T 17450）"
+    },
+    {
+      "name": "PHANTOM",
+      "description": "K 细双点画线（GB/T 17450）"
+    },
+    {
+      "name": "DIVIDE",
+      "description": "双点画线备用（SolidWorks 线型码 9 优先使用 PHANTOM）"
+    }
+  ],
+  "styles": [
+    {
+      "name": "GB-Standard",
+      "font": "gbenor.shx",
+      "bigfont": "gbcbig.shx",
+      "height": 0.0,
+      "width": 1.0,
+      "description": "数字/字母正体 + 汉字大字体，默认文字样式"
+    },
+    {
+      "name": "GB-Numerals-A3A4",
+      "font": "gbenor.shx",
+      "bigfont": "",
+      "height": 3.5,
+      "width": 1.0,
+      "description": "表3 A2/A3/A4 字母与数字高度 3.5"
+    },
+    {
+      "name": "GB-Chinese-A3A4",
+      "font": "gbenor.shx",
+      "bigfont": "gbcbig.shx",
+      "height": 5.0,
+      "width": 1.0,
+      "description": "表3 A2/A3/A4 汉字高度 5"
+    },
+    {
+      "name": "GB-Numerals-A0A1",
+      "font": "gbenor.shx",
+      "bigfont": "",
+      "height": 5.0,
+      "width": 1.0,
+      "description": "表3 A0/A1 字母与数字高度 5"
+    },
+    {
+      "name": "GB-Chinese-A0A1",
+      "font": "gbenor.shx",
+      "bigfont": "gbcbig.shx",
+      "height": 7.0,
+      "width": 1.0,
+      "description": "表3 A0/A1 汉字高度 7"
+    }
+  ],
+  "dimstyles": [
+    {
+      "name": "GB-A3A4",
+      "dimtxt": 3.5,
+      "dimasz": 3.5,
+      "dimexo": 0.625,
+      "dimexe": 1.25,
+      "dimtad": 1,
+      "dimtih": 0,
+      "dimtoh": 0,
+      "dimdec": 2,
+      "dimtxsty": "GB-Standard",
+      "dimgap": 1.0,
+      "dimcen": 2.5,
+      "dimlfac": 1.0,
+      "dimlunit": 2,
+      "dimblk": "CLOSED",
+      "description": "A2/A3/A4；实心箭头优先，尺寸线/界线细实线，尺寸和公差在08标注层"
+    },
+    {
+      "name": "GB-A0A1",
+      "dimtxt": 5.0,
+      "dimasz": 5.0,
+      "dimexo": 0.625,
+      "dimexe": 1.25,
+      "dimtad": 1,
+      "dimtih": 0,
+      "dimtoh": 0,
+      "dimdec": 2,
+      "dimtxsty": "GB-Standard",
+      "dimgap": 1.0,
+      "dimcen": 2.5,
+      "dimlfac": 1.0,
+      "dimlunit": 2,
+      "dimblk": "CLOSED",
+      "description": "A0/A1；实心箭头优先，尺寸线/界线细实线，尺寸和公差在08标注层"
+    }
+  ],
+  "entities": [
+    {
+      "entity": "几何体 [0]",
+      "layer": "01粗实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "尺寸",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "注释",
+      "layer": "11文本层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "形位公差",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "中心符号线",
+      "layer": "05中心线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "中心线",
+      "layer": "05中心线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "剖面线",
+      "layer": "10剖面线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "局部视图图标",
+      "layer": "09参考引线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "符号",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "基准目标",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "基准目标符号",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "焊接符号",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "装饰螺纹线",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "材料明细表",
+      "layer": "11文本层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "块",
+      "layer": "01粗实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "隐藏线",
+      "layer": "04细虚线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "草图直线",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "局部视图边界",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "相切线",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "用户 - 虚线",
+      "layer": "04细虚线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "用户 - 双点画线",
+      "layer": "07细双点画线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "用户 - 中心线",
+      "layer": "05中心线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "多转折引线",
+      "layer": "09参考引线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "销钉符号",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "折断线",
+      "layer": "02细实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "块实例",
+      "layer": "01粗实线层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "表格注解",
+      "layer": "11文本层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "孔表格原点",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "焊缝",
+      "layer": "08标注层",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    },
+    {
+      "entity": "边界框",
+      "layer": "13用户层1",
+      "color": "BYLAYER",
+      "linestyle": "BYLAYER"
+    }
+  ],
+  "fonts": [
+    {
+      "cad_font": "hztxt",
+      "windows_font": "宋体",
+      "width": 1.0,
+      "description": "AutoCAD 自带 HZTXT.SHX，覆盖中文与数字"
+    },
+    {
+      "cad_font": "gbenor",
+      "windows_font": "宋体",
+      "width": 0.96,
+      "description": "数字/字母正体（规范5.1、5.3），对应 GBENOR.SHX"
+    },
+    {
+      "cad_font": "gbcbig",
+      "windows_font": "宋体",
+      "width": 1.0,
+      "description": "汉字大字体简化字（规范5.4），对应 GBCBIG.SHX"
+    },
+    {
+      "cad_font": "txt",
+      "windows_font": "SWTxt",
+      "width": 0.96,
+      "description": "SolidWorks 默认字体兼容，对应 TXT.SHX"
+    },
+    {
+      "cad_font": "simplex",
+      "windows_font": "SWSimp",
+      "width": 0.97,
+      "description": "SolidWorks 默认字体兼容"
+    },
+    {
+      "cad_font": "isoct",
+      "windows_font": "SWIsot1",
+      "width": 0.97,
+      "description": "SolidWorks 默认字体兼容"
+    }
+  ],
+  "text": {
+    "upright": true,
+    "simplified_chinese": true,
+    "height_mm": {
+      "A0_A1": {
+        "letters_digits": 5.0,
+        "chinese": 7.0
+      },
+      "A2_A3_A4": {
+        "letters_digits": 3.5,
+        "chinese": 5.0
+      }
+    },
+    "min_spacing_mm": {
+      "chinese": {
+        "character": 1.5,
+        "line": 2.0,
+        "to_reference_line": 1.0
+      },
+      "letters_digits": {
+        "character": 0.5,
+        "word": 1.5,
+        "line": 1.0,
+        "to_reference_line": 1.0
+      }
+    }
+  },
+  "dimension_terminals": {
+    "preferred_order": [
+      "实心箭头",
+      "开口箭头",
+      "空心箭头",
+      "斜线",
+      "圆点"
+    ],
+    "one_style_per_drawing": true,
+    "note": "规范第6章；本配置默认实心箭头（CLOSED）。"
+  },
+  "notes": [
+    "图层标识、描述依据 GB/T 14665-2012 第8章表6；颜色依据第4章表2（细实线绿色、细虚线黄色、细点画线红色、粗点画线棕色、细双点画线粉红、粗实线/粗虚线白色）。",
+    "线宽选用表1第5组（粗0.5/细0.25）；组号可在 line_width_group 中调整。",
+    "字高依据表3；最小字距/行距依据表4；2012版要求数字、字母一般为正体，汉字为简化字正体，故字体映射移除斜体 gbeitc.shx。",
+    "实体映射沿用 SolidWorks DXF/DWG 映射文件的实体名；图层已按标准表6重新归类。",
+    "SolidWorks 插件导出时仍采用‘导出前设置 IAnnotation.Layer + 保留 SW 图层’策略；实体映射表提供图层定义与兼容参考。",
+    "默认使用 TrueType 字体导出（swDxfOutputFonts=1），AutoCAD 直接读取 Windows 字体，避免 SHX 缺失乱码；如需 AutoCAD 标准 SHX 模式可改 fonts=0 并以管理员合并 drawfontmap。"
+  ]
+}

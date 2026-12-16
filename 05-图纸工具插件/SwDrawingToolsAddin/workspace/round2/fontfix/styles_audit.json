@@ -1,0 +1,298 @@
+{
+ "styles": [
+  {
+   "name": "STANDARD",
+   "FontFile": "",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  },
+  {
+   "name": "SLDTEXTSTYLE0",
+   "FontFile": "",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  },
+  {
+   "name": "SLDTEXTSTYLE1",
+   "FontFile": "",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  },
+  {
+   "name": "SLDTEXTSTYLE2",
+   "FontFile": "",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  },
+  {
+   "name": "SLDTEXTSTYLE3",
+   "FontFile": "simfang.ttf",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  },
+  {
+   "name": "SLDTEXTSTYLE4",
+   "FontFile": "",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  },
+  {
+   "name": "SLDTEXTSTYLE5",
+   "FontFile": "",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  },
+  {
+   "name": "SLDTEXTSTYLE6",
+   "FontFile": "simfang.ttf",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  },
+  {
+   "name": "SLDTEXTSTYLE7",
+   "FontFile": "simfang.ttf",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  },
+  {
+   "name": "SLDTEXTSTYLE8",
+   "FontFile": "",
+   "BigFontFile": "",
+   "Height": 0.0,
+   "Width": 1.0
+  }
+ ],
+ "dimstyles": [
+  {
+   "name": "ISO-25",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE0",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE1",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE2",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE3",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE4",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE5",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE6",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE7",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE8",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE9",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE10",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE11",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE12",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE13",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE14",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE15",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE16",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE17",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE18",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE19",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE20",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE21",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE22",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE23",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE24",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE25",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE26",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE27",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE28",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE29",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE30",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE31",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE32",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE33",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "SLDDIMSTYLE34",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  },
+  {
+   "name": "Standard",
+   "TextStyle": "ERR:<unknown>.TextStyle",
+   "TextHeight": "ERR:<unknown>.TextHeight",
+   "DimScale": "ERR:<unknown>.DimScale"
+  }
+ ]
+}

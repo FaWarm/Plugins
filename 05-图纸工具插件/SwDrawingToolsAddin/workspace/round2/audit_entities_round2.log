@@ -1,0 +1,36 @@
+14:09:47  ms=3281 ps=0
+14:09:52  ms=3281 ps=0
+14:09:54  ms=3281 ps=0
+14:09:57  ms=3281 ps=0
+14:09:59  ms=3281 ps=0
+Traceback (most recent call last):
+  File "C:\Users\yujia\AppData\Local\Temp\gen_py\3.15\AA9A2205-75AA-43AD-9138-1767F1BB5E0Cx0x1x0\IAcadSelectionSets.py", line 70, in __iter__
+    ob = self._oleobj_.InvokeTypes(-4,LCID,2,(13, 10),())
+pywintypes.com_error: (-2147418111, '被呼叫方拒绝接收呼叫。', None, None)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\audit_entities_round2.py", line 123, in <module>
+    ex.submit(run)
+    ~~~~~~~~~^^^^^
+  File "D:\AI\MCP\CADCtrl-MCP\cadctrl\com_executor.py", line 50, in submit
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\yujia\AppData\Local\Programs\Python\Python315\Lib\concurrent\futures\_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\yujia\AppData\Local\Programs\Python\Python315\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "D:\AI\MCP\CADCtrl-MCP\cadctrl\com_executor.py", line 38, in _worker
+    future.set_result(call_with_retry(fn, args, kwargs))
+                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\AI\MCP\CADCtrl-MCP\cadctrl\com_utils.py", line 58, in call_with_retry
+    return fn(*args, **kwargs)
+  File "D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\audit_entities_round2.py", line 53, in run
+    for n in list(doc.SelectionSets):
+             ~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yujia\AppData\Local\Temp\gen_py\3.15\AA9A2205-75AA-43AD-9138-1767F1BB5E0Cx0x1x0\IAcadSelectionSets.py", line 72, in __iter__
+    raise TypeError("This object does not support enumeration")
+TypeError: This object does not support enumeration
+14:09:59  AUDIT DONE

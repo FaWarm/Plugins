@@ -1,0 +1,613 @@
+{
+  "summary": {
+    "root": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸",
+    "parts": 93,
+    "paired": 93,
+    "unpaired": 0,
+    "assemblies": 19,
+    "orphan_drawings": 19,
+    "pair_rate": 1.0
+  },
+  "candidates": [
+    {
+      "code": "RP-11-1(直档）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-1(直档）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-1(直档）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-10(气缸SCJ-50X125-50-S）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-10(气缸SCJ-50X125-50-S）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-10(气缸SCJ-50X125-50-S）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-16(马达90W,1350转)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-16(马达90W,1350转).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-16(马达90W,1350转).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-17(尼龙刷)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-17(尼龙刷).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-17(尼龙刷).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-18(吸尘箱)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-18(吸尘箱).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-18(吸尘箱).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-18A(吸尘箱盖)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-18A(吸尘箱盖).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-18A(吸尘箱盖).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-18C(把手)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-18C(把手).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-18C(把手).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-18D(脚杯板)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-18D(脚杯板).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-18D(脚杯板).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-2(立柱）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-2(立柱）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-2(立柱）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-21(连接轴)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-21(连接轴).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-21(连接轴).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-3A(横档）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-3A(横档）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-3A(横档）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-5(支撑块）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-5(支撑块）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-5(支撑块）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-5(脚杯块）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-5(脚杯块）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-5(脚杯块）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-50(推块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-50(推块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-50(推块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-51(导杆)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-51(导杆).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-51(导杆).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-58(导柱)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-58(导柱).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-58(导柱).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-6(15导轨)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-6(15导轨).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-6(15导轨).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-62(压板)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-62(压板).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-62(压板).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-63(导棒)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-63(导棒).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-63(导棒).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-64(LMF8UU)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-64(LMF8UU).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-64(LMF8UU).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-65(压板圈)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-65(压板圈).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-65(压板圈).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-66(档圈)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-66(档圈).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-66(档圈).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-66(连接块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-66(连接块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-66(连接块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-67(弹簧)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-67(弹簧).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-67(弹簧).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-68(连接板)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-68(连接板).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-68(连接板).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-69(支撑柱)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-69(支撑柱).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-69(支撑柱).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-6（M16x200脚杯）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-6（M16x200脚杯）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-6（M16x200脚杯）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-7(15方型滑块，H=24)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-7(15方型滑块，H=24).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-7(15方型滑块，H=24).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-70(加强板)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-70(加强板).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-70(加强板).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-71A(固定板)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-71A(固定板).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-71A(固定板).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-72(固定板)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-72(固定板).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-72(固定板).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-74(直筒)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-74(直筒).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-74(直筒).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-75(吸嘴)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-75(吸嘴).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-75(吸嘴).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-76(档环)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-76(档环).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-76(档环).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-8(连接块）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-8(连接块）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-8(连接块）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-81(支撑柱）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-81(支撑柱）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-81(支撑柱）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-82(定位支撑柱）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-82(定位支撑柱）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-82(定位支撑柱）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-83(加强支撑）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-83(加强支撑）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-83(加强支撑）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-86(15导轨)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-86(15导轨).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-86(15导轨).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-87(固定块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-87(固定块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-87(固定块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-88(气缸固定块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-88(气缸固定块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-88(气缸固定块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-89(MAL25X100-S-CA)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-89(MAL25X100-S-CA).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-89(MAL25X100-S-CA).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-9(底块）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-9(底块）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-9(底块）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-90(浮动接头F-M10125F)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-90(浮动接头F-M10125F).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-90(浮动接头F-M10125F).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-91(吹气固定块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-91(吹气固定块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-91(吹气固定块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-92(加强块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-92(加强块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-92(加强块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-93A(胶套圈)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-93A(胶套圈).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-93A(胶套圈).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-93B(胶套圈)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-93B(胶套圈).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-93B(胶套圈).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-94（LMF20UU）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-94（LMF20UU）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-94（LMF20UU）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-95（导气管）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-95（导气管）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-95（导气管）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-96（垫块）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-96（垫块）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-96（垫块）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-97（锁母）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-97（锁母）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-97（锁母）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-11-98（垫块）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11-98（垫块）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11-98（垫块）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-11(连接板)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-11(连接板).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-11(连接板).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-12(挂环)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-12(挂环).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-12(挂环).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-13(连接块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-13(连接块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-13(连接块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-14A(连接块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-14A(连接块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-14A(连接块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-14B(连接块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-14B(连接块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-14B(连接块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-15(连接块A)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-15(连接块A).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-15(连接块A).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-71(LMF16UU）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-71(LMF16UU）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-71(LMF16UU）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-77(连接块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-77(连接块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-77(连接块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-78(斜块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-78(斜块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-78(斜块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-80(加强板)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-80(加强板).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-80(加强板).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-12-92(支撑块）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-12-92(支撑块）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-12-92(支撑块）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-13-18(前门）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-13-18(前门）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-13-18(前门）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-16-1(压块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-16-1(压块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-16-1(压块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-16-3(辅助连接块）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-16-3(辅助连接块）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-16-3(辅助连接块）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-16-4(辅助棒）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-16-4(辅助棒）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-16-4(辅助棒）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-16-5(M8X30杯头）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-16-5(M8X30杯头）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-16-5(M8X30杯头）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-2-22(4080A角码）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-2-22(4080A角码）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-2-22(4080A角码）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-2-26(4040B角码）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-2-26(4040B角码）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-2-26(4040B角码）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-1(立柱）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-1(立柱）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-1(立柱）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-17(30合页）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-17(30合页）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-17(30合页）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-2(横档）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-2(横档）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-2(横档）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-3(直档）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-3(直档）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-3(直档）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-36(挡板）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-36(挡板）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-36(挡板）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-36A(挡板）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-36A(挡板）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-36A(挡板）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-38(上下门边）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-38(上下门边）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-38(上下门边）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-38A(中间门边）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-38A(中间门边）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-38A(中间门边）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-39(左右门边）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-39(左右门边）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-39(左右门边）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-4(平板）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-4(平板）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-4(平板）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-40(透明有机玻璃）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-40(透明有机玻璃）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-40(透明有机玻璃）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-5(3030A脚玛）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-5(3030A脚玛）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-5(3030A脚玛）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-8(横档）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-8(横档）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-8(横档）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-85(固定块）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-85(固定块）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-85(固定块）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-23-9(直档）",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23-9(直档）.SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23-9(直档）.SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-4-57(导柱座)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-4-57(导柱座).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-4-57(导柱座).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-9-52(ACQ50-20)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-9-52(ACQ50-20).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-9-52(ACQ50-20).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-9-62(连接螺钉)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-9-62(连接螺钉).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-9-62(连接螺钉).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-9-63(挂板)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-9-63(挂板).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-9-63(挂板).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-9-64(压块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-9-64(压块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-9-64(压块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "RP-9-65(气缸固定块)",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-9-65(气缸固定块).SLDPRT",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-9-65(气缸固定块).SLDDRW",
+      "match": "same_name"
+    },
+    {
+      "code": "SGPPE25A",
+      "part": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\SGPPE25A.sldprt",
+      "drawing": "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\SGPPE25A.SLDDRW",
+      "match": "same_name"
+    }
+  ],
+  "orphan_drawings": [
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11(吸尘箱组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11(定位机构）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11(导轨组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11B（上机架组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11（压转子组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11（吸尘组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11（导座组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11（机架组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11（胶杯组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-11（除尘马达）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-16(辅助支撑机构）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23(架子组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23(横梁组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23(正门组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23A（上机架组件）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23（吹尘机构）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-23（总图）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\RP-9(定位气缸）.SLDDRW",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\工程图\\除尘机总装图（总图）.SLDDRW"
+  ],
+  "assemblies": [
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11(吸尘箱组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11(定位机构）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11(导轨组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11B（上机架组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11（压转子组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11（吸尘组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11（导座组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11（机架组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11（胶杯组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-11（除尘马达）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-16(辅助支撑机构）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23(架子组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23(横梁组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23(正门组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23A（上机架组件）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23（吹尘机构）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-23（总图）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\RP-9(定位气缸）.SLDASM",
+    "D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备\\除尘机总装图（总图）.SLDASM"
+  ]
+}

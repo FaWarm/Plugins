@@ -1,0 +1,32 @@
+[尺寸] 抽样 26/259，通过 26，异常 0
+  3C9 style=SLDDIMSTYLE6 meas=28.00 lfac=1.0 exp=28 pdf='25 28' issues=[]
+  2610 style=SLDDIMSTYLE23 meas=7.50 lfac=0.4 exp=3 pdf='3 25 0.1' issues=[]
+  14AB style=SLDDIMSTYLE4 meas=5.00 lfac=1.0 exp=5 pdf='5 6.3' issues=[]
+  2BA6 style=SLDDIMSTYLE33 meas=16.67 lfac=0.6 exp=10 pdf='30 10' issues=[]
+  24CE style=SLDDIMSTYLE22 meas=162.50 lfac=0.4 exp=65 pdf='22 39 30 5 65' issues=[]
+  1722 style=SLDDIMSTYLE4 meas=2.00 lfac=1.0 exp=2 pdf='2' issues=[]
+  3D5 style=SLDDIMSTYLE3 meas=50.00 lfac=1.0 exp=50 pdf='50' issues=[]
+  1ECA style=SLDDIMSTYLE13 meas=265.95 lfac=1.0 exp=266 pdf='266 135°' issues=[]
+[文本] 抽样 10/104，通过 10，异常 0（全量显式白字 MTEXT=0）
+  10C h=15.34 color=ByLayer '张艳春' -> pdf '刘开娣 张艳春 陆晓辉' issues=[]
+  2696 h=15.34 color=ByLayer '9.外购件:整套生产，并保证加工精度；' -> pdf '8.图中未注圆角R10～15； 9.外购件:整套生产，并保证加工精度； 10.此' issues=[]
+  DA h=15.34 color=ByLayer '±0.15' -> pdf '±0.15' issues=[]
+  F9 h=15.34 color=ByLayer '产品工艺' -> pdf '产品工艺 标准化检查' issues=[]
+  D9 h=15.34 color=ByLayer '±0.2' -> pdf '±0.2' issues=[]
+  105 h=20.88 color=ByLayer ' PJ0101010004' -> pdf 'PJ0101010004' issues=[]
+  112 h=11.66 color=ByLayer '1' -> pdf '1 1' issues=[]
+  E8 h=19.73 color=ByLayer '上海上机科技有限公司' -> pdf '上海上机科技有限公司' issues=[]
+  102 h=14.28 color=ByLayer 'A0' -> pdf 'A0' issues=[]
+  2024 h=21.92 color=ByLayer 'P向' -> pdf 'P向' issues=[]
+[图形] 抽样 273/2720，图框内通过 273/273，异常 0；越框(源布局) 0；颜色覆盖观察={}
+tile: DIM 1763 style=SLDDIMSTYLE4 meas=25.00 exp=Ø25
+tile: DIM 13B6 style=SLDDIMSTYLE15 meas=80.00 exp=2-Ø80深400
+tile: DIM 3C9 style=SLDDIMSTYLE6 meas=28.00 exp=28
+tile: DIM 276 style=SLDDIMSTYLE3 meas=225.00 exp=225
+tile: GEO 1338 LINE 04细虚线层 color=256
+tile: GEO 2867 LINE 01粗实线层 color=256
+tile: GEO 179D CIRCLE 01粗实线层 color=256
+tile: GEO 98C INSERT 05中心线层 color=256
+tile: GEO 135A ARC 04细虚线层 color=256
+contact sheet saved sample_sheet.png (1800x1200)
+SAMPLE DONE

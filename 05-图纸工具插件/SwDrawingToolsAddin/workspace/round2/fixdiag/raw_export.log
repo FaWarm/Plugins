@@ -1,0 +1,15 @@
+ActiveDoc: C:\Users\yujia\Desktop\SW-Tpl-Test\CJ03000218滑座.SLDDRW
+Profile: D:/09-功能测试（临时文件）/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/round2/fixdiag/rawprofile.json
+OutputPath=D:/09-功能测试（临时文件）/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/round2/fixdiag/raw_export\CJ03000218滑座.dwg
+MapPath=C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\maps\map-20261216-141842.txt
+FontMap=TrueType 模式跳过 drawfontmap 合并（片段已生成：C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\fonts\drawfontmap.fragment-20261216-141842.txt）
+SavedBeforeExport=True
+  映射文件：C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\maps\map-20261216-141842.txt
+  SolidWorks 运行时映射副本：C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\maps\map-20261216-141842-sw.txt
+  字体映射：TrueType 模式跳过 drawfontmap 合并（片段已生成：C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\fonts\drawfontmap.fragment-20261216-141842.txt）
+  标注分层：999 个标注已分配到配置图层
+  输出字体：沿用图纸原有字体（未设置替换字体）
+  DWG 已生成：D:/09-功能测试（临时文件）/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/round2/fixdiag/raw_export\CJ03000218滑座.dwg
+  样式后处理跳过：配置已关闭（enabled=false）。
+DWGSize=412374
+EXPORT OK

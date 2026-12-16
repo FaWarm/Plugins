@@ -1,0 +1,13 @@
+VIEW 0 图纸1 displayDims=0
+VIEW 1 工程图视图1 displayDims=3
+VIEW 2 工程图视图2 displayDims=76
+VIEW 3 工程图视图3 displayDims=0
+VIEW 4 工程图视图4 displayDims=0
+--- PER VIEW ANALYSIS ---
+VIEW 0 工程图视图1 dims=3 moved=0 skipped=0
+VIEW 1 工程图视图2 dims=76 moved=3 skipped=58
+  MOVED RD15 左 (31.0,162.5) -> (23.4,162.5) 为避免文字重叠，向外移动 7.6 mm
+  MOVED D1 左 (31.0,175.0) -> (23.4,175.0) 为避免文字重叠，向外移动 7.6 mm
+  MOVED D1 左 (31.0,175.0) -> (15.8,175.0) 为避免文字重叠，向外移动 15.2 mm
+  APPLY_UNDO applied=3 undone=3
+TOTAL views=2 dims=79 moved=3 skipped=58

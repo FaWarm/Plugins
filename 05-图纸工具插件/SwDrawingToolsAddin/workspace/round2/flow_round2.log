@@ -1,0 +1,13 @@
+14:03:39  attach/start cad ...
+14:04:07  CAD ready version=24.0s (LMS Tech)
+14:04:08  opened None
+14:04:09  layers=27 with_linetype=0 names_sample=['0', '01´ÖʵÏ߲ã', '02ϸʵÏ߲ã', '03´ÖÐéÏ߲ã']
+14:04:09    layer: {'name': '03´ÖÐéÏ߲ã', 'color': 7, 'linetype': None, 'lineweight_mm': 0.5, 'is_current': False, 'is_frozen': False, 'is_locked': False, 'is_on': True}
+14:04:09    layer: {'name': '03ÐéÏ߲ã', 'color': 8, 'linetype': None, 'lineweight_mm': -3, 'is_current': False, 'is_frozen': False, 'is_locked': False, 'is_on': True}
+14:04:09  sysvars {'ACADVER': '24.0s (LMS Tech)', 'DWGCODEPAGE': 'ANSI_936', 'INSUNITS': 4, 'LTSCALE': 5.0, 'LWDISPLAY': 1, 'EXTMIN': (0.0, 0.0, 0.0), 'EXTMAX': (8379.37082258542, 4372.851819866672, 0.0), 'FILEDIA': 0}
+14:04:09  zoom_extents -> True
+14:04:10  screenshot dwg_full.png 297459 bytes
+14:04:11  zoom_window title -> True
+14:04:12  screenshot dwg_title.png 196532 bytes
+14:04:18  plot_png -> {'path': 'D:\\09-功能测试（临时文件）\\SW插件研究\\05-图纸工具插件\\SwDrawingToolsAddin\\workspace\\round2\\dwg_plot.png', 'size': 47506, 'device': 'PublishToWeb PNG.pc3', 'method': 'PlotToFile'}
+14:04:22  plot_pdf -> {'path': 'C:\\Users\\yujia\\Desktop\\SW-Tpl-Test\\CJ03000218滑座.pdf', 'size': 320589, 'device': 'DWG To PDF.pc3'}

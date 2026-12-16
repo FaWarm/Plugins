@@ -1,0 +1,13 @@
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\obj\Debug\net48\AnnoHeightProbe.csproj.AssemblyReference.cache
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\obj\Debug\net48\AnnoHeightProbe.GeneratedMSBuildEditorConfig.editorconfig
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\obj\Debug\net48\AnnoHeightProbe.AssemblyInfoInputs.cache
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\obj\Debug\net48\AnnoHeightProbe.AssemblyInfo.cs
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\obj\Debug\net48\AnnoHeightProbe.csproj.CoreCompileInputs.cache
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\bin\Debug\net48\AnnoHeightProbe.exe.config
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\bin\Debug\net48\AnnoHeightProbe.exe
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\bin\Debug\net48\AnnoHeightProbe.pdb
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\bin\Debug\net48\SolidWorks.Interop.sldworks.dll
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\bin\Debug\net48\SolidWorks.Interop.swconst.dll
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\obj\Debug\net48\AnnoHeig.4FC48B54.Up2Date
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\obj\Debug\net48\AnnoHeightProbe.exe
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\round2\obj\Debug\net48\AnnoHeightProbe.pdb

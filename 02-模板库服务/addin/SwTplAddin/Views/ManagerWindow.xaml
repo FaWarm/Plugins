@@ -1,0 +1,56 @@
+<Window x:Class="SwTplAddin.ManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="模板与图纸管理" Width="1180" Height="760" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" Background="{StaticResource CanvasBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel x:Name="Nav" Grid.Column="0" Background="{StaticResource SurfaceBrush}">
+                <TextBlock Text="模板工作台" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{StaticResource Text1Brush}" Margin="14,16,14,4"/>
+                <TextBlock Text="管理" Style="{StaticResource CaptionText}" Margin="14,0,14,14"/>
+                <Button x:Name="NavTemplates" Content="模板管理" Tag="templates"
+                        Style="{StaticResource GhostButton}" Height="38" Margin="6,0,6,3"
+                        Click="NavButton_Click"/>
+                <Button x:Name="NavDrawing" Content="图纸台账" Tag="drawing"
+                        Style="{StaticResource GhostButton}" Height="38" Margin="6,0,6,3"
+                        Click="NavButton_Click"/>
+                <Button x:Name="NavCategory" Content="分类管理" Tag="category"
+                        Style="{StaticResource GhostButton}" Height="38" Margin="6,0,6,3"
+                        Click="NavButton_Click"/>
+                <Button x:Name="NavSource" Content="模板源" Tag="source"
+                        Style="{StaticResource GhostButton}" Height="38" Margin="6,0,6,3"
+                        Click="NavButton_Click"/>
+            </StackPanel>
+
+            <ContentControl x:Name="ContentHost" Grid.Column="1" Margin="14,12,14,12"/>
+        </Grid>
+
+        <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrushToken}" BorderThickness="0,1,0,0"
+                Padding="14,7,14,7">
+            <TextBlock x:Name="StatusLabel" Text="就绪" FontSize="11.5"
+                       Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" MaxHeight="40"
+                       VerticalAlignment="Top"/>
+        </Border>
+    </Grid>
+</Window>

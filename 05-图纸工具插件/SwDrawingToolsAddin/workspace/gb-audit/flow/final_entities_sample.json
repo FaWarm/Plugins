@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-16T13:55:03",
+  "document": "CJ03000218滑座_20261216-125231.dwg",
+  "total": 3281,
+  "exported": 5,
+  "entities": [
+    {
+      "handle": "7B",
+      "entity_type": "line",
+      "layer": "ͼ¿ò²ã",
+      "color": 256,
+      "linetype": "",
+      "lineweight": 25,
+      "bbox": [
+        5895.0,
+        50.0,
+        5895.0,
+        4155.0
+      ],
+      "properties": {
+        "start_point": null,
+        "end_point": null,
+        "length": null
+      }
+    },
+    {
+      "handle": "7C",
+      "entity_type": "line",
+      "layer": "ͼ¿ò²ã",
+      "color": 256,
+      "linetype": "",
+      "lineweight": 25,
+      "bbox": [
+        149.9984,
+        50.0,
+        149.9984,
+        4155.0
+      ],
+      "properties": {
+        "start_point": null,
+        "end_point": null,
+        "length": null
+      }
+    },
+    {
+      "handle": "7D",
+      "entity_type": "line",
+      "layer": "ͼ¿ò²ã",
+      "color": 256,
+      "linetype": "",
+      "lineweight": -1,
+      "bbox": [
+        0.0,
+        4205.0,
+        5945.0,
+        4205.0
+      ],
+      "properties": {
+        "start_point": null,
+        "end_point": null,
+        "length": null
+      }
+    },
+    {
+      "handle": "7E",
+      "entity_type": "line",
+      "layer": "ͼ¿ò²ã",
+      "color": 256,
+      "linetype": "",
+      "lineweight": -1,
+      "bbox": [
+        0.0,
+        0.0,
+        5945.0,
+        0.0
+      ],
+      "properties": {
+        "start_point": null,
+        "end_point": null,
+        "length": null
+      }
+    },
+    {
+      "handle": "7F",
+      "entity_type": "line",
+      "layer": "ͼ¿ò²ã",
+      "color": 256,
+      "linetype": "",
+      "lineweight": 25,
+      "bbox": [
+        149.9984,
+        50.0,
+        5895.0,
+        50.0
+      ],
+      "properties": {
+        "start_point": null,
+        "end_point": null,
+        "length": null
+      }
+    }
+  ]
+}

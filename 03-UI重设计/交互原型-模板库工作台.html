@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模板库工作台 · 交互原型 v2（待人工确认）</title>
+<style>
+:root{
+  --canvas:#F1F5F9; --surface:#FFFFFF; --surface-2:#F8FAFC; --surface-3:#F1F5F9;
+  --border:#E2E8F0; --border-strong:#CBD5E1;
+  --text-1:#0F172A; --text-2:#475569; --text-3:#64748B;
+  --primary:#2563EB; --primary-hover:#1D4ED8; --primary-soft:#EFF6FF;
+  --success:#15803D; --success-soft:#ECFDF3;
+  --warning:#B45309; --warning-soft:#FFFBEB;
+  --danger:#DC2626; --danger-soft:#FEF2F2;
+  --info:#1D4ED8; --info-soft:#EFF6FF;
+  --r-sm:6px; --r-md:8px; --r-pill:999px;
+  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp6:24px;
+  --shadow:0 8px 24px rgba(15,23,42,.16);
+  --font:"Microsoft YaHei UI","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+svg{width:16px;height:16px;display:block}
+html,body{height:100%}
+body{font-family:var(--font);font-size:13px;color:var(--text-1);background:#E8EDF3;letter-spacing:0;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ---------- prototype chrome (not part of the product) ---------- */
+.proto-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:var(--sp3);flex-wrap:wrap;
+  padding:10px 16px;background:#0F172A;color:#E2E8F0;border-bottom:1px solid #1E293B}
+.proto-bar .brand{font-weight:700;font-size:14px;color:#fff;margin-right:4px}
+.proto-bar .seg{display:flex;background:#1E293B;border-radius:var(--r-sm);padding:2px;gap:2px}
+.proto-bar .seg button{border:0;background:transparent;color:#94A3B8;padding:6px 12px;border-radius:4px;font-size:12px}
+.proto-bar .seg button.on{background:var(--primary);color:#fff}
+.proto-bar .note{color:#94A3B8;font-size:12px;margin-left:auto}
+.proto-bar .reset{border:1px solid #334155;background:transparent;color:#CBD5E1;padding:6px 12px;border-radius:var(--r-sm);font-size:12px}
+.proto-bar .reset:hover{background:#1E293B;color:#fff}
+
+.stage{min-height:calc(100vh - 52px);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 64px}
+.frame{background:var(--canvas);border:1px solid var(--border-strong);border-radius:var(--r-md);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.frame.pane-narrow{width:300px;height:660px}
+.frame.pane-wide{width:460px;height:660px}
+.frame-tag{position:absolute;top:-1px;left:-1px;background:var(--text-1);color:#fff;font-size:11px;
+  padding:3px 8px;border-radius:var(--r-md) 0 6px 0;z-index:3}
+
+/* ---------- app header ---------- */
+.app-head{flex:0 0 auto;display:flex;align-items:center;gap:var(--sp2);padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--border)}
+.app-head .logo{width:22px;height:22px;border-radius:6px;background:var(--primary);display:grid;place-items:center;color:#fff;flex:0 0 auto}
+.app-head .title{font-weight:700;font-size:14px;white-space:nowrap;flex:0 0 auto}
+.frame.pane-narrow .conn-long{display:none}
+.app-head .spacer{flex:1}
+.conn{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--success);background:var(--success-soft);
+  border:1px solid #BBF7D0;padding:3px 8px;border-radius:var(--r-pill);white-space:nowrap}
+.conn .dot{width:6px;height:6px;border-radius:50%;background:var(--success)}
+.icon-btn{border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--r-sm);
+  min-width:30px;height:30px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--text-2)}
+.icon-btn:hover{background:var(--surface-3);color:var(--text-1)}
+.icon-btn:disabled{opacity:.45;cursor:not-allowed}
+.icon-btn svg{width:16px;height:16px}
+
+/* ---------- stepper ---------- */
+.stepper{flex:0 0 auto;display:flex;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 8px 0}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px 9px;position:relative;color:var(--text-3);cursor:default;border:0;background:none}
+.step .num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;
+  background:var(--surface-3);color:var(--text-3);border:1px solid var(--border)}
+.step .lbl{font-size:11px;white-space:nowrap}
+.step.done .num{background:var(--success);color:#fff;border-color:var(--success)}
+.step.done .lbl{color:var(--text-2)}
+.step.active .num{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.step.active .lbl{color:var(--primary);font-weight:700}
+.step.locked{cursor:not-allowed;opacity:.6}
+.step::after{content:"";position:absolute;top:17px;left:50%;width:100%;height:2px;background:var(--border);z-index:0}
+.step:last-child::after{display:none}
+.step.done::after{background:#86EFAC}
+.hint-ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+  color:var(--text-3);cursor:help;border:1px solid var(--border);background:var(--surface);flex:0 0 auto}
+.hint-ico:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-soft)}
+.hint-ico svg{width:12px;height:12px}
+
+/* ---------- scroll body ---------- */
+.pane-body{flex:1 1 auto;overflow:auto;min-height:0}
+
+/* context card */
+.ctx{margin:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:10px;display:flex;gap:10px}
+.ctx .thumb{width:64px;height:64px;flex:0 0 auto;border-radius:var(--r-sm);border:1px solid var(--border);
+  background:linear-gradient(135deg,#EEF2F7,#DCE4EE);display:grid;place-items:center;color:#94A3B8;cursor:zoom-in;overflow:hidden}
+.ctx .thumb img{width:100%;height:100%;object-fit:contain}
+.ctx .info{min-width:0;flex:1;overflow:hidden}
+.ctx .code{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx .name{color:var(--text-2);font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;min-width:0;overflow:hidden}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 7px;border-radius:var(--r-pill);
+  background:var(--surface-3);color:var(--text-2);border:1px solid var(--border);white-space:nowrap;max-width:100%}
+.pill.ok{background:var(--success-soft);color:var(--success);border-color:#BBF7D0}
+.pill.warn{background:var(--warning-soft);color:var(--warning);border-color:#FDE68A}
+.pill.info{background:var(--info-soft);color:var(--info);border-color:#BFDBFE}
+.pill svg{width:11px;height:11px}
+
+.section{margin:12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.sec-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.sec-head h3{font-size:13px;font-weight:700}
+.sec-head .spacer{flex:1}
+.sec-head .hint{font-size:11px;color:var(--text-3)}
+.sec-body{padding:10px 12px}
+
+.btn{border:0;border-radius:var(--r-sm);padding:0 14px;height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.btn svg{width:15px;height:15px}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.primary:disabled{background:#93C5FD;cursor:not-allowed}
+.btn.secondary{background:var(--surface);color:var(--text-1);border:1px solid var(--border-strong)}
+.btn.secondary:hover{background:var(--surface-3)}
+.btn.secondary:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{background:var(--surface);color:var(--danger);border:1px solid #FECACA}
+.btn.danger:hover{background:var(--danger-soft)}
+.btn.ghost{background:transparent;color:var(--text-2)}
+.btn.ghost:hover{background:var(--surface-3)}
+.btn.sm{height:28px;padding:0 10px;font-size:12px}
+.btn.block{width:100%}
+
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.field label{font-size:12px;color:var(--text-2);font-weight:600}
+.field input,.field select{height:34px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 10px;background:var(--surface);width:100%}
+.field input:disabled{background:var(--surface-3);color:var(--text-3)}
+.field .help{font-size:11px;color:var(--text-3)}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{min-width:0}
+.grow{flex:1}
+
+/* template cards */
+.searchbar{display:flex;gap:8px;margin:12px 12px 0}
+.searchbar input{height:34px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 10px;flex:1;min-width:0}
+.searchbar select{height:34px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 6px;max-width:110px}
+.tpl-list{margin:10px 12px;display:flex;flex-direction:column;gap:8px}
+.tpl{display:flex;gap:10px;align-items:center;padding:9px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);cursor:pointer}
+.tpl:hover{border-color:var(--primary);background:var(--primary-soft)}
+.tpl.sel{border-color:var(--primary);box-shadow:inset 3px 0 0 var(--primary);background:var(--primary-soft)}
+.tpl .tthumb{width:44px;height:44px;border-radius:var(--r-sm);background:#EEF2F7;display:grid;place-items:center;color:#94A3B8;flex:0 0 auto;font-size:11px}
+.tpl .tinfo{min-width:0;flex:1}
+.tpl .tcode{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpl .tmeta{font-size:11px;color:var(--text-3);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.tpl .arrow{color:var(--text-3)}
+.empty{padding:28px 16px;text-align:center;color:var(--text-3)}
+.empty svg{width:34px;height:34px;color:var(--border-strong);margin-bottom:8px}
+.empty p{font-size:12px;margin-bottom:10px}
+
+/* params */
+.group-title{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text-2);
+  margin:12px 12px 6px;padding-left:8px;border-left:3px solid var(--border-strong)}
+.group-title.key{border-left-color:var(--primary)}
+.group-title .cnt{color:var(--text-3);font-weight:400}
+.group-head{display:flex;align-items:center;gap:7px;width:100%;border:0;border-bottom:1px solid var(--border);background:var(--surface-2);
+  padding:9px 12px;text-align:left;font-size:12px;font-weight:700;color:var(--text-2)}
+.group-head:hover{background:var(--primary-soft)}
+.group-head svg{width:14px;height:14px;color:var(--text-3);flex:0 0 auto}
+.group-head .gname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.group-head .gcnt{font-size:11px;font-weight:400;color:var(--text-3)}
+.group-head .gflag{font-size:10px;font-weight:600;color:var(--text-3);border:1px solid var(--border);border-radius:var(--r-pill);padding:1px 6px}
+.group-head .gflag.ro{color:var(--info);border-color:#BFDBFE;background:var(--info-soft)}
+.group-head.has-dirty .gflag{color:var(--warning);border-color:#FDE68A;background:var(--warning-soft)}
+.param{display:grid;grid-template-columns:1fr 72px 34px 30px;gap:6px;align-items:center;
+  padding:7px 12px;border-bottom:1px solid var(--border)}
+.param:last-child{border-bottom:0}
+.param .pname{font-size:12px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.param .pname .lock{color:var(--text-3);margin-right:4px}
+.param input{height:30px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 8px;text-align:right;width:100%;
+  font-variant-numeric:tabular-nums;font-weight:600}
+.param input:disabled{background:var(--surface-3);color:var(--text-3);font-weight:400}
+.param .unit{font-size:11px;color:var(--text-3)}
+.param .loc{width:28px;height:28px;border:1px solid var(--border);background:var(--surface);border-radius:var(--r-sm);display:grid;place-items:center;color:var(--text-2)}
+.param .loc:hover:not(:disabled){color:var(--primary);border-color:var(--primary)}
+.param .loc:disabled{opacity:.4;cursor:not-allowed}
+.param .loc svg{width:14px;height:14px}
+.param.dirty{background:var(--warning-soft);box-shadow:inset 3px 0 0 var(--warning)}
+.param .chg{grid-column:1/-1;font-size:11px;color:var(--warning);margin-top:-2px}
+
+/* diff */
+.diff-summary{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.dstat{flex:1;min-width:64px;border:1px solid var(--border);border-radius:var(--r-sm);padding:8px;text-align:center;background:var(--surface-2)}
+.dstat .n{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.dstat .k{font-size:11px;color:var(--text-3);margin-top:2px}
+.dstat.up .n{color:var(--success)} .del .n{color:var(--danger)} .mid .n{color:var(--warning)}
+.dlist{border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden}
+.drow{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px}
+.drow:last-child{border-bottom:0}
+.drow input{width:16px;height:16px;accent-color:var(--primary)}
+.drow .tag{font-size:10px;padding:2px 6px;border-radius:var(--r-pill);white-space:nowrap}
+.drow .tag.i{background:var(--success-soft);color:var(--success)}
+.drow .tag.d{background:var(--danger-soft);color:var(--danger)}
+.drow .tag.f{background:var(--info-soft);color:var(--info)}
+.drow .txt{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Consolas,monospace}
+
+.banner{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-sm);font-size:12px;margin-bottom:10px;line-height:1.5}
+.banner svg{width:16px;height:16px;flex:0 0 auto;margin-top:1px}
+.banner.ok{background:var(--success-soft);color:var(--success);border:1px solid #BBF7D0}
+.banner.warn{background:var(--warning-soft);color:var(--warning);border:1px solid #FDE68A}
+.banner.err{background:var(--danger-soft);color:var(--danger);border:1px solid #FECACA}
+.banner.info{background:var(--info-soft);color:var(--info);border:1px solid #BFDBFE}
+
+/* status bar */
+.status{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:8px 12px;background:var(--surface);border-top:1px solid var(--border);font-size:11px;color:var(--text-2);min-height:34px}
+.status .st-ico{width:14px;height:14px;flex:0 0 auto}
+.status.ok .st-ico{color:var(--success)} .status.warn .st-ico{color:var(--warning)}
+.status.err .st-ico{color:var(--danger)} .status.info .st-ico{color:var(--info)}
+.status .st-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status .st-time{color:var(--text-3);font-variant-numeric:tabular-nums}
+
+/* sticky action */
+.action-bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 12px;background:linear-gradient(to top,var(--surface) 80%,transparent);border-top:1px solid var(--border)}
+.action-stack{position:sticky;bottom:0;display:flex;flex-direction:column;gap:7px;padding:10px 12px;background:linear-gradient(to top,var(--surface) 82%,transparent);border-top:1px solid var(--border)}
+.action-stack .row>.btn{flex:1;padding:0 6px}
+
+/* ---------- manager ---------- */
+.mgr-wrap{width:min(1120px,calc(100vw - 32px));height:min(720px,calc(100vh - 110px));background:var(--surface);
+  border:1px solid var(--border-strong);border-radius:var(--r-md);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.mgr-head{display:flex;align-items:center;gap:var(--sp2);padding:12px 16px;border-bottom:1px solid var(--border)}
+.mgr-head h2{font-size:15px;font-weight:700}
+.mgr-head .spacer{flex:1}
+.mgr-body{flex:1;display:flex;min-height:0}
+.mgr-nav{width:160px;flex:0 0 auto;border-right:1px solid var(--border);background:var(--surface-2);padding:8px}
+.mgr-nav button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:10px;border-radius:var(--r-sm);color:var(--text-2);text-align:left;font-size:13px}
+.mgr-nav button svg{width:16px;height:16px}
+.mgr-nav button:hover{background:var(--surface-3)}
+.mgr-nav button.on{background:var(--primary-soft);color:var(--primary);font-weight:700}
+.mgr-nav .badge{margin-left:auto;font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:var(--r-pill)}
+.mgr-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.mgr-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--border)}
+.tbtn{border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--r-sm);height:30px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-2)}
+.tbtn svg{width:14px;height:14px}
+.tbtn:hover{background:var(--surface-3)}
+.tbtn.pri{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tbtn.pri:hover{background:var(--primary-hover)}
+.tbtn.dgr{color:var(--danger);border-color:#FECACA}
+.tbtn.dgr:hover{background:var(--danger-soft)}
+.tbtn:disabled{opacity:.4;cursor:not-allowed}
+.batch-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--primary-soft)}
+.batch-bar .ball{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2);margin-right:4px}
+.batch-bar .ball input{width:15px;height:15px;accent-color:var(--primary)}
+.batch-bar .bcount{font-weight:700;color:var(--primary);font-size:12px;white-space:nowrap}
+.batch-bar .bsep{width:1px;height:18px;background:var(--border-strong);margin:0 2px}
+.batch-bar .bhint{margin-left:auto;display:flex;align-items:center}
+.mgr-filters{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.mgr-filters input,.mgr-filters select{height:32px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 8px;background:var(--surface)}
+.mgr-filters input{flex:1;min-width:0}
+.mgr-cols{flex:1;display:flex;min-height:0}
+.tbl-wrap{flex:1;overflow:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{position:sticky;top:0;background:var(--surface-2);text-align:left;padding:9px 10px;font-weight:700;color:var(--text-2);border-bottom:1px solid var(--border);white-space:nowrap;z-index:1}
+td{padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr.sel{background:var(--primary-soft)}
+th.chk-col,td.chk-col{width:34px;padding-right:0}
+input[type=checkbox].rowchk{width:15px;height:15px;accent-color:var(--primary);cursor:pointer}
+.st-badge{font-size:11px;padding:2px 8px;border-radius:var(--r-pill);display:inline-flex;align-items:center;gap:4px}
+.st-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-active{background:var(--success-soft);color:var(--success)}
+.st-draft{background:var(--surface-3);color:var(--text-2)}
+.st-retired{background:var(--surface-3);color:var(--text-3)}
+.st-partial{background:var(--warning-soft);color:var(--warning)}
+.st-none{background:var(--surface-3);color:var(--text-3)}
+.inspector{width:300px;flex:0 0 auto;border-left:1px solid var(--border);background:var(--surface-2);overflow:auto;padding:14px}
+.inspector h4{font-size:13px;font-weight:700;margin-bottom:10px}
+.inspector .field{margin-bottom:9px}
+.inspector .field label{font-size:11px}
+.inspector input,.inspector select,.inspector textarea{height:30px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 8px;background:var(--surface);width:100%;font-size:12px}
+.inspector textarea{height:56px;padding:6px 8px;resize:vertical}
+.json-box{background:#0F172A;color:#93C5FD;border-radius:var(--r-sm);padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto}
+details summary{cursor:pointer;font-size:12px;color:var(--primary);padding:6px 0}
+.mgr-foot{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--border);font-size:11px;color:var(--text-2);background:var(--surface)}
+
+/* toast + dialog */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast .t{display:flex;gap:8px;align-items:center;background:var(--text-1);color:#fff;padding:10px 14px;border-radius:var(--r-sm);font-size:12px;box-shadow:var(--shadow);max-width:80vw}
+.toast .t svg{width:15px;height:15px;flex:0 0 auto}
+.toast .t.ok svg{color:#86EFAC} .toast .t.err svg{color:#FCA5A5} .toast .t.warn svg{color:#FDE68A}
+.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:150;display:grid;place-items:center;padding:16px}
+.modal{width:min(420px,100%);background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow);padding:20px}
+.modal h3{font-size:15px;margin-bottom:8px}
+.modal p{font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:16px}
+.modal .acts{display:flex;justify-content:flex-end;gap:8px}
+.zoom{position:fixed;inset:0;background:rgba(15,23,42,.8);z-index:180;display:grid;place-items:center;cursor:zoom-out}
+.zoom .card{background:#fff;border-radius:var(--r-md);padding:18px;text-align:center;color:var(--text-2)}
+.zoom .shape{width:280px;height:200px;border-radius:var(--r-sm);background:linear-gradient(135deg,#EEF2F7,#D3DEEA);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.zoom .shape .zcode{max-width:100%;font-size:13px;font-weight:700;color:var(--text-1);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <span class="brand">模板库工作台 · 交互原型 v2</span>
+  <div class="seg" id="modeSeg">
+    <button data-act="mode" data-mode="pane-narrow" class="on">TaskPane 窄 300px</button>
+    <button data-act="mode" data-mode="pane-wide">TaskPane 宽 460px</button>
+    <button data-act="mode" data-mode="manager">管理弹窗</button>
+  </div>
+  <button class="reset" data-act="reset">重置演示</button>
+  <span class="note">v2：不可跳步 / 确认后自动推进 / 草图折叠 / 批量操作 / WPF 承载 · 模拟数据，未连接 SolidWorks</span>
+</div>
+
+<main class="stage" id="stage"></main>
+<div class="toast" id="toast"></div>
+<div id="overlay"></div>
+
+<script>
+"use strict";
+/* ============ icons (inline SVG, single family) ============ */
+const P={
+  grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
+  refresh:'<path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  open:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l6-6M15 9h-5M15 9v5"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+  close:'<path d="M18 6 6 18M6 6l12 12"/>',
+  diff:'<path d="M12 3v18M3 12h18"/><path d="M5 5l4 4M19 5l-4 4M5 19l4-4M19 19l-4-4"/>',
+  sync:'<path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>',
+  send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+  power:'<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
+  tag:'<path d="M20.6 13.4 12 22l-9-9V3h10z"/><circle cx="7.5" cy="7.5" r="1"/>',
+  cat:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+  chev:'<path d="m9 18 6-6-6-6"/>',
+  chevDown:'<path d="m6 9 6 6 6-6"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  spark:'<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>'
+};
+function ic(n,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(P[n]||P.info)+'</svg>';}
+function hint(t){return '<span class="hint-ico" title="'+t+'" tabindex="0" aria-label="'+t+'">'+ic('info')+'</span>';}
+function time(){return new Date().toLocaleTimeString('zh-CN',{hour12:false});}
+
+/* ============ data ============ */
+const CATS=['全部','除尘设备','防撞块','防护罩'];
+const SRCS=['全部','SW-Tpl-Test','默认根目录','客户图库'];
+const TPL=[
+  {code:'RP-11-18C(把手)',name:'把手',cat:'除尘设备',src:'SW-Tpl-Test',params:12,shots:4,drawing:true,status:'active'},
+  {code:'RP-11-6(15导轨)',name:'15导轨',cat:'除尘设备',src:'SW-Tpl-Test',params:10,shots:3,drawing:true,status:'active'},
+  {code:'RP-11-10(直管)',name:'直管',cat:'除尘设备',src:'默认根目录',params:8,shots:2,drawing:true,status:'active'},
+  {code:'RP-11-16(马达90W,1350转)',name:'马达',cat:'除尘设备',src:'SW-Tpl-Test',params:14,shots:5,drawing:true,status:'active'},
+  {code:'RP-11-17(尼龙轮)',name:'尼龙轮',cat:'除尘设备',src:'默认根目录',params:7,shots:2,drawing:false,status:'active'},
+  {code:'RP-11-18A(吸尘箱盖)',name:'吸尘箱盖',cat:'除尘设备',src:'SW-Tpl-Test',params:9,shots:3,drawing:true,status:'active'},
+  {code:'CJ01006327防撞块2',name:'防撞块2',cat:'防撞块',src:'客户图库',params:24,shots:6,drawing:true,status:'active'},
+  {code:'CJ02000970床身',name:'床身',cat:'防护罩',src:'客户图库',params:32,shots:8,drawing:true,status:'active'},
+  {code:'RP-11-50(导杆)',name:'导杆',cat:'除尘设备',src:'默认根目录',params:11,shots:3,drawing:true,status:'draft'}
+];
+/* [kind, name, value, unit, sketch/feature group] —— group 取自 profile.json 的 sketch 字段；无 sketch 的归入所属特征。 */
+function paramsFor(code){
+  if(code.indexOf('RP-11-18C')===0)return [
+    ['key','D1@草图1',35.0,'mm','草图1'],['key','D2@草图1',120.0,'mm','草图1'],['key','D3@草图1',10.0,'mm','草图1'],
+    ['key','D1@草图2',15.0,'mm','草图2'],
+    ['other','D2@孔螺纹线2',6.0,'mm','孔螺纹线2'],['other','D1@孔螺纹线2',12.0,'mm','孔螺纹线2'],
+    ['other','D2@孔螺纹线1',6.0,'mm','孔螺纹线1'],['other','D1@孔螺纹线1',12.0,'mm','孔螺纹线1'],
+    ['derived','螺纹孔钻头直径@草图3',5.0,'mm','草图3'],['derived','螺纹孔钻头深度@草图3',15.0,'mm','草图3'],['derived','弯头角度@草图3',118.0,'deg','草图3'],
+    ['derived','D1@草图4',118.0,'mm','草图4']
+  ];
+  return [
+    ['key','D1@草图1',50.0,'mm','草图1'],['key','D2@草图1',120.0,'mm','草图1'],['key','D3@草图1',8.0,'mm','草图1'],
+    ['other','D1@孔螺纹线1',12.0,'mm','孔螺纹线1'],['other','D2@孔螺纹线1',6.0,'mm','孔螺纹线1'],
+    ['derived','重量@评估',0.42,'kg','质量属性']
+  ];
+}
+const SOURCES=[
+  {name:'默认根目录',path:'template_lib/parts',cnt:0,note:'内置默认源'},
+  {name:'SW-Tpl-Test',path:'D:\\SW-Tpl-Test',cnt:5,note:'导入来源路径'},
+  {name:'客户图库',path:'D:\\客户图库',cnt:2,note:'导入来源路径'}
+];
+const CATS_DB=[{code:'01',name:'除尘设备',order:1,cnt:6},{code:'02',name:'防撞块',order:2,cnt:1},{code:'03',name:'防护罩',order:3,cnt:1}];
+const DRAW_ROWS=[
+  {code:'CJ01006327防撞块2',path:'parts/CJ01006327…SLDDRW',file:'有效',no:'—',sync:'进行中',result:'partial',time:'—'},
+  {code:'CJ02000970床身',path:'parts/CJ02000970…SLDDRW',file:'有效',no:'测试1',sync:'2026-12-14 18:25:59',result:'partial',time:'18:25'},
+  {code:'RP-11-10(直管)',path:'parts/RP-11-10…SLDDRW',file:'有效',no:'',sync:'2026-12-14 16:01:00',result:'partial',time:'16:01'},
+  {code:'RP-11-18C(把手)',path:'parts/RP-11-18C…SLDDRW',file:'有效',no:'',sync:'2026-12-14 16:02:28',result:'partial',time:'16:02'},
+  {code:'RP-11-17(尼龙轮)',path:'—',file:'缺失',no:'',sync:'',result:'none',time:'—'},
+  {code:'RP-11-50(导杆)',path:'parts/RP-11-50…SLDDRW',file:'有效',no:'',sync:'',result:'none',time:'—'}
+];
+
+/* ============ state ============ */
+function fresh(){
+  return {
+    mode:'pane-narrow', step:0, selected:'RP-11-18C(把手)',
+    confirmed:[false,false,false,false], session:null, params:[], pending:{}, history:[],
+    openGroups:new Set(), drawingOpen:false, diff:null, sync:null, delivery:null,
+    folder:'C:\\Users\\yujia\\Desktop\\SW-Tpl-Test', deliveryNo:'',
+    status:{t:'info',x:'直连服务就绪 · 选择模板开始',at:time()},
+    mgrTab:'templates', mgrSel:'RP-11-18C(把手)', mgrDrawSel:0, mgrCatSel:0, mgrSrcSel:0,
+    mgrChecks:{templates:new Set(),drawing:new Set(),category:new Set(),source:new Set()},
+    search:'',cat:'全部',src:'全部', moreOpen:false, jsonOpen:false
+  };
+}
+let S=fresh();
+
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+function tpl(code){return TPL.find(t=>t.code===code)||TPL[0];}
+function setStatus(t,x){S.status={t,x,at:time()};}
+function toast(x,type){const box=$('#toast');const el=document.createElement('div');el.className='t '+(type||'ok');
+  el.innerHTML=ic(type==='err'?'alert':type==='warn'?'alert':'check')+'<span>'+x+'</span>';box.appendChild(el);
+  setTimeout(()=>{el.style.transition='opacity .3s';el.style.opacity='0';setTimeout(()=>el.remove(),300);},2600);}
+function modal(title,msg,onOk,okText,danger){
+  const ov=$('#overlay');ov.innerHTML='<div class="modal-mask"><div class="modal"><h3>'+title+'</h3><p>'+msg+'</p>'+
+    '<div class="acts"><button class="btn secondary" data-act="modal-cancel">取消</button>'+
+    '<button class="btn '+(danger?'danger':'primary')+'" data-act="modal-ok">'+(okText||'确定')+'</button></div></div></div>';
+  ov._ok=onOk;
+}
+function closeModal(){$('#overlay').innerHTML='';$('#overlay')._ok=null;}
+function loadParams(code){
+  S.params=paramsFor(code).map((p,i)=>({id:i,kind:p[0],name:p[1],base:p[2],unit:p[3],group:p[4]||'其他特征',value:p[2]}));
+  S.pending={};S.history=[];S.openGroups=new Set();
+}
+
+/* ============ step gating：不可跳步，只能由当前阶段的确认动作推进 ============ */
+function stepState(i){
+  const drw=!!(tpl(S.selected).drawing);
+  if(i===0)return {ok:true,done:S.confirmed[0]};
+  if(i===1)return {ok:S.confirmed[0],done:S.confirmed[1],why:'请先确认模板并打开工作副本'};
+  if(i===2)return {ok:S.confirmed[1]&&drw,done:S.confirmed[2],why:!drw?'该模板没有关联图纸，无法进入四阶段流程':'请先确认尺寸并进入图纸阶段'};
+  if(i===3)return {ok:S.confirmed[2],done:S.confirmed[3],why:'请先确认图纸同步'};
+  return {ok:true,done:false};
+}
+function gotoStep(i,force){
+  if(!force){const why='阶段不可跳转 · 请先完成并确认当前阶段';toast(why,'warn');setStatus('warn',why);render();return;}
+  const g=stepState(i);
+  if(!g.ok){toast(g.why,'warn');setStatus('warn',g.why);render();return;}
+  S.step=i;render();
+}
+function advance(to,msg){
+  S.confirmed[to-1]=true;S.step=to;setStatus('ok',msg);toast(msg,'ok');render();
+}
+
+/* ============ render: TaskPane ============ */
+function renderPane(){
+  const t=tpl(S.selected), sess=!!S.session, wide=S.mode==='pane-wide';
+  let body='';
+  if(S.step===0)body=viewSelect();
+  else if(S.step===1)body=viewParams();
+  else if(S.step===2)body=viewDrawing();
+  else body=viewDeliver();
+  const steps=['选模板','改尺寸','同步图纸','交付'];
+  let stepHtml=steps.map((l,i)=>{const g=stepState(i);const cls=(i===S.step?'active ':'')+(g.done?'done':'');const lock=(!g.ok&&i!==S.step)?'locked':'';
+    return '<div class="step '+cls+' '+lock+'" aria-current="'+(i===S.step?'step':'false')+'"><span class="num">'+(g.done?ic('check'):(i+1))+'</span><span class="lbl">'+l+'</span></div>';}).join('');
+
+  return '<div class="frame '+S.mode+'"><span class="frame-tag">'+(wide?'TaskPane · 宽 460px':'TaskPane · 窄 300px')+'</span>'+
+    '<div class="app-head"><span class="logo">'+ic('grid')+'</span><span class="title">模板工作台</span><span class="spacer"></span>'+
+      '<span class="conn"><span class="dot"></span><span class="conn-long">SolidWorks </span>已连接</span>'+
+      '<button class="icon-btn" data-act="refresh" title="刷新模板列表">'+ic('refresh')+'</button>'+
+      '<button class="icon-btn" data-act="manage" title="模板与图纸管理">'+ic('settings')+'</button></div>'+
+    '<div class="stepper" title="四阶段不可跳步；完成并确认当前阶段后自动进入下一阶段">'+stepHtml+'</div>'+
+    '<div class="pane-body">'+ (S.step>0?ctxCard(t,sess,wide):'') + body + '</div>'+
+    statusBar()+'</div>';
+}
+function ctxCard(t,sess,wide){
+  return '<div class="ctx"><div class="thumb" data-act="zoom" title="点击放大缩略图 · '+(t.drawing?'该模板有关联图纸':'该模板未关联图纸')+'">'+ic('image')+'</div>'+
+   '<div class="info"><div class="code">'+t.code+'</div><div class="name">'+t.name+' · '+t.cat+' · '+t.src+'</div>'+
+   '<div class="pills">'+
+     '<span class="pill '+(sess?'ok':'')+'">'+ic(sess?'check':'lock')+(sess?'副本已打开':'副本未打开')+'</span>'+
+     (sess?(S.params.some(p=>p.value!==p.base)?'<span class="pill warn">'+ic('alert')+'有未应用改动</span>':'<span class="pill">'+ic('check')+'无改动</span>'):'')+
+   '</div></div></div>';
+}
+function viewSelect(){
+  const q=S.search.toLowerCase(), t=tpl(S.selected);
+  const list=TPL.filter(t=>t.status==='active')
+    .filter(t=>(S.cat==='全部'||t.cat===S.cat)&&(S.src==='全部'||t.src===S.src))
+    .filter(t=>!q||t.code.toLowerCase().includes(q)||t.name.toLowerCase().includes(q));
+  let cards=list.map(t=>'<div class="tpl '+(t.code===S.selected?'sel':'')+'" data-act="pick" data-code="'+t.code+'">'+
+      '<div class="tthumb">'+ic('image')+'</div><div class="tinfo"><div class="tcode">'+t.code+'</div>'+
+      '<div class="tmeta"><span>'+t.cat+'</span><span>'+t.src+'</span><span>'+t.params+' 参数</span>'+(t.drawing?'<span>有图纸</span>':'<span>无图纸</span>')+'</div></div>'+
+      '<span class="arrow">'+ic('chev')+'</span></div>').join('');
+  if(!list.length)cards='<div class="empty">'+ic('search')+'<p>没有匹配的模板</p><button class="btn secondary sm" data-act="clear-filter">清除筛选</button></div>';
+  return '<div class="searchbar"><input id="search" placeholder="搜索编码 / 名称" value="'+S.search.replace(/"/g,'&quot;')+'">'+
+    '<select id="catSel">'+CATS.map(c=>'<option '+(S.cat===c?'selected':'')+'>'+c+'</option>').join('')+'</select>'+
+    '<select id="srcSel">'+SRCS.map(c=>'<option '+(S.src===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
+    '<div class="tpl-list">'+cards+'</div>'+
+    '<div class="action-bar"><button class="btn primary block" data-act="open-copy" title="确认后自动进入「改尺寸」阶段" '+(S.session?'disabled':'')+'>'+
+      ic(S.session?'check':'open')+(S.session?'工作副本已打开':'确认模板 · 打开工作副本 →')+'</button></div>'+
+    (t.drawing?'':'<div class="banner err" style="margin:0 12px 12px">'+ic('alert')+'<div>该模板未关联图纸，无法走完四阶段流程；请选择有图纸的模板。</div></div>');
+}
+function viewParams(){
+  const sess=!!S.session;
+  let h='<div class="section"><div class="sec-head"><h3>参数</h3><span class="spacer"></span>'+
+    hint(sess?'按草图分组，默认折叠；展开后修改，派生参数只读。':'当前只读；打开工作副本后可编辑参数。')+'</div><div class="sec-body" style="padding:0">';
+  const groups=[];S.params.forEach(p=>{if(groups.indexOf(p.group)<0)groups.push(p.group);});
+  groups.forEach(g=>{
+    const ps=S.params.filter(p=>p.group===g), open=S.openGroups.has(g);
+    const dirtyCnt=ps.filter(p=>p.value!==p.base).length;
+    const allRo=ps.every(p=>p.kind==='derived');
+    h+='<button class="group-head '+(dirtyCnt?'has-dirty':'')+'" data-act="group-toggle" data-g="'+g+'" aria-expanded="'+open+'">'+
+      ic(open?'chevDown':'chev')+'<span class="gname">'+g+'</span>'+
+      '<span class="gcnt">'+ps.length+' 项'+(dirtyCnt?' · '+dirtyCnt+' 已改':'')+'</span>'+
+      (allRo?'<span class="gflag ro">派生只读</span>':(dirtyCnt?'<span class="gflag">待确认</span>':''))+'</button>';
+    if(!open)return;
+    ps.forEach(p=>{const dirty=p.value!==p.base, ro=p.kind==='derived';
+      h+='<div class="param '+(dirty?'dirty':'')+'" data-id="'+p.id+'">'+
+        '<div class="pname">'+(ro?ic('lock','lock'):'')+p.name+'</div>'+
+        '<input type="text" inputmode="decimal" value="'+p.value+'" data-act="pval" data-id="'+p.id+'" '+(sess&&!ro?'':'disabled')+'>'+
+        '<span class="unit">'+p.unit+'</span>'+
+        '<button class="loc" data-act="locate" data-id="'+p.id+'" title="在模型中定位高亮" '+(sess?'':'disabled')+'>'+ic('target')+'</button>'+
+        (dirty?'<div class="chg">'+p.base+' → '+p.value+' '+p.unit+'</div>':'')+'</div>';
+    });
+  });
+  h+='</div></div>';
+  const anyDirty=S.params.some(p=>p.value!==p.base);
+  h+='<div class="action-stack"><div class="row">'+
+    '<button class="btn secondary sm" data-act="undo" '+(S.history.length?'':'disabled')+'>'+ic('undo')+'撤销</button>'+
+    '<button class="btn secondary sm" data-act="apply" '+(anyDirty?'':'disabled')+'>'+ic('check')+'应用</button>'+
+    '<button class="btn secondary sm" data-act="save-copy" '+(sess&&anyDirty?'':'disabled')+'>'+ic('save')+'保存</button></div>'+
+    '<button class="btn primary block" data-act="confirm-params">'+ic('check')+'确认尺寸并继续 →</button></div>';
+  return h;
+}
+function viewDrawing(){
+  const t=tpl(S.selected);let h='';
+  if(!S.diff){
+    h='<div class="section"><div class="sec-head"><h3>图纸同步</h3><span class="spacer"></span>'+hint('先预览差异并勾选需要的项目，确认后才写入图纸。')+'</div><div class="sec-body">'+
+      '<div class="banner info">'+ic('info')+'<div>图纸副本：'+t.code+'.SLDDRW<br>'+(S.drawingOpen?'已打开图纸副本。':'尚未打开图纸副本，差异检查将自动打开。')+'</div></div>'+
+      '<div class="row"><button class="btn secondary sm" data-act="open-drawing">'+ic('open')+'打开图纸</button>'+
+      '<button class="btn primary grow" data-act="diff">'+ic('diff')+'差异检查</button></div></div></div>';
+  }else{
+    const d=S.diff;
+    h='<div class="section"><div class="sec-head"><h3>差异预览</h3><span class="spacer"></span>'+hint('取消勾选可跳过对应变更；确认后自动进入交付阶段。')+'</div><div class="sec-body">'+
+      '<div class="diff-summary">'+
+        '<div class="dstat mid"><div class="n">'+d.changed+'</div><div class="k">尺寸变更</div></div>'+
+        '<div class="dstat up"><div class="n">'+d.insert.length+'</div><div class="k">待补插</div></div>'+
+        '<div class="dstat del"><div class="n">'+d.del.length+'</div><div class="k">待删除孤儿</div></div>'+
+        '<div class="dstat"><div class="n">'+d.fields+'</div><div class="k">标题栏</div></div></div>'+
+      '<div class="dlist">'+d.items.map((it,i)=>'<label class="drow"><input type="checkbox" data-act="ditem" data-i="'+i+'" '+(it.on?'checked':'')+'>'+
+        '<span class="tag '+it.k+'">'+it.tag+'</span><span class="txt">'+it.txt+'</span></label>').join('')+'</div></div></div>'+
+      '<div class="action-bar"><button class="btn secondary sm" data-act="diff">'+ic('refresh')+'重新检查</button>'+
+      '<button class="btn primary grow" data-act="sync">'+ic('sync')+'确认同步并继续 →</button></div>';
+  }
+  if(S.sync){
+    h+='<div style="padding:0 12px 12px">'+
+      '<div class="banner '+(S.sync.warn?'warn':'ok')+'">'+ic(S.sync.warn?'alert':'check')+'<div>'+S.sync.msg+'<br>已确认阶段 3/4，自动进入「交付」。</div></div></div>';
+  }
+  return h;
+}
+function viewDeliver(){
+  const t=tpl(S.selected);let h='';
+  if(!S.delivery){
+    h='<div class="section"><div class="sec-head"><h3>交付</h3><span class="spacer"></span>'+hint('零件与图纸会一起另存；确认后完成四阶段流程。')+'</div><div class="sec-body">'+
+      '<div class="field"><label>新图号'+hint('填写后零件与图纸统一按图号命名；留空则沿用原文件名。')+'</label><input id="drawNo" placeholder="留空则沿用原文件名" value="'+S.deliveryNo+'"></div>'+
+      '<div class="field"><label>目标文件夹</label><div class="row"><input id="folder" class="grow" value="'+S.folder+'"><button class="btn secondary sm" data-act="browse">'+ic('folder')+'浏览</button></div></div>'+
+      '<div class="banner info">'+ic('info')+'<div>将生成：<b>'+(S.deliveryNo||t.code)+'.SLDPRT</b> · <b>'+(S.deliveryNo||t.code)+'.SLDDRW</b></div></div>'+
+      '</div></div>'+
+      '<div class="action-bar"><button class="btn primary block" data-act="deliver">'+ic('send')+'确认交付 · 另存到文件夹</button></div>';
+  }else{
+    h='<div style="padding:12px"><div class="banner ok">'+ic('check')+'<div>已交付 '+S.delivery.files.length+' 个文件到<br><b>'+S.folder+'</b></div></div>'+
+      '<div class="section"><div class="sec-body" style="padding:0">'+S.delivery.files.map(f=>'<div class="param" style="grid-template-columns:1fr auto">'+
+        '<div class="pname" style="font-family:inherit">'+ic(f.d?'file':'grid')+' '+f.n+'</div><span class="pill ok">'+ic('check')+'完成</span></div>').join('')+'</div></div>'+
+      '<button class="btn secondary block sm" data-act="reset" style="margin-top:12px">继续下一个模板（重置演示）</button></div>';
+  }
+  return h;
+}
+function statusBar(){
+  const s=S.status;
+  return '<div class="status '+s.t+'">'+ic(s.t==='ok'?'check':s.t==='warn'||s.t==='err'?'alert':'info','st-ico')+
+    '<span class="st-txt">'+s.x+'</span><span class="st-time">'+s.at+'</span></div>';
+}
+
+/* ============ manager batch helpers ============ */
+function selSet(tab){return S.mgrChecks[tab]||(S.mgrChecks[tab]=new Set());}
+function visibleKeys(tab){
+  if(tab==='templates'){
+    const q=S.search.toLowerCase();
+    return TPL.filter(t=>(S.cat==='全部'||t.cat===S.cat)&&(S.src==='全部'||t.src===S.src))
+      .filter(t=>!q||t.code.toLowerCase().includes(q)||t.name.toLowerCase().includes(q)).map(t=>t.code);
+  }
+  if(tab==='drawing')return DRAW_ROWS.map((d,i)=>String(i));
+  if(tab==='category')return CATS_DB.map((c,i)=>String(i));
+  return SOURCES.map((s,i)=>String(i));
+}
+function batchBar(){
+  const tab=S.mgrTab, keys=visibleKeys(tab), set=selSet(tab), n=set.size;
+  let ops='';
+  if(tab==='templates')ops='<button class="tbtn sm" data-act="batch" data-op="tpl-enable">批量启用</button>'+
+    '<button class="tbtn sm" data-act="batch" data-op="tpl-disable">批量停用</button>'+
+    '<button class="tbtn sm" data-act="batch" data-op="tpl-verify">批量校验</button>'+
+    '<button class="tbtn dgr sm" data-act="batch" data-op="tpl-delete">批量删除</button>';
+  else if(tab==='drawing')ops='<button class="tbtn sm" data-act="batch" data-op="draw-verify">批量校验</button>'+
+    '<button class="tbtn sm" data-act="batch" data-op="draw-sync">批量同步</button>'+
+    '<button class="tbtn sm" data-act="batch" data-op="draw-clear">清理失效路径</button>'+
+    '<button class="tbtn dgr sm" data-act="batch" data-op="draw-delete">删除台账记录</button>';
+  else if(tab==='category')ops='<button class="tbtn sm" data-act="batch" data-op="cat-order">按编码重排</button>'+
+    '<button class="tbtn sm" data-act="batch" data-op="cat-merge">批量合并</button>'+
+    '<button class="tbtn dgr sm" data-act="batch" data-op="cat-delete">批量删除</button>';
+  else ops='<button class="tbtn sm" data-act="batch" data-op="src-verify">校验路径</button>'+
+    '<button class="tbtn sm" data-act="batch" data-op="src-default">设为默认源</button>'+
+    '<button class="tbtn dgr sm" data-act="batch" data-op="src-remove">移除源</button>';
+  const allOn=keys.length>0&&keys.every(k=>set.has(k));
+  return '<div class="batch-bar"><label class="ball"><input type="checkbox" class="rowchk" data-act="mcheck-all" '+(allOn?'checked':'')+'>全选</label>'+
+    '<span class="bcount">已选 '+n+' / '+keys.length+'</span><span class="bsep"></span>'+ops+
+    '<span class="bhint">'+hint('勾选后可批量执行；删除与移除类操作会二次确认。')+'</span></div>';
+}
+function doBatch(op){
+  const set=selSet(S.mgrTab);if(!set.size){toast('请先勾选要操作的行','warn');return;}
+  const n=set.size;
+  if(op==='tpl-enable'||op==='tpl-disable'){
+    const st=op==='tpl-enable'?'active':'retired';
+    TPL.forEach(t=>{if(set.has(t.code))t.status=st;});
+    setStatus('ok','已批量'+(op==='tpl-enable'?'启用':'停用')+' '+n+' 个模板');toast('已更新 '+n+' 个模板','ok');render();return;
+  }
+  if(op==='tpl-delete'){
+    modal('批量删除模板','将删除 '+n+' 条台账记录及关联参数/截图/会话，库文件保留。此操作不可撤销。',()=>{
+      toast('已删除 '+n+' 条记录（模拟）','warn');setStatus('warn','已批量删除 '+n+' 条模板记录（模拟）');render();},'确认删除 '+n+' 项',true);return;
+  }
+  if(op==='cat-order'){
+    CATS_DB.sort((a,b)=>a.code.localeCompare(b.code));setStatus('ok','已按编码重排 '+n+' 个选中分类所在的分类表');toast('分类顺序已更新','ok');render();return;
+  }
+  if(op==='cat-delete'){
+    const guarded=CATS_DB.some((c,i)=>set.has(String(i))&&c.cnt>0);
+    modal('批量删除分类',guarded?'所选分类中仍有模板引用，不能删除。请先迁移模板归属。':'确认删除所选 '+n+' 个分类？',null,guarded?'知道了':'取消',true);return;
+  }
+  if(op==='src-remove'){
+    const guarded=SOURCES.some((s,i)=>set.has(String(i))&&s.cnt>0);
+    modal('移除模板源',guarded?'所选模板源中仍有模板归属，不能移除。请先取消归属。':'确认移除所选 '+n+' 个模板源？',null,guarded?'知道了':'取消',true);return;
+  }
+  const messages={
+    'tpl-verify':'已批量校验 '+n+' 个模板：参数与缩略图有效',
+    'draw-verify':'已批量校验 '+n+' 张图纸：文件与路径有效',
+    'draw-sync':'已批量同步 '+n+' 张图纸（模拟）',
+    'draw-clear':'已清理 '+n+' 条失效图纸路径（模拟）',
+    'draw-delete':'已删除 '+n+' 条图纸台账记录（模拟）',
+    'cat-merge':'已合并选中分类到首个分类（模拟）',
+    'src-verify':'已校验 '+n+' 个模板源路径（模拟）',
+    'src-default':'已将 '+n+' 个模板源设为默认（模拟）'
+  };
+  const dangerous=op==='draw-delete';
+  if(dangerous){modal('删除台账记录','将删除所选 '+n+' 条图纸台账记录。此操作不可撤销。',()=>{
+    toast(messages[op],'warn');setStatus('warn',messages[op]);render();},'确认删除',true);return;}
+  toast(messages[op]||'批量操作完成（模拟）','ok');setStatus('ok',messages[op]||'批量操作完成');render();
+}
+
+/* ============ render: Manager ============ */
+function renderManager(){
+  return '<div class="mgr-wrap"><span class="frame-tag">管理弹窗 · 1100px</span>'+
+   '<div class="mgr-head">'+ic('grid')+'<h2>模板与图纸管理</h2><span class="spacer"></span>'+
+     '<button class="icon-btn" data-act="back-pane" title="返回主面板">'+ic('close')+'</button></div>'+
+   '<div class="mgr-body"><nav class="mgr-nav">'+[
+     ['templates','模板管理','grid',TPL.length],['drawing','图纸台账','file',DRAW_ROWS.length],
+     ['category','分类管理','cat',CATS_DB.length],['source','模板源','folder',SOURCES.length]
+   ].map(x=>'<button class="'+(S.mgrTab===x[0]?'on':'')+'" data-act="mtab" data-t="'+x[0]+'">'+ic(x[2])+x[1]+'<span class="badge">'+x[3]+'</span></button>').join('')+'</nav>'+
+   '<div class="mgr-main">'+mgrTools()+batchBar()+mgrFilters()+mgrContent()+mgrFoot()+'</div></div></div>';
+}
+function mgrTools(){
+  let a='';
+  if(S.mgrTab==='templates'){
+    a='<button class="tbtn pri" data-act="mgr-import">'+ic('plus')+'新增 / 导入</button>'+
+      '<button class="tbtn" data-act="mgr-link">'+ic('spark')+'关联尺寸</button>'+
+      '<button class="tbtn" data-act="mgr-thumb">'+ic('image')+'缩略图</button>'+
+      '<button class="tbtn" data-act="mgr-verify">'+ic('check')+'校验与修复</button>'+
+      '<button class="tbtn" data-act="mgr-toggle">'+ic('power')+'停用 / 启用</button>'+
+      '<div style="position:relative"><button class="tbtn" data-act="more">'+ic('settings')+'更多</button>'+
+      (S.moreOpen?'<div style="position:absolute;right:0;top:34px;background:#fff;border:1px solid var(--border);border-radius:var(--r-sm);box-shadow:var(--shadow);z-index:5;padding:4px;min-width:150px">'+
+        '<button class="tbtn" style="width:100%;border:0" data-act="mgr-relink">关联模型 / 图纸</button>'+
+        '<button class="tbtn" style="width:100%;border:0" data-act="mgr-repair">修复 SHA</button>'+
+        '<button class="tbtn dgr" style="width:100%;border:0" data-act="mgr-delete">'+ic('trash')+'删除模板</button></div>':'')+'</div>';
+  }else if(S.mgrTab==='drawing'){
+    a='<button class="tbtn pri" data-act="mgr-openfolder">'+ic('folder')+'打开图纸目录</button>'+
+      '<button class="tbtn" data-act="mgr-relink">'+ic('file')+'关联图纸</button>'+
+      '<button class="tbtn" data-act="mgr-verify">'+ic('check')+'校验图纸</button>'+
+      '<button class="tbtn" data-act="mgr-repair">'+ic('spark')+'修复图纸 SHA</button>'+
+      '<button class="tbtn" data-act="mgr-clearpath">清理失效路径</button>'+
+      '<button class="tbtn" data-act="refresh">'+ic('refresh')+'刷新</button>';
+  }else if(S.mgrTab==='category'){
+    a='<button class="tbtn pri" data-act="cat-add">'+ic('plus')+'新增分类</button>'+
+      '<button class="tbtn" data-act="cat-save">'+ic('save')+'保存</button>'+
+      '<button class="tbtn" data-act="cat-up">上移</button><button class="tbtn" data-act="cat-down">下移</button>'+
+      '<button class="tbtn dgr" data-act="cat-del">'+ic('trash')+'删除</button>';
+  }else{
+    a='<button class="tbtn pri" data-act="src-add">'+ic('plus')+'添加模板源</button>'+
+      '<button class="tbtn" data-act="src-edit">'+ic('settings')+'编辑</button>'+
+      '<button class="tbtn dgr" data-act="src-del">'+ic('trash')+'删除源</button>';
+  }
+  return '<div class="mgr-tools">'+a+'</div>';
+}
+function mgrFilters(){
+  if(S.mgrTab!=='templates')return '';
+  return '<div class="mgr-filters"><input id="mSearch" placeholder="搜索编码 / 名称" value="'+S.search.replace(/"/g,'&quot;')+'">'+
+    '<select id="mCat">'+CATS.map(c=>'<option '+(S.cat===c?'selected':'')+'>'+c+'</option>').join('')+'</select>'+
+    '<select id="mSrc">'+SRCS.map(c=>'<option '+(S.src===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div>';
+}
+function mgrContent(){
+  if(S.mgrTab==='templates')return tplTab();
+  if(S.mgrTab==='drawing')return drawTab();
+  if(S.mgrTab==='category')return catTab();
+  return srcTab();
+}
+function tplTab(){
+  const q=S.search.toLowerCase();
+  const list=TPL.filter(t=>(S.cat==='全部'||t.cat===S.cat)&&(S.src==='全部'||t.src===S.src))
+    .filter(t=>!q||t.code.toLowerCase().includes(q)||t.name.toLowerCase().includes(q));
+  const set=selSet('templates');
+  const rows=list.map(t=>'<tr class="'+(t.code===S.mgrSel?'sel':'')+'" data-act="msel" data-code="'+t.code+'">'+
+    '<td class="chk-col"><input type="checkbox" class="rowchk" data-act="mcheck" data-tab="templates" data-key="'+t.code+'" '+(set.has(t.code)?'checked':'')+'></td>'+
+    '<td>'+t.code+'</td><td>'+t.name+'</td><td>'+t.cat+'</td><td>'+t.src+'</td>'+
+    '<td><span class="st-badge st-'+t.status+'">'+({active:'启用',draft:'草稿',retired:'停用'}[t.status])+'</span></td>'+
+    '<td>'+t.params+'</td><td>'+(t.drawing?'有':'无')+'</td></tr>').join('');
+  const t=tpl(S.mgrSel);
+  return '<div class="mgr-cols"><div class="tbl-wrap"><table><thead><tr><th class="chk-col"></th><th>编码</th><th>名称</th><th>分类</th><th>模板源</th><th>状态</th><th>参数</th><th>图纸</th></tr></thead>'+
+    '<tbody>'+(rows||'<tr><td colspan="8"><div class="empty">'+ic('search')+'<p>没有匹配的模板</p></div></td></tr>')+'</tbody></table></div>'+
+    '<aside class="inspector"><h4>模板资料</h4>'+
+      '<div class="field"><label>编码</label><input value="'+t.code+'"></div>'+
+      '<div class="field"><label>名称</label><input value="'+t.name+'"></div>'+
+      '<div class="field"><label>分类</label><select>'+CATS.slice(1).map(c=>'<option '+(c===t.cat?'selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
+      '<div class="field"><label>状态</label><select><option>草稿</option><option '+(t.status==='active'?'selected':'')+'>启用</option><option>停用</option></select></div>'+
+      '<div class="field"><label>模板源</label><select>'+SRCS.slice(1).map(c=>'<option '+(c===t.src?'selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
+      '<div class="field"><label>摘要</label><textarea>零件模板 · '+t.params+' 个参数</textarea></div>'+
+      '<button class="btn primary block sm" data-act="mgr-save">保存资料</button></aside></div>';
+}
+function drawTab(){
+  const set=selSet('drawing');
+  const rows=DRAW_ROWS.map((d,i)=>'<tr class="'+(i===S.mgrDrawSel?'sel':'')+'" data-act="dsel" data-i="'+i+'">'+
+    '<td class="chk-col"><input type="checkbox" class="rowchk" data-act="mcheck" data-tab="drawing" data-key="'+i+'" '+(set.has(String(i))?'checked':'')+'></td>'+
+    '<td>'+d.code+'</td><td>'+d.no+'</td><td>'+d.file+'</td><td>'+d.sync+'</td>'+
+    '<td><span class="st-badge st-'+d.result+'">'+({partial:'部分失败',ok:'成功',none:'未同步'}[d.result])+'</span></td></tr>').join('');
+  const d=DRAW_ROWS[S.mgrDrawSel];
+  const json='{"name":"'+d.code+'","part_changes":{"added":["D1@草图1"],"removed":[],"changed":[]},"drawing":{"annotated":19,"dim_total":19,"dim_mapped":4,"standalone":true},"actions":{"deleted":[],"inserted":[],"insert_dropped":[]}}';
+  return '<div class="mgr-cols"><div class="tbl-wrap"><table><thead><tr><th class="chk-col"></th><th>模板编码</th><th>最近图号</th><th>文件状态</th><th>最近同步</th><th>同步结果</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<aside class="inspector"><h4>最近同步详情</h4>'+
+     '<div class="banner '+(d.result==='partial'?'warn':d.result==='ok'?'ok':'info')+'">'+ic(d.result==='partial'?'alert':'info')+'<div>'+
+       (d.result==='partial'?'部分失败：1 个尺寸未补插（图纸为独立标注，已跳过）':d.result==='ok'?'同步成功':'尚未同步')+'</div></div>'+
+     '<div class="field"><label>模板</label><input value="'+d.code+'" disabled></div>'+
+     '<div class="field"><label>图号</label><input value="'+d.no+'" disabled></div>'+
+     '<div class="diff-summary" style="margin:6px 0 10px">'+
+       '<div class="dstat"><div class="n">19</div><div class="k">图纸标注</div></div>'+
+       '<div class="dstat"><div class="n">4</div><div class="k">已映射</div></div>'+
+       '<div class="dstat"><div class="n">0</div><div class="k">插入/删除</div></div></div>'+
+     '<details '+(S.jsonOpen?'open':'')+'><summary data-act="json-toggle">查看原始 JSON</summary><div class="json-box">'+json+'</div></details>'+
+   '</aside></div>';
+}
+function catTab(){
+  const set=selSet('category');
+  const rows=CATS_DB.map((c,i)=>'<tr class="'+(i===S.mgrCatSel?'sel':'')+'" data-act="csel" data-i="'+i+'">'+
+    '<td class="chk-col"><input type="checkbox" class="rowchk" data-act="mcheck" data-tab="category" data-key="'+i+'" '+(set.has(String(i))?'checked':'')+'></td>'+
+    '<td>'+c.code+'</td><td>'+c.name+'</td><td>'+c.order+'</td><td>'+c.cnt+'</td></tr>').join('');
+  const c=CATS_DB[S.mgrCatSel];
+  return '<div class="mgr-cols"><div class="tbl-wrap"><table><thead><tr><th class="chk-col"></th><th>编码</th><th>分类名称</th><th>排序</th><th>模板数</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<aside class="inspector"><h4>分类资料</h4>'+
+     '<div class="field"><label>编码（唯一）</label><input value="'+c.code+'"></div>'+
+     '<div class="field"><label>名称（唯一）</label><input value="'+c.name+'"></div>'+
+     '<div class="field"><label>排序</label><input type="number" value="'+c.order+'"></div>'+
+     '<div class="banner info">'+ic('info')+'<div>'+c.cnt+' 个模板引用此分类</div></div>'+
+     '<button class="btn primary block sm" data-act="cat-save">保存分类</button></aside></div>';
+}
+function srcTab(){
+  const set=selSet('source'), s0=SOURCES[S.mgrSrcSel]||SOURCES[0];
+  const rows=SOURCES.map((s,i)=>'<tr class="'+(i===S.mgrSrcSel?'sel':'')+'" data-act="ssel" data-i="'+i+'">'+
+    '<td class="chk-col"><input type="checkbox" class="rowchk" data-act="mcheck" data-tab="source" data-key="'+i+'" '+(set.has(String(i))?'checked':'')+'></td>'+
+    '<td>'+s.name+'</td><td>'+s.path+'</td><td>'+s.cnt+'</td><td>'+s.note+'</td></tr>').join('');
+  return '<div class="mgr-cols"><div class="tbl-wrap"><table><thead><tr><th class="chk-col"></th><th>源名称</th><th>来源路径</th><th>模板数</th><th>说明</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<aside class="inspector"><h4>模板源</h4>'+
+     '<div class="banner info">'+ic('info')+'<div>模板源 = 导入来源路径，全系统统一显示。删除有模板归属的源会被拒绝。</div></div>'+
+     '<div class="field"><label>源名称</label><input placeholder="例如：客户图库"></div>'+
+     '<div class="field"><label>来源路径</label><input placeholder="D:\\..."></div>'+
+     '<button class="btn primary block sm" data-act="src-add">添加源</button></aside></div>';
+}
+function mgrFoot(){return '<div class="mgr-foot">'+ic('info')+'<span id="mStatus">'+S.status.x+'</span></div>';}
+
+/* ============ render root ============ */
+function render(){
+  $('#stage').innerHTML = S.mode==='manager'?renderManager():renderPane();
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
+  if(S.mode==='manager'){const el=$('#mStatus');if(el)el.textContent=S.status.x;}
+}
+
+/* ============ actions ============ */
+function openCopy(){
+  if(!tpl(S.selected).drawing){const why='该模板未关联图纸，无法走完四阶段流程；请返回选择有图纸的模板';setStatus('err',why);toast(why,'err');render();return;}
+  S.session={id:42};loadParams(S.selected);
+  advance(1,'已确认模板并打开工作副本 · '+S.selected+' · 自动进入「改尺寸」');
+}
+function applyParams(){
+  const bad=S.params.find(p=>p.value===''||isNaN(Number(p.value))||!isFinite(Number(p.value)));
+  if(bad){setStatus('err','尺寸值不是数字：'+bad.name+' · 已保留输入，请修改');toast('值不是数字，已保留输入','err');render();return;}
+  const changed=S.params.filter(p=>p.value!==p.base);
+  if(!changed.length)return;
+  changed.forEach(p=>S.history.push({id:p.id,from:p.base,to:p.value}));
+  changed.forEach(p=>p.base=p.value);
+  setStatus('ok','已应用 '+changed.length+' 个尺寸 · 重建成功（模拟）');
+  toast('已应用 '+changed.length+' 项尺寸','ok');render();
+}
+function confirmParams(){
+  const bad=S.params.find(p=>p.value===''||isNaN(Number(p.value))||!isFinite(Number(p.value)));
+  if(bad){setStatus('err','尺寸值不是数字：'+bad.name+' · 已保留输入，请修改后再确认');toast('值不是数字，已保留输入','err');render();return;}
+  if(!tpl(S.selected).drawing){const why='该模板未关联图纸，无法进入图纸阶段';setStatus('err',why);toast(why,'err');render();return;}
+  const changed=S.params.filter(p=>p.value!==p.base);
+  changed.forEach(p=>S.history.push({id:p.id,from:p.base,to:p.value}));
+  changed.forEach(p=>p.base=p.value);
+  advance(2,'已确认 '+changed.length+' 项尺寸变更 · 自动进入「同步图纸」');
+}
+function doDiff(){
+  const t=tpl(S.selected);S.drawingOpen=true;
+  const chg=S.params.filter(p=>p.value!==p.base).length||1;
+  const insert=t.code.indexOf('RP-11-18C')===0?['D1@草图1']:[];
+  const del=t.code.indexOf('CJ')===0?['D2@已删特征']:[];
+  const items=[
+    ...insert.map(x=>({k:'i',tag:'补插',txt:x,on:true})),
+    ...del.map(x=>({k:'d',tag:'删除',txt:x,on:true})),
+    {k:'f',tag:'标题栏',txt:'名称 / 重量 → 图纸属性',on:true}
+  ];
+  S.diff={changed:chg,insert,del,fields:1,items};
+  setStatus('info','差异检查完成：变更 '+chg+' · 待补插 '+insert.length+' · 待删孤儿 '+del.length);render();
+}
+function doSync(){
+  const sel=S.diff.items.filter((it,i)=>it.on);
+  const warn=S.diff.insert.length>0&&!sel.some(x=>x.tag==='补插');
+  S.sync={warn,msg:warn?'同步完成，但 1 个尺寸未补插（图纸为独立标注，已按勾选跳过）。':'同步完成：已写入 '+sel.length+' 项变更，图纸副本已保存（模拟）。'};
+  setStatus(warn?'warn':'ok',S.sync.msg+' · 自动进入「交付」');toast(warn?'部分尺寸未补插 · 已进入交付':'图纸同步完成 · 已进入交付',warn?'warn':'ok');S.confirmed[2]=true;S.step=3;render();
+}
+function doDeliver(){
+  const folder=($('#folder')&&$('#folder').value||S.folder).trim();
+  const no=($('#drawNo')&&$('#drawNo').value||S.deliveryNo||'').trim();
+  if(!folder){setStatus('err','另存目录不能为空 · 请填写后重试');toast('目录不能为空','err');return;}
+  S.folder=folder;S.deliveryNo=no;const base=no||tpl(S.selected).code;
+  S.delivery={files:[{n:base+'.SLDPRT',d:false},{n:base+'.SLDDRW',d:true}]};
+  setStatus('ok','已确认交付 · 另存 2 个文件到 '+folder);toast('交付完成 · 四阶段已全部确认','ok');S.confirmed[3]=true;render();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(b.dataset.mode){S.mode=b.dataset.mode;render();return;}
+  switch(a){
+    case 'reset':S=fresh();loadParams(S.selected);closeModal();render();toast('演示已重置');break;
+    case 'refresh':toast('模板列表已刷新（模拟）');setStatus('info','模板列表已刷新');render();break;
+    case 'manage':S.mode='manager';render();break;
+    case 'back-pane':S.mode=S.step?'pane-wide':'pane-narrow';render();break;
+    case 'pick':S.selected=b.dataset.code;loadParams(S.selected);setStatus('info','已选择 '+S.selected);render();break;
+    case 'open-copy':openCopy();break;
+    case 'apply':applyParams();break;
+    case 'confirm-params':confirmParams();break;
+    case 'group-toggle':{const g=b.dataset.g;if(S.openGroups.has(g))S.openGroups.delete(g);else S.openGroups.add(g);render();break;}
+    case 'undo':{const last=S.history.pop();if(last){const p=S.params[last.id];p.value=last.from;setStatus('info','已撤销 '+p.name+' → '+last.from);render();}break;}
+    case 'save-copy':{const n=S.params.filter(p=>p.value!==p.base).length;S.params.forEach(p=>p.base=p.value);S.history=[];setStatus('ok','副本已保存（模拟）'+(n?' · '+n+' 项':''));toast('副本已保存','ok');render();break;}
+    case 'locate':{const p=S.params[+b.dataset.id];setStatus('info','已在模型中高亮：'+p.name);toast('已定位 '+p.name);break;}
+    case 'zoom':$('#overlay').innerHTML='<div class="zoom"><div class="card" title="零件预览（模拟）· 点击任意处关闭"><div class="shape">'+
+      '<div class="zcode" title="'+tpl(S.selected).code+'">'+tpl(S.selected).code+'</div></div></div></div>';break;
+    case 'clear-filter':S.search='';S.cat='全部';S.src='全部';render();break;
+    case 'open-drawing':S.drawingOpen=true;setStatus('ok','图纸副本已打开（模拟）');toast('图纸已打开','ok');render();break;
+    case 'diff':doDiff();break;
+    case 'ditem':{S.diff.items[+b.dataset.i].on=b.checked;break;}
+    case 'sync':doSync();break;
+    case 'browse':toast('浏览文件夹（原型中为模拟）','warn');break;
+    case 'deliver':doDeliver();break;
+    case 'mtab':S.mgrTab=b.dataset.t;S.moreOpen=false;setStatus('info','切换至 '+({templates:'模板管理',drawing:'图纸台账',category:'分类管理',source:'模板源'}[S.mgrTab]));render();break;
+    case 'msel':S.mgrSel=b.dataset.code;render();break;
+    case 'dsel':S.mgrDrawSel=+b.dataset.i;render();break;
+    case 'csel':S.mgrCatSel=+b.dataset.i;render();break;
+    case 'ssel':S.mgrSrcSel=+b.dataset.i;render();break;
+    case 'mcheck':{const set=selSet(b.dataset.tab),k=b.dataset.key;if(b.checked)set.add(k);else set.delete(k);render();break;}
+    case 'mcheck-all':{const set=selSet(S.mgrTab),keys=visibleKeys(S.mgrTab);if(b.checked)keys.forEach(k=>set.add(k));else keys.forEach(k=>set.delete(k));render();break;}
+    case 'batch':doBatch(b.dataset.op);break;
+    case 'json-toggle':S.jsonOpen=!S.jsonOpen;break;
+    case 'more':S.moreOpen=!S.moreOpen;render();break;
+    case 'mgr-import':toast('打开文件选择器导入零件+图纸（模拟）');break;
+    case 'mgr-save':toast('模板资料已保存（模拟）','ok');break;
+    case 'mgr-link':toast('已关联 '+tpl(S.mgrSel).params+' 个尺寸（模拟）','ok');break;
+    case 'mgr-thumb':toast('缩略图已更新（模拟）','ok');break;
+    case 'mgr-verify':toast('校验完成：全部有效（模拟）','ok');break;
+    case 'mgr-repair':toast('SHA 已修复（模拟）','ok');break;
+    case 'mgr-relink':toast('选择库内文件重新关联（模拟）','warn');break;
+    case 'mgr-openfolder':toast('在资源管理器中打开图纸目录（模拟）');break;
+    case 'mgr-clearpath':toast('已清理失效图纸路径（模拟）');break;
+    case 'mgr-toggle':{const t=tpl(S.mgrSel);t.status=t.status==='active'?'retired':'active';setStatus('ok',t.code+' 状态已切换为 '+(t.status==='active'?'启用':'停用'));toast('状态已切换','ok');render();break;}
+    case 'mgr-delete':closeModal();modal('删除模板','将删除台账记录及参数/截图/会话，库文件保留。此操作不可撤销。',()=>{toast('已删除（模拟）','warn');setStatus('warn','模板已删除（模拟）');render();},'确认删除',true);break;
+    case 'cat-add':toast('新增分类（模拟）','ok');break;
+    case 'cat-save':toast('分类已保存（模拟）','ok');break;
+    case 'cat-up':case 'cat-down':{const i=S.mgrCatSel,j=a==='cat-up'?i-1:i+1;if(j>=0&&j<CATS_DB.length){[CATS_DB[i],CATS_DB[j]]=[CATS_DB[j],CATS_DB[i]];S.mgrCatSel=j;render();}break;}
+    case 'cat-del':modal('删除分类',CATS_DB[S.mgrCatSel].cnt?'该分类仍有模板引用，不能删除。':'确认删除该分类？',null,'知道了',true);break;
+    case 'src-add':toast('添加模板源（模拟）','ok');break;
+    case 'src-edit':toast('编辑模板源（模拟）');break;
+    case 'src-del':modal('删除模板源','有模板归属的源无法删除；请先取消归属。',null,'知道了',true);break;
+    case 'modal-ok':{const fn=$('#overlay')._ok;closeModal();if(fn)fn();break;}
+    case 'modal-cancel':closeModal();break;
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='search'){S.search=t.value;render();const el=$('#search');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}}
+  else if(t.id==='mSearch'){S.search=t.value;render();const el=$('#mSearch');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}}
+  else if(t.id==='drawNo'){S.deliveryNo=t.value;}
+  else if(t.id==='folder'){S.folder=t.value;}
+  else if(t.dataset&&t.dataset.act==='pval'){
+    const p=S.params[+t.dataset.id];p.value=t.value;
+    const row=t.closest('.param');if(row){
+      const dirty=p.value!==p.base;row.classList.toggle('dirty',dirty);
+      let chg=row.querySelector('.chg');
+      if(dirty&&!chg){chg=document.createElement('div');chg.className='chg';row.appendChild(chg);}
+      if(chg){if(dirty)chg.textContent=p.base+' → '+p.value+' '+p.unit;else chg.remove();}
+    }
+    const applyBtn=document.querySelector('[data-act="apply"]');if(applyBtn)applyBtn.disabled=!S.params.some(x=>x.value!==x.base);
+    const saveBtn=document.querySelector('[data-act="save-copy"]');if(saveBtn)saveBtn.disabled=!S.params.some(x=>x.value!==x.base);
+  }
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='catSel'){S.cat=e.target.value;render();}
+  else if(e.target.id==='srcSel'){S.src=e.target.value;render();}
+  else if(e.target.id==='mCat'){S.cat=e.target.value;render();}
+  else if(e.target.id==='mSrc'){S.src=e.target.value;render();}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();const z=document.querySelector('.zoom');if(z)z.remove();}});
+$('#overlay').addEventListener('click',e=>{if(e.target.classList.contains('zoom'))e.target.remove();});
+
+loadParams(S.selected);
+render();
+</script>
+</body>
+</html>

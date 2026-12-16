@@ -1,0 +1,2660 @@
+{
+ "doc": "CJ03000218滑座.dwg",
+ "modelspace_count": 3098,
+ "paperspace_count": 0,
+ "type_counts": {
+  "DIMENSION": 259,
+  "TEXT": 0,
+  "MTEXT": 104,
+  "TOLERANCE": 10,
+  "LEADER": 5,
+  "MLEADER": 0,
+  "INSERT": 330,
+  "LINE": 1620,
+  "CIRCLE": 246,
+  "ARC": 280,
+  "LWPOLYLINE": 205,
+  "POLYLINE": 0,
+  "SPLINE": 10,
+  "ELLIPSE": 12,
+  "HATCH": 0,
+  "SOLID": 17,
+  "POINT": 0,
+  "ACAD_PROXY_ENTITY": 0,
+  "3DFACE": 0,
+  "ATTRIB": 0,
+  "ATTDEF": 0,
+  "ACAD_TABLE": 0
+ },
+ "by_layer": {
+  "DIMENSION": {
+   "08标注层": 259
+  },
+  "TEXT": {},
+  "MTEXT": {
+   "11文本层": 104
+  },
+  "TOLERANCE": {
+   "08标注层": 10
+  },
+  "LEADER": {
+   "09参考引线层": 5
+  },
+  "MLEADER": {},
+  "INSERT": {
+   "05中心线层": 282,
+   "08标注层": 34,
+   "11文本层": 6,
+   "10剖面线层": 5,
+   "09参考引线层": 3
+  },
+  "LINE": {
+   "01粗实线层": 1228,
+   "04细虚线层": 210,
+   "图框层": 93,
+   "05中心线层": 64,
+   "09参考引线层": 18,
+   "08标注层": 5,
+   "02细实线层": 2
+  },
+  "CIRCLE": {
+   "01粗实线层": 220,
+   "04细虚线层": 26
+  },
+  "ARC": {
+   "01粗实线层": 237,
+   "04细虚线层": 30,
+   "05中心线层": 13
+  },
+  "LWPOLYLINE": {
+   "01粗实线层": 192,
+   "04细虚线层": 13
+  },
+  "POLYLINE": {},
+  "SPLINE": {
+   "01粗实线层": 10
+  },
+  "ELLIPSE": {
+   "01粗实线层": 12
+  },
+  "HATCH": {},
+  "SOLID": {
+   "01粗实线层": 8,
+   "09参考引线层": 7,
+   "08标注层": 2
+  },
+  "POINT": {},
+  "ACAD_PROXY_ENTITY": {},
+  "3DFACE": {},
+  "ATTRIB": {},
+  "ATTDEF": {},
+  "ACAD_TABLE": {}
+ },
+ "dims": [
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE33",
+   "text_override": "(<>)",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE33",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE34",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE34",
+   "text_override": "10×60（=600）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE33",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE34",
+   "text_override": "640",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE33",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE33",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE34",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE33",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE33",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE13",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "(<>)",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE13",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "7×84（=<>）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "2 x8-  M6 - 6H 深 12\\P两侧对称\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE32",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE26",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE26",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE26",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE31",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE25",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE29",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE27",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE28",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE27",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE26",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE25",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE24",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE23",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE22",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE20",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE13",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE16",
+   "text_override": "2-<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE15",
+   "text_override": "2-<>深770",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE2",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE14",
+   "text_override": "135°",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE14",
+   "text_override": "135°",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE13",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE13",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "9×84（=<>）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "(<>)",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "20-M10 - 6H 深 20\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "9×80（=<>）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "9×80（=<>）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE6",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE19",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "2 x20-  M10 - 6H 深 20\\P两侧对称\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "2-  M8 - 6H 深16\\P两侧对称\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "(%%c<>)",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE14",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "(<>)",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "(<>)",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE18",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE17",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "2x 4- M10 - 6H 深20\\P两侧对称\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE16",
+   "text_override": "2-<>贯穿",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "2-<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE15",
+   "text_override": "2-<>深400",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE14",
+   "text_override": "135°",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE14",
+   "text_override": "135°",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "570",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE13",
+   "text_override": "570",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE9",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE6",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "9×60（=<>）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE12",
+   "text_override": "2-<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE11",
+   "text_override": "2×4-<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE7",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE10",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE9",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE8",
+   "text_override": "2-锥销孔%%c8深 <>\\P配作\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "13 -  M6 - 6H 深 12\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "12×50（=<>）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE6",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE7",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "9×60（=<>）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "20-M8-6H深16\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "10×60（=<>）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "9×60（=<>）",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE6",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "2 x 21- M8 - 6H深 16\\P两侧对称\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE6",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "7×84=<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "2 - M5 - 6H深10\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "4 - M3 - 6H 深6\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE5",
+   "text_override": "2×8-M5 - 6H 深10\\P两侧对称\\P",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "(<>)",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE4",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE3",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "08标注层",
+   "style": "SLDDIMSTYLE2",
+   "text_override": "<>",
+   "text_height": 25.0,
+   "color": 256
+  }
+ ],
+ "mtexts": [
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "管路图",
+   "height": 23.8125,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "轴测图",
+   "height": 23.8125,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "轴测图",
+   "height": 23.8125,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "10.此图为技术交流使用，非最终版图纸，待双方确认完成后，释放最终版本。",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "9.外购件:整套生产，并保证加工精度；",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "8.图中未注圆角R10～15；",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "根据静压导轨块尺寸制作，要求比导轨块高0.03；",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "330",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "7.尺寸",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "6.基准A与基准B等高允差≤0.0015mm；基准C与基准D等高允差≤0.0015mm；",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "5.B-B剖视图中电机安装面对基准C与D的平行度允差可降低至0.005mm；",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "4.定位销预埋件铸铁制作；",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "3.滑座预埋冷却水管与油管，参照管路图；",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "2.所有螺孔及螺钉安装孔须预埋，预埋件必须可靠；",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "1.采用矿物质铸件制作；",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "技术要求：",
+   "height": 23.8125,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "II",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "I",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "H",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "H",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "B-B",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "P向",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "C",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "C",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "K向",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "A-A",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "B",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "B",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "A",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "A",
+   "height": 25.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "两侧对称",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE8",
+   "text": "“图样代号”",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE7",
+   "text": "第    页",
+   "height": 15.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE6",
+   "text": "1",
+   "height": 15.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "1157.848",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "薛怀曦",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "张艳春",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "刘开娣",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "陆晓辉",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "张艳春",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "刘开娣",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE3",
+   "text": "1:5",
+   "height": 15.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "矿物质铸件",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE6",
+   "text": "1",
+   "height": 15.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "滑座",
+   "height": 23.8125,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": " PJ0101010004",
+   "height": 23.8125,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "薛怀曦",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "CJ03000218",
+   "height": 23.8125,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE5",
+   "text": "A0",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "共      页",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "数  量",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "材  料",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "比  例",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "重  量",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "批  准",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "标准化检查",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "产品工艺",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "校 对 者",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "更 改 者",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "更改台份",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "主  要  更  改  内  容",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "更 改 单 号",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "设 计 ",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "图幅",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "版本号",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "下料尺寸",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "毛坯类别",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "零件性质",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE4",
+   "text": "kg",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "审  核",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "校  对",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "产品设计",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "上海上机科技有限公司",
+   "height": 22.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE3",
+   "text": "1",
+   "height": 15.0,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "＞2000",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "尺寸分段mm",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "0.5～6",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "＞6～30",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "＞30～120",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "＞120～400",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "＞400～1000",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "＞1000～2000",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "公差值 mm",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE2",
+   "text": "±0.05",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE2",
+   "text": "±0.1",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE2",
+   "text": "±0.15",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE2",
+   "text": "±0.2",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE2",
+   "text": "±0.3",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE2",
+   "text": "±0.5",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE2",
+   "text": "±1",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "孔：",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "+公差",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE2",
+   "text": "-0",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "轴：",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE2",
+   "text": "+0",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "-公差",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "倒角1×45°",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "孔定位误差±0.1",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "形位公差未注值按GB/T1184的H级规定",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "角度尺寸的未注公差按GB/T1184的H级规定",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "注公差值",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE1",
+   "text": "线性尺寸未",
+   "height": 17.5,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "其余",
+   "height": 23.8125,
+   "color": 256
+  },
+  {
+   "layer": "11文本层",
+   "style": "SLDTEXTSTYLE0",
+   "text": "长向",
+   "height": 17.5,
+   "color": 256
+  }
+ ],
+ "leaders": [
+  {
+   "layer": "09参考引线层",
+   "color": 256
+  },
+  {
+   "layer": "09参考引线层",
+   "color": 256
+  },
+  {
+   "layer": "09参考引线层",
+   "color": 256
+  },
+  {
+   "layer": "09参考引线层",
+   "color": 256
+  },
+  {
+   "layer": "09参考引线层",
+   "color": 256
+  }
+ ]
+}

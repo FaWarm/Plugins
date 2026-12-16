@@ -1,0 +1,53 @@
+<UserControl x:Class="SwTplAddin.SourceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrushToken}"
+            BorderThickness="1" CornerRadius="8" Padding="14">
+        <StackPanel>
+            <TextBlock Text="模板源（导入来源路径）" Style="{StaticResource TitleText}" Margin="0,0,0,10"/>
+
+            <Border Style="{StaticResource BatchBar}">
+                <StackPanel x:Name="BatchBar" Orientation="Horizontal">
+                    <CheckBox x:Name="AllCheck" Content="全选" FontSize="12" VerticalAlignment="Center"
+                              Checked="AllCheck_Checked" Unchecked="AllCheck_Unchecked"/>
+                    <TextBlock x:Name="SelCount" Text="已选 0" FontSize="11.5"
+                               Foreground="{StaticResource Text2Brush}" Margin="12,0,12,0"
+                               VerticalAlignment="Center"/>
+                    <Button Content="路径校验" Tag="always" Style="{StaticResource SecondaryButton}" Height="28"
+                            FontSize="11.5" Click="BatchVerify_Click"/>
+                    <Button Content="批量移除" Style="{StaticResource DangerButton}" Height="28"
+                            FontSize="11.5" Margin="6,0,0,0" Click="BatchDelete_Click"
+                            ToolTip="只移除模板源登记，不删除源目录中的文件；被引用的源会被拒绝"/>
+                </StackPanel>
+            </Border>
+
+            <DataGrid x:Name="SourceGrid" Style="{StaticResource DataGridStyle}"
+                      SelectionChanged="SourceGrid_SelectionChanged" LoadingRow="SourceGrid_LoadingRow">
+                <DataGrid.Columns>
+                    <DataGridCheckBoxColumn Header="" Binding="{Binding [_selected]}" Width="34"
+                                            CanUserResize="False"/>
+                    <DataGridTextColumn Header="编码" Binding="{Binding [code]}" IsReadOnly="True" Width="0.6*"/>
+                    <DataGridTextColumn Header="源名称" Binding="{Binding [label]}" IsReadOnly="True" Width="0.9*"/>
+                    <DataGridTextColumn Header="来源路径" Binding="{Binding [root_path]}" IsReadOnly="True" Width="2.0*"/>
+                    <DataGridTextColumn Header="模板数" Binding="{Binding [templates]}" IsReadOnly="True" Width="0.5*"/>
+                    <DataGridTextColumn Header="说明" Binding="{Binding [note]}" IsReadOnly="True" Width="1.1*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Button Content="新增模板源" Style="{StaticResource PrimaryButton}" Height="32" Click="Add_Click"/>
+                <Button Content="编辑选中" Style="{StaticResource SecondaryButton}" Height="32"
+                        Margin="8,0,0,0" Click="Edit_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,83 @@
+swDimensionType_e:
+  0 swDimensionTypeUnknown
+  1 swOrdinateDimension
+  2 swLinearDimension
+  3 swAngularDimension
+  4 swArcLengthDimension
+  5 swRadialDimension
+  6 swDiameterDimension
+  7 swHorOrdinateDimension
+  8 swVertOrdinateDimension
+  9 swZAxisDimension
+ 10 swChamferDimension
+ 11 swHorLinearDimension
+ 12 swVertLinearDimension
+ 13 swScalarDimension
+ 14 swRadialLinearDimension
+ 15 swDiametricLinearDimension
+swDimensionTextParts_e:
+  0 swDimensionTextAll
+  1 swDimensionTextPrefix
+  2 swDimensionTextSuffix
+  3 swDimensionTextCalloutAbove
+  4 swDimensionTextCalloutBelow
+  5 swDimensionTextPrefixDefinition
+  6 swDimensionTextSuffixDefinition
+  7 swDimensionTextCalloutAboveDefinition
+  8 swDimensionTextCalloutBelowDefinition
+VIEW 0 图纸1 outlineType=System.Double[]
+  outline len=4 [0, 0, 0.21, 0.297]
+  dims=0
+VIEW 1 工程图视图2 outlineType=System.Double[]
+  outline len=4 [0.108110025459565, 0.113767406827932, 0.189754969410104, 0.242167406827932]
+  dims=12
+  [0] type=2 swLinearDimension
+    pos len=3 [0.141134149635427, 0.12265622227643, 0]
+  [1] type=2 swLinearDimension
+    pos len=3 [0.192531735118928, 0.214001456711032, -0.015]
+  [2] type=2 swLinearDimension
+    pos len=3 [0.14974812955287, 0.253967406827932, -0.015]
+  [3] type=2 swLinearDimension
+    pos len=3 [0.123322961409128, 0.107967406827932, -0.015]
+  [4] type=5 swRadialDimension
+    pos len=3 [0.15501599348313, 0.174356278215129, -0.015]
+    text.swDimensionTextPrefix=R
+    text.swDimensionTextPrefixDefinition=R
+  [5] type=2 swLinearDimension
+    pos len=3 [0.110160526820334, 0.232126455907586, -0.015]
+  [6] type=2 swLinearDimension
+    pos len=3 [0.110160526820334, 0.214001456711032, -0.015]
+  [7] type=2 swLinearDimension
+    pos len=3 [0.14974812955287, 0.242408459742737, -0.015]
+  [8] type=2 swLinearDimension
+    pos len=3 [0.178900368825138, 0.210800476848089, -0.015]
+  [9] type=2 swLinearDimension
+    pos len=3 [0.161268942071448, 0.210800476848089, -0.015]
+  [10] type=2 swLinearDimension
+    pos len=3 [0.174800037021954, 0.242408459742737, -0.015]
+  [11] type=6 swDiameterDimension
+    pos len=3 [0.128948427509981, 0.195719794461124, -0.015]
+    text.swDimensionTextPrefix=4-<MOD-DIAM>
+    text.swDimensionTextPrefixDefinition=4-<MOD-DIAM>
+VIEW 2 工程图视图3 outlineType=System.Double[]
+  outline len=4 [0.172842526287335, 0.0414581928075743, 0.204812752326886, 0.0961266271467161]
+  dims=0
+VIEW 3 工程图视图4 outlineType=System.Double[]
+  outline len=4 [0.0462017853258698, 0.113767406827932, 0.0932613361876588, 0.242167406827932]
+  dims=7
+  [0] type=2 swLinearDimension
+    pos len=3 [0.0810655308735485, 0.231631823758821, 0]
+  [1] type=2 swLinearDimension
+    pos len=3 [0.0499327175795081, 0.223017539059835, 0]
+  [2] type=2 swLinearDimension
+    pos len=3 [0.0702627805106111, 0.253967406827932, -0.00999999999999994]
+  [3] type=2 swLinearDimension
+    pos len=3 [0.0388735471139791, 0.181587890355281, -0.00999999999999994]
+  [4] type=2 swLinearDimension
+    pos len=3 [0.0621510062698418, 0.107967406827932, -0.00999999999999994]
+  [5] type=2 swLinearDimension
+    pos len=3 [0.0475718897320924, 0.123982624237218, -0.00999999999999994]
+  [6] type=6 swDiameterDimension
+    pos len=3 [0.0854823174085109, 0.112584545706203, -0.00999999999999994]
+    text.swDimensionTextPrefix= M5- 6H
+    text.swDimensionTextPrefixDefinition= <hw-threaddesc>- 6H

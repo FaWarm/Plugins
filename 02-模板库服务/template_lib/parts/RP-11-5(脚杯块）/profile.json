@@ -1,0 +1,505 @@
+{
+  "ok": true,
+  "document": {
+    "title": "RP-11-5(脚杯块）.SLDPRT",
+    "path": "D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\_staging\\RP-11-5(脚杯块）-2-13-1797230422\\RP-11-5(脚杯块）.SLDPRT",
+    "type": "part",
+    "modified": false,
+    "visible": true
+  },
+  "file": {
+    "path": "D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\_staging\\RP-11-5(脚杯块）-2-13-1797230422\\RP-11-5(脚杯块）.SLDPRT",
+    "bytes": 163840,
+    "sha256": "3a5a2038ae18294b58f3c60edd8d0ef215c0d8c77b26a374d0955873988aeeb9",
+    "modified": false
+  },
+  "configurations": {
+    "active": "默认",
+    "names": [
+      "默认"
+    ]
+  },
+  "material": {
+    "ok": true,
+    "material": "",
+    "density_kg_m3": 1000.0000000000001
+  },
+  "mass_properties": {
+    "ok": true,
+    "mass_properties": {
+      "volume_mm3": 37161.832365525814,
+      "mass_kg": 0.03716183236552582,
+      "density_kg_m3": 1000.0000000000001,
+      "surface_area_mm2": 10650.380430403353,
+      "center_of_mass_mm": [
+        0.0,
+        7.136952,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          -39.5,
+          0.0,
+          -19.5
+        ],
+        "max_mm": [
+          39.5,
+          14.0,
+          19.5
+        ],
+        "size_mm": [
+          79.0,
+          14.0,
+          39.0
+        ]
+      }
+    }
+  },
+  "bounding_box_mm": {
+    "min_mm": [
+      -39.5,
+      0.0,
+      -19.5
+    ],
+    "max_mm": [
+      39.5,
+      14.0,
+      19.5
+    ],
+    "size_mm": [
+      79.0,
+      14.0,
+      39.0
+    ]
+  },
+  "custom_properties": {
+    "document": {
+      "ok": true,
+      "configuration": "",
+      "count": 28,
+      "properties": [
+        {
+          "name": "Description",
+          "value": "",
+          "resolved_value": null
+        },
+        {
+          "name": "Weight",
+          "value": "\"SW-Mass@RP-11-5(脚杯块）.SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "Material",
+          "value": "\"SW-Material@RP-11-5(脚杯块）.SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "质量",
+          "value": "\"SW-Mass@RP-11-5(脚杯块）.SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "材料",
+          "value": "\"SW-Material@RP-11-5(脚杯块）.SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "单重",
+          "value": "\"SW-Mass@RP-11-5(脚杯块）.SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "零件号",
+          "value": "  ",
+          "resolved_value": null
+        },
+        {
+          "name": "设计",
+          "value": "   ",
+          "resolved_value": null
+        },
+        {
+          "name": "审核",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "标准审查",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "工艺审查",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "批准",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "日期",
+          "value": "2007,12,3",
+          "resolved_value": null
+        },
+        {
+          "name": "校核",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "主管设计",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "校对",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "审定",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "阶段标记S",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "阶段标记A",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "阶段标记B",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "替代",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "图幅",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "版本",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "备注",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "名称",
+          "value": "“图样名称”",
+          "resolved_value": null
+        },
+        {
+          "name": "代号",
+          "value": "“图样代号”",
+          "resolved_value": null
+        },
+        {
+          "name": "共X张",
+          "value": "1",
+          "resolved_value": null
+        },
+        {
+          "name": "第X张",
+          "value": "1",
+          "resolved_value": null
+        }
+      ]
+    },
+    "active_configuration": {
+      "ok": true,
+      "configuration": "默认",
+      "count": 0,
+      "properties": []
+    }
+  },
+  "equations": {
+    "ok": true,
+    "count": 0,
+    "equations": []
+  },
+  "features": {
+    "count": 4,
+    "error_count": 0,
+    "by_type": {
+      "ProfileFeature": 1,
+      "Extrusion": 1,
+      "HoleWzd": 2
+    },
+    "items": [
+      {
+        "order": 0,
+        "name": "草图1",
+        "type": "ProfileFeature",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 1,
+        "name": "凸台-拉伸1",
+        "type": "Extrusion",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 2,
+        "name": "M16 螺纹孔1",
+        "type": "HoleWzd",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 3,
+        "name": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "type": "HoleWzd",
+        "suppressed": false,
+        "error": null
+      }
+    ]
+  },
+  "dimensions": {
+    "count": 11,
+    "truncated": false,
+    "items": [
+      {
+        "name": "D1@草图1",
+        "feature": "草图1",
+        "value": 79.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图1",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图1",
+        "feature": "草图1",
+        "value": 39.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图1",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D1@凸台-拉伸1",
+        "feature": "凸台-拉伸1",
+        "value": 14.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "Extrusion",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线1",
+        "feature": "M16 螺纹孔1",
+        "value": 16.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图4",
+        "feature": "M16 螺纹孔1",
+        "value": 14.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图4",
+        "feature": "M16 螺纹孔1",
+        "value": 14.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔孔直径@草图5",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 9.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔孔深度@草图5",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 14.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "柱形沉头孔直径@草图5",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 15.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "柱形沉头孔深度@草图5",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 9.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图6",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 40.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      }
+    ]
+  },
+  "param_candidates": {
+    "count": 11,
+    "items": [
+      {
+        "name": "D1@草图1",
+        "feature": "草图1",
+        "value": 79.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图1",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图1",
+        "feature": "草图1",
+        "value": 39.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图1",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线1",
+        "feature": "M16 螺纹孔1",
+        "value": 16.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图4",
+        "feature": "M16 螺纹孔1",
+        "value": 14.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图4",
+        "feature": "M16 螺纹孔1",
+        "value": 14.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@凸台-拉伸1",
+        "feature": "凸台-拉伸1",
+        "value": 14.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "Extrusion",
+        "in_equation": false
+      },
+      {
+        "name": "通孔孔直径@草图5",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 9.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔孔深度@草图5",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 14.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "柱形沉头孔直径@草图5",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 15.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "柱形沉头孔深度@草图5",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 9.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图6",
+        "feature": "打孔尺寸根据内六角圆柱头螺钉的类型1",
+        "value": 40.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      }
+    ]
+  }
+}

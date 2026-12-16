@@ -1,0 +1,26 @@
+2026-12-16 13:36:40 INFO    [cadctrl] ========================================================================
+2026-12-16 13:36:40 INFO    [cadctrl] CADCtrl MCP 启动
+2026-12-16 13:36:40 INFO    [cadctrl] 时间: 2026-12-16T13:36:40
+2026-12-16 13:36:40 INFO    [cadctrl] 环境: python=3.15.2 (C:\Users\yujia\AppData\Local\Programs\Python\Python315\python.exe) platform=Windows-11-10.0.26200-SP0
+2026-12-16 13:36:40 INFO    [cadctrl] pywin32: C:\Users\yujia\AppData\Local\Programs\Python\Python315\Lib\site-packages\win32\win32api.pyd
+2026-12-16 13:36:40 INFO    [cadctrl] win32com: C:\Users\yujia\AppData\Local\Programs\Python\Python315\Lib\site-packages\win32com\__init__.py
+2026-12-16 13:36:40 INFO    [cadctrl] mcp SDK: 2.3.0
+2026-12-16 13:36:40 INFO    [cadctrl] 日志: main=D:\AI\MCP\CADCtrl-MCP\logs\cadctrl.log
+2026-12-16 13:36:40 INFO    [cadctrl] 日志: tool_calls=D:\AI\MCP\CADCtrl-MCP\logs\tool_calls.jsonl
+2026-12-16 13:36:40 INFO    [cadctrl] 日志: fatal=D:\AI\MCP\CADCtrl-MCP\logs\fatal.log
+2026-12-16 13:36:40 INFO    [cadctrl.controller] CAD 控制器已初始化 (type=AUTOCAD, command_delay=0.50s)
+2026-12-16 13:36:40 INFO    [cadctrl.com] COM 线程已启动 (thread=cad-com)
+2026-12-16 13:36:40 INFO    [cadctrl.controller] AutoCAD 候选 ProgID: ['AutoCAD.Application.24', 'AutoCAD.Application']
+2026-12-16 13:36:40 INFO    [cadctrl.win] 弹窗清理线程启动（最长 60 秒）
+2026-12-16 13:36:40 INFO    [cadctrl.controller] 尝试连接已运行的 AutoCAD（AutoCAD.Application.24）...
+2026-12-16 13:36:40 INFO    [cadctrl.controller] 未找到运行中的实例（AutoCAD.Application.24）: HRESULT 0x800401E3
+2026-12-16 13:36:40 INFO    [cadctrl.controller] 尝试连接已运行的 AutoCAD（AutoCAD.Application）...
+2026-12-16 13:36:40 INFO    [cadctrl.controller] 未找到运行中的实例（AutoCAD.Application）: HRESULT 0x800401E3
+2026-12-16 13:36:40 INFO    [cadctrl.controller] Dispatch 启动 AutoCAD（AutoCAD.Application.24）...
+2026-12-16 13:36:46 INFO    [cadctrl.controller] 等待 CAD 初始化 20s...
+2026-12-16 13:37:08 INFO    [cadctrl.controller] CAD 就绪: AutoCAD v24.0s (LMS Tech)，文档=Drawing1.dwg
+2026-12-16 13:37:09 INFO    [cadctrl.controller] 已设置 FILEDIA=0 CMDDIA=0
+2026-12-16 13:37:09 INFO    [cadctrl.win] 弹窗清理线程结束
+2026-12-16 13:37:09 INFO    [cadctrl.win] 弹窗清理线程启动（最长 60 秒）
+2026-12-16 13:37:10 INFO    [cadctrl.controller] 已打开文档: C:\Users\yujia\Desktop\SW-Tpl-Test\CJ03000218滑座_20261216-125231.dwg (read_only=True)
+2026-12-16 13:37:10 INFO    [cadctrl.win] 弹窗清理线程结束

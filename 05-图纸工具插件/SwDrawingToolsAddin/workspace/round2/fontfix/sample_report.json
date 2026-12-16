@@ -1,0 +1,6097 @@
+{
+ "seed": 20261216,
+ "pdf_page_pt": [
+  3370.0,
+  2384.0
+ ],
+ "categories": {
+  "dimensions": {
+   "total": 259,
+   "sampled": 26,
+   "passed": 26,
+   "issues": 0,
+   "layer_dist": {
+    "08标注层": 259
+   },
+   "style_dist": [
+    [
+     "SLDDIMSTYLE3",
+     130
+    ],
+    [
+     "SLDDIMSTYLE4",
+     37
+    ],
+    [
+     "SLDDIMSTYLE23",
+     12
+    ],
+    [
+     "SLDDIMSTYLE5",
+     11
+    ],
+    [
+     "SLDDIMSTYLE22",
+     11
+    ],
+    [
+     "SLDDIMSTYLE33",
+     7
+    ],
+    [
+     "SLDDIMSTYLE13",
+     6
+    ],
+    [
+     "SLDDIMSTYLE6",
+     5
+    ]
+   ],
+   "pdf_missing_text": 0
+  },
+  "texts": {
+   "total": 104,
+   "sampled": 10,
+   "passed": 10,
+   "issues": 0,
+   "height_dist": {
+    "15.34": 75,
+    "20.88": 8,
+    "11.66": 5,
+    "19.73": 1,
+    "14.28": 1,
+    "21.92": 14
+   },
+   "sample_alloc": {
+    "15.34": 5,
+    "20.88": 1,
+    "11.66": 1,
+    "19.73": 1,
+    "14.28": 1,
+    "21.92": 1
+   },
+   "explicit_white": 0
+  },
+  "graphics": {
+   "total": 2720,
+   "sampled": 273,
+   "passed": 273,
+   "issues": 0,
+   "out_of_frame": 0,
+   "in_frame_sampled": 273,
+   "by_type": {
+    "LINE": 1620,
+    "INSERT": 330,
+    "SOLID": 17,
+    "CIRCLE": 246,
+    "ARC": 280,
+    "LWPOLYLINE": 205,
+    "ELLIPSE": 12,
+    "SPLINE": 10
+   },
+   "sampled_by_type": {
+    "LINE": 162,
+    "CIRCLE": 25,
+    "ARC": 28,
+    "LWPOLYLINE": 21,
+    "SPLINE": 1,
+    "ELLIPSE": 1,
+    "SOLID": 2,
+    "INSERT": 33
+   },
+   "issue_by_type": {},
+   "out_of_frame_by_layer": {},
+   "color_override_obs": {}
+  }
+ },
+ "samples": {
+  "dimensions": [
+   {
+    "handle": "3C9",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE6",
+    "dimtype": 0,
+    "measurement": 28.0,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "28",
+    "color": 256,
+    "bbox": [
+     2288.31429905205,
+     3742.521047840751,
+     2379.814299052051,
+     3956.001224298326
+    ],
+    "rendered_text": "25 28",
+    "n_words": 2,
+    "expected_text": "28",
+    "issues": []
+   },
+   {
+    "handle": "2610",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE23",
+    "dimtype": 0,
+    "measurement": 7.500000000003638,
+    "dimlfac": 0.4,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "3",
+    "color": 256,
+    "bbox": [
+     5055.976309352488,
+     2074.304293057796,
+     5274.98165620433,
+     2145.3042930578
+    ],
+    "rendered_text": "3 25 0.1",
+    "n_words": 3,
+    "expected_text": "3",
+    "issues": []
+   },
+   {
+    "handle": "14AB",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE4",
+    "dimtype": 0,
+    "measurement": 4.999999999999773,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "5",
+    "color": 256,
+    "bbox": [
+     3003.06429905205,
+     1640.173955764695,
+     3098.469850753569,
+     1697.323955764695
+    ],
+    "rendered_text": "5 6.3",
+    "n_words": 2,
+    "expected_text": "5",
+    "issues": []
+   },
+   {
+    "handle": "2BA6",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE33",
+    "dimtype": 0,
+    "measurement": 16.66666666666663,
+    "dimlfac": 0.6,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "10",
+    "color": 256,
+    "bbox": [
+     2016.177069045584,
+     750.8224346242639,
+     2101.177069045585,
+     830.9891012909306
+    ],
+    "rendered_text": "30 10",
+    "n_words": 2,
+    "expected_text": "10",
+    "issues": []
+   },
+   {
+    "handle": "24CE",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE22",
+    "dimtype": 0,
+    "measurement": 162.49999999999773,
+    "dimlfac": 0.4,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "65",
+    "color": 256,
+    "bbox": [
+     4926.990531197445,
+     3384.628386772278,
+     5160.332963263947,
+     3547.128386772277
+    ],
+    "rendered_text": "22 39 30 5 65",
+    "n_words": 5,
+    "expected_text": "65",
+    "issues": []
+   },
+   {
+    "handle": "1722",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE4",
+    "dimtype": 0,
+    "measurement": 2.0,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "2",
+    "color": 256,
+    "bbox": [
+     1305.405011887808,
+     3094.167468612949,
+     1375.350750513707,
+     3133.421047840751
+    ],
+    "rendered_text": "2",
+    "n_words": 1,
+    "expected_text": "2",
+    "issues": []
+   },
+   {
+    "handle": "3D5",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE3",
+    "dimtype": 0,
+    "measurement": 50.0,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "50",
+    "color": 256,
+    "bbox": [
+     2689.099317890794,
+     3183.421047840751,
+     2737.064299052051,
+     3233.421047840751
+    ],
+    "rendered_text": "50",
+    "n_words": 1,
+    "expected_text": "50",
+    "issues": []
+   },
+   {
+    "handle": "1ECA",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE13",
+    "dimtype": 0,
+    "measurement": 265.9523869523805,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "266",
+    "color": 256,
+    "bbox": [
+     4336.966892050869,
+     2188.826154283079,
+     4432.151038765326,
+     2454.77854123546
+    ],
+    "rendered_text": "266 135°",
+    "n_words": 2,
+    "expected_text": "266",
+    "issues": []
+   },
+   {
+    "handle": "4DB",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE3",
+    "dimtype": 0,
+    "measurement": 50.000000000000455,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "50",
+    "color": 256,
+    "bbox": [
+     2148.06429905205,
+     3128.42104784075,
+     2466.373622500361,
+     3178.421047840751
+    ],
+    "rendered_text": "30 35 50",
+    "n_words": 3,
+    "expected_text": "50",
+    "issues": []
+   },
+   {
+    "handle": "2BC",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE3",
+    "dimtype": 0,
+    "measurement": 51.75000000000091,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "51.75",
+    "color": 256,
+    "bbox": [
+     2941.66429905205,
+     3128.42104784075,
+     3107.708820550279,
+     3180.171047840751
+    ],
+    "rendered_text": "51.75 30",
+    "n_words": 2,
+    "expected_text": "51.75",
+    "issues": []
+   },
+   {
+    "handle": "1EAD",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE3",
+    "dimtype": 0,
+    "measurement": 70.0,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "70",
+    "color": 256,
+    "bbox": [
+     3339.408205440696,
+     2264.778535235461,
+     3471.96689205087,
+     2334.778535235461
+    ],
+    "rendered_text": "70",
+    "n_words": 1,
+    "expected_text": "70",
+    "issues": []
+   },
+   {
+    "handle": "2641",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE22",
+    "dimtype": 0,
+    "measurement": 162.5000000000009,
+    "dimlfac": 0.4,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "65",
+    "color": 256,
+    "bbox": [
+     5368.476309352488,
+     2051.054293057794,
+     5556.463476203845,
+     2213.554293057794
+    ],
+    "rendered_text": "22 65",
+    "n_words": 2,
+    "expected_text": "65",
+    "issues": []
+   },
+   {
+    "handle": "1F56",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE4",
+    "dimtype": 0,
+    "measurement": 10.0,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "10",
+    "color": 256,
+    "bbox": [
+     4410.216892050858,
+     1638.267976656425,
+     4487.735281201345,
+     1809.778535235455
+    ],
+    "rendered_text": "10",
+    "n_words": 1,
+    "expected_text": "10",
+    "issues": []
+   },
+   {
+    "handle": "2A0",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE3",
+    "dimtype": 0,
+    "measurement": 245.00000000000136,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "245",
+    "color": 256,
+    "bbox": [
+     1917.6434188916758,
+     2883.421047840751,
+     2413.06429905205,
+     3128.421047840751
+    ],
+    "rendered_text": "5 245 215 5 115 235 150 0.1 A",
+    "n_words": 9,
+    "expected_text": "245",
+    "issues": []
+   },
+   {
+    "handle": "1706",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE3",
+    "dimtype": 0,
+    "measurement": 100.0000000000004,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "100",
+    "color": 256,
+    "bbox": [
+     496.6007505137066,
+     3588.465893476907,
+     596.6007505137065,
+     3613.56458008707
+    ],
+    "rendered_text": "100",
+    "n_words": 1,
+    "expected_text": "100",
+    "issues": []
+   },
+   {
+    "handle": "1763",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE4",
+    "dimtype": 0,
+    "measurement": 25.0,
+    "dimlfac": 1.0,
+    "text_override": "(%%c<>)",
+    "text_height": 15.3419,
+    "block_text": "Ø25",
+    "color": 256,
+    "bbox": [
+     1125.651420916483,
+     3276.341027850118,
+     1292.850750513706,
+     3305.7317235719233
+    ],
+    "rendered_text": "∅25",
+    "n_words": 1,
+    "expected_text": "Ø25",
+    "issues": []
+   },
+   {
+    "handle": "25CA",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE22",
+    "dimtype": 0,
+    "measurement": 227.5000000000009,
+    "dimlfac": 0.4,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "91",
+    "color": 256,
+    "bbox": [
+     5373.476309352487,
+     2051.054281136864,
+     5600.976309352488,
+     2309.182450258564
+    ],
+    "rendered_text": "91 22 65",
+    "n_words": 3,
+    "expected_text": "91",
+    "issues": []
+   },
+   {
+    "handle": "13A5",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE14",
+    "dimtype": 2,
+    "measurement": 313.60281897270363,
+    "dimlfac": 5.0,
+    "text_override": "135°",
+    "text_height": 15.3419,
+    "block_text": "135°",
+    "color": 256,
+    "bbox": [
+     2888.06429905205,
+     1888.604159942467,
+     2943.7507385182757,
+     1960.878604579459
+    ],
+    "rendered_text": "135°",
+    "n_words": 1,
+    "expected_text": "135°",
+    "issues": []
+   },
+   {
+    "handle": "23E8",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE22",
+    "dimtype": 0,
+    "measurement": 227.5,
+    "dimlfac": 0.4,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "91",
+    "color": 256,
+    "bbox": [
+     4862.402502766592,
+     3384.628374851347,
+     5089.902502766592,
+     3619.687073382444
+    ],
+    "rendered_text": "91 22 39 5 65 0.8",
+    "n_words": 6,
+    "expected_text": "91",
+    "issues": []
+   },
+   {
+    "handle": "1909",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE3",
+    "dimtype": 0,
+    "measurement": 52.0,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "52",
+    "color": 256,
+    "bbox": [
+     808.2109724660365,
+     2381.421271412862,
+     906.8846604037416,
+     2433.421271412862
+    ],
+    "rendered_text": "52",
+    "n_words": 1,
+    "expected_text": "52",
+    "issues": []
+   },
+   {
+    "handle": "14B7",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE17",
+    "dimtype": 0,
+    "measurement": 37.5,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "37.5",
+    "color": 256,
+    "bbox": [
+     3003.06429905205,
+     1628.823955764695,
+     3139.068276753171,
+     1729.823955764695
+    ],
+    "rendered_text": "2-120 50 65 5 37.5 6.3",
+    "n_words": 6,
+    "expected_text": "37.5",
+    "issues": []
+   },
+   {
+    "handle": "1FE8",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE3",
+    "dimtype": 0,
+    "measurement": 100.0,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "100",
+    "color": 256,
+    "bbox": [
+     3911.966892050859,
+     1542.278535235455,
+     4011.966892050859,
+     1610.38381224497
+    ],
+    "rendered_text": "100",
+    "n_words": 1,
+    "expected_text": "100",
+    "issues": []
+   },
+   {
+    "handle": "2670",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE22",
+    "dimtype": 0,
+    "measurement": 49.99999999999909,
+    "dimlfac": 0.4,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "20",
+    "color": 256,
+    "bbox": [
+     4957.18567698829,
+     2056.054293057794,
+     4990.976309352488,
+     2106.054293057793
+    ],
+    "rendered_text": "20",
+    "n_words": 1,
+    "expected_text": "20",
+    "issues": []
+   },
+   {
+    "handle": "13B6",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE15",
+    "dimtype": 3,
+    "measurement": 80.00000000000074,
+    "dimlfac": 1.0,
+    "text_override": "2-<>深400",
+    "text_height": 15.3419,
+    "block_text": "2-Ø80深400",
+    "color": 256,
+    "bbox": [
+     1887.531080459386,
+     1761.478148503334,
+     2200.647244921724,
+     1852.148750809659
+    ],
+    "rendered_text": "2-∅80深400",
+    "n_words": 1,
+    "expected_text": "2-Ø80深400",
+    "issues": []
+   },
+   {
+    "handle": "276",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE3",
+    "dimtype": 0,
+    "measurement": 224.9999999999991,
+    "dimlfac": 1.0,
+    "text_override": "<>",
+    "text_height": 15.3419,
+    "block_text": "225",
+    "color": 256,
+    "bbox": [
+     1962.8647758029397,
+     3128.421047840751,
+     2033.46429905205,
+     3353.42104784075
+    ],
+    "rendered_text": "225",
+    "n_words": 1,
+    "expected_text": "225",
+    "issues": []
+   },
+   {
+    "handle": "1F13",
+    "layer": "08标注层",
+    "style": "SLDDIMSTYLE14",
+    "dimtype": 2,
+    "measurement": 226.39718102729614,
+    "dimlfac": 5.0,
+    "text_override": "135°",
+    "text_height": 15.3419,
+    "block_text": "135°",
+    "color": 256,
+    "bbox": [
+     4336.966892050858,
+     2155.31930896379,
+     4403.252386061745,
+     2238.231462112318
+    ],
+    "rendered_text": "135°",
+    "n_words": 1,
+    "expected_text": "135°",
+    "issues": []
+   }
+  ],
+  "texts": [
+   {
+    "handle": "10C",
+    "layer": "11文本层",
+    "height": 15.34,
+    "style": "SLDTEXTSTYLE0",
+    "font": "hyswlongfangsong",
+    "color": 256,
+    "text": "张艳春",
+    "bbox": [
+     5282.445279428177,
+     126.4793851343627,
+     5325.981943903702,
+     147.9151307287683
+    ],
+    "rendered_text": "刘开娣 张艳春 陆晓辉",
+    "n_words": 3,
+    "color_note": "ByLayer",
+    "issues": []
+   },
+   {
+    "handle": "2696",
+    "layer": "11文本层",
+    "height": 15.34,
+    "style": "SLDTEXTSTYLE0",
+    "font": "hyswlongfangsong",
+    "color": 256,
+    "text": "9.外购件:整套生产，并保证加工精度；",
+    "bbox": [
+     4163.806441262444,
+     163.21155210090535,
+     4420.906645178528,
+     184.969155737269
+    ],
+    "rendered_text": "8.图中未注圆角R10～15； 9.外购件:整套生产，并保证加工精度； 10.此图为技术交流使用，非最终版图纸，待双方确认完成后，释放最终版本。",
+    "n_words": 3,
+    "color_note": "ByLayer",
+    "issues": []
+   },
+   {
+    "handle": "DA",
+    "layer": "11文本层",
+    "height": 15.34,
+    "style": "SLDTEXTSTYLE2",
+    "font": "hyswlongfangsong",
+    "color": 256,
+    "text": "±0.15",
+    "bbox": [
+     76.71889268449544,
+     3458.073532912415,
+     92.33973632085923,
+     3499.850706758569
+    ],
+    "rendered_text": "±0.15",
+    "n_words": 1,
+    "color_note": "ByLayer",
+    "issues": []
+   },
+   {
+    "handle": "F9",
+    "layer": "11文本层",
+    "height": 15.34,
+    "style": "SLDTEXTSTYLE0",
+    "font": "hyswlongfangsong",
+    "color": 256,
+    "text": "产品工艺",
+    "bbox": [
+     5173.004077602314,
+     151.99071773761491,
+     5232.054299700217,
+     173.3620917236289
+    ],
+    "rendered_text": "产品工艺 标准化检查",
+    "n_words": 2,
+    "color_note": "ByLayer",
+    "issues": []
+   },
+   {
+    "handle": "D9",
+    "layer": "11文本层",
+    "height": 15.34,
+    "style": "SLDTEXTSTYLE2",
+    "font": "hyswlongfangsong",
+    "color": 256,
+    "text": "±0.2",
+    "bbox": [
+     79.94011545037671,
+     3584.261737480559,
+     95.56095908674047,
+     3618.2928611169227
+    ],
+    "rendered_text": "±0.2",
+    "n_words": 1,
+    "color_note": "ByLayer",
+    "issues": []
+   },
+   {
+    "handle": "105",
+    "layer": "11文本层",
+    "height": 20.88,
+    "style": "SLDTEXTSTYLE4",
+    "font": "hyswlongfangsong",
+    "color": 256,
+    "text": " PJ0101010004",
+    "bbox": [
+     5774.019158042868,
+     143.1340914779161,
+     5906.4278384624495,
+     164.0099914779161
+    ],
+    "rendered_text": "PJ0101010004",
+    "n_words": 1,
+    "color_note": "ByLayer",
+    "issues": []
+   },
+   {
+    "handle": "112",
+    "layer": "11文本层",
+    "height": 11.66,
+    "style": "SLDTEXTSTYLE6",
+    "font": "simfang.ttf",
+    "color": 256,
+    "text": "1",
+    "bbox": [
+     5450.999150991161,
+     87.84040594426556,
+     5455.862661276875,
+     99.49950594426555
+    ],
+    "rendered_text": "1 1",
+    "n_words": 2,
+    "color_note": "ByLayer",
+    "issues": []
+   },
+   {
+    "handle": "E8",
+    "layer": "11文本层",
+    "height": 19.73,
+    "style": "SLDTEXTSTYLE0",
+    "font": "hyswlongfangsong",
+    "color": 256,
+    "text": "上海上机科技有限公司",
+    "bbox": [
+     5696.387656418114,
+     90.41276083343318,
+     5889.116251942589,
+     118.386822651615
+    ],
+    "rendered_text": "上海上机科技有限公司",
+    "n_words": 1,
+    "color_note": "ByLayer",
+    "issues": []
+   },
+   {
+    "handle": "102",
+    "layer": "11文本层",
+    "height": 14.28,
+    "style": "SLDTEXTSTYLE5",
+    "font": "hyswlongfangsong",
+    "color": 256,
+    "text": "A0",
+    "bbox": [
+     5711.4716206259545,
+     58.8016163081977,
+     5724.072558248332,
+     73.0800163081977
+    ],
+    "rendered_text": "A0",
+    "n_words": 1,
+    "color_note": "ByLayer",
+    "issues": []
+   },
+   {
+    "handle": "2024",
+    "layer": "11文本层",
+    "height": 21.92,
+    "style": "SLDTEXTSTYLE0",
+    "font": "hyswlongfangsong",
+    "color": 256,
+    "text": "P向",
+    "bbox": [
+     3957.2389633825896,
+     2644.7977044163536,
+     3984.1524263196525,
+     2674.500603717053
+    ],
+    "rendered_text": "P向",
+    "n_words": 1,
+    "color_note": "ByLayer",
+    "issues": []
+   }
+  ],
+  "graphics": [
+   {
+    "handle": "29F5",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3515.191071203593,
+     2883.421049032844,
+     3515.191071203593,
+     2888.421044264472
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D16",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3087.681468024627,
+     510.6327157324686,
+     3087.681468024627,
+     524.2417292638978
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2B23",
+    "type": "LINE",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3565.191095045473,
+     2988.421047840753,
+     3565.191095045473,
+     3803.421047840754
+    ],
+    "in_frame": true,
+    "pdf_paths": 30,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2867",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4544.729034141074,
+     606.6382146104112,
+     4560.641524112802,
+     615.8242995397737
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D05",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3488.375310697003,
+     562.5685881060655,
+     3542.586830587972,
+     593.8642323926026
+    ],
+    "in_frame": true,
+    "pdf_paths": 2,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "22EF",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5269.902522436125,
+     3453.378383792044,
+     5282.402510515196,
+     3453.378383792044
+    ],
+    "in_frame": true,
+    "pdf_paths": 18,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "19F",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2757.064301793864,
+     3143.421054397262,
+     2757.064301793864,
+     3813.421056185401
+    ],
+    "in_frame": true,
+    "pdf_paths": 21,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12D8",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2308.06430084019,
+     2140.573950996325,
+     2718.064297263911,
+     2140.573950996325
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12CA",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2023.064289515307,
+     1805.097761144565,
+     2134.96086401253,
+     1911.665918817447
+    ],
+    "in_frame": true,
+    "pdf_paths": 18,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "26F6",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4612.611286383584,
+     690.1598132113678,
+     4612.611286383584,
+     736.4785493502617
+    ],
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17D0",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     489.6346711325778,
+     2411.421271040333,
+     604.6346508669985,
+     2411.421271040333
+    ],
+    "in_frame": true,
+    "pdf_paths": 40,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "28E7",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5714.459818982957,
+     507.8480148078506,
+     5714.459818982957,
+     607.8742662106399
+    ],
+    "in_frame": true,
+    "pdf_paths": 1,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1788",
+    "type": "LINE",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1251.252672983584,
+     3350.664129769804,
+     1333.448828043829,
+     3365.157529617422
+    ],
+    "in_frame": true,
+    "pdf_paths": 30,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27B9",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4550.032340479065,
+     603.1714649377982,
+     4582.559249842689,
+     621.9488500255383
+    ],
+    "in_frame": true,
+    "pdf_paths": 17,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2B5E",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1916.177068114261,
+     368.747535012251,
+     2037.843736097197,
+     368.747535012251
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "20F2",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1387.057202392713,
+     992.4948946321684,
+     1387.057202392713,
+     1014.49489497862
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12C4",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2114.064310019305,
+     1638.573955790774,
+     2114.064310019305,
+     1660.573956137226
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "20AF",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     742.0572065650383,
+     1014.49489497862,
+     745.0572126447121,
+     1014.49489497862
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "146",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2785.064313834002,
+     3153.421044860518,
+     2785.064313834002,
+     3793.421045456565
+    ],
+    "in_frame": true,
+    "pdf_paths": 18,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "14D",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2835.064295952609,
+     3143.421054397262,
+     2909.064296906283,
+     3143.421054397262
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "286F",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4830.046629580006,
+     539.8693147698683,
+     4830.046629580006,
+     792.1888518634172
+    ],
+    "in_frame": true,
+    "pdf_paths": 20,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "184",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2189.064298098376,
+     3143.421054397262,
+     2189.064298098376,
+     3153.421044860518
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D15",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3085.324445420672,
+     509.2720355460974,
+     3087.681468024627,
+     510.6327157324686
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2516",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4910.97631322679,
+     2106.054318091744,
+     4910.97631322679,
+     2108.554285905236
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "28F3",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5447.527010770907,
+     492.5629241552156,
+     5447.527010770907,
+     586.2707023245998
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15D9",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     496.600726671849,
+     3871.421054516471,
+     592.6007424074753,
+     3871.421054516471
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1E2D",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4451.966901587602,
+     2064.302348959973,
+     4451.966901587602,
+     2079.302349556019
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2CEA",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3224.009488060285,
+     1127.86417322306,
+     3226.521323314746,
+     1187.316289937593
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "20D7",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1153.057219916479,
+     522.4948902363259,
+     1153.057219916479,
+     602.4949033493476
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1338",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2253.064308588793,
+     2425.573977222369,
+     2273.064304416469,
+     2425.573977222369
+    ],
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D24",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2696.41571576807,
+     956.6873893104272,
+     2696.41571576807,
+     959.4087496831695
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "9D",
+    "type": "LINE",
+    "layer": "图框层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5153.950000000002,
+     50.00000051232824,
+     5153.950000000002,
+     75.000000512328
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2093",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     651.0572009622018,
+     1057.494894110628,
+     666.0572164594095,
+     1057.494894110628
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15C6",
+    "type": "LINE",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2812.564299052051,
+     1728.573955764697,
+     2812.564299052056,
+     2395.573955764696
+    ],
+    "in_frame": true,
+    "pdf_paths": 18,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "134C",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2772.564295952609,
+     2425.573977222369,
+     2812.564287607958,
+     2425.573977222369
+    ],
+    "in_frame": true,
+    "pdf_paths": 17,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "230D",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5674.902486375315,
+     3257.671524561049,
+     5674.902486375315,
+     3447.128389752509
+    ],
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2526",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5368.476346307367,
+     2106.054318091744,
+     5373.47628193435,
+     2106.054318091744
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15ED",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     841.6007552820786,
+     3738.421038304007,
+     841.6007552820786,
+     3863.421038304007
+    ],
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D14",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3085.324445420672,
+     384.3283303623097,
+     3085.324445420672,
+     509.2720355460974
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "270A",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4853.738758705625,
+     976.5424790366884,
+     4930.977705489418,
+     977.6300197163297
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2528",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5373.47628193435,
+     2051.054281136864,
+     5600.976333194344,
+     2051.054281136864
+    ],
+    "in_frame": true,
+    "pdf_paths": 25,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "20F9",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     791.8850355683724,
+     997.7448940957263,
+     798.2293986617485,
+     997.7448940957263
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27EC",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4972.17509350466,
+     630.0950194934193,
+     4972.17509350466,
+     891.3880856239102
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "178A",
+    "type": "LINE",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1251.376484018701,
+     3051.783317241089,
+     1351.325017008712,
+     3075.753137276025
+    ],
+    "in_frame": true,
+    "pdf_paths": 35,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "287C",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4725.444041598047,
+     896.0757961327491,
+     4729.283914525329,
+     898.2925075896393
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "89",
+    "type": "LINE",
+    "layer": "图框层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4995.000000000001,
+     99.99999986488899,
+     5495.000000000001,
+     99.99999986488926
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 1,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1C0",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2678.064305608561,
+     2983.421043072379,
+     2873.064313357165,
+     2983.421043072379
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "210C",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     813.0572163402002,
+     267.4948950046974,
+     838.0572073995032,
+     267.4948950046974
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15C2",
+    "type": "LINE",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2213.564299052052,
+     1728.573955764696,
+     2213.564299052056,
+     2415.573955764696
+    ],
+    "in_frame": true,
+    "pdf_paths": 18,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "29D1",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4340.191094672921,
+     3457.944855604804,
+     4340.191094672921,
+     3482.944861565269
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1601",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     941.6007493216141,
+     3713.421062145865,
+     941.6007493216141,
+     3738.421038304007
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2A15",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4322.191093585137,
+     2968.421057377494,
+     4322.191093585137,
+     3173.421040688193
+    ],
+    "in_frame": true,
+    "pdf_paths": 53,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1792",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     647.6346635031832,
+     2438.921271356982,
+     647.6346635031832,
+     2476.421270518792
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1E2A",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3886.966889070627,
+     2452.778541911175,
+     3886.966889070627,
+     2454.778516161969
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2524",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5318.906739526361,
+     2213.5542751764,
+     5368.476346307367,
+     2213.5542751764
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "133E",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2223.564300959399,
+     1688.573955138848,
+     2223.564300959399,
+     1728.573957970069
+    ],
+    "in_frame": true,
+    "pdf_paths": 18,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "20AD",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     722.0572107373636,
+     994.4948949599941,
+     742.0572065650383,
+     994.4948949599941
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1628",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1344.600750418712,
+     3793.421045456565,
+     1346.600750513709,
+     3793.421045456565
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2778",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4691.453690921183,
+     468.0380032625585,
+     4691.453690921183,
+     729.3310693930498
+    ],
+    "in_frame": true,
+    "pdf_paths": 17,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "28B2",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5206.942336515583,
+     894.7839043649333,
+     5284.181283299374,
+     895.8714450445743
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2B49",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1916.177068114261,
+     618.0511446106791,
+     1916.177068114261,
+     765.9057814996299
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2112",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     823.057206803457,
+     1014.49489497862,
+     838.0572073995032,
+     1014.49489497862
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "183C",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     570.6346713709962,
+     2415.921270846618,
+     570.6346713709962,
+     2420.921271666181
+    ],
+    "in_frame": true,
+    "pdf_paths": 17,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "8E",
+    "type": "LINE",
+    "layer": "图框层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5415.000000000001,
+     74.99999986488895,
+     5415.000000000001,
+     174.999999864889
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2CCF",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3238.530914677757,
+     472.2969674277845,
+     3343.620892017574,
+     532.964120009409
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27B0",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4384.56934499916,
+     833.1375880726814,
+     4384.56934499916,
+     939.9683397519024
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2983",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5571.270690102855,
+     602.7614391643124,
+     5571.270690102855,
+     768.1338439908983
+    ],
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12DF",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2313.064296071818,
+     1785.573961725162,
+     2313.064296071818,
+     2030.573966493533
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15FD",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     841.6007552820786,
+     2978.421047840751,
+     841.6007552820786,
+     2983.421043072379
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2CE6",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3136.3539847963,
+     1181.2677425377,
+     3192.922527291223,
+     1213.924067010608
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15EC",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     851.6007457453355,
+     3728.421047840751,
+     931.6007588583574,
+     3728.421047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1E40",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3471.966882514116,
+     2086.543717849781,
+     3471.966882514116,
+     2454.778516161969
+    ],
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17AC",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     869.6346589136257,
+     1586.421247571004,
+     869.6346589136257,
+     2426.421271636379
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "273B",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4343.910701709187,
+     588.6925634423827,
+     4635.5922572463,
+     757.076741295954
+    ],
+    "in_frame": true,
+    "pdf_paths": 44,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D5B",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3136.82546593981,
+     1213.65188673998,
+     3158.39214614328,
+     1226.102066211922
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2707",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4543.668371819806,
+     1031.814252940228,
+     4649.734387944116,
+     1093.04486071866
+    ],
+    "in_frame": true,
+    "pdf_paths": 13,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1CA",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2413.064297561934,
+     2883.421049032844,
+     2613.064300542166,
+     2883.421049032844
+    ],
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "181E",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1368.634649436487,
+     2415.921270846618,
+     1368.634649436487,
+     2420.921271666181
+    ],
+    "in_frame": true,
+    "pdf_paths": 17,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1334",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2233.564291422656,
+     2445.573958148883,
+     2253.064308588793,
+     2445.573958148883
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1631",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1341.600750625466,
+     3063.432381067907,
+     1341.600750625466,
+     3083.409712229407
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "26FD",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4752.264873534243,
+     916.496601549174,
+     4838.885455915469,
+     966.5015993715492
+    ],
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "276F",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4577.255943504699,
+     699.1165029663,
+     4587.862556180678,
+     707.2828985495184
+    ],
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "274D",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4717.970195775441,
+     484.5676169014073,
+     4730.698122557246,
+     491.9152926328678
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "26EC",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4577.255948773055,
+     736.4785493502617,
+     4612.611286383584,
+     756.8887513094562
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12F8",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2189.064298098376,
+     1595.573956658767,
+     2189.064298098376,
+     1638.573955790774
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "B3",
+    "type": "LINE",
+    "layer": "图框层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     24.99999999999947,
+     3424.761409586857,
+     149.9983999999994,
+     3424.761409586857
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17B5",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     704.6346747088567,
+     2431.42127152462,
+     804.6346538472309,
+     2431.42127152462
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "28B3",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5203.575161567774,
+     894.7839043649333,
+     5206.942336515583,
+     896.7277330867453
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12FB",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2757.064301793864,
+     1637.573955859692,
+     2757.064301793864,
+     1638.573955790774
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12F4",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3018.064294283679,
+     1780.573951592372,
+     3048.064325278094,
+     1780.573951592372
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15F8",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     496.600726671849,
+     3871.421054516471,
+     496.600726671849,
+     3873.421028767264
+    ],
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "287F",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4729.283914525329,
+     846.7515403041292,
+     4729.283914525329,
+     896.0757961327491
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2996",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5344.700812354919,
+     931.2454156525873,
+     5422.778270689834,
+     976.318572940205
+    ],
+    "in_frame": true,
+    "pdf_paths": 18,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "182E",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     570.6346713709962,
+     2415.921270846618,
+     570.6346713709962,
+     2420.921271666181
+    ],
+    "in_frame": true,
+    "pdf_paths": 17,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D12",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3090.038490628582,
+     332.6136366093355,
+     3090.038490628582,
+     387.049690735052
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1320",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2249.56429404526,
+     1658.5739558094,
+     2264.520336215784,
+     1658.5739558094
+    ],
+    "in_frame": true,
+    "pdf_paths": 22,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "26D4",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4699.535167364862,
+     830.1872150004168,
+     4699.535167364862,
+     883.3356257792926
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "289D",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5562.431858499036,
+     558.5394074705143,
+     5641.24934173682,
+     604.0397720411944
+    ],
+    "in_frame": true,
+    "pdf_paths": 19,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "163C",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1261.100748606358,
+     3549.898669634497,
+     1261.100748606358,
+     3724.903807554876
+    ],
+    "in_frame": true,
+    "pdf_paths": 32,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "22E3",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5276.15251647566,
+     3384.628374851347,
+     5282.402510515196,
+     3422.128413594367
+    ],
+    "in_frame": true,
+    "pdf_paths": 24,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "210D",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1138.057219320432,
+     512.4948997730688,
+     1163.057210379736,
+     512.4948997730688
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1192",
+    "type": "LINE",
+    "layer": "08标注层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2093.985304713021,
+     2772.876650327283,
+     2094.101741953112,
+     2883.421047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "28C5",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5615.464863927014,
+     889.5841658795782,
+     5661.426803018267,
+     916.1174285405818
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1F1",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2993.064288323214,
+     3128.421053801215,
+     2993.064288323214,
+     3228.42104784075
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "22ED",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5207.402507534964,
+     3459.62837783158,
+     5244.902471772177,
+     3459.62837783158
+    ],
+    "in_frame": true,
+    "pdf_paths": 19,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17EF",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     804.6346538472309,
+     2431.42127152462,
+     804.6346538472309,
+     2436.421271412862
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "28FA",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5488.185654060881,
+     672.5383116833807,
+     5488.185654060881,
+     779.3690633626013
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15E4",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1336.600750737225,
+     2883.421049032844,
+     1336.600750737225,
+     2983.421043072379
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "29C6",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4098.191105297448,
+     3383.421047170199,
+     4190.191098025683,
+     3383.421047170199
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "287D",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4757.568178555143,
+     451.0849309820225,
+     4761.103712382051,
+     453.125951215959
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2B55",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2016.1770705357,
+     502.0808995138465,
+     2016.1770705357,
+     552.0808983962595
+    ],
+    "in_frame": true,
+    "pdf_paths": 19,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "29E4",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4405.191094151382,
+     3173.421040688193,
+     4405.191094151382,
+     3813.421056185401
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "28DA",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5753.350697005837,
+     825.6148326501378,
+     5753.350697005837,
+     932.4455843293583
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2818",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4978.539045700306,
+     641.9299514038378,
+     4978.539045700306,
+     682.7569895646437
+    ],
+    "in_frame": true,
+    "pdf_paths": 2,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2713",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4652.120881459696,
+     757.6541983930329,
+     4667.765623039545,
+     766.6857154658337
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1624",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1344.600750418712,
+     3813.421056185401,
+     1386.600749619638,
+     3813.421056185401
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1789",
+    "type": "LINE",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1251.252672983585,
+     3160.664129769805,
+     1333.448828043829,
+     3175.157529617422
+    ],
+    "in_frame": true,
+    "pdf_paths": 31,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "272E",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4635.5922572463,
+     588.6925634423827,
+     4637.360022513391,
+     589.713072608927
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1623",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     606.6007409769637,
+     3873.421028767264,
+     831.6007648188217,
+     3873.421028767264
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "29C8",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4205.19109862173,
+     3398.42104962889,
+     4205.19109862173,
+     3428.421050820983
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27DE",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4892.272022859162,
+     589.0685241065713,
+     4892.625576225389,
+     589.2726261204607
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2CE4",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3105.123435293893,
+     1201.882047361223,
+     3115.494334751296,
+     1207.869040181257
+    ],
+    "in_frame": true,
+    "pdf_paths": 1,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2A0C",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3575.191073587779,
+     3803.421035919822,
+     3575.191073587779,
+     3823.421046648658
+    ],
+    "in_frame": true,
+    "pdf_paths": 21,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15D3",
+    "type": "LINE",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2812.564299052056,
+     2395.573955764696,
+     2812.564299052058,
+     2435.573955764699
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1CB",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2413.064297561934,
+     2883.421049032844,
+     2413.064297561934,
+     2888.421044264472
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "288B",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4603.468122264836,
+     966.4909955341493,
+     4607.307995192116,
+     968.7077069910392
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2B5F",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1916.177068114261,
+     368.747535012251,
+     1916.177068114261,
+     603.0511409878343
+    ],
+    "in_frame": true,
+    "pdf_paths": 13,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2892",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5425.278058226932,
+     832.6831494324488,
+     5504.827579539788,
+     878.6061105886479
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D51",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2728.94262770265,
+     978.7304967963491,
+     2728.94262770265,
+     990.7044824364156
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1822",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1353.634663741602,
+     2415.921270846618,
+     1353.634663741602,
+     2420.921271666181
+    ],
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2913",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5208.878462637407,
+     699.3325521498082,
+     5241.40537200103,
+     718.1099372375484
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1E2E",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3586.966892050859,
+     2454.778516161969,
+     3886.966889070627,
+     2454.778516161969
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "28E8",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5656.123515119521,
+     474.1711834190027,
+     5714.459818982957,
+     507.8480148078506
+    ],
+    "in_frame": true,
+    "pdf_paths": 1,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15E1",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     606.6007409769637,
+     2968.421057377494,
+     1256.600746937428,
+     2968.421057377494
+    ],
+    "in_frame": true,
+    "pdf_paths": 44,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2B57",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1991.177068766187,
+     547.9142124201715,
+     1991.177068766187,
+     593.6362648751199
+    ],
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2CEF",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3238.530914677756,
+     848.3773349419904,
+     3280.957321548949,
+     872.8695782966714
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "29E8",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3515.191071203593,
+     3604.513004933036,
+     3515.191071203593,
+     3611.754373226798
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1341",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2264.554757898142,
+     1658.54929997556,
+     2288.847957079699,
+     1721.376518299506
+    ],
+    "in_frame": true,
+    "pdf_paths": 54,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2B3F",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1991.177068766187,
+     678.4057625006495,
+     1991.177068766187,
+     736.7390867691098
+    ],
+    "in_frame": true,
+    "pdf_paths": 20,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "252C",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5600.976333194344,
+     2038.554293057793,
+     5610.004201703638,
+     2038.554293057793
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "15DD",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     496.600726671849,
+     3728.421047840751,
+     586.6007600504503,
+     3728.421047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1648",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1261.09939260069,
+     3549.900368366874,
+     1323.593353905116,
+     3560.919747267401
+    ],
+    "in_frame": true,
+    "pdf_paths": 22,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1827",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     585.6346570658817,
+     2415.921270846618,
+     585.6346570658817,
+     2420.921271666181
+    ],
+    "in_frame": true,
+    "pdf_paths": 18,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2984",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5571.270690102855,
+     865.7620547544162,
+     5571.270690102855,
+     964.0807445301867
+    ],
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "26E5",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4712.666895199716,
+     472.1187190110955,
+     4717.970201537705,
+     475.1802525934423
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2982",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5468.444496955221,
+     853.6866460026636,
+     5546.521955290137,
+     898.7598032902816
+    ],
+    "in_frame": true,
+    "pdf_paths": 22,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "143",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2191.064302151492,
+     3153.421044860518,
+     2241.064284270099,
+     3153.421044860518
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "20A2",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     610.8850412904183,
+     1037.744895064302,
+     610.8850412904183,
+     1057.494894110628
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2703",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4704.535174444255,
+     830.7737494428267,
+     4838.885461183825,
+     908.3325190927496
+    ],
+    "in_frame": true,
+    "pdf_paths": 31,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2812",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4982.074586771202,
+     788.7125547318842,
+     4982.074586771202,
+     947.7241528768376
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1E37",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4036.966895031092,
+     2452.778541911175,
+     4036.966895031092,
+     2454.778516161969
+    ],
+    "in_frame": true,
+    "pdf_paths": 2,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "90",
+    "type": "LINE",
+    "layer": "图框层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5895.0,
+     174.9999998648892,
+     5895.0,
+     249.9999998648912
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D53",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2709.615042350219,
+     968.6587651825873,
+     2712.438948734523,
+     970.2889716383263
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2096",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     651.0572009622018,
+     1018.494895052195,
+     651.0572009622018,
+     1022.494894892939
+    ],
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "280C",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4788.680878075853,
+     747.4686164545687,
+     4788.680878075853,
+     759.7167291195512
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1DFB",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     590.615571532438,
+     2592.777035963848,
+     1345.853854924061,
+     2592.777035963848
+    ],
+    "in_frame": true,
+    "pdf_paths": 81,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "272F",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4635.5922572463,
+     588.6925634423827,
+     4635.5922572463,
+     747.7041615873363
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2B4E",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1991.177068766187,
+     799.2390830438194,
+     2037.843736097197,
+     799.2390830438194
+    ],
+    "in_frame": true,
+    "pdf_paths": 23,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1638",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1323.600750469003,
+     3545.932040129339,
+     1323.600750469003,
+     3560.910046611465
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2828",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4757.568178225871,
+     447.0028903240649,
+     4757.568178225871,
+     506.202432086017
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "294F",
+    "type": "LINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5194.736326341961,
+     591.5361539249598,
+     5194.736326341961,
+     601.7508739907064
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1E5E",
+    "type": "LINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3871.966888474581,
+     1519.778543580105,
+     3911.966891305801,
+     1519.778543580105
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "179D",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1021.3846604037421,
+     1621.1712714128623,
+     1029.8846604037417,
+     1629.6712714128619
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "132C",
+    "type": "CIRCLE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2298.064299052051,
+     1678.573955764696,
+     2318.064299052051,
+     1698.573955764696
+    ],
+    "in_frame": true,
+    "pdf_paths": 28,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2B48",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1990.5104218748827,
+     751.9057717597777,
+     2001.8437372770393,
+     763.2390871619341
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "191",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2291.664299052051,
+     3595.0210478407507,
+     2298.464299052051,
+     3601.821047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 21,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17D9",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1403.384660403742,
+     2134.671271412862,
+     1411.884660403742,
+     2143.171271412862
+    ],
+    "in_frame": true,
+    "pdf_paths": 20,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1D5",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2249.564299052051,
+     3355.92104784075,
+     2264.564299052051,
+     3370.92104784075
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "18D",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2291.6642990520513,
+     3715.021047840751,
+     2298.4642990520506,
+     3721.8210478407505
+    ],
+    "in_frame": true,
+    "pdf_paths": 21,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "186",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2316.664299052051,
+     3265.0210478407507,
+     2323.464299052051,
+     3271.821047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 22,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17E2",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1363.3846604037421,
+     1774.6712714128623,
+     1371.8846604037417,
+     1783.1712714128619
+    ],
+    "in_frame": true,
+    "pdf_paths": 20,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12B7",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2273.5642990520496,
+     1721.0739557646968,
+     2298.5642990520505,
+     1746.0739557646973
+    ],
+    "in_frame": true,
+    "pdf_paths": 36,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1797",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     909.3846604037418,
+     1789.171271412862,
+     917.8846604037418,
+     1797.671271412862
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "29F7",
+    "type": "CIRCLE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4302.191095045451,
+     3183.421047840751,
+     4322.191095045451,
+     3203.421047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 36,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "130C",
+    "type": "CIRCLE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2802.564299052055,
+     2425.573955764697,
+     2822.564299052055,
+     2445.573955764697
+    ],
+    "in_frame": true,
+    "pdf_paths": 26,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17B",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2160.66429905205,
+     3415.0210478407507,
+     2167.46429905205,
+     3421.821047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "20CD",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1231.557213359968,
+     906.9948950046974,
+     1256.557213359968,
+     931.9948950046976
+    ],
+    "in_frame": true,
+    "pdf_paths": 13,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17DB",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1403.384660403742,
+     2054.671271412862,
+     1411.884660403742,
+     2063.171271412862
+    ],
+    "in_frame": true,
+    "pdf_paths": 20,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "203",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2086.96429905205,
+     3346.071047840751,
+     2091.16429905205,
+     3350.2710478407507
+    ],
+    "in_frame": true,
+    "pdf_paths": 27,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17A9",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1021.3846604037419,
+     2377.171271412862,
+     1029.884660403742,
+     2385.671271412862
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12F0",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3035.43929905205,
+     1693.8239557646973,
+     3043.93929905205,
+     1702.3239557646968
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1D9",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2761.5642990520514,
+     3545.9210478407513,
+     2776.5642990520505,
+     3560.9210478407504
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1AD",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2739.5642990520514,
+     3730.9210478407513,
+     2744.5642990520505,
+     3735.9210478407504
+    ],
+    "in_frame": true,
+    "pdf_paths": 23,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1D2",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2249.564299052051,
+     3165.921047840751,
+     2264.564299052051,
+     3180.921047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17CE",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     567.3846604037416,
+     1614.6712714128619,
+     575.884660403742,
+     1623.1712714128623
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "132B",
+    "type": "CIRCLE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2263.06429905205,
+     2425.573955764697,
+     2283.06429905205,
+     2445.573955764697
+    ],
+    "in_frame": true,
+    "pdf_paths": 29,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "17E",
+    "type": "CIRCLE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2135.66429905205,
+     3325.02104784075,
+     2142.46429905205,
+     3331.82104784075
+    ],
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "180B",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     476.02350943922113,
+     2276.421271412862,
+     479.6346604037418,
+     2286.183142014702
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12DB",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2703.064299052051,
+     2030.573955764697,
+     2713.064299052051,
+     2040.573955764697
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "290E",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5613.3435498211875,
+     889.5841658795783,
+     5615.4648639270135,
+     890.0523363048353
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1619",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1171.600750513707,
+     3428.421047840751,
+     1186.600750513707,
+     3443.421047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "135A",
+    "type": "ARC",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2423.064299052051,
+     2425.573955764697,
+     2473.06429905205,
+     2475.573955764697
+    ],
+    "in_frame": true,
+    "pdf_paths": 24,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "285C",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4603.77245412122,
+     880.7787503065589,
+     4606.272246926675,
+     881.2492541943053
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "21B",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2368.064299052051,
+     3718.421047840751,
+     2378.064299052051,
+     3728.421047840751
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "12ED",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3048.06429905205,
+     1765.573955764697,
+     3063.06429905205,
+     1780.573955764697
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1DB",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2764.1155759742755,
+     3357.8201462966567,
+     2773.929659550479,
+     3359.8937670939154
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2851",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4624.985658399754,
+     1033.854607773635,
+     4632.056724736481,
+     1034.7161607273395
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1E32",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3796.966892050859,
+     2294.778535235455,
+     3811.966892050859,
+     2309.778535235455
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1E34",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4111.966892050858,
+     2294.778535235455,
+     4126.966892050858,
+     2309.778535235455
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2868",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4556.042755031233,
+     902.2094580107706,
+     4558.530346324043,
+     902.6800821126895
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2944",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5136.387472283017,
+     861.0394325939419,
+     5137.6767509479605,
+     864.2878726754435
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27B4",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4544.729034141075,
+     597.4526239351102,
+     4550.032340479065,
+     606.6382146104111
+    ],
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "29CB",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4083.1910950454508,
+     3428.421047840751,
+     4098.191095045451,
+     3443.4210478407513
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "28CC",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5502.327786734334,
+     830.7047580025537,
+     5516.4699141394285,
+     832.4355978086803
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "20D2",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1193.0572133599683,
+     267.4948950046971,
+     1203.057213359968,
+     277.4948950046972
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27C8",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4738.122746129147,
+     960.3778778312451,
+     4741.658276663333,
+     966.5015963301919
+    ],
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1E87",
+    "type": "ARC",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3652.46689205086,
+     1499.778535235455,
+     3702.466892050861,
+     1549.778535235455
+    ],
+    "in_frame": true,
+    "pdf_paths": 38,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "207B",
+    "type": "ARC",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4166.96689205087,
+     1754.77853523546,
+     4186.96689205087,
+     1774.7785352354601
+    ],
+    "in_frame": true,
+    "pdf_paths": 15,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "297D",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5658.927010212811,
+     916.1174285405823,
+     5661.426803018265,
+     916.5879319265671
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2081",
+    "type": "ARC",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4241.466892050869,
+     1774.77853523546,
+     4261.466892050869,
+     1794.77853523546
+    ],
+    "in_frame": true,
+    "pdf_paths": 12,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "285D",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4836.385663110015,
+     908.3325190927495,
+     4838.885461183826,
+     908.8030259977714
+    ],
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "26C6",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4692.892829307902,
+     829.9577310008957,
+     4702.035376370445,
+     831.0213071493096
+    ],
+    "in_frame": true,
+    "pdf_paths": 11,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "294B",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5191.691826019991,
+     823.0139929763706,
+     5192.981106254798,
+     826.262433057872
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2855",
+    "type": "ARC",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4824.743328510375,
+     530.6837339800907,
+     4830.046629580008,
+     539.8693147698683
+    ],
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2C5A",
+    "type": "ARC",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1978.677069045585,
+     590.0790261006779,
+     2057.052069045584,
+     597.9165261006784
+    ],
+    "in_frame": true,
+    "pdf_paths": 25,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2705",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4696.518809613169,
+     813.0899740630573,
+     4709.004734459179,
+     820.2979450506833
+    ],
+    "in_frame": true,
+    "pdf_paths": 2,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "162E",
+    "type": "LWPOLYLINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1256.105074711476,
+     3044.115409765875,
+     1261.100748606358,
+     3064.113811169303
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2914",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5203.575161567774,
+     715.0474114460466,
+     5208.878462637407,
+     718.8323609547217
+    ],
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "276B",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4669.356613228726,
+     515.3800154147787,
+     4671.124380471452,
+     517.6565109109254
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "230A",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5596.972058287603,
+     3394.536082423331,
+     5612.832966021044,
+     3397.753392136694
+    ],
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2780",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4707.238570772332,
+     723.2885511019941,
+     4709.626337254444,
+     726.3801455280185
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2CD6",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3138.796547288479,
+     1147.300119004786,
+     3192.129880621812,
+     1178.088796982681
+    ],
+    "in_frame": true,
+    "pdf_paths": 2,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "279C",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4739.411928663043,
+     758.1899971403238,
+     4741.79970041351,
+     761.2815915663483
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27D8",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4897.044994661475,
+     791.0442979180766,
+     4898.812759928569,
+     793.3208017794386
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2802",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4954.018842295471,
+     620.7895161387753,
+     4956.406608777582,
+     623.8811105647998
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "162C",
+    "type": "LWPOLYLINE",
+    "layer": "04细虚线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1258.600750990544,
+     3724.901333962119,
+     1261.1002717692,
+     3739.897773180639
+    ],
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27BA",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4544.729034141074,
+     618.8863272753938,
+     4550.032340479065,
+     622.6712737427117
+    ],
+    "in_frame": true,
+    "pdf_paths": 8,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27D3",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4897.044994661475,
+     688.9767002346722,
+     4898.812759928569,
+     691.2531957309427
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2789",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4707.238570772332,
+     551.8149749804625,
+     4709.626337254444,
+     554.9065724008094
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2CF2",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3387.023338726932,
+     826.5922972866606,
+     3394.094406538797,
+     831.622727870302
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27DA",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4897.044994661475,
+     831.871348246289,
+     4898.812759928569,
+     834.1478399402449
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2785",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4698.399733900157,
+     607.9529852017167,
+     4700.787510918981,
+     611.0445796277412
+    ],
+    "in_frame": true,
+    "pdf_paths": 4,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27F5",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4962.857668630932,
+     736.1250759553494,
+     4965.245445649756,
+     739.2166734232254
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "26F0",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4607.261599414443,
+     746.6637349525375,
+     4611.496761048463,
+     749.1086295571248
+    ],
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "27F6",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4962.857668630932,
+     711.6288506253845,
+     4965.245445649756,
+     714.7204496141862
+    ],
+    "in_frame": true,
+    "pdf_paths": 5,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2735",
+    "type": "LWPOLYLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4658.184327284003,
+     477.593579810833,
+     4659.669245050739,
+     479.5058351455037
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2CC6",
+    "type": "SPLINE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     3006.161716724361,
+     934.4294802060044,
+     3018.351772671762,
+     935.790920539712
+    ],
+    "in_frame": true,
+    "pdf_paths": 2,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2D21",
+    "type": "ELLIPSE",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2764.5448929395357,
+     714.2579108621255,
+     2767.958511883195,
+     720.1704722928705
+    ],
+    "in_frame": true,
+    "pdf_paths": 7,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "115A",
+    "type": "SOLID",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1825.984299052052,
+     3658.947427226354,
+     1836.144299052052,
+     3690.697427226354
+    ],
+    "in_frame": true,
+    "pdf_paths": 3,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1150",
+    "type": "SOLID",
+    "layer": "01粗实线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2544.814299052052,
+     3910.455454067531,
+     2576.564299052052,
+     3920.615454067531
+    ],
+    "in_frame": true,
+    "pdf_paths": 2,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "98C",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2932.4642990520497,
+     3343.5710478407514,
+     2941.6642990520504,
+     3352.771047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_70",
+    "in_frame": true,
+    "pdf_paths": 27,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "B3D",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2133.16429905205,
+     3502.521047840751,
+     2144.96429905205,
+     3514.3210478407514
+    ],
+    "block": "SW_CENTERMARKSYMBOL_95",
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "FB3",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2737.064299052051,
+     3228.421047840751,
+     2747.064299052051,
+     3238.421047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_168",
+    "in_frame": true,
+    "pdf_paths": 23,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "10D4",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2289.164299052051,
+     3172.5210478407507,
+     2300.964299052051,
+     3784.3210478407505
+    ],
+    "block": "SW_CENTERMARKSYMBOL_181",
+    "in_frame": true,
+    "pdf_paths": 211,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "158E",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2039.68929905205,
+     1691.3239557646953,
+     2053.18929905205,
+     1704.823955764695
+    ],
+    "block": "SW_CENTERMARKSYMBOL_207",
+    "in_frame": true,
+    "pdf_paths": 10,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "A04",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2084.4642990520497,
+     3511.5710478407505,
+     2093.66429905205,
+     3520.7710478407503
+    ],
+    "block": "SW_CENTERMARKSYMBOL_80",
+    "in_frame": true,
+    "pdf_paths": 27,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "582",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2932.4642990520497,
+     3343.5710478407514,
+     2941.6642990520504,
+     3352.771047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_6",
+    "in_frame": true,
+    "pdf_paths": 27,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "26BA",
+    "type": "INSERT",
+    "layer": "08标注层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     5215.399428466217,
+     2213.5542930577944,
+     5259.641178466217,
+     2263.5517930577944
+    ],
+    "block": "SW_SFSYMBOL_25",
+    "in_frame": true,
+    "pdf_paths": 6,
+    "pdf_words": 1,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "EE7",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2133.16429905205,
+     3622.521047840751,
+     2144.96429905205,
+     3634.3210478407505
+    ],
+    "block": "SW_CENTERMARKSYMBOL_151",
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "B01",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2158.16429905205,
+     3652.521047840751,
+     2169.96429905205,
+     3664.3210478407505
+    ],
+    "block": "SW_CENTERMARKSYMBOL_90",
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "58E",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2932.4642990520497,
+     3427.5710478407505,
+     2941.6642990520504,
+     3436.771047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_7",
+    "in_frame": true,
+    "pdf_paths": 27,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "672",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2985.064299052051,
+     3539.671047840751,
+     2992.5642990520505,
+     3547.171047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_26",
+    "in_frame": true,
+    "pdf_paths": 31,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "552",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2985.064299052051,
+     3351.002155938489,
+     2992.5642990520505,
+     3549.791668016346
+    ],
+    "block": "SW_CENTERMARKSYMBOL_2",
+    "in_frame": true,
+    "pdf_paths": 69,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "D5A",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2932.4642990520497,
+     3259.5710478407505,
+     2941.6642990520504,
+     3268.7710478407503
+    ],
+    "block": "SW_CENTERMARKSYMBOL_129",
+    "in_frame": true,
+    "pdf_paths": 29,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "914",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2289.164299052051,
+     3172.5210478407507,
+     2300.964299052051,
+     3784.3210478407505
+    ],
+    "block": "SW_CENTERMARKSYMBOL_60",
+    "in_frame": true,
+    "pdf_paths": 211,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "FD7",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2737.064299052051,
+     3378.421047840751,
+     2747.064299052051,
+     3388.421047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_171",
+    "in_frame": true,
+    "pdf_paths": 22,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "5EE",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2084.4642990520497,
+     3427.5710478407505,
+     2093.66429905205,
+     3436.771047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_15",
+    "in_frame": true,
+    "pdf_paths": 27,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "22D4",
+    "type": "INSERT",
+    "layer": "08标注层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     669.7438145701376,
+     1025.1148950046966,
+     704.7438145701376,
+     1094.560246082331
+    ],
+    "block": "SW_DATUMTAG_2",
+    "in_frame": true,
+    "pdf_paths": 18,
+    "pdf_words": 1,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "D36",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2985.064299052051,
+     3539.671047840751,
+     2992.5642990520505,
+     3547.171047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_126",
+    "in_frame": true,
+    "pdf_paths": 31,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1AE0",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     564.8846604037418,
+     1852.1712714128623,
+     578.3846604037418,
+     1865.671271412862
+    ],
+    "block": "SW_CENTERMARKSYMBOL_221",
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "ECF",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2133.16429905205,
+     3682.521047840751,
+     2144.96429905205,
+     3694.3210478407505
+    ],
+    "block": "SW_CENTERMARKSYMBOL_149",
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "636",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2985.0642990520505,
+     3359.6710478407504,
+     2992.56429905205,
+     3367.17104784075
+    ],
+    "block": "SW_CENTERMARKSYMBOL_21",
+    "in_frame": true,
+    "pdf_paths": 29,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1AC8",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     564.8846604037418,
+     1772.1712714128623,
+     578.3846604037418,
+     1785.671271412862
+    ],
+    "block": "SW_CENTERMARKSYMBOL_219",
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1CA2",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     524.8846604037418,
+     1892.171271412862,
+     538.3846604037418,
+     1905.6712714128619
+    ],
+    "block": "SW_CENTERMARKSYMBOL_248",
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "B85",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2133.16429905205,
+     3322.5210478407503,
+     2144.96429905205,
+     3334.3210478407505
+    ],
+    "block": "SW_CENTERMARKSYMBOL_101",
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "73E",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2084.4642990520497,
+     3763.5710478407505,
+     2093.66429905205,
+     3772.7710478407503
+    ],
+    "block": "SW_CENTERMARKSYMBOL_43",
+    "in_frame": true,
+    "pdf_paths": 31,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1D4A",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     1325.7346604037418,
+     2445.521271412862,
+     1337.534660403742,
+     2457.321271412862
+    ],
+    "block": "SW_CENTERMARKSYMBOL_262",
+    "in_frame": true,
+    "pdf_paths": 22,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "F0B",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2158.16429905205,
+     3532.521047840751,
+     2169.96429905205,
+     3544.3210478407514
+    ],
+    "block": "SW_CENTERMARKSYMBOL_154",
+    "in_frame": true,
+    "pdf_paths": 16,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "5A6",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2932.4642990520497,
+     3595.5710478407514,
+     2941.6642990520504,
+     3604.771047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_9",
+    "in_frame": true,
+    "pdf_paths": 27,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "1C96",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     564.8846604037418,
+     1852.1712714128623,
+     578.3846604037418,
+     1865.671271412862
+    ],
+    "block": "SW_CENTERMARKSYMBOL_247",
+    "in_frame": true,
+    "pdf_paths": 14,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "6BA",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2932.4642990520497,
+     3511.5710478407505,
+     2941.6642990520504,
+     3520.7710478407503
+    ],
+    "block": "SW_CENTERMARKSYMBOL_32",
+    "in_frame": true,
+    "pdf_paths": 27,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "CA8",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     2314.164299052051,
+     3202.5210478407507,
+     2325.964299052051,
+     3754.3210478407505
+    ],
+    "block": "SW_CENTERMARKSYMBOL_120",
+    "in_frame": true,
+    "pdf_paths": 197,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   },
+   {
+    "handle": "2AEF",
+    "type": "INSERT",
+    "layer": "05中心线层",
+    "color": 256,
+    "linetype": "BYLAYER",
+    "lineweight": -1,
+    "bbox": [
+     4342.191095045452,
+     3427.171047840751,
+     4352.191095045452,
+     3437.171047840751
+    ],
+    "block": "SW_CENTERMARKSYMBOL_278",
+    "in_frame": true,
+    "pdf_paths": 9,
+    "pdf_words": 0,
+    "issues": [],
+    "observations": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,2296 @@
+{
+  "ok": true,
+  "document": {
+    "title": "RP-11-50(推块).SLDPRT",
+    "path": "D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\_staging\\RP-11-50(推块)-2-14-1797230431\\RP-11-50(推块).SLDPRT",
+    "type": "part",
+    "modified": false,
+    "visible": true
+  },
+  "file": {
+    "path": "D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\_staging\\RP-11-50(推块)-2-14-1797230431\\RP-11-50(推块).SLDPRT",
+    "bytes": 686080,
+    "sha256": "aab5acccc349b72449e63f8f94bde062f2e9e8f4b11c3262de88989a11f32285",
+    "modified": false
+  },
+  "configurations": {
+    "active": "默认",
+    "names": [
+      "默认"
+    ]
+  },
+  "material": {
+    "ok": true,
+    "material": "",
+    "density_kg_m3": 1000.0
+  },
+  "mass_properties": {
+    "ok": true,
+    "mass_properties": {
+      "volume_mm3": 368330.3841462418,
+      "mass_kg": 0.3683303841462418,
+      "density_kg_m3": 1000.0,
+      "surface_area_mm2": 87364.88415375237,
+      "center_of_mass_mm": [
+        0.296098,
+        5.988164,
+        0.0
+      ],
+      "bounding_box_mm": {
+        "min_mm": [
+          -110.0,
+          0.0,
+          -90.0
+        ],
+        "max_mm": [
+          110.0,
+          12.0,
+          90.0
+        ],
+        "size_mm": [
+          220.0,
+          12.0,
+          180.0
+        ]
+      }
+    }
+  },
+  "bounding_box_mm": {
+    "min_mm": [
+      -110.0,
+      0.0,
+      -90.0
+    ],
+    "max_mm": [
+      110.0,
+      12.0,
+      90.0
+    ],
+    "size_mm": [
+      220.0,
+      12.0,
+      180.0
+    ]
+  },
+  "custom_properties": {
+    "document": {
+      "ok": true,
+      "configuration": "",
+      "count": 28,
+      "properties": [
+        {
+          "name": "Description",
+          "value": "",
+          "resolved_value": null
+        },
+        {
+          "name": "Weight",
+          "value": "\"SW-Mass@RP-11-50(推块).SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "Material",
+          "value": "\"SW-Material@RP-11-50(推块).SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "质量",
+          "value": "\"SW-Mass@RP-11-50(推块).SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "材料",
+          "value": "\"SW-Material@RP-11-50(推块).SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "单重",
+          "value": "\"SW-Mass@RP-11-50(推块).SLDPRT\"",
+          "resolved_value": null
+        },
+        {
+          "name": "零件号",
+          "value": "  ",
+          "resolved_value": null
+        },
+        {
+          "name": "设计",
+          "value": "   ",
+          "resolved_value": null
+        },
+        {
+          "name": "审核",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "标准审查",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "工艺审查",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "批准",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "日期",
+          "value": "2007,12,3",
+          "resolved_value": null
+        },
+        {
+          "name": "校核",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "主管设计",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "校对",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "审定",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "阶段标记S",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "阶段标记A",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "阶段标记B",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "替代",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "图幅",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "版本",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "备注",
+          "value": " ",
+          "resolved_value": null
+        },
+        {
+          "name": "名称",
+          "value": "“图样名称”",
+          "resolved_value": null
+        },
+        {
+          "name": "代号",
+          "value": "“图样代号”",
+          "resolved_value": null
+        },
+        {
+          "name": "共X张",
+          "value": "1",
+          "resolved_value": null
+        },
+        {
+          "name": "第X张",
+          "value": "1",
+          "resolved_value": null
+        }
+      ]
+    },
+    "active_configuration": {
+      "ok": true,
+      "configuration": "默认",
+      "count": 0,
+      "properties": []
+    }
+  },
+  "equations": {
+    "ok": true,
+    "count": 0,
+    "equations": []
+  },
+  "features": {
+    "count": 14,
+    "error_count": 0,
+    "by_type": {
+      "ProfileFeature": 4,
+      "Extrusion": 1,
+      "ICE": 3,
+      "HoleWzd": 6
+    },
+    "items": [
+      {
+        "order": 0,
+        "name": "草图1",
+        "type": "ProfileFeature",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 1,
+        "name": "凸台-拉伸1",
+        "type": "Extrusion",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 2,
+        "name": "草图2",
+        "type": "ProfileFeature",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 3,
+        "name": "切除-拉伸1",
+        "type": "ICE",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 4,
+        "name": "草图6",
+        "type": "ProfileFeature",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 5,
+        "name": "切除-拉伸5",
+        "type": "ICE",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 6,
+        "name": "M6 六角凹头螺钉的柱形沉头孔1",
+        "type": "HoleWzd",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 7,
+        "name": "M4 螺纹孔1",
+        "type": "HoleWzd",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 8,
+        "name": "草图13",
+        "type": "ProfileFeature",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 9,
+        "name": "切除-拉伸7",
+        "type": "ICE",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 10,
+        "name": "M5 螺纹孔1",
+        "type": "HoleWzd",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 11,
+        "name": "M5 螺纹孔2",
+        "type": "HoleWzd",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 12,
+        "name": "M5 螺纹孔3",
+        "type": "HoleWzd",
+        "suppressed": false,
+        "error": null
+      },
+      {
+        "order": 13,
+        "name": "M6 螺纹孔2",
+        "type": "HoleWzd",
+        "suppressed": false,
+        "error": null
+      }
+    ]
+  },
+  "dimensions": {
+    "count": 97,
+    "truncated": false,
+    "items": [
+      {
+        "name": "D1@草图1",
+        "feature": "草图1",
+        "value": 180.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图1",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图1",
+        "feature": "草图1",
+        "value": 220.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图1",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D1@凸台-拉伸1",
+        "feature": "凸台-拉伸1",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "Extrusion",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图2",
+        "feature": "草图2",
+        "value": 140.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图2",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图2",
+        "feature": "草图2",
+        "value": 160.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图2",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D3@草图2",
+        "feature": "草图2",
+        "value": 16.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图2",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图6",
+        "feature": "草图6",
+        "value": 80.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图6",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图6",
+        "feature": "草图6",
+        "value": 100.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图6",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D3@草图6",
+        "feature": "草图6",
+        "value": 15.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图6",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "通孔孔直径@草图7",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 6.6,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔孔深度@草图7",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "柱形沉头孔直径@草图7",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 11.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "柱形沉头孔深度@草图7",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 6.4,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图8",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 34.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图8",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 38.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线20",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线19",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线18",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线17",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线16",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线15",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线14",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线13",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线12",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线11",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线10",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线9",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线8",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线7",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线6",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线5",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图11",
+        "feature": "M4 螺纹孔1",
+        "value": 3.3,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图11",
+        "feature": "M4 螺纹孔1",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图10",
+        "feature": "M4 螺纹孔1",
+        "value": 18.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图10",
+        "feature": "M4 螺纹孔1",
+        "value": 26.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图13",
+        "feature": "草图13",
+        "value": 80.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图13",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图13",
+        "feature": "草图13",
+        "value": 100.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图13",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线24",
+        "feature": "M5 螺纹孔1",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@孔螺蚊线24",
+        "feature": "M5 螺纹孔1",
+        "value": 10.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线23",
+        "feature": "M5 螺纹孔1",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@孔螺蚊线23",
+        "feature": "M5 螺纹孔1",
+        "value": 10.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线22",
+        "feature": "M5 螺纹孔1",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@孔螺蚊线22",
+        "feature": "M5 螺纹孔1",
+        "value": 10.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线21",
+        "feature": "M5 螺纹孔1",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@孔螺蚊线21",
+        "feature": "M5 螺纹孔1",
+        "value": 10.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "螺纹孔钻头直径@草图14",
+        "feature": "M5 螺纹孔1",
+        "value": 4.2,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "螺纹孔钻头深度@草图14",
+        "feature": "M5 螺纹孔1",
+        "value": 12.4,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "导头角度@草图14",
+        "feature": "M5 螺纹孔1",
+        "value": 118.0,
+        "unit": "deg",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图15",
+        "feature": "M5 螺纹孔1",
+        "value": 65.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图15",
+        "feature": "M5 螺纹孔1",
+        "value": 65.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线32",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线31",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线30",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线29",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线28",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线27",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线26",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线25",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图16",
+        "feature": "M5 螺纹孔2",
+        "value": 4.2,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图16",
+        "feature": "M5 螺纹孔2",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图17",
+        "feature": "M5 螺纹孔2",
+        "value": 25.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图17",
+        "feature": "M5 螺纹孔2",
+        "value": 25.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D4@草图17",
+        "feature": "M5 螺纹孔2",
+        "value": 25.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D3@草图17",
+        "feature": "M5 螺纹孔2",
+        "value": 25.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线40",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线39",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线38",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线37",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线36",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线35",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线34",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线33",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图18",
+        "feature": "M5 螺纹孔3",
+        "value": 4.2,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图18",
+        "feature": "M5 螺纹孔3",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图19",
+        "feature": "M5 螺纹孔3",
+        "value": 16.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图19",
+        "feature": "M5 螺纹孔3",
+        "value": 20.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D3@草图19",
+        "feature": "M5 螺纹孔3",
+        "value": 22.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线56",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线55",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线54",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线53",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线52",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线51",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线50",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线49",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线48",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线47",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线46",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线45",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线44",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线43",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线42",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线41",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图20",
+        "feature": "M6 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图20",
+        "feature": "M6 螺纹孔2",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图21",
+        "feature": "M6 螺纹孔2",
+        "value": 26.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图21",
+        "feature": "M6 螺纹孔2",
+        "value": 46.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      }
+    ]
+  },
+  "param_candidates": {
+    "count": 97,
+    "items": [
+      {
+        "name": "D1@草图1",
+        "feature": "草图1",
+        "value": 180.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图1",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图1",
+        "feature": "草图1",
+        "value": 220.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图1",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图13",
+        "feature": "草图13",
+        "value": 80.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图13",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图13",
+        "feature": "草图13",
+        "value": 100.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图13",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图2",
+        "feature": "草图2",
+        "value": 140.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图2",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图2",
+        "feature": "草图2",
+        "value": 160.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图2",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D3@草图2",
+        "feature": "草图2",
+        "value": 16.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图2",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图6",
+        "feature": "草图6",
+        "value": 80.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图6",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图6",
+        "feature": "草图6",
+        "value": 100.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图6",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D3@草图6",
+        "feature": "草图6",
+        "value": 15.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": "草图6",
+        "feature_type": "ProfileFeature",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线20",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线19",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线18",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线17",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线16",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线15",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线14",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线13",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线12",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线11",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线10",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线9",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线8",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线7",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线6",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线5",
+        "feature": "M4 螺纹孔1",
+        "value": 4.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图11",
+        "feature": "M4 螺纹孔1",
+        "value": 3.3,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图11",
+        "feature": "M4 螺纹孔1",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图10",
+        "feature": "M4 螺纹孔1",
+        "value": 18.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图10",
+        "feature": "M4 螺纹孔1",
+        "value": 26.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线24",
+        "feature": "M5 螺纹孔1",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@孔螺蚊线24",
+        "feature": "M5 螺纹孔1",
+        "value": 10.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线23",
+        "feature": "M5 螺纹孔1",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@孔螺蚊线23",
+        "feature": "M5 螺纹孔1",
+        "value": 10.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线22",
+        "feature": "M5 螺纹孔1",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@孔螺蚊线22",
+        "feature": "M5 螺纹孔1",
+        "value": 10.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线21",
+        "feature": "M5 螺纹孔1",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@孔螺蚊线21",
+        "feature": "M5 螺纹孔1",
+        "value": 10.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "螺纹孔钻头直径@草图14",
+        "feature": "M5 螺纹孔1",
+        "value": 4.2,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "螺纹孔钻头深度@草图14",
+        "feature": "M5 螺纹孔1",
+        "value": 12.4,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "导头角度@草图14",
+        "feature": "M5 螺纹孔1",
+        "value": 118.0,
+        "unit": "deg",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图15",
+        "feature": "M5 螺纹孔1",
+        "value": 65.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图15",
+        "feature": "M5 螺纹孔1",
+        "value": 65.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线32",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线31",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线30",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线29",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线28",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线27",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线26",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线25",
+        "feature": "M5 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图16",
+        "feature": "M5 螺纹孔2",
+        "value": 4.2,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图16",
+        "feature": "M5 螺纹孔2",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图17",
+        "feature": "M5 螺纹孔2",
+        "value": 25.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图17",
+        "feature": "M5 螺纹孔2",
+        "value": 25.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D4@草图17",
+        "feature": "M5 螺纹孔2",
+        "value": 25.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D3@草图17",
+        "feature": "M5 螺纹孔2",
+        "value": 25.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线40",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线39",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线38",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线37",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线36",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线35",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线34",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线33",
+        "feature": "M5 螺纹孔3",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图18",
+        "feature": "M5 螺纹孔3",
+        "value": 4.2,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图18",
+        "feature": "M5 螺纹孔3",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图19",
+        "feature": "M5 螺纹孔3",
+        "value": 16.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图19",
+        "feature": "M5 螺纹孔3",
+        "value": 20.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D3@草图19",
+        "feature": "M5 螺纹孔3",
+        "value": 22.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔孔直径@草图7",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 6.6,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔孔深度@草图7",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "柱形沉头孔直径@草图7",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 11.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "柱形沉头孔深度@草图7",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 6.4,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图8",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 34.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图8",
+        "feature": "M6 六角凹头螺钉的柱形沉头孔1",
+        "value": 38.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线56",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线55",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线54",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线53",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线52",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线51",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线50",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线49",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线48",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线47",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线46",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线45",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线44",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线43",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线42",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@孔螺蚊线41",
+        "feature": "M6 螺纹孔2",
+        "value": 6.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头直径@草图20",
+        "feature": "M6 螺纹孔2",
+        "value": 5.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "通孔螺纹孔钻头深度@草图20",
+        "feature": "M6 螺纹孔2",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@草图21",
+        "feature": "M6 螺纹孔2",
+        "value": 26.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D2@草图21",
+        "feature": "M6 螺纹孔2",
+        "value": 46.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "HoleWzd",
+        "in_equation": false
+      },
+      {
+        "name": "D1@凸台-拉伸1",
+        "feature": "凸台-拉伸1",
+        "value": 12.0,
+        "unit": "mm",
+        "driving": true,
+        "sketch": null,
+        "feature_type": "Extrusion",
+        "in_equation": false
+      }
+    ]
+  }
+}

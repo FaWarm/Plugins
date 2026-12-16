@@ -1,0 +1,16 @@
+ActiveDoc: C:\Users\yujia\Desktop\SW-Tpl-Test\CJ03000218滑座.SLDDRW
+Profile: C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\config\dwg-style-profile.json
+OutputPath=C:\Users\yujia\Desktop\SW-Tpl-Test\CJ03000218滑座.dwg
+MapPath=C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\maps\map-20261216-140204.txt
+FontMap=TrueType 模式跳过 drawfontmap 合并（片段已生成：C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\fonts\drawfontmap.fragment-20261216-140204.txt）
+SavedBeforeExport=True
+  映射文件：C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\maps\map-20261216-140204.txt
+  SolidWorks 运行时映射副本：C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\maps\map-20261216-140204-sw.txt
+  字体映射：TrueType 模式跳过 drawfontmap 合并（片段已生成：C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\fonts\drawfontmap.fragment-20261216-140204.txt）
+  标注分层：999 个标注已分配到配置图层
+  输出字体：沿用图纸原有字体（未设置替换字体）
+  DWG 已生成：C:\Users\yujia\Desktop\SW-Tpl-Test\CJ03000218滑座.dwg
+  DWG 样式后处理完成：样式后处理完成: 几何归层 2358(剖面符号 15), 字体样式 10(TrueType), 图层线宽 16, 实体线宽BYLAYER 2441, 标注样式 37, 标注着色 37, 数值去尾0 1, 剖面线BYLAYER 15
+输出: C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\workspace\export\polish-20261216-140250.dwg
+DWGSize=392578
+EXPORT OK

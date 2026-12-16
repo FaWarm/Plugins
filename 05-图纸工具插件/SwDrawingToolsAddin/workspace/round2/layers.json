@@ -1,0 +1,272 @@
+[
+ {
+  "name": "0",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": true,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "01´ÖʵÏ߲ã",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": 0.5,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "02ϸʵÏ߲ã",
+  "color": 3,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "03´ÖÐéÏ߲ã",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": 0.5,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "04ϸÐéÏ߲ã",
+  "color": 2,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "05ÖÐÐÄÏ߲ã",
+  "color": 1,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "06´ֵ㻭Ï߲ã",
+  "color": 30,
+  "linetype": null,
+  "lineweight_mm": 0.5,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "07ϸ˫µ㻭Ï߲ã",
+  "color": 6,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "08±êע²ã",
+  "color": 3,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "09²ο¼ÒýÏ߲ã",
+  "color": 3,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "10ÆÊÃæÏ߲ã",
+  "color": 3,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "11Îı¾²ã",
+  "color": 3,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "12Îı¾´ÖÏ߲ã",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": 0.5,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "13Óû§²ã1",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "14Óû§²ã2",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "15Óû§²ã3",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "´ÖʵÏ߲ã",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": 0.5,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "ϸʵÏ߲ã",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "ÖÐÐÄÏ߲ã",
+  "color": 1,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "ÐéÏ߲ã",
+  "color": 102,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "ÆÊÃæÏ߲ã",
+  "color": 161,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "Îı¾²ã",
+  "color": 3,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "±êע²ã",
+  "color": 161,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "˫µ㻮Ï߲ã",
+  "color": 6,
+  "linetype": null,
+  "lineweight_mm": 0.25,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "ͼ¿ò²ã",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": -3,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "Defpoints",
+  "color": 7,
+  "linetype": null,
+  "lineweight_mm": -3,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ },
+ {
+  "name": "03ÐéÏ߲ã",
+  "color": 8,
+  "linetype": null,
+  "lineweight_mm": -3,
+  "is_current": false,
+  "is_frozen": false,
+  "is_locked": false,
+  "is_on": true
+ }
+]

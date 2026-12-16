@@ -1,0 +1,302 @@
+{
+  "ok": true,
+  "path": "D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\workspace\\yujia\\CJ01006327防撞块2-20261215-111813\\CJ01006327防撞块2.SLDPRT",
+  "dimensions": [
+    {
+      "name": "D1@草图1",
+      "feature": "草图1",
+      "feature_type": "ProfileFeature",
+      "sketch": "草图1",
+      "value": 50,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D3@草图1",
+      "feature": "草图1",
+      "feature_type": "ProfileFeature",
+      "sketch": "草图1",
+      "value": 15,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D7@草图1",
+      "feature": "草图1",
+      "feature_type": "ProfileFeature",
+      "sketch": "草图1",
+      "value": 120,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D2@草图1",
+      "feature": "草图1",
+      "feature_type": "ProfileFeature",
+      "sketch": "草图1",
+      "value": 50,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D1@凸台-拉伸5",
+      "feature": "凸台-拉伸5",
+      "feature_type": "Extrusion",
+      "sketch": null,
+      "value": 30,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D2@孔螺蚊线1",
+      "feature": "M5 螺纹孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 5.2,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D1@孔螺蚊线1",
+      "feature": "M5 螺纹孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 15,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "通孔螺纹孔钻头直径@草图9",
+      "feature": "M5 螺纹孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 4.2,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "通孔螺纹孔钻头深度@草图9",
+      "feature": "M5 螺纹孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 15,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D1@草图7",
+      "feature": "M5 螺纹孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 15,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D2@草图7",
+      "feature": "M5 螺纹孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 12,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "通孔孔直径@草图11",
+      "feature": "Ø6.6 (6.6) 直径孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 6.6,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "通孔孔深度@草图11",
+      "feature": "Ø6.6 (6.6) 直径孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 30,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D1@草图12",
+      "feature": "Ø6.6 (6.6) 直径孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 5,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D4@草图12",
+      "feature": "Ø6.6 (6.6) 直径孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 35,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D5@草图12",
+      "feature": "Ø6.6 (6.6) 直径孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 25,
+      "unit": "mm",
+      "driving": false,
+      "in_equation": false
+    },
+    {
+      "name": "D6@草图12",
+      "feature": "Ø6.6 (6.6) 直径孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 12.5,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D2@草图12",
+      "feature": "Ø6.6 (6.6) 直径孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 22.5,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D3@草图12",
+      "feature": "Ø6.6 (6.6) 直径孔1",
+      "feature_type": "HoleWzd",
+      "sketch": null,
+      "value": 25,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D1@凸台-拉伸6",
+      "feature": "凸台-拉伸6",
+      "feature_type": "ICE",
+      "sketch": null,
+      "value": 20,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D1@草图14",
+      "feature": "草图14",
+      "feature_type": "ProfileFeature",
+      "sketch": "草图14",
+      "value": 6.6,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D2@草图14",
+      "feature": "草图14",
+      "feature_type": "ProfileFeature",
+      "sketch": "草图14",
+      "value": 25,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D1@切除-拉伸1",
+      "feature": "切除-拉伸1",
+      "feature_type": "ICE",
+      "sketch": null,
+      "value": 41,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    },
+    {
+      "name": "D1@圆角1",
+      "feature": "圆角1",
+      "feature_type": "Fillet",
+      "sketch": null,
+      "value": 10,
+      "unit": "mm",
+      "driving": true,
+      "in_equation": false
+    }
+  ],
+  "features": [
+    {
+      "name": "草图1",
+      "type": "ProfileFeature",
+      "suppressed": false
+    },
+    {
+      "name": "凸台-拉伸5",
+      "type": "Extrusion",
+      "suppressed": false
+    },
+    {
+      "name": "M5 螺纹孔1",
+      "type": "HoleWzd",
+      "suppressed": false
+    },
+    {
+      "name": "Ø6.6 (6.6) 直径孔1",
+      "type": "HoleWzd",
+      "suppressed": false
+    },
+    {
+      "name": "草图13",
+      "type": "ProfileFeature",
+      "suppressed": false
+    },
+    {
+      "name": "凸台-拉伸6",
+      "type": "ICE",
+      "suppressed": false
+    },
+    {
+      "name": "草图14",
+      "type": "ProfileFeature",
+      "suppressed": false
+    },
+    {
+      "name": "切除-拉伸1",
+      "type": "ICE",
+      "suppressed": false
+    },
+    {
+      "name": "圆角1",
+      "type": "Fillet",
+      "suppressed": false
+    }
+  ],
+  "mass_properties": {
+    "volume_mm3": 132830.5558760616,
+    "mass_kg": 0.0001328305558760616,
+    "density_kg_m3": 1
+  },
+  "material": "1060 合金",
+  "file": {
+    "sha256": "c968e0ca070849959a5fdf2c47620ab24a04cb62020245cd748c4d4311a92f3a"
+  }
+}

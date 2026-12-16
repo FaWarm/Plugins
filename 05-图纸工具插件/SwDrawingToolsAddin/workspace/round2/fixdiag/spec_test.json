@@ -1,0 +1,28 @@
+{
+  "layers": {
+    "0": 0.25,
+    "01粗实线层": 0.5,
+    "02细实线层": 0.25,
+    "03粗虚线层": 0.5,
+    "04细虚线层": 0.25,
+    "05中心线层": 0.25,
+    "06粗点画线层": 0.5,
+    "07细双点画线层": 0.25,
+    "08标注层": 0.25,
+    "09参考引线层": 0.25,
+    "10剖面线层": 0.25,
+    "11文本层": 0.25,
+    "12文本粗线层": 0.5,
+    "13用户层1": 0.25,
+    "14用户层2": 0.25,
+    "15用户层3": 0.25
+  },
+  "enabled": true,
+  "regroup_layer0_geometry": true,
+  "entity_lineweight_bylayer": true,
+  "normalize_dimension_text": true,
+  "hatch_color_bylayer": true,
+  "keep_layer_lineweight": ["图框层", "Defpoints"],
+  "text": {"font_kind": "ttf", "font_file": "simfang.ttf", "font_display": "仿宋", "shx_font": "gbenor.shx", "shx_bigfont": "gbcbig.shx", "style_prefix": "SLDTEXTSTYLE"},
+  "dim": {"decimals": 2, "zero_suppress": 10, "color_mode": "fixed", "text_color": 3, "text_height": 3.5, "decimal_separator": 46, "linear_unit": 2, "style_prefix": "SLDDIMSTYLE", "text_style": "SLDTEXTSTYLE0"}
+}
