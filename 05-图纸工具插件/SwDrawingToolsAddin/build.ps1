@@ -41,11 +41,11 @@ $refs = @(
   (Join-Path $swRedist "SolidWorks.Interop.sldworks.dll"),
   (Join-Path $swRedist "SolidWorks.Interop.swconst.dll"),
   (Join-Path $swRedist "SolidWorks.Interop.swpublished.dll")
-) | ForEach-Object { "/r:`"$_`"" }
+) | ForEach-Object { "/r:$_" }
 
 foreach ($name in @("CoreSmoke", "PaneSmoke", "LiveSmoke", "LayoutProbe", "PerViewLayoutProbe")) {
   $exe = Join-Path $outDir ($name + ".exe")
-  $args = @("/nologo", "/target:exe", "/codepage:65001", "/platform:x64", "/out:`"$exe`"") +
+  $args = @("/nologo", "/target:exe", "/codepage:65001", "/platform:x64", "/out:$exe") +
           $refs + (Join-Path $PSScriptRoot ("Tests\" + $name + ".cs"))
   & $csc $args
   if ($LASTEXITCODE -ne 0) { throw "$name csc failed: $LASTEXITCODE" }

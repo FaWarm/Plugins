@@ -95,6 +95,25 @@ ldr_by_h = {e.dxf.handle: e for e in leaders}
 
 # A1 三条 LEADER：框侧端点贴合实际边线
 for h, fname in [("2259", "SW_GTOL_FIX_2258"), ("225C", "SW_GTOL_FIX_225B"), ("2FE1", "SW_GTOL_FIX_2257")]:
+    # The same fixture can acquire new block handles after reopening the drawing.
+    if fname not in frame_segs:
+        x, y = {"SW_GTOL_FIX_2258": (280.55, 1206.51),
+                "SW_GTOL_FIX_225B": (1514.43, 1282.02),
+                "SW_GTOL_FIX_2257": (746.28, 1285.59)}[fname]
+        matches = [name for name, ins in ins_by_name.items()
+                   if abs(ins.dxf.insert.x - x) <= .05 and abs(ins.dxf.insert.y - y) <= .05]
+        if len(matches) != 1:
+            check(False, "No unique frame at expected position for " + fname)
+            continue
+        fname = matches[0]
+    # Re-export can renumber handles. Require a unique geometric match on the expected layer.
+    if h not in ldr_by_h:
+        matches = [e for e in leaders if e.dxf.layer == DIM and e.vertices and
+                   min(dist_frame((v[0], v[1]), fname) for v in (e.vertices[0], e.vertices[-1])) <= 0.05]
+        if len(matches) != 1:
+            check(False, "No unique leader for " + fname)
+            continue
+        h = matches[0].dxf.handle
     vs = [(float(p[0]), float(p[1])) for p in ldr_by_h[h].vertices]
     g = min(dist_frame(v, fname) for v in vs)
     check(g <= 0.05, "D13 引线 %s 框侧端点到框 %s 实际边线距离=%.4f（应=0）" % (h, fname, g))
@@ -271,6 +290,10 @@ for e in leaders:
 check(len(gaps) == 0, "D13 08层连接线/引线自由端点无 0<缝隙<=60 的可吸附间隙（异常 %s）" % gaps[:5])
 
 # ---- 颜色
+if "--geometry-only" in sys.argv:
+    print("GEOMETRY:", "PASS" if ok else "FAIL")
+    sys.exit(0 if ok else 1)
+
 eff = json.load(open(EFF, encoding="utf-8"))
 styles = eff["styles"]
 bad = []

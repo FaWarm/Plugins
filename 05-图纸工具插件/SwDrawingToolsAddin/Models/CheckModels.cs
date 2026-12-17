@@ -12,6 +12,8 @@ namespace SwDrawingToolsAddin
         public double OverlapRatio { get; set; }
         /// <summary>D03 同侧平行尺寸间距推荐下限，mm（教材推荐值，非国标强制）。</summary>
         public double MinLineGapMm { get; set; }
+        public bool Crossings = true, Spacing = true, Projection = true, Bounds = true;
+        public double Inset = 5;
         public bool CheckLayers { get; set; }
         public bool CheckDuplicates { get; set; }
 
@@ -28,6 +30,7 @@ namespace SwDrawingToolsAddin
     /// <summary>单条检查结果，E/W/I 三级，与规则文档检查项 ID 对应。</summary>
     public class CheckIssue
     {
+        internal SolidWorks.Interop.sldworks.IAnnotation[] Targets;
         public string Id { get; set; }
         public string Level { get; set; }
         public string Category { get; set; }
@@ -53,8 +56,11 @@ namespace SwDrawingToolsAddin
     /// <summary>一次检查的完整结果，含自动检查项与需人工复核的检查项清单。</summary>
     public class CheckReport
     {
+        internal SolidWorks.Interop.sldworks.ModelDoc2 Source;
+        internal string SheetName;
         public string Document { get; set; }
         public string CreatedAt { get; set; }
+        public int HiddenCount, AxisCount, MissingViews;
         public int ScannedViews { get; set; }
         public int ScannedAnnotations { get; set; }
         public int ErrorCount { get; set; }

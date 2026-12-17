@@ -11,7 +11,7 @@ namespace SwDrawingToolsAddin
 {
     /// <summary>
     /// 按 GB/T 14665-2012 样式配置生成映射文件并一键导出 DWG。
-    /// 关键约束：导出前保存源图纸；导出后关闭 DWG 文档、重新打开原 SLDDRW，避免当前文档被 SaveAs4 改路径。
+    /// 关键约束：导出前保存源图纸；仅在临时副本上执行 SaveAs4。
     /// </summary>
     public sealed class DwgExportService
     {
@@ -51,7 +51,11 @@ namespace SwDrawingToolsAddin
             string path = Path.Combine(folder, baseName + ".dwg");
             if (!File.Exists(path))
                 return path;
-            return Path.Combine(folder, baseName + "_" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".dwg");
+            string stem = baseName + "_" + ToolConfig.Timestamp();
+            path = Path.Combine(folder, stem + ".dwg");
+            for (int i = 2; File.Exists(path); i++)
+                path = Path.Combine(folder, stem + "_" + i + ".dwg");
+            return path;
         }
 
         /// <summary>
@@ -135,13 +139,6 @@ namespace SwDrawingToolsAddin
             return p;
         }
 
-        private static object GetValue(object value, string key)
-        {
-            var dict = value as System.Collections.Generic.Dictionary<string, object>;
-            object found;
-            return dict != null && dict.TryGetValue(key, out found) ? found : null;
-        }
-
         private void ApplyMapPrefs(PrefSnapshot p, string mapPath, bool keepSwLayers,
             int fonts, int lineStyles, int version, bool useMapping, bool noScale)
         {
@@ -181,188 +178,35 @@ namespace SwDrawingToolsAddin
         }
 
         /// <summary>把配置中的版本字符串（如 swDxfFormat_R2010）解析为枚举整数；无法解析时回退 R2010。</summary>
-        private static int ResolveVersion(object exportNode)
-        {
-            string name = ToolsJson.Str(exportNode, "dwg_version", "");
-            swDxfFormat_e parsed;
-            if (!string.IsNullOrEmpty(name) && Enum.TryParse(name, true, out parsed))
-                return (int)parsed;
-            return (int)swDxfFormat_e.swDxfFormat_R2010;
-        }
-
-        private void RestorePrefs(PrefSnapshot p)
+        private void RestorePrefs(PrefSnapshot p, ExportResult result)
         {
             if (p == null)
                 return;
-            try
+            Action<string, Action> restore = (name, action) =>
             {
-                if (p.Changed.Contains("Mapping"))
-                    _sw.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDxfMapping, p.Mapping);
-                if (p.Changed.Contains("DontShowMap"))
-                    _sw.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDXFDontShowMap, p.DontShowMap);
-                if (p.Changed.Contains("UseSwLayers"))
-                    _sw.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDxfUseSolidworksLayers, p.UseSwLayers);
-                if (p.Changed.Contains("Version"))
-                    _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfVersion, p.Version);
-                if (p.Changed.Contains("Fonts"))
-                    _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfOutputFonts, p.Fonts);
-                if (p.Changed.Contains("LineStyles"))
-                    _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfOutputLineStyles, p.LineStyles);
-                if (p.Changed.Contains("NoScale"))
-                    _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfOutputNoScale, p.NoScale);
-                if (p.Changed.Contains("MapIndex"))
-                    _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfMappingFileIndex, p.MapIndex);
-                if (p.Changed.Contains("MapFiles") && p.MapFiles != null)
-                    _sw.SetUserPreferenceStringListValue((int)swUserPreferenceStringListValue_e.swDxfMappingFiles,
-                        SafeMapFilesPreference(p.MapFiles));
-            }
-            catch (Exception) { }
+                if (!p.Changed.Contains(name)) return;
+                try { action(); }
+                catch (Exception ex)
+                {
+                    result.RecoveryFailed = true;
+                    result.Messages.Add("恢复设置失败 " + name + "：" + ex.Message);
+                }
+            };
+            restore("Mapping", () => _sw.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDxfMapping, p.Mapping));
+            restore("DontShowMap", () => _sw.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDXFDontShowMap, p.DontShowMap));
+            restore("UseSwLayers", () => _sw.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDxfUseSolidworksLayers, p.UseSwLayers));
+            restore("Version", () => _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfVersion, p.Version));
+            restore("Fonts", () => _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfOutputFonts, p.Fonts));
+            restore("LineStyles", () => _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfOutputLineStyles, p.LineStyles));
+            restore("NoScale", () => _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfOutputNoScale, p.NoScale));
+            restore("MapFiles", () => _sw.SetUserPreferenceStringListValue((int)swUserPreferenceStringListValue_e.swDxfMappingFiles,
+                        SafeMapFilesPreference(p.MapFiles)));
+            restore("MapIndex", () => _sw.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swDxfMappingFileIndex, p.MapIndex));
         }
 
-        /// <summary>
-        /// SW 的映射文件不支持图层线宽/TrueType 文字样式/国标标注样式。导出完成后用
-        /// Python + ezdxf + LibreDWG 跑 tools/polish_dwg.py，一次往返完成：
-        /// 几何归层、SHX→TrueType 字体、图层线宽、实体 BYLAYER、标注小数位/消零/颜色。
-        /// 缺少外部依赖时只提示并跳过，不影响 DWG 主导出。
-        /// </summary>
-        private static void ApplyPolish(string targetPath, string profilePath, ExportResult result,
-            IList<DrawingLayerService.NotePosition> notePositions)
-        {
-            string spec = "";
-            if (!string.IsNullOrEmpty(profilePath))
-                spec = Path.Combine(Path.GetDirectoryName(profilePath), "active-polish.json");
-            if (string.IsNullOrEmpty(spec) || !File.Exists(spec))
-                spec = DwgProfileService.ActivePolishPath;
-            string script = Path.Combine(ToolConfig.InstallDir, "tools", "polish_dwg.py");
-            if (!File.Exists(spec) || !File.Exists(script))
-            {
-                result.Messages.Add("样式后处理跳过：缺少样式配置或工具脚本（" + script + "）。");
-                return;
-            }
-            // P1-3：配置里关闭后处理时直接跳过，省去 Python + LibreDWG 往返。
-            try
-            {
-                string specText = File.ReadAllText(spec);
-                if (specText.Contains("\"enabled\": false"))
-                {
-                    result.Messages.Add("样式后处理跳过：配置已关闭（enabled=false）。");
-                    return;
-                }
-            }
-            catch (Exception) { }
-
-            string outDir = Path.Combine(ToolConfig.WorkspaceDir, "export");
-            Directory.CreateDirectory(outDir);
-            string stamp = ToolConfig.Timestamp();
-            string tempOut = Path.Combine(outDir, "polish-" + stamp + ".dwg");
-            string notePath = null;
-            if (notePositions != null && notePositions.Count > 0)
-            {
-                try
-                {
-                    var arr = new List<Dictionary<string, object>>();
-                    foreach (DrawingLayerService.NotePosition n in notePositions)
-                    {
-                        var item = new Dictionary<string, object>();
-                        item["text"] = n.Text ?? "";
-                        item["x"] = n.X;
-                        item["y"] = n.Y;
-                        item["type"] = n.Type;
-                        if (n.HasHeight)
-                            item["height"] = n.Height;
-                        if (!string.IsNullOrEmpty(n.Font))
-                            item["font"] = n.Font;
-                        if (n.Parts != null && n.Parts.Count > 0)
-                        {
-                            var pieces = new List<Dictionary<string, object>>();
-                            foreach (DrawingLayerService.TextPiece piece in n.Parts)
-                            {
-                                var p = new Dictionary<string, object>();
-                                p["text"] = piece.Text ?? "";
-                                p["height"] = piece.Height;
-                                pieces.Add(p);
-                            }
-                            item["parts"] = pieces;
-                        }
-                        arr.Add(item);
-                    }
-                    var payload = new Dictionary<string, object>();
-                    payload["note_positions_m"] = arr;
-                    notePath = Path.Combine(outDir, "notes-" + stamp + ".json");
-                    File.WriteAllText(notePath, ToolsJson.Stringify(payload), new UTF8Encoding(false));
-                }
-                catch (Exception) { notePath = null; }
-            }
-            string args = "\"" + script + "\" \"" + targetPath + "\" \"" + spec + "\" \"" + tempOut + "\"" +
-                (string.IsNullOrEmpty(notePath) ? "" : " \"" + notePath + "\"");
-            string message = "";
-            try
-            {
-                bool started = false;
-                string[] commands = new string[] { "python", "py -3" };
-                foreach (string command in commands)
-                {
-                    int split = command.IndexOf(' ');
-                    string file = split < 0 ? command : command.Substring(0, split);
-                    string prefix = split < 0 ? "" : command.Substring(split + 1) + " ";
-                    var psi = CreatePythonProcess(file, prefix + args);
-                    using (Process process = Process.Start(psi))
-                    {
-                        if (process == null) continue;
-                        string stdout = process.StandardOutput.ReadToEnd();
-                        string stderr = process.StandardError.ReadToEnd();
-                        if (!process.WaitForExit(180000))
-                        {
-                            try { process.Kill(); }
-                            catch (Exception) { }
-                            message = "样式后处理超时。";
-                            break;
-                        }
-                        if (process.ExitCode == 0 && File.Exists(tempOut))
-                        {
-                            File.Copy(tempOut, targetPath, true);
-                            message = "DWG 样式后处理完成：" + stdout.Trim();
-                            started = true;
-                            break;
-                        }
-                        message = "样式后处理失败：" +
-                            (string.IsNullOrWhiteSpace(stderr) ? stdout : stderr).Trim();
-                    }
-                }
-                if (!started && string.IsNullOrEmpty(message))
-                    message = "样式后处理跳过：未找到 Python 解释器。";
-            }
-            catch (Exception exc)
-            {
-                message = "样式后处理跳过：" + exc.Message;
-            }
-            finally
-            {
-                try { if (File.Exists(tempOut)) File.Delete(tempOut); }
-                catch (Exception) { }
-                try { if (!string.IsNullOrEmpty(notePath) && File.Exists(notePath)) File.Delete(notePath); }
-                catch (Exception) { }
-            }
-            result.Messages.Add(message);
-        }
-
-        /// <summary>
-        /// 启动 Python 子进程时固定 UTF-8 编码契约。Windows 下 Python 默认按活动代码页
-        /// （中文系统为 GBK/CP936）写 stdout，而 ReadToEnd 按 UTF-8 解码时中文会变成
-        /// “鏍峰紡…”乱码；这里两端都强制 UTF-8。
-        /// </summary>
         public static ProcessStartInfo CreatePythonProcess(string file, string arguments)
         {
-            var psi = new ProcessStartInfo(file, arguments);
-            psi.UseShellExecute = false;
-            psi.RedirectStandardOutput = true;
-            psi.RedirectStandardError = true;
-            psi.CreateNoWindow = true;
-            psi.StandardOutputEncoding = Encoding.UTF8;
-            psi.StandardErrorEncoding = Encoding.UTF8;
-            psi.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
-            psi.EnvironmentVariables["PYTHONUTF8"] = "1";
-            return psi;
+            return DwgPostProcessor.CreatePythonProcess(file, arguments);
         }
 
         public ExportResult Export(string profilePath, string outputFolder)
@@ -381,16 +225,10 @@ namespace SwDrawingToolsAddin
             double scaleNumerator = 0;
             double scaleDenominator = 0;
             bool hasSheetScale = ReadSheetScale(doc, out scaleNumerator, out scaleDenominator);
-            DwgProfileService.EnsurePolishSpec(profile, profilePath, scaleNumerator, scaleDenominator);
-            object exportNode = ToolsJson.ParseAny(ToolsJson.Stringify(GetValue(profile, "export")));
-            int fontMode = ToolsJson.Int(exportNode, "fonts", 0);
-            int lineStyleMode = ToolsJson.Int(exportNode, "line_styles", 0);
-            int version = ResolveVersion(exportNode);
-            bool useMapping = string.Equals(ToolsJson.Str(exportNode, "use_mapping", "true"),
-                "true", StringComparison.OrdinalIgnoreCase);
-            string outputFont = ToolsJson.Str(exportNode, "output_font", "");
+            var options = DwgExportOptions.FromProfile(profile);
+            string specJson = DwgProfileService.BuildPolishJson(profile, scaleNumerator, scaleDenominator);
             IDictionary<string, string> entityLayers = DwgProfileService.EntityLayers(profile);
-            string stamp = ToolConfig.Timestamp();
+            string stamp = ToolConfig.Timestamp() + "-" + Guid.NewGuid().ToString("N").Substring(0, 8);
             string mapPath = Path.Combine(ToolConfig.WorkspaceDir, "maps", "map-" + stamp + ".txt");
             // SolidWorks rewrites the [Entities] section of the mapping file it consumes.
             // Keep the complete generated map for traceability and hand SW a runtime copy.
@@ -406,7 +244,7 @@ namespace SwDrawingToolsAddin
             result.FontFragmentPath = fontPath;
             // drawfontmap is only used by AutoCAD Standard font mode (0). In TrueType mode (1)
             // no Program Files write is needed, so keep the export free of permission warnings.
-            result.FontMapMessage = fontMode == 0
+            result.FontMapMessage = options.FontMode == 0
                 ? FontMapInstaller.Apply(fontPath, FontMapInstaller.DefaultFontMapPath)
                 : "TrueType 模式跳过 drawfontmap 合并（片段已生成：" + fontPath + "）";
             result.Messages.Add("映射文件：" + mapPath);
@@ -431,14 +269,14 @@ namespace SwDrawingToolsAddin
             string targetPath = UniquePath(outputFolder, baseName);
 
             // P1-1：只保留导出前这一次保存；副本方案已消除原先导出后的第二次 Save()。
-            doc.Save();
+            DimLayoutService.SaveChecked(doc);
             result.SavedBeforeExport = true;
 
             // P0-2：在源目录建立临时副本再导出。SaveAs4 只切换副本，用户当前 SLDDRW 始终不动，
             // 因此不再需要 CloseDoc(DWG) + OpenDoc6(原图) 这两个最慢的 COM 往返。
             // 副本与源同目录，图纸引用的零件相对路径保持不变。
             string tempDocPath = Path.Combine(sourceDir,
-                baseName + "-dwgtmp-" + stamp + ".slddrw");
+                baseName + "-dwgtmp-" + Guid.NewGuid().ToString("N") + ".slddrw");
 
             PrefSnapshot prefs = null;
             DrawingLayerService layerService = null;
@@ -446,7 +284,7 @@ namespace SwDrawingToolsAddin
             IList<DrawingLayerService.NotePosition> notePositions = null;
             try
             {
-                File.Copy(sourcePath, tempDocPath, true);
+                File.Copy(sourcePath, tempDocPath, false);
                 int openErrors = 0;
                 int openWarnings = 0;
                 ModelDoc2 exportDoc = _sw.OpenDoc6(tempDocPath,
@@ -464,15 +302,15 @@ namespace SwDrawingToolsAddin
                 notePositions = layerService.NotePositions;
                 result.Messages.Add("标注分层：" + assigned + " 个标注已分配到配置图层");
 
-                if (string.IsNullOrEmpty(outputFont))
+                if (string.IsNullOrEmpty(options.OutputFont))
                 {
                     result.Messages.Add("输出字体：沿用图纸原有字体（未设置替换字体）");
                 }
                 else
                 {
                     fontService = new DrawingFontService();
-                    int fontChanged = fontService.Apply(exportDoc, outputFont);
-                    result.Messages.Add("输出字体：已临时替换 " + fontChanged + " 处文字格式为 " + outputFont);
+                    int fontChanged = fontService.Apply(exportDoc, options.OutputFont);
+                    result.Messages.Add("输出字体：已临时替换 " + fontChanged + " 处文字格式为 " + options.OutputFont);
                 }
 
                 prefs = SavePrefs();
@@ -480,7 +318,7 @@ namespace SwDrawingToolsAddin
                 // 图框/文字/符号按图纸比例放大（1:5 图纸图框放大 5 倍），这样 AutoCAD 中测量值
                 // 与 SW 标注一致，DIMSCALE/LTSCALE 同步为图纸放大系数。旧 no_scale 配置不再允许
                 // 切换到纸面缩放模式，避免 DWG 比例与 SW 不一致。
-                ApplyMapPrefs(prefs, runtimeMapPath, true, fontMode, lineStyleMode, version, useMapping, false);
+                ApplyMapPrefs(prefs, runtimeMapPath, true, options.FontMode, options.LineStyles, options.Version, options.UseMapping, false);
 
                 int errors = 0;
                 int warnings = 0;
@@ -488,7 +326,7 @@ namespace SwDrawingToolsAddin
                     (int)swSaveAsVersion_e.swSaveAsCurrentVersion,
                     (int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                     ref errors, ref warnings);
-                if (!ok || !File.Exists(targetPath))
+                if (!ok || errors != 0 || !File.Exists(targetPath) || new FileInfo(targetPath).Length == 0)
                     throw new InvalidOperationException("DWG 导出失败（errors=" +
                         errors.ToString(CultureInfo.InvariantCulture) + ", warnings=" +
                         warnings.ToString(CultureInfo.InvariantCulture) + "）。");
@@ -499,23 +337,25 @@ namespace SwDrawingToolsAddin
             finally
             {
                 // 副本上的标注改动随副本一起销毁，无需逐项还原（省去一轮 COM）。
-                RestorePrefs(prefs);
+                RestorePrefs(prefs, result);
                 // SaveAs4 后副本文档路径已变成 DWG；两个路径都尝试关闭以覆盖失败分支。
                 try { if (File.Exists(targetPath)) _sw.CloseDoc(targetPath); }
-                catch (Exception) { }
+                catch (Exception ex) { result.RecoveryFailed = true; result.Messages.Add("导出清理或恢复失败：" + ex.Message); }
                 try { if (File.Exists(tempDocPath)) _sw.CloseDoc(tempDocPath); }
-                catch (Exception) { }
+                catch (Exception ex) { result.RecoveryFailed = true; result.Messages.Add("导出清理或恢复失败：" + ex.Message); }
                 try { File.Delete(tempDocPath); }
-                catch (Exception) { }
+                catch (Exception ex) { result.RecoveryFailed = true; result.Messages.Add("导出清理或恢复失败：" + ex.Message); }
                 try
                 {
                     int errors = 0;
-                    _sw.ActivateDoc3(sourcePath, false,
-                        (int)swOpenDocOptions_e.swOpenDocOptions_Silent, ref errors);
+                    if (_sw.ActivateDoc3(sourcePath, false,
+                        (int)swOpenDocOptions_e.swOpenDocOptions_Silent, ref errors) == null || errors != 0)
+                        throw new InvalidOperationException("无法重新激活原图，错误码 " + errors);
                 }
-                catch (Exception) { }
+                catch (Exception ex) { result.RecoveryFailed = true; result.Messages.Add("导出清理或恢复失败：" + ex.Message); }
             }
-            ApplyPolish(targetPath, profilePath, result, notePositions);
+            try { DwgPostProcessor.Run(targetPath, specJson, result, notePositions); }
+            catch (Exception ex) { result.Messages.Add("样式处理失败：" + ex.Message); }
             return result;
         }
 

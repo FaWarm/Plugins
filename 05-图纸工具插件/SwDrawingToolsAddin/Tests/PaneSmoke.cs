@@ -37,6 +37,16 @@ namespace SwDrawingToolsAddin.Smoke
 
                 Check(Find<TextBlock>(view, "HeaderText") != null, "缺少标题控件 HeaderText。");
                 Check(Find<TextBox>(view, "GapBox") != null, "缺少最小间隙输入框 GapBox。");
+                var cleanup = Find<CheckBox>(view, "RemoveHiddenCheck");
+                var remove = Find<Button>(view, "RemoveHiddenButton");
+                Check(cleanup.IsChecked == false && !remove.IsEnabled, "隐藏尺寸清理应默认关闭");
+                cleanup.IsChecked = true;
+                Check(remove.IsEnabled, "勾选后应允许预览");
+                cleanup.IsChecked = false;
+                Check(!remove.IsEnabled, "关闭开关后应禁用移除");
+                Check(Find<TextBox>(view, "SheetInsetBox").Text == "5", "纸张留边默认值错误");
+                Check(Find<TextBox>(view, "MoveLimitBox").Text == "15", "最大移动默认值错误");
+                Check(Find<CheckBox>(view, "LineCheck").IsChecked == false, "压线整理应默认关闭");
                 Check(Find<TextBox>(view, "MarginBox") == null, "边距输入框应已移除。");
                 Check(Find<TextBox>(view, "RowGapBox") == null, "行距输入框应已移除。");
                 Check(Find<TextBox>(view, "PerRowBox") == null, "每行数量输入框应已移除。");
@@ -45,6 +55,8 @@ namespace SwDrawingToolsAddin.Smoke
                 Check(Find<Button>(view, "ApplyButton") != null, "缺少应用按钮。");
                 Check(Find<Button>(view, "UndoButton") != null, "缺少撤销按钮。");
                 Check(Find<Button>(view, "SaveButton") != null, "缺少保存按钮。");
+                Check(Find<Button>(view, "LocateDimButton") != null && Find<Button>(view, "LocateIssueButton") != null, "缺少定位按钮");
+                Check(!Find<Button>(view, "LockButton").IsEnabled && !Find<Button>(view, "ToggleAllButton").IsEnabled, "空结果不应启用选择");
                 Check(Find<DataGrid>(view, "DimGrid") != null, "缺少尺寸列表 DimGrid。");
                 Check(Find<TextBox>(view, "ProfileBox") != null, "缺少样式配置输入框。");
                 Check(Find<TextBox>(view, "OutputBox") != null, "缺少输出目录输入框。");

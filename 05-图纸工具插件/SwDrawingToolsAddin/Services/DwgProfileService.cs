@@ -1161,7 +1161,7 @@ namespace SwDrawingToolsAddin
         /// values with the postprocess options (font, dimension style, geometry regroup) so a
         /// single LibreDWG round-trip applies every style fix at export time.
         /// </summary>
-        private static string BuildPolishJson(object profile,
+        internal static string BuildPolishJson(object profile,
             double scaleNumerator = 0, double scaleDenominator = 0)
         {
             object node = ToolsJson.ParseAny(ToolsJson.Stringify(GetValue(profile, "postprocess")));

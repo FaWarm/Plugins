@@ -18,12 +18,41 @@ namespace SwDrawingToolsAddin.Smoke
             Directory.CreateDirectory(temp);
             try
             {
+                var export = new ExportResult();
+                if (!export.Summary.StartsWith("导出失败")) throw new Exception("Missing DWG");
+                export.OutputPath = "sample.dwg";
+                if (!export.Summary.StartsWith("部分成功")) throw new Exception("Incomplete polish");
+                export.PolishComplete = true;
+                if (!export.Summary.StartsWith("导出完成")) throw new Exception("Completed export");
+                export.RecoveryFailed = true;
+                if (!export.Summary.StartsWith("部分成功")) throw new Exception("Recovery failure");
+                var defaults = DwgExportOptions.FromProfile(ToolsJson.Parse("{}"));
+                if (!defaults.UseMapping || defaults.FontMode != 0 || defaults.LineStyles != 0)
+                    throw new Exception("Export defaults");
+                var config = ToolsJson.Parse("{'export':{'fonts':1,'use_mapping':false}}");
+                var snapshot = DwgExportOptions.FromProfile(config);
+                config.Clear();
+                if (snapshot.UseMapping || snapshot.FontMode != 1) throw new Exception("Export snapshot");
+                foreach (string bad in new[] { "[]", "{'fonts':'bad'}", "{'line_styles':-1}",
+                    "{'dwg_version':'invalid'}", "{'use_mapping':'maybe'}" })
+                {
+                    try { DwgExportOptions.FromProfile(ToolsJson.Parse("{'export':" + bad + "}")); }
+                    catch (InvalidDataException) { continue; }
+                    throw new Exception("Invalid export accepted: " + bad);
+                }
                 TestLayout();
+                TestLayoutSpace();
                 TestMapping(temp);
                 TestProfileEditor(temp);
                 TestTemplateStyles(temp);
                 TestFontMap(temp);
                 TestCheckRules();
+                var axis = new CheckRules.Axis(false, 5, 10, 0);
+                Check(axis.Crosses(new CheckRules.Axis(true, 3, 0, 10)), "Interior crossing");
+                Check(!axis.Crosses(new CheckRules.Axis(true, 0, 0, 10)), "Endpoint contact");
+                Check(axis.TooClose(new CheckRules.Axis(false, 9, 4, 12), 5), "Spacing below limit");
+                Check(!axis.TooClose(new CheckRules.Axis(false, 10, 4, 12), 5), "Gap at threshold");
+                Check(!axis.TooClose(new CheckRules.Axis(false, 8, 12, 16), 5), "Disjoint span");
                 TestPythonOutputEncoding(temp);
                 Console.WriteLine("CoreSmoke OK");
                 return 0;
@@ -71,6 +100,46 @@ namespace SwDrawingToolsAddin.Smoke
             return item;
         }
 
+        private static void TestLayoutSpace()
+        {
+            var items = new List<DimItem>();
+            var a = Add(items, "D1", "25", 50, 85);
+            var b = Add(items, "D2", "25", 50, 85);
+            var opts = new LayoutOptions();
+            var outline = new double[] { 0, 0, 100, 80 };
+            var space = new LayoutSpace { Bounds = new double[] { 5, 5, 95, 94 } };
+            DimLayoutEngine.Plan(items, outline, opts, space);
+            Check(!b.Moved && b.Reason.Contains("留边"), "Full text box must stay on sheet");
+            space.Bounds = null;
+            space.Neighbors.Add(new double[] { 48, 90, 70, 94 });
+            DimLayoutEngine.Plan(items, outline, opts, space);
+            Check(!b.Moved && b.Reason.Contains("相邻"), "Neighbor guard failed");
+            space.Neighbors.Clear();
+            b.Hidden = true;
+            DimLayoutEngine.Plan(items, outline, opts, space);
+            Check(!a.Moved && !b.Moved && b.Skipped, "Hidden dimension must not cause a collision");
+            b.Hidden = false;
+            opts.MaxMoveMm = 5;
+            DimLayoutEngine.Plan(items, outline, opts, space);
+            Check(!b.Moved && b.Skipped && b.NewY == 85, "Travel cap failed");
+            opts.MaxMoveMm = 15;
+            Check(!space.ReadPolylines(new double[] { 0, 0, 1 }), "Truncated polyline");
+            Check(space.ReadPolylines(new double[] { 0,17,0,0,0,0,0,0,2,.1,.015,0,.4,.015,0,0,0,0 },
+                new double[] { 1,0,0,0,1,0,0,0,1,0,.09,0,.2 }), "Line parse");
+            DimLayoutEngine.Plan(items, outline, opts, space);
+            Check(b.Moved && b.NewY > 94.75 && b.NewY <= 100, "Candidate crosses a line");
+            items.Remove(b);
+            a.OldY = 93;
+            DimLayoutEngine.Plan(items, outline, opts, space);
+            Check(!a.Moved, "Existing line conflicts require opt-in");
+            opts.FixLineConflicts = true;
+            DimLayoutEngine.Plan(items, outline, opts, space);
+            Check(a.Moved && a.NewY > 94.75, "Line avoidance failed");
+            a.OldOffsetText = true;
+            DimLayoutEngine.Plan(items, outline, opts, space);
+            Check(!a.Moved && a.Skipped && a.NewY == 93, "Offset dimension was changed");
+        }
+
         private static void TestLayout()
         {
             var items = new List<DimItem>();
@@ -102,6 +171,10 @@ namespace SwDrawingToolsAddin.Smoke
                 "未重叠尺寸必须保持原位置。");
             Check(topOverlap.Moved && Close(topOverlap.NewX, topOverlap.OldX) && topOverlap.NewY > topOverlap.OldY,
                 "重叠的上方尺寸应仅向外移动 Y，保留原 X。");
+            Check(topOverlap.Requested && !topKeep.Requested, "Only proposed moves selected");
+            topOverlap.Included = false;
+            Check(!topOverlap.Requested, "Unchecked dimensions must not move");
+            topOverlap.Included = true;
             Check(!topFar.Moved, "远处尺寸不应被重排。");
             Check(!bottom.Moved && !left.Moved, "未冲突的下方/左侧尺寸不应被重排。");
             Check(radius.Skipped && Close(radius.NewX, radius.OldX) && Close(radius.NewY, radius.OldY),

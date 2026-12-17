@@ -1,0 +1,16 @@
+PASS D13 公差框数量=11，实际=11
+PASS D13 回归：259 个 DIMENSION 仍在 08标注层
+PASS D13 LEADER 共 6 条，实际=6
+PASS D13 引线 21A9 框侧端点到框 SW_GTOL_FIX_21A8 实际边线距离=0.0000（应=0）
+PASS D13 引线 21AC 框侧端点到框 SW_GTOL_FIX_21AB 实际边线距离=0.0000（应=0）
+PASS D13 引线 2EA5 框侧端点到框 SW_GTOL_FIX_21A7 实际边线距离=0.0000（应=0）
+PASS D13 找到 11E 连接线 13A（水平线，右端接竖直段 139+箭头 SOLID 138）
+PASS D13 阶梯框 11E：连接线 13A 框侧端 (314.9563,1025.9745) 贴合窄行右边线 x=314.9563（实际距离=0.0000，应=0；修复前停在 bbox 右边 359.8942，缝隙 44.94）
+PASS D13 08层连接线/引线自由端点无 0<缝隙<=60 的可吸附间隙（异常 []）
+PASS D13 导出 56 个标注样式 dimclrd/dimclre 均为 ByLayer(256)/绿(3)，_LDR 文字色 256/3，主样式文字黄 2，无 ACI 18（异常 []）
+PASS D13 头部当前变量 DIMCLRD=256 DIMCLRE=256（应为 256 ByLayer）
+PASS D13 08标注层 LINE/SOLID/LEADER 均 ByLayer，6 条 LEADER 均用 *_LDR 引线样式（异常 []）
+PASS D13 DXF 引线样式 SLDDIMSTYLE21_LDR dimclrd/e/t=256/256/256（ByLayer/绿，非黑）
+PASS D13 DXF 引线样式 SLDDIMSTYLE30_LDR dimclrd/e/t=256/256/256（ByLayer/绿，非黑）
+PASS D13 LibreDWG 回退导出：全部样式 dimclrd/e=3、_LDR dimclrt=3、头部 DIMCLRD/E=3/3（无 ACI 18；异常 []）
+RESULT: ALL PASS

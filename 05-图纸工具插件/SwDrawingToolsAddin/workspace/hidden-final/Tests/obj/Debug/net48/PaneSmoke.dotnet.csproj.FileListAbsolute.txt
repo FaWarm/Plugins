@@ -1,0 +1,16 @@
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\bin\Debug\net48\PaneSmoke.exe.config
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\bin\Debug\net48\PaneSmoke.exe
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\bin\Debug\net48\PaneSmoke.pdb
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\bin\Debug\net48\SolidWorks.Interop.sldworks.dll
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\bin\Debug\net48\SolidWorks.Interop.swconst.dll
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\bin\Debug\net48\SolidWorks.Interop.swpublished.dll
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\bin\Debug\net48\SwDrawingToolsAddin.dll
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\bin\Debug\net48\SwDrawingToolsAddin.pdb
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\obj\Debug\net48\PaneSmoke.dotnet.csproj.AssemblyReference.cache
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\obj\Debug\net48\PaneSmoke.dotnet.GeneratedMSBuildEditorConfig.editorconfig
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\obj\Debug\net48\PaneSmoke.dotnet.AssemblyInfoInputs.cache
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\obj\Debug\net48\PaneSmoke.dotnet.AssemblyInfo.cs
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\obj\Debug\net48\PaneSmoke.dotnet.csproj.CoreCompileInputs.cache
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\obj\Debug\net48\PaneSmok.4212A721.Up2Date
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\obj\Debug\net48\PaneSmoke.exe
+D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\Tests\obj\Debug\net48\PaneSmoke.pdb

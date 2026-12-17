@@ -1,0 +1,34 @@
+Opened: D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\hidden-final\clean-110624\Hidden-Slide.SLDDRW
+View: 图纸1 displayDims=0
+View: 工程图视图11 displayDims=71
+View: 工程图视图12 displayDims=11
+View: 工程图视图13 displayDims=37
+View: 剖面视图 A-A displayDims=22
+View: 工程图视图16 displayDims=23
+View: 工程图视图17 displayDims=38
+View: 剖面视图 B-B displayDims=7
+View: 局部视图 I (1 : 2) displayDims=20
+View: 局部视图 II (1 : 2) displayDims=16
+View: 工程图视图22 displayDims=0
+View: 工程图视图23 displayDims=0
+View: 剖面视图 C-C displayDims=9
+View: 工程图视图26 displayDims=14
+View: 剖面视图 H-H displayDims=11
+View: 工程图视图28 displayDims=0
+View: 工程图视图29 displayDims=0
+Selected view: 工程图视图11
+Selected view: 工程图视图12
+Selected view: 工程图视图13
+Selected view: 剖面视图 A-A
+Selected view: 工程图视图16
+Selected view: 工程图视图17
+Selected view: 剖面视图 B-B
+Selected view: 局部视图 I (1 : 2)
+Selected view: 局部视图 II (1 : 2)
+Selected view: 剖面视图 C-C
+Selected view: 工程图视图26
+Selected view: 剖面视图 H-H
+Check: views=17 anns=279 E=0 W=1 I=0 manual=12
+Analyze: views=12 dims=279 moved=0 skipped=23
+Segments=8608 missing=3
+Reopened: dims=279 cleanup=0

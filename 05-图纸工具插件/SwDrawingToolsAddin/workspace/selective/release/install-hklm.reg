@@ -1,0 +1,51 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{8B42E6D1-7C53-4A90-9E1F-2D6C4A8B0F37}]
+@="SwDrawingToolsAddin.SwDrawingToolsConnect"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{8B42E6D1-7C53-4A90-9E1F-2D6C4A8B0F37}\InprocServer32]
+@="mscoree.dll"
+"ThreadingModel"="Both"
+"Class"="SwDrawingToolsAddin.SwDrawingToolsConnect"
+"Assembly"="SwDrawingToolsAddin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+"RuntimeVersion"="v4.0.30319"
+"CodeBase"="file:///C:/Users/yujia/AppData/Local/SwDrawingToolsAddin/SwDrawingToolsAddin.dll"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{8B42E6D1-7C53-4A90-9E1F-2D6C4A8B0F37}\ProgID]
+@="SwDrawingToolsAddin.Connect"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SwDrawingToolsAddin.Connect]
+@="SwDrawingToolsAddin.Connect"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SwDrawingToolsAddin.Connect\CLSID]
+@="{8B42E6D1-7C53-4A90-9E1F-2D6C4A8B0F37}"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{E5C1A8F4-6D20-4B73-9A05-1C8F2E4D7B69}]
+@="SwDrawingToolsAddin.SwDrawingToolsPane"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{E5C1A8F4-6D20-4B73-9A05-1C8F2E4D7B69}\InprocServer32]
+@="mscoree.dll"
+"ThreadingModel"="Both"
+"Class"="SwDrawingToolsAddin.SwDrawingToolsPane"
+"Assembly"="SwDrawingToolsAddin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+"RuntimeVersion"="v4.0.30319"
+"CodeBase"="file:///C:/Users/yujia/AppData/Local/SwDrawingToolsAddin/SwDrawingToolsAddin.dll"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{E5C1A8F4-6D20-4B73-9A05-1C8F2E4D7B69}\ProgID]
+@="SwDrawingToolsAddin.Pane"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SwDrawingToolsAddin.Pane]
+@="SwDrawingToolsAddin.Pane"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\SwDrawingToolsAddin.Pane\CLSID]
+@="{E5C1A8F4-6D20-4B73-9A05-1C8F2E4D7B69}"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\SolidWorks\Addins\{8B42E6D1-7C53-4A90-9E1F-2D6C4A8B0F37}]
+@=dword:00000001
+"Title"="Drawing Tools"
+"Description"="Drawing dimension layout optimizer and DWG mapping export."
+"Icon Path"="icons\\plugin_16.png"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\SolidWorks\AddInsStartup\{8B42E6D1-7C53-4A90-9E1F-2D6C4A8B0F37}]
+@=dword:00000001
+

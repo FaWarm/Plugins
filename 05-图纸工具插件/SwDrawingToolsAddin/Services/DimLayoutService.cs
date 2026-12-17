@@ -13,6 +13,56 @@ namespace SwDrawingToolsAddin
     {
         private readonly ISldWorks _sw;
         private LayoutReport _lastReport;
+        private readonly HashSet<string> _locks = new HashSet<string>(StringComparer.Ordinal);
+        private ModelDoc2 _lockDoc;
+        private string _lockSheet;
+
+        private static string Key(DimItem item)
+        {
+            return item.ViewName + "\n" + item.DisplayDimension.GetNameForSelection();
+        }
+
+        public void SetLocked(LayoutReport report, DimItem item, bool locked)
+        {
+            Validate(report);
+            if (report != _lastReport || report.Applied || !report.Items.Contains(item) || item.Hidden)
+                throw new InvalidOperationException("请在当前分析中选择可见尺寸。");
+            string key = Key(item);
+            if (locked) _locks.Add(key);
+            else _locks.Remove(key);
+            item.Locked = locked;
+            item.Included = !locked;
+        }
+
+        internal static void Highlight(ModelDoc2 doc, params IAnnotation[] targets)
+        {
+            if (targets == null || targets.Length == 0)
+                throw new InvalidOperationException("当前结果没有关联标注，请重新分析。");
+            foreach (var ann in targets)
+                if (ann == null || ann.Visible != (int)swAnnotationVisibilityState_e.swAnnotationVisible)
+                    throw new InvalidOperationException("标注隐藏或不可用，未改变其可见性。");
+            doc.ClearSelection2(true);
+            try
+            {
+                foreach (var ann in targets)
+                    if (!ann.Select3(true, null)) throw new InvalidOperationException("选择标注失败，请刷新结果。");
+                if (((SelectionMgr)doc.SelectionManager).GetSelectedObjectCount2(-1) != targets.Length)
+                    throw new InvalidOperationException("选择结果不完整，请刷新结果。");
+                doc.ViewZoomToSelection();
+            }
+            catch
+            {
+                doc.ClearSelection2(true);
+                throw;
+            }
+        }
+
+        public void Locate(LayoutReport report, DimItem item)
+        {
+            Validate(report);
+            if (!report.Items.Contains(item)) throw new InvalidOperationException("请选择当前分析结果。");
+            Highlight(report.Source, item.Annotation);
+        }
 
         public DimLayoutService(ISldWorks sw)
         {
@@ -40,7 +90,7 @@ namespace SwDrawingToolsAddin
             return doc;
         }
 
-        private static List<IView> SelectedViews(ModelDoc2 doc)
+        internal static List<IView> SelectedViews(ModelDoc2 doc)
         {
             var views = new List<IView>();
             SelectionMgr sel = doc.SelectionManager as SelectionMgr;
@@ -55,47 +105,6 @@ namespace SwDrawingToolsAddin
                     views.Add(view);
             }
             return views;
-        }
-
-        private static double[] AsDoubles(object value, int expected)
-        {
-            var arr = value as double[];
-            if (arr != null && arr.Length >= expected)
-                return arr;
-            var objArr = value as object[];
-            if (objArr != null && objArr.Length >= expected)
-            {
-                var result = new double[objArr.Length];
-                for (int i = 0; i < objArr.Length; i++)
-                    result[i] = Convert.ToDouble(objArr[i], System.Globalization.CultureInfo.InvariantCulture);
-                return result;
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// SolidWorks 2022 返回 4 元素 [left,bottom,right,top]；部分版本返回 6 元素
-        /// [left,bottom,z,right,top,z]。统一换算为 mm 的 4 元素外框。
-        /// </summary>
-        private static double[] OutlineMm(IView view)
-        {
-            double[] raw = AsDoubles(view.GetOutline(), 4);
-            if (raw == null)
-                return null;
-            var result = new double[4];
-            result[0] = raw[0] * 1000.0;
-            result[1] = raw[1] * 1000.0;
-            if (raw.Length >= 6)
-            {
-                result[2] = raw[3] * 1000.0;
-                result[3] = raw[4] * 1000.0;
-            }
-            else
-            {
-                result[2] = raw[2] * 1000.0;
-                result[3] = raw[3] * 1000.0;
-            }
-            return result;
         }
 
         public LayoutReport Analyze(LayoutOptions options)
@@ -113,98 +122,79 @@ namespace SwDrawingToolsAddin
 
             var report = new LayoutReport();
             report.Document = doc.GetPathName();
+            report.Source = doc;
+            report.SheetName = CurrentSheet(doc);
             report.ViewCount = views.Count;
+            if (!ReferenceEquals(_lockDoc, doc) || _lockSheet != report.SheetName)
+            {
+                _locks.Clear();
+                _lockDoc = doc;
+                _lockSheet = report.SheetName;
+            }
 
+            var sheet = (ISheet)((DrawingDoc)doc).GetCurrentSheet();
+            double width = 0, height = 0;
+            sheet.GetSize(ref width, ref height);
+            double margin = options.MarginMm;
+            if (!(width * 1000 > 2 * margin && height * 1000 > 2 * margin && margin >= 0))
+                throw new InvalidOperationException("图纸尺寸无效或留边过大。");
+            var outlines = new Dictionary<IView, double[]>();
+            foreach (object obj in (object[])sheet.GetViews())
+            {
+                var candidate = obj as IView;
+                if (candidate == null) continue;
+                var bounds = DrawingDimensionReader.OutlineMm(candidate);
+                if (bounds != null) outlines[candidate] = bounds;
+            }
             foreach (IView view in views)
             {
                 string viewName = "";
                 try { viewName = view.Name; }
                 catch (Exception) { viewName = "未命名视图"; }
 
-                double[] outlineMm = OutlineMm(view);
-                if (outlineMm == null)
-                    continue;
-
-                object dimsObj = view.GetDisplayDimensions();
-                var dims = dimsObj as object[];
-                if (dims == null)
-                    continue;
-
-                foreach (object dimObj in dims)
-                {
-                    IDisplayDimension dd = dimObj as IDisplayDimension;
-                    if (dd == null)
-                        continue;
-                    IAnnotation ann = dd.GetAnnotation() as IAnnotation;
-                    if (ann == null)
-                        continue;
-                    double[] pos = AsDoubles(ann.GetPosition(), 3);
-                    if (pos == null)
-                        continue;
-
-                    var item = new DimItem();
-                    item.ViewName = viewName;
-                    item.DisplayDimension = dd;
-                    item.Annotation = ann;
-                    item.OldX = pos[0] * 1000.0;
-                    item.OldY = pos[1] * 1000.0;
-                    item.OldZ = pos[2];
-                    item.WidthM = DimLayoutEngine.EstimateWidth(TextOf(dd), options.TextHeightMm);
-
-                    try { item.Name = ann.GetName(); }
-                    catch (Exception) { item.Name = SafeName(dd); }
-                    if (string.IsNullOrEmpty(item.Name))
-                        item.Name = SafeName(dd);
-                    item.Text = TextOf(dd);
-
-                    try { item.TypeCode = dd.Type2; }
-                    catch (Exception) { item.TypeCode = 0; }
-                    item.TypeName = Enum.GetName(typeof(swDimensionType_e), item.TypeCode) ?? item.TypeCode.ToString();
-
-                    try { item.OldOffsetText = dd.OffsetText; }
-                    catch (Exception) { item.OldOffsetText = false; }
-
-                    report.Items.Add(item);
-                }
+                double[] outline;
+                if (!outlines.TryGetValue(view, out outline)) continue;
+                var space = new LayoutSpace { Bounds = new[] { margin, margin, width * 1000 - margin, height * 1000 - margin } };
+                foreach (var pair in outlines)
+                    if (pair.Key != view) space.Neighbors.Add(pair.Value);
+                ReadProjection(view, space);
+                report.SegmentCount += space.SegmentCount;
+                if (space.SegmentCount == 0) report.MissingGeometryViews++;
+                // Keep each view independent even when two view names match.
+                var items = DrawingDimensionReader.Read(view.GetDisplayDimensions() as object[],
+                    viewName, options.TextHeightMm, true);
+                DimLayoutEngine.Plan(items, outline, options, space);
+                if (_locks.Count != 0)
+                    foreach (var item in items)
+                        if (!item.Hidden && _locks.Contains(Key(item)))
+                        {
+                            item.Locked = true;
+                            item.Included = false;
+                        }
+                report.Items.AddRange(items);
             }
 
             report.DimensionCount = report.Items.Count;
             if (report.DimensionCount == 0)
                 throw new InvalidOperationException("选中视图中没有可处理的显示尺寸。");
 
-            // 每个视图独立布局，避免跨视图串位。
-            var byView = new Dictionary<string, List<DimItem> >();
-            foreach (DimItem item in report.Items)
-            {
-                List<DimItem> list;
-                if (!byView.TryGetValue(item.ViewName, out list))
-                {
-                    list = new List<DimItem>();
-                    byView[item.ViewName] = list;
-                }
-                list.Add(item);
-            }
-            foreach (KeyValuePair<string, List<DimItem> > kv in byView)
-            {
-                IView view = null;
-                foreach (IView candidate in views)
-                {
-                    string n = "";
-                    try { n = candidate.Name; } catch (Exception) { }
-                    if (n == kv.Key) { view = candidate; break; }
-                }
-                if (view == null)
-                    continue;
-                double[] mm = OutlineMm(view);
-                if (mm == null)
-                    continue;
-                DimLayoutEngine.Plan(kv.Value, mm, options);
-            }
-
             report.MovedCount = CountMoved(report.Items);
             report.SkippedCount = CountSkipped(report.Items);
             _lastReport = report;
             return report;
+        }
+
+        internal static void ReadProjection(IView view, LayoutSpace space)
+        {
+            try
+            {
+                object data;
+                view.GetPolylines7((short)swCrossHatchFilter_e.swCrossHatchExclude, out data);
+                var transform = view.ModelToViewTransform;
+                if (transform != null)
+                    space.ReadPolylines(data as double[], (double[])transform.ArrayData);
+            }
+            catch (COMException) { /* Some display modes have no projected curves. */ }
         }
 
         private static int CountMoved(List<DimItem> items)
@@ -223,88 +213,109 @@ namespace SwDrawingToolsAddin
             return n;
         }
 
-        private static string SafeName(IDisplayDimension dd)
+        internal static string CurrentSheet(ModelDoc2 doc)
         {
-            try { return dd.GetNameForSelection(); }
-            catch (Exception) { return "DIM"; }
+            return ((ISheet)((DrawingDoc)doc).GetCurrentSheet()).GetName();
         }
 
-        private static string TextOf(IDisplayDimension dd)
+        private void Validate(LayoutReport report)
         {
-            string prefix = "";
-            string suffix = "";
-            string above = "";
-            string below = "";
-            try { prefix = dd.GetText((int)swDimensionTextParts_e.swDimensionTextPrefix) ?? ""; }
-            catch (Exception) { }
-            try { suffix = dd.GetText((int)swDimensionTextParts_e.swDimensionTextSuffix) ?? ""; }
-            catch (Exception) { }
-            try { above = dd.GetText((int)swDimensionTextParts_e.swDimensionTextCalloutAbove) ?? ""; }
-            catch (Exception) { }
-            try { below = dd.GetText((int)swDimensionTextParts_e.swDimensionTextCalloutBelow) ?? ""; }
-            catch (Exception) { }
-            string text = prefix + above + below + suffix;
-            return text.Trim();
+            string error;
+            ModelDoc2 doc = RequireDrawing(out error);
+            if (doc == null || report == null || !ReferenceEquals(report.Source, doc)
+                || report.Document != doc.GetPathName() || report.SheetName != CurrentSheet(doc))
+                throw new InvalidOperationException("请返回分析时的工程图和图纸页。");
+        }
+
+        private static bool AtPosition(DimItem item, double x, double y)
+        {
+            var pos = item.Annotation.GetPosition() as double[];
+            return pos != null && pos.Length >= 2 &&
+                Math.Abs(pos[0]*1000 - x) <= .001 && Math.Abs(pos[1]*1000 - y) <= .001;
+        }
+
+        private static bool Move(DimItem item, bool undo)
+        {
+            try
+            {
+                double x = undo ? item.OldX : item.NewX;
+                double y = undo ? item.OldY : item.NewY;
+                if (item.DisplayDimension.OffsetText)
+                {
+                    item.Reason = "文字偏移已启用，未移动";
+                    return false;
+                }
+                bool ok = item.Annotation.SetPosition2(x/1000, y/1000, item.OldZ);
+                if (ok && AtPosition(item, x, y)) return true;
+                item.Reason = undo ? "撤销位置未确认" : "定位未确认";
+            }
+            catch (Exception ex)
+            {
+                item.Reason = (undo ? "撤销失败：" : "定位失败：") + ex.Message;
+            }
+            return false;
+        }
+
+        public int RemoveHiddenDimensions(Func<string, bool> confirm)
+        {
+            string error;
+            var doc = RequireDrawing(out error);
+            if (doc == null) throw new InvalidOperationException(error);
+            return HiddenDimensionCleaner.Run(_sw, doc, confirm, () => _lastReport = null);
         }
 
         public int Apply(LayoutReport report)
         {
-            if (report == null)
-                throw new ArgumentNullException("report");
-            int ok = 0;
+            Validate(report);
+            if (report != _lastReport || report.Applied)
+                throw new InvalidOperationException("请重新分析后再应用。");
+            foreach (var item in report.Items)
+                if (item.Requested && (item.Annotation == null ||
+                    item.Annotation.Visible != (int)swAnnotationVisibilityState_e.swAnnotationVisible ||
+                    item.DisplayDimension.OffsetText || !AtPosition(item, item.OldX, item.OldY)))
+                    throw new InvalidOperationException("标注位置或偏移状态已变化，请重新分析。");
+            if (report.RequestedCount == 0) return 0;
+            report.Applied = true;
+            int applied = 0;
             foreach (DimItem item in report.Items)
             {
-                if (!item.Moved || item.Annotation == null)
+                if (!item.Requested) continue;
+                if (Move(item, false))
+                {
+                    report.UndoItems.Add(item);
+                    applied++;
                     continue;
-                try
-                {
-                    // 关闭偏移文字后再定位，确保尺寸线与文字整体移动；完成后恢复原值。
-                    if (item.OldOffsetText)
-                        item.DisplayDimension.OffsetText = false;
-                    bool moved = item.Annotation.SetPosition2(item.NewX / 1000.0, item.NewY / 1000.0, item.OldZ);
-                    if (moved)
-                        ok++;
-                    if (item.OldOffsetText)
-                        item.DisplayDimension.OffsetText = true;
                 }
-                catch (Exception exc)
+                item.Skipped = true;
+                // A constrained dimension may move even when the requested point was rejected.
+                bool unchanged = false;
+                try { unchanged = AtPosition(item, item.OldX, item.OldY); }
+                catch (COMException) { }
+                if (unchanged || Move(item, true))
+                    item.Reason = "无法准确定位，已确认保留原位";
+                else
                 {
-                    item.Skipped = true;
-                    item.Reason = "定位失败：" + exc.Message;
-                    try { if (item.OldOffsetText) item.DisplayDimension.OffsetText = true; }
-                    catch (Exception) { }
+                    item.Reason = "回退失败，请重试撤销并复核";
+                    report.UndoItems.Add(item);
+                    break;
                 }
             }
-            report.UndoItems.Clear();
-            foreach (DimItem item in report.Items)
-                if (item.Moved && !item.Skipped)
-                    report.UndoItems.Add(item);
-            _lastReport = report;
-            return ok;
+            return applied;
         }
 
         public int Undo(LayoutReport report)
         {
-            if (report == null)
-                throw new ArgumentNullException("report");
-            int ok = 0;
-            foreach (DimItem item in report.UndoItems)
-            {
-                if (item.Annotation == null)
-                    continue;
-                try
-                {
-                    if (item.OldOffsetText)
-                        item.DisplayDimension.OffsetText = false;
-                    if (item.Annotation.SetPosition2(item.OldX / 1000.0, item.OldY / 1000.0, item.OldZ))
-                        ok++;
-                    if (item.OldOffsetText)
-                        item.DisplayDimension.OffsetText = true;
-                }
-                catch (Exception) { }
-            }
-            report.UndoItems.Clear();
-            return ok;
+            Validate(report);
+            _lastReport = null;
+            return report.UndoItems.RemoveAll(item => item.Annotation != null && Move(item, true));
+        }
+
+        internal static void SaveChecked(ModelDoc2 doc)
+        {
+            int errors = 0, warnings = 0;
+            if (doc.IsOpenedReadOnly() || !doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent,
+                ref errors, ref warnings) || errors != 0 || doc.GetSaveFlag())
+                throw new InvalidOperationException("原图只读或保存未完成，已停止。错误码 " + errors + "，警告码 " + warnings);
         }
 
         public bool Save()
@@ -313,7 +324,7 @@ namespace SwDrawingToolsAddin
             ModelDoc2 doc = RequireDrawing(out error);
             if (doc == null)
                 throw new InvalidOperationException(error);
-            doc.Save();
+            SaveChecked(doc);
             return true;
         }
     }

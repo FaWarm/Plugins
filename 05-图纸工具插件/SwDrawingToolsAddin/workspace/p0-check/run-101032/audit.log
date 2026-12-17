@@ -1,0 +1,11 @@
+PASS D13 公差框数量=11，实际=11
+PASS D13 回归：259 个 DIMENSION 仍在 08标注层
+PASS D13 LEADER 共 6 条，实际=6
+PASS D13 引线 2259 框侧端点到框 SW_GTOL_FIX_2258 实际边线距离=0.0000（应=0）
+PASS D13 引线 225C 框侧端点到框 SW_GTOL_FIX_225B 实际边线距离=0.0000（应=0）
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "workspace\round2\verify_d13_leaders.py", line 98, in <module>
+    vs = [(float(p[0]), float(p[1])) for p in ldr_by_h[h].vertices]
+                                              ~~~~~~~~^^^
+KeyError: '2FE1'

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{8C4F7A21-5D93-4E6B-B812-0A3F9C6D5E47}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>SwDrawingToolsAddin</RootNamespace>
+    <AssemblyName>SwDrawingToolsAddin</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <PlatformTarget>x64</PlatformTarget>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <LangVersion>5</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="SolidWorks.Interop.sldworks">
+      <HintPath>C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.sldworks.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swconst">
+      <HintPath>C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swconst.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swpublished">
+      <HintPath>C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swpublished.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Addin\SwDrawingToolsAddin.cs" />
+    <Compile Include="Addin\SwDrawingToolsPane.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Models\LayoutModels.cs" />
+    <Compile Include="Models\CheckModels.cs" />
+    <Compile Include="Models\DwgProfileModels.cs" />
+    <Compile Include="Services\ToolsJson.cs" />
+    <Compile Include="Services\ToolConfig.cs" />
+    <Compile Include="Services\DimLayoutEngine.cs" />
+    <Compile Include="Services\DrawingDimensionReader.cs" />
+    <Compile Include="Services\DimLayoutService.cs" />
+    <Compile Include="Services\DwgMappingBuilder.cs" />
+    <Compile Include="Services\DwgProfileService.cs" />
+    <Compile Include="Services\FontMapInstaller.cs" />
+    <Compile Include="Services\DrawingFontService.cs" />
+    <Compile Include="Services\DwgExportService.cs" />
+    <Compile Include="Services\DwgPostProcessor.cs" />
+    <Compile Include="Models\DwgExportOptions.cs" />
+    <Compile Include="Services\DrawingLayerService.cs" />
+    <Compile Include="Services\CheckRules.cs" />
+    <Compile Include="Services\DrawingCheckService.cs" />
+    <Compile Include="Views\ToolPaneView.xaml.cs">
+      <DependentUpon>ToolPaneView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DwgMappingWindow.xaml.cs">
+      <DependentUpon>DwgMappingWindow.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\Theme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ToolPaneView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\DwgMappingWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

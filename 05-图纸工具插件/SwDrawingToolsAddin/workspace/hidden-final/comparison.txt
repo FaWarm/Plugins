@@ -1,0 +1,1 @@
+AutoCAD REGEN: 259 before, 259 after. Compared midpoint (0.001 drawing units), text override, style and layer. Removed 0, added 0.

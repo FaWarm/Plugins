@@ -1,0 +1,292 @@
+{
+  "header_current": {
+    "DIMCLRD": 3,
+    "DIMCLRE": 3,
+    "DIMCLRT": 2,
+    "DIMSTYLE": "线性标注",
+    "DIMSCALE": 5.0,
+    "LTSCALE": 5.0
+  },
+  "styles": {
+    "SLDDIMSTYLE0": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE1": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE2": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE3": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE4": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE5": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE6": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE7": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE8": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE9": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE10": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE11": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE12": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE13": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE14": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE15": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE16": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE17": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE18": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE19": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE20": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE21": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE22": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE23": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE24": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE25": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE26": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE27": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE28": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE29": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE30": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE31": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE32": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE33": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE34": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SW_GTOL_H01562": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SW_GTOL_H01545": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "线性标注": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "单箭头标注": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "直径标注": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "坐标标注": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "半径标注": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "角度标注": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "连续单箭头标注": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "AM_GB": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "AM_GB$3": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "AM_GB$0": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "AM_GB$2": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "00A-SCAIL 1": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "00A-SCAIL 1$2": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "副本 AM_GB": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "DIM1": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "ISO-25": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "Standard": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 2
+    },
+    "SLDDIMSTYLE21_LDR": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 3
+    },
+    "SLDDIMSTYLE30_LDR": {
+      "dimclrd": 3,
+      "dimclre": 3,
+      "dimclrt": 3
+    }
+  }
+}

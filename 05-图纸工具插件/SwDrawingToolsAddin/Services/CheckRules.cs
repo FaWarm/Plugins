@@ -8,6 +8,30 @@ namespace SwDrawingToolsAddin
     /// </summary>
     public static class CheckRules
     {
+        public struct Axis
+        {
+            public bool Vertical;
+            public double Fixed, Start, End;
+            public Axis(bool vertical, double position, double a, double b)
+            {
+                Vertical = vertical;
+                Fixed = position;
+                Start = Math.Min(a,b);
+                End = Math.Max(a,b);
+            }
+            public bool Crosses(Axis b)
+            {
+                return Vertical != b.Vertical && b.Fixed > Start+.05 && b.Fixed < End-.05
+                    && Fixed > b.Start+.05 && Fixed < b.End-.05;
+            }
+            public bool TooClose(Axis b, double limit)
+            {
+                double gap = Math.Abs(Fixed-b.Fixed);
+                return Vertical == b.Vertical && gap > .05 && gap+.001 < limit &&
+                    Math.Min(End,b.End)-Math.Max(Start,b.Start) > .05;
+            }
+        }
+
         /// <summary>按视图外框判断尺寸方位，规则与 DimLayoutEngine.Classify 一致。</summary>
         public static string Side(DimItem item, double[] outlineMm)
         {
@@ -24,12 +48,12 @@ namespace SwDrawingToolsAddin
                 : (item.OldY >= (bottom + top) / 2 ? "上" : "下");
         }
 
-        private static double HalfW(DimItem item, string side, double textH)
+        internal static double HalfW(DimItem item, string side, double textH)
         {
             return side == "左" || side == "右" ? textH / 2 : Math.Max(item.WidthM, textH) / 2;
         }
 
-        private static double HalfH(DimItem item, string side, double textH)
+        internal static double HalfH(DimItem item, string side, double textH)
         {
             return side == "左" || side == "右" ? Math.Max(item.WidthM, textH) / 2 : textH / 2;
         }

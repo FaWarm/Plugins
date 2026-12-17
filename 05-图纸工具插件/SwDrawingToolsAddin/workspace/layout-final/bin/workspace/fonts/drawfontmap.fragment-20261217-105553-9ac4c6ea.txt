@@ -1,0 +1,7 @@
+* Added by SwDrawingToolsAddin from GB/T 14665-2012 style profile
+hztxt ËÎÌו 1
+gbenor ËÎÌו 0.96
+gbcbig ËÎÌו 1
+txt SWTxt 0.96
+simplex SWSimp 0.97
+isoct SWIsot1 0.97

@@ -1,0 +1,174 @@
+<UserControl x:Class="SwDrawingToolsAddin.ToolPaneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:SwDrawingToolsAddin"
+             Loaded="UserControl_Loaded">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource Canvas}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="0,0,0,1" Padding="10,8">
+            <StackPanel>
+                <TextBlock Text="图纸工具" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock x:Name="HeaderText" Text="尺寸布局 · 标注检查 · DWG 映射导出" Foreground="{StaticResource Text2}" Margin="0,2,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="8">
+            <TabItem Header="尺寸布局">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="6">
+                        <TextBlock Text="先在工程图中选中视图，再分析并应用布局。" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="70"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="最小间隙 mm" Grid.Column="0" VerticalAlignment="Center"/>
+                            <TextBox x:Name="GapBox" Text="4" Grid.Column="1" Margin="6,0,0,4"/>
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="70"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                            <TextBlock Text="最大移动 mm" VerticalAlignment="Center"/>
+                            <TextBox x:Name="MoveLimitBox" Text="15" Grid.Column="1" Margin="6,0,0,4"/>
+                            <TextBlock Text="纸张留边 mm" Grid.Row="1" VerticalAlignment="Center"/>
+                            <TextBox x:Name="SheetInsetBox" Text="5" Grid.Row="1" Grid.Column="1" Margin="6,0,0,4"/>
+                        </Grid>
+                        <CheckBox x:Name="LineCheck" Content="同时整理疑似压线文字" ToolTip="根据估算文字框与可读取的视图投影线判断，请先复核分析结果。"/>
+                        <CheckBox x:Name="NonLinearCheck" Content="同时整理半径/直径/角度" Margin="0,4,0,6"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,6">
+                            <Button x:Name="AnalyzeButton" Content="分析选中视图" Style="{StaticResource PrimaryButton}" Click="Analyze_Click"/>
+                            <Button x:Name="ApplyButton" Content="应用勾选" IsEnabled="False" Click="Apply_Click"/>
+                            <Button x:Name="UndoButton" Content="撤销" IsEnabled="False" Click="Undo_Click"/>
+                            <Button x:Name="SaveButton" Content="保存图纸" Click="Save_Click"/>
+                        </StackPanel>
+
+                        <WrapPanel Margin="0,0,0,6">
+                            <CheckBox x:Name="RemoveHiddenCheck" Content="允许移除隐藏尺寸" IsChecked="False"
+                                      VerticalAlignment="Center" ToolTip="只清理选中视图内完全隐藏的参考尺寸，执行前会显示数量。"/>
+                            <Button x:Name="RemoveHiddenButton" Content="预览并移除…" Margin="8,0,0,0"
+                                    IsEnabled="{Binding IsChecked, ElementName=RemoveHiddenCheck}" Click="RemoveHidden_Click"/>
+                        </WrapPanel>
+                        <WrapPanel Margin="0,0,0,4">
+                            <Button x:Name="LocateDimButton" Content="定位尺寸" Click="LocateDim_Click"/>
+                            <Button x:Name="LockButton" Content="锁定 / 解锁" Click="Lock_Click" ToolTip="同一图纸页重复分析时保留锁定。分析其他图纸页或重启插件后清除。"/>
+                            <Button x:Name="ToggleAllButton" Content="全选 / 取消" Click="ToggleAll_Click"/>
+                        </WrapPanel>
+                        <WrapPanel Margin="0,0,0,4">
+                            <CheckBox x:Name="OnlyMoves" Content="仅显示建议移动项" Click="Filter_Click"/>
+                            <TextBlock x:Name="ChoiceSummary" Margin="8,0,0,0" TextWrapping="Wrap"/>
+                        </WrapPanel>
+                        <DataGrid SelectionMode="Single" FrozenColumnCount="1" x:Name="DimGrid" Height="270" AutoGenerateColumns="False" CanUserAddRows="False"
+                                  IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                  Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="应用" Width="44">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                      IsChecked="{Binding Requested, Mode=OneWay}"
+                                                      IsEnabled="{Binding CanInclude}" Click="Choice_Click"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridCheckBoxColumn Header="锁定" Width="44" Binding="{Binding Locked, Mode=OneWay}"/>
+                                <DataGridTextColumn Header="视图" Binding="{Binding ViewName}" Width="80"/>
+                                <DataGridTextColumn Header="尺寸" Binding="{Binding Name}" Width="100"/>
+                                <DataGridTextColumn Header="内容" Binding="{Binding Text}" Width="90"/>
+                                <DataGridTextColumn Header="方位" Binding="{Binding Side}" Width="40"/>
+                                <DataGridTextColumn Header="原 X" Binding="{Binding OldX, StringFormat=0.0}" Width="55"/>
+                                <DataGridTextColumn Header="原 Y" Binding="{Binding OldY, StringFormat=0.0}" Width="55"/>
+                                <DataGridTextColumn Header="新 X" Binding="{Binding NewX, StringFormat=0.0}" Width="55"/>
+                                <DataGridTextColumn Header="新 Y" Binding="{Binding NewY, StringFormat=0.0}" Width="55"/>
+                                <DataGridTextColumn Header="状态" Binding="{Binding Reason}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="DWG 导出">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="6">
+                        <TextBlock Text="映射项在独立窗口调整；每次修改会立即保存并生成活动映射文件，下一次导出即使用新值。" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
+                        <TextBlock Text="样式配置" Margin="0,10,0,2" Foreground="{StaticResource Text2}"/>
+                        <TextBox x:Name="ProfileBox" IsReadOnly="True"/>
+                        <TextBlock Text="输出目录（留空则与工程图同目录）" Margin="0,8,0,2" Foreground="{StaticResource Text2}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="OutputBox" Grid.Column="0"/>
+                            <Button x:Name="BrowseButton" Content="浏览" Grid.Column="1" Click="Browse_Click"/>
+                        </Grid>
+
+                        <GroupBox Header="映射设置" Margin="0,10,0,0" Padding="6">
+                            <StackPanel>
+                                <TextBlock Text="颜色、字体、线型、图层等映射项均在独立弹窗中配置，修改后立即生效。"
+                                           Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
+                                <Button x:Name="MapSettingsButton" Content="打开映射设置…" Margin="8,0,0,0" HorizontalAlignment="Left"
+                                        Style="{StaticResource PrimaryButton}" Click="MapSettings_Click"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,6">
+                            <Button x:Name="BuildMapButton" Content="生成映射文件" Click="BuildMap_Click"/>
+                            <Button x:Name="ExportButton" Content="一键导出 DWG" Style="{StaticResource PrimaryButton}" Click="Export_Click"/>
+                        </StackPanel>
+                        <TextBlock Text="执行结果" Margin="0,6,0,2" Foreground="{StaticResource Text2}"/>
+                        <TextBox x:Name="ResultBox" AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="True" Height="220" VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="标注检查">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="6">
+                        <TextBlock Text="扫描当前工程图全部视图与标注，自动检查可由软件判定的项，其余列入人工复核。" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,6">
+                            <Button x:Name="CheckButton" Content="检查当前图纸" Style="{StaticResource PrimaryButton}" Click="Check_Click"/>
+                            <Button x:Name="LocateIssueButton" Content="定位问题" Click="LocateIssue_Click"/>
+                            <Button x:Name="SaveCheckReportButton" Content="导出检查报告" Click="SaveCheckReport_Click"/>
+                        </StackPanel>
+                        <TextBlock x:Name="CheckSummaryText" Text="尚未检查。" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                        <DataGrid x:Name="CheckGrid" Height="220" AutoGenerateColumns="False" CanUserAddRows="False"
+                                  IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                  Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="级别" Binding="{Binding Level}" Width="45"/>
+                                <DataGridTextColumn Header="编号" Binding="{Binding Id}" Width="45"/>
+                                <DataGridTextColumn Header="检查项" Binding="{Binding Title}" Width="130"/>
+                                <DataGridTextColumn Header="视图" Binding="{Binding ViewName}" Width="100"/>
+                                <DataGridTextColumn Header="对象" Binding="{Binding ObjectName}" Width="110"/>
+                                <DataGridTextColumn Header="说明" Binding="{Binding Detail}" Width="220"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Text="需人工复核" FontWeight="SemiBold" Margin="0,10,0,2"/>
+                        <TextBox x:Name="ManualReviewBox" AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="True"
+                                 Height="180" VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="2" Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="0,1,0,0" Padding="10,6">
+            <TextBlock x:Name="StatusText" Text="就绪" Foreground="{StaticResource Text2}" TextWrapping="Wrap"/>
+        </Border>
+    </Grid>
+</UserControl>

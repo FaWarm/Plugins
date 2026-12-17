@@ -5,7 +5,7 @@ namespace SwDrawingToolsAddin
 {
     /// <summary>
     /// 工程图尺寸布局算法（纯计算，不依赖 SolidWorks COM，可离线冒烟）。
-    /// 坐标单位为 mm。策略：保留工程图中已经合理的尺寸定位，仅当文字框真正重叠时，
+    /// 坐标单位为 mm。策略：保留工程图中已经合理的尺寸定位，默认仅处理文字框严重重叠，
     /// 沿垂直于尺寸文字方向、朝远离视图中心的方向做最小位移。
     /// </summary>
     public static class DimLayoutEngine
@@ -14,9 +14,16 @@ namespace SwDrawingToolsAddin
 
         public static void Plan(List<DimItem> items, double[] outlineMm, LayoutOptions options)
         {
+            Plan(items, outlineMm, options, new LayoutSpace());
+        }
+
+        public static void Plan(List<DimItem> items, double[] outlineMm, LayoutOptions options, LayoutSpace space)
+        {
             if (items == null || items.Count == 0 || outlineMm == null || outlineMm.Length < 4 || options == null)
                 return;
 
+            if (!(options.MaxMoveMm >= 0) || double.IsInfinity(options.MaxMoveMm))
+                throw new ArgumentOutOfRangeException("MaxMoveMm");
             double left = outlineMm[0];
             double bottom = outlineMm[1];
             double right = outlineMm[2];
@@ -35,35 +42,94 @@ namespace SwDrawingToolsAddin
                 item.Reason = "";
                 Classify(item, left, bottom, right, top);
 
+                if (item.Hidden)
+                {
+                    item.Skipped = true;
+                    item.Reason = "不可见或可见性未知，保持原位";
+                    continue;
+                }
+                if (item.WidthM <= 0) item.WidthM = EstimateWidth(item.Text, textH);
                 if (IsNonLinear(item) && !options.IncludeNonLinear)
                 {
                     item.Skipped = true;
                     item.Reason = "非线性尺寸（半径/直径/角度）保持原位";
                     continue;
                 }
-                if (item.WidthM <= 0)
-                    item.WidthM = EstimateWidth(item.Text, textH);
+
             }
 
-            ResolveCollisions(items, midX, midY, gap, textH);
-
-            foreach (DimItem item in items)
+            for (int i = 0; i < items.Count; i++)
             {
-                if (item.Skipped)
-                    continue;
-                double dx = Math.Abs(item.NewX - item.OldX);
-                double dy = Math.Abs(item.NewY - item.OldY);
-                item.Moved = dx > Eps || dy > Eps;
-                if (item.Moved)
+                var a = items[i];
+                for (int j = i + 1; j < items.Count; j++)
                 {
-                    double shift = IsVertical(item) ? dx : dy;
-                    item.Reason = "为避免文字重叠，向外移动 " + shift.ToString("0.0") + " mm";
-                }
-                else
-                {
-                    item.Reason = "保持原位置（无重叠）";
+                    var b = items[j];
+                    if (a.Hidden || b.Hidden || (a.Skipped && b.Skipped) || !BoxesOverlap(a, b, textH)) continue;
+                    var mover = a.Skipped ? b : b.Skipped ? a : ChooseMover(a, b, midX, midY);
+                    var other = mover == a ? b : a;
+                    bool vertical = IsVertical(mover);
+                    double sign = Direction(mover);
+                    double start = vertical
+                        ? sign * (other.NewX - mover.OldX) + HalfW(mover, textH) + HalfW(other, textH)
+                        : sign * (other.NewY - mover.OldY) + HalfH(mover, textH) + HalfH(other, textH);
+                    Place(mover, items, space, options.MaxMoveMm, textH, start + gap + .1, "文字重叠");
                 }
             }
+            foreach (var item in items)
+            {
+                if (item.Skipped || item.Moved) continue;
+                if (options.FixLineConflicts && space.HitsLine(item.OldX, item.OldY,
+                    HalfW(item, textH) * .75, HalfH(item, textH) * .75))
+                    Place(item, items, space, options.MaxMoveMm, textH, .5, "文字压线");
+                else item.Reason = "保持原位置";
+            }
+        }
+
+        private static int Direction(DimItem item)
+        {
+            return item.Side == "右" || item.Side == "上" ? 1 : -1;
+        }
+
+        private static void Place(DimItem item, List<DimItem> items, LayoutSpace space,
+            double limit, double height, double start, string reason)
+        {
+            if (item.OldOffsetText)
+            {
+                item.Skipped = true;
+                item.Reason = reason + "，偏移文字保留原位待复核";
+                return;
+            }
+            double w = HalfW(item, height), h = HalfH(item, height);
+            string obstacle = "移动上限";
+            bool vertical = IsVertical(item);
+            for (double shift = start; shift <= limit; shift += .5)
+            {
+                double x = item.OldX + (vertical ? Direction(item) * shift : 0);
+                double y = item.OldY + (vertical ? 0 : Direction(item) * shift);
+                obstacle = space.Obstacle(x, y, w, h);
+                if (obstacle == "图纸留边" || obstacle == "相邻视图") break;
+                if (obstacle != null) continue;
+                foreach (var other in items)
+                {
+                    if (other == item || other.Hidden) continue;
+                    // Any proposal may be unchecked, locked or fail to move.
+                    double width = w + HalfW(other, height), tall = h + HalfH(other, height);
+                    if ((Math.Abs(x - other.NewX) < width && Math.Abs(y - other.NewY) < tall) ||
+                        (Math.Abs(x - other.OldX) < width && Math.Abs(y - other.OldY) < tall))
+                    {
+                        obstacle = "其他标注";
+                        break;
+                    }
+                }
+                if (obstacle != null) continue;
+                item.NewX = x;
+                item.NewY = y;
+                item.Moved = true;
+                item.Reason = reason + "，向外移动 " + shift.ToString("0.0") + " mm";
+                return;
+            }
+            item.Skipped = true;
+            item.Reason = reason + "，受" + obstacle + "限制，保留原位待复核";
         }
 
         /// <summary>
@@ -139,43 +205,6 @@ namespace SwDrawingToolsAddin
             return overlapX > minW * 0.8 && overlapY > minH * 0.8;
         }
 
-        /// <summary>
-        /// 找到第一对几乎完全重合的尺寸，把更靠外的那个沿远离视图中心的方向推到刚好分离。
-        /// 更靠外者先动，可以保持“总尺寸在最外、分段尺寸在内”的工程图习惯。
-        /// </summary>
-        private static void ResolveCollisions(List<DimItem> items,
-            double midX, double midY, double gap, double textH)
-        {
-            int maxPasses = Math.Max(50, items.Count * 12);
-            double step = textH + gap;
-
-            for (int pass = 0; pass < maxPasses; pass++)
-            {
-                bool changed = false;
-                for (int i = 0; i < items.Count && !changed; i++)
-                {
-                    DimItem a = items[i];
-                    if (a.Skipped)
-                        continue;
-                    for (int j = i + 1; j < items.Count; j++)
-                    {
-                        DimItem b = items[j];
-                        if (b.Skipped)
-                            continue;
-                        if (!BoxesOverlap(a, b, textH))
-                            continue;
-
-                        DimItem mover = ChooseMover(a, b, midX, midY);
-                        PushApart(mover, a == mover ? b : a, gap, textH, step);
-                        changed = true;
-                        break;
-                    }
-                }
-                if (!changed)
-                    return;
-            }
-        }
-
         private static DimItem ChooseMover(DimItem a, DimItem b, double midX, double midY)
         {
             double oa = IsVertical(a) ? Math.Abs(a.NewX - midX) : Math.Abs(a.NewY - midY);
@@ -183,35 +212,6 @@ namespace SwDrawingToolsAddin
             if (Math.Abs(oa - ob) > Eps)
                 return oa > ob ? a : b;
             return string.Compare(a.Name, b.Name, StringComparison.Ordinal) > 0 ? a : b;
-        }
-
-        private static void PushApart(DimItem mover, DimItem other,
-            double gap, double textH, double step)
-        {
-            double limit = (textH + gap) * 2;
-
-            if (IsVertical(mover))
-            {
-                double start = mover.NewX;
-                double sign = mover.Side == "右" ? 1 : -1;
-                double need = HalfW(mover, textH) + HalfW(other, textH) + gap -
-                              Math.Abs(mover.NewX - other.NewX) + 0.1;
-                if (need > 0)
-                    mover.NewX += sign * Math.Max(need, step * 0.25);
-                if (Math.Abs(mover.NewX - start) > limit)
-                    mover.NewX = start + sign * limit;
-            }
-            else
-            {
-                double start = mover.NewY;
-                double sign = mover.Side == "上" ? 1 : -1;
-                double need = HalfH(mover, textH) + HalfH(other, textH) + gap -
-                              Math.Abs(mover.NewY - other.NewY) + 0.1;
-                if (need > 0)
-                    mover.NewY += sign * Math.Max(need, step * 0.25);
-                if (Math.Abs(mover.NewY - start) > limit)
-                    mover.NewY = start + sign * limit;
-            }
         }
     }
 }

@@ -1,0 +1,6 @@
+AutoCAD REGEN, 259 matched DIMENSION handles. Paper units (mm), scale 1:5.
+Handle, dx, dy
+34F, -1.0, 0.0
+365, -3.0, 0.0
+16F4, 1.5, 0.0
+1849, -13.0, 0.0

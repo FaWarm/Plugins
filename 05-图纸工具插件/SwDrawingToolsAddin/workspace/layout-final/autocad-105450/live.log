@@ -1,0 +1,55 @@
+Opened: D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\autocad-105450\Layout-Slide.SLDDRW
+View: 图纸1 displayDims=0
+View: 工程图视图11 displayDims=75
+View: 工程图视图12 displayDims=11
+View: 工程图视图13 displayDims=38
+View: 剖面视图 A-A displayDims=24
+View: 工程图视图16 displayDims=25
+View: 工程图视图17 displayDims=38
+View: 剖面视图 B-B displayDims=7
+View: 局部视图 I (1 : 2) displayDims=28
+View: 局部视图 II (1 : 2) displayDims=26
+View: 工程图视图22 displayDims=0
+View: 工程图视图23 displayDims=0
+View: 剖面视图 C-C displayDims=9
+View: 工程图视图26 displayDims=15
+View: 剖面视图 H-H displayDims=11
+View: 工程图视图28 displayDims=0
+View: 工程图视图29 displayDims=0
+Selected view: 工程图视图11
+Selected view: 工程图视图12
+Selected view: 工程图视图13
+Selected view: 剖面视图 A-A
+Selected view: 工程图视图16
+Selected view: 工程图视图17
+Selected view: 剖面视图 B-B
+Selected view: 局部视图 I (1 : 2)
+Selected view: 局部视图 II (1 : 2)
+Selected view: 剖面视图 C-C
+Selected view: 工程图视图26
+Selected view: 剖面视图 H-H
+Check: views=17 anns=307 E=0 W=1 I=0 manual=12
+Analyze: views=12 dims=307 moved=0 skipped=51
+Segments=15796 missing=1
+Apply: 0
+Apply: no overlapping dimensions; original layout preserved.
+Undo: 0
+Save: True
+Export: D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\autocad-105450\Layout-Slide.dwg
+Map: D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\bin\workspace\maps\map-20261217-105501-07f8b85a.txt
+FontFragment: D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\bin\workspace\fonts\drawfontmap.fragment-20261217-105501-07f8b85a.txt
+FontMap: TrueType 模式跳过 drawfontmap 合并（片段已生成：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\bin\workspace\fonts\drawfontmap.fragment-20261217-105501-07f8b85a.txt）
+  映射文件：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\bin\workspace\maps\map-20261217-105501-07f8b85a.txt
+  SolidWorks 运行时映射副本：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\bin\workspace\maps\map-20261217-105501-07f8b85a-sw.txt
+  字体映射：TrueType 模式跳过 drawfontmap 合并（片段已生成：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\bin\workspace\fonts\drawfontmap.fragment-20261217-105501-07f8b85a.txt）
+  SW 图纸比例：1:5（模型空间放大系数 5）
+  标注分层：999 个标注已分配到配置图层
+  输出字体：沿用图纸原有字体（未设置替换字体）
+  DWG 已生成：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\autocad-105450\Layout-Slide.dwg
+  DWG 样式后处理完成：样式后处理完成: 几何/符号归层 2041(剖面符号 5, 引线→09 5, 文本→11 10), 遗留层合并 3/清除 8, 图框外清理 183, 实体颜色BYLAYER 1932, 字体样式 10(TrueType(SW优先), 保留SW 9, 回退 1, 采用 hyswlongfangsong.ttf×7/simfang.ttf×3), 图层线宽/颜色/线型 15/15/15(+0 新建), 实体线宽BYLAYER 1995, 实体线型BYLAYER 1978, 标注样式 37(字高 SW保留/36缩放), 标注着色 37, 数值去尾0 1, 剖面线BYLAYER 5, 标注块字高 0, 符号块字高 0, 字高度量换算 485(sldtextstyle0×0.8767/sldtextstyle1×0.8767/sldtextstyle2×0.8767/sldtextstyle3×0.7773/sldtextstyle4×0.8767/sldtextstyle5×0.8159/sldtextstyle6×0.7773/sldtextstyle7×0.7773/sldtextstyle8×0.8767/standard×0.8767), 居中文字校正 25(锚点 17, 回退 2, 标签块 6), 模板样式(文字 12/标注 17/引线 2/表格 1/箭头块 1), 比例系数(SW)=5 DIMSCALE=5 LTSCALE=5
+公差框校准: 定位 10, 字高 10, 固定格子静态化 11(多行旧块 1); 注释字高校准 0; 粗糙度国标块 27; SW包装块拆开 302→4333 实体; 引线归08标注层 29(随层样式 6); 连接线贴合 5/修剪 2; 重复清理 8; 标注文字黄 404; 标注文字样式对齐 54; 当前标注变量对齐 71(线性标注); 模板后缀字段补写 5; SW标注样式统一 35(线性标注)
+图幅识别: A0 landscape x5 -> 字母数字字高 25.00 模型单位
+DWG 转换器: autocad
+输出: D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\layout-final\bin\workspace\export\polish-07da72e5e817457e95e46c93fac9fed7.dwg
+DWGSize=379640
+LiveSmoke OK

@@ -31,46 +31,68 @@ namespace SwDrawingToolsAddin
             return doc;
         }
 
-        private static double[] OutlineMm(IView view)
+        public void Locate(CheckReport report, CheckIssue issue)
         {
-            object rawObj = view.GetOutline();
-            double[] raw = rawObj as double[];
-            if (raw == null)
-            {
-                object[] objArr = rawObj as object[];
-                if (objArr == null || objArr.Length < 4) return null;
-                raw = new double[objArr.Length];
-                for (int i = 0; i < objArr.Length; i++)
-                    raw[i] = Convert.ToDouble(objArr[i], CultureInfo.InvariantCulture);
-            }
-            if (raw.Length < 4) return null;
-            var mm = new double[4];
-            mm[0] = raw[0] * 1000.0;
-            mm[1] = raw[1] * 1000.0;
-            if (raw.Length >= 6) { mm[2] = raw[3] * 1000.0; mm[3] = raw[4] * 1000.0; }
-            else { mm[2] = raw[2] * 1000.0; mm[3] = raw[3] * 1000.0; }
-            return mm;
-        }
-
-        private static string TextOf(IDisplayDimension dd)
-        {
-            string prefix = "", suffix = "", above = "", below = "";
-            try { prefix = dd.GetText((int)swDimensionTextParts_e.swDimensionTextPrefix) ?? ""; } catch (Exception) { }
-            try { suffix = dd.GetText((int)swDimensionTextParts_e.swDimensionTextSuffix) ?? ""; } catch (Exception) { }
-            try { above = dd.GetText((int)swDimensionTextParts_e.swDimensionTextCalloutAbove) ?? ""; } catch (Exception) { }
-            try { below = dd.GetText((int)swDimensionTextParts_e.swDimensionTextCalloutBelow) ?? ""; } catch (Exception) { }
-            string text = prefix + above + below + suffix;
-            // 注意：SolidWorks 2022 下线性尺寸主值无法通过 GetText 读出，
-            // 属性文字为空时按保守宽度估算文字框（与 DimLayoutEngine 一致）。
-            return (text ?? "").Trim();
+            if (report == null || issue == null || !report.Issues.Contains(issue) ||
+                !ReferenceEquals(_sw.ActiveDoc, report.Source) ||
+                report.SheetName != DimLayoutService.CurrentSheet(report.Source))
+                throw new InvalidOperationException("请回到原图纸页重新检查。");
+            DimLayoutService.Highlight(report.Source, issue.Targets);
         }
 
         private sealed class ScanItem
         {
             public DimItem Dim;
+            public CheckRules.Axis? Axis;
             public string Layer;
             public int AnnType;
             public bool HasText;
+        }
+
+        private static bool Visible(IAnnotation ann)
+        {
+            try { return ann != null && ann.Visible == (int)swAnnotationVisibilityState_e.swAnnotationVisible; }
+            catch (System.Runtime.InteropServices.COMException) { return false; }
+        }
+
+        private static CheckRules.Axis? ReadAxis(DimItem item)
+        {
+            if (item.TypeName != "swLinearDimension") return null;
+            try
+            {
+                var display = item.Annotation.IGetDisplayData();
+                if (display == null) return null;
+                int count = display.GetLineCount();
+                CheckRules.Axis? found = null;
+                for (int i = 0; i < count; i++)
+                {
+                    var d = display.GetLineAtIndex3(i) as double[];
+                    if (d == null || d.Length != 10) continue;
+                    double x = d[4]*1000, y = d[5]*1000, u = d[7]*1000, v = d[8]*1000;
+                    CheckRules.Axis axis;
+                    if (Math.Abs(y-v) < .001 && Math.Abs(y-item.OldY) < .05)
+                        axis = new CheckRules.Axis(false, y, x, u);
+                    else if (Math.Abs(x-u) < .001 && Math.Abs(x-item.OldX) < .05)
+                        axis = new CheckRules.Axis(true, x, y, v);
+                    else continue;
+                    double anchor = axis.Vertical ? item.OldY : item.OldX;
+                    if (axis.End-axis.Start < .1 || anchor < axis.Start-.05 || anchor > axis.End+.05) continue;
+                    if (found.HasValue) return null;
+                    found = axis;
+                }
+                return found;
+            }
+            catch (System.Runtime.InteropServices.COMException) { return null; }
+        }
+
+        private static CheckIssue Geometry(DimItem item, DimItem other, string id, string title, string detail)
+        {
+            return new CheckIssue {
+                Id = id, Level = id == "D03" ? "I" : "W", Category = "布局复核", Title = title,
+                ViewName = item.ViewName, ObjectName = item.Name + (other == null ? "" : " / " + other.Name),
+                Targets = other == null ? new[] { item.Annotation } : new[] { item.Annotation, other.Annotation },
+                Detail = detail, Suggestion = "点击定位问题，核对实际图面后再调整。"
+            };
         }
 
         public CheckReport Scan(CheckOptions options)
@@ -85,7 +107,17 @@ namespace SwDrawingToolsAddin
 
             var report = new CheckReport();
             report.Document = doc.GetPathName();
+            report.Source = doc;
+            report.SheetName = DimLayoutService.CurrentSheet(doc);
 
+            double width = 0, height = 0;
+            if (options.Bounds)
+            {
+                ((ISheet)dd.GetCurrentSheet()).GetSize(ref width, ref height);
+                width *= 1000; height *= 1000;
+                if (!(options.Inset >= 0 && 2*options.Inset < Math.Min(width,height)))
+                    throw new ArgumentException("图纸留边过大或纸张尺寸不可用。");
+            }
             var items = new List<ScanItem>();
             var layerIssues = new List<CheckIssue>();
             double textH = Math.Max(1, options.TextHeightMm);
@@ -97,40 +129,33 @@ namespace SwDrawingToolsAddin
                 string viewName = "";
                 try { viewName = view.Name; } catch (Exception) { viewName = "视图" + guard.ToString(CultureInfo.InvariantCulture); }
                 double[] outline = null;
-                try { outline = OutlineMm(view); } catch (Exception) { }
+                try { outline = DrawingDimensionReader.OutlineMm(view); } catch (Exception) { }
 
                 // 尺寸标注（含文字，参与 D01/C01/A05/C05）。
                 object dimsObj = null;
                 try { dimsObj = view.GetDisplayDimensions(); } catch (Exception) { }
-                object[] dims = dimsObj as object[];
-                if (dims != null)
+                var space = new LayoutSpace();
+                if (options.Projection && dimsObj is object[] && ((object[])dimsObj).Length > 0)
                 {
-                    foreach (object dimObj in dims)
-                    {
-                        IDisplayDimension dim = dimObj as IDisplayDimension;
-                        if (dim == null) continue;
-                        IAnnotation ann = dim.GetAnnotation() as IAnnotation;
-                        if (ann == null) continue;
-                        double[] pos = ann.GetPosition() as double[];
-                        if (pos == null || pos.Length < 2) continue;
-
-                        string text = TextOf(dim);
-                        var item = new DimItem();
-                        item.ViewName = viewName;
-                        try { item.Name = ann.GetName(); } catch (Exception) { item.Name = "DIM"; }
-                        item.Text = text;
-                        item.OldX = pos[0] * 1000.0;
-                        item.OldY = pos[1] * 1000.0;
-                        item.WidthM = DimLayoutEngine.EstimateWidth(text, textH);
-                        item.Side = CheckRules.Side(item, outline);
-                        try { item.TypeCode = dim.Type2; } catch (Exception) { item.TypeCode = 0; }
-                        item.TypeName = Enum.GetName(typeof(swDimensionType_e), item.TypeCode) ?? item.TypeCode.ToString();
-
-                        var scan = new ScanItem { Dim = item, HasText = text.Length > 0 };
-                        try { scan.Layer = ann.Layer ?? ""; } catch (Exception) { scan.Layer = ""; }
-                        try { scan.AnnType = ann.GetType(); } catch (Exception) { scan.AnnType = -1; }
-                        items.Add(scan);
-                    }
+                    DimLayoutService.ReadProjection(view, space);
+                    if (space.SegmentCount == 0) report.MissingViews++;
+                }
+                foreach (DimItem item in DrawingDimensionReader.Read(dimsObj as object[], viewName, textH, false))
+                {
+                    if (!Visible(item.Annotation)) { report.HiddenCount++; continue; }
+                    item.Side = CheckRules.Side(item, outline);
+                    var scan = new ScanItem { Dim = item, HasText = item.Text.Length > 0 };
+                    try { scan.Layer = item.Annotation.Layer ?? ""; } catch (Exception) { scan.Layer = ""; }
+                    try { scan.AnnType = item.Annotation.GetType(); } catch (Exception) { scan.AnnType = -1; }
+                    if (options.Crossings || options.Spacing) scan.Axis = ReadAxis(item);
+                    if (scan.Axis.HasValue) report.AxisCount++;
+                    double w = CheckRules.HalfW(item, item.Side, textH), h = CheckRules.HalfH(item, item.Side, textH);
+                    double x = item.OldX, y = item.OldY, margin = options.Inset;
+                    if (options.Projection && space.HitsLine(x,y,w*.75,h*.75))
+                        report.Issues.Add(Geometry(item,null,"D05","疑似文字压线","估算文字框中心区域与视图投影线相交。"));
+                    if (options.Bounds && (x-w < margin || y-h < margin || x+w > width-margin || y+h > height-margin))
+                        report.Issues.Add(Geometry(item,null,"D07","疑似超出纸张可用区","估算文字框越过纸张边界或进入留边区，留边 " + margin + " mm。"));
+                    items.Add(scan);
                 }
 
                 // 图层检查（B10/E01/E02）：基于 IAnnotation.Layer。
@@ -142,7 +167,7 @@ namespace SwDrawingToolsAddin
                     foreach (object annObj in anns)
                     {
                         IAnnotation ann = annObj as IAnnotation;
-                        if (ann == null) continue;
+                        if (!Visible(ann)) continue;
                         int type = -1;
                         string layer = "";
                         try { type = ann.GetType(); } catch (Exception) { }
@@ -153,6 +178,7 @@ namespace SwDrawingToolsAddin
                         {
                             layerIssues.Add(new CheckIssue
                             {
+                                Targets = new[] { ann },
                                 Id = "E01",
                                 Level = "W",
                                 Category = "CAD 制图专项",
@@ -172,7 +198,7 @@ namespace SwDrawingToolsAddin
             }
 
             report.ScannedViews = guard;
-            report.ScannedAnnotations = items.Count;
+            report.ScannedAnnotations = items.Count + report.HiddenCount;
 
             // D01 文字框重叠（W）。对所有尺寸生效：文字读不到时按保守宽度估算。
             for (int i = 0; i < items.Count; i++)
@@ -180,11 +206,22 @@ namespace SwDrawingToolsAddin
                 for (int j = i + 1; j < items.Count; j++)
                 {
                     if (items[i].Dim.ViewName != items[j].Dim.ViewName) continue;
+                    if (items[i].Axis.HasValue && items[j].Axis.HasValue)
+                    {
+                        var a = items[i].Axis.Value;
+                        var b = items[j].Axis.Value;
+                        if (options.Crossings && a.Crosses(b))
+                            report.Issues.Add(Geometry(items[i].Dim,items[j].Dim,"D02","疑似尺寸线交叉","两条尺寸线在各自线段内部相交。"));
+                        if (options.Spacing && a.TooClose(b, options.MinLineGapMm))
+                            report.Issues.Add(Geometry(items[i].Dim,items[j].Dim,"D03","平行尺寸线间距偏小",
+                                "实测 " + Math.Abs(a.Fixed-b.Fixed).ToString("0.###") + " mm，低于设定参考值 " + options.MinLineGapMm + " mm。"));
+                    }
                     double ratio = CheckRules.OverlapRatio(items[i].Dim, items[j].Dim, textH);
                     if (ratio >= options.OverlapRatio)
                     {
                         report.Issues.Add(new CheckIssue
                         {
+                            Targets = new[] { items[i].Dim.Annotation, items[j].Dim.Annotation },
                             Id = "D01",
                             Level = "W",
                             Category = "清晰性/冲突",
@@ -200,6 +237,7 @@ namespace SwDrawingToolsAddin
                     {
                         report.Issues.Add(new CheckIssue
                         {
+                            Targets = new[] { items[i].Dim.Annotation, items[j].Dim.Annotation },
                             Id = "C01",
                             Level = "W",
                             Category = "正确性/合理性",
@@ -222,6 +260,7 @@ namespace SwDrawingToolsAddin
                 {
                     report.Issues.Add(new CheckIssue
                     {
+                        Targets = new[] { item.Dim.Annotation },
                         Id = "A05",
                         Level = "W",
                         Category = "完整性",
@@ -237,6 +276,7 @@ namespace SwDrawingToolsAddin
                 {
                     report.Issues.Add(new CheckIssue
                     {
+                        Targets = new[] { item.Dim.Annotation },
                         Id = "C05",
                         Level = "I",
                         Category = "正确性/合理性",
@@ -265,6 +305,7 @@ namespace SwDrawingToolsAddin
             report.ManualReview.Add("D05/D06 文字与图线冲突、引出标注可读性 ——人工确认");
             report.ManualReview.Add("E03/E04 导出 DWG 字体可渲染、线宽组一致 ——导出后按映射说明校验");
 
+            report.ManualReview.Add("交叉和间距仅检查同视图可识别的水平和竖直线性尺寸线。斜线、弧线、断开线和标题栏需手工复核。");
             report.Recount();
             return report;
         }
@@ -288,6 +329,7 @@ namespace SwDrawingToolsAddin
             sb.AppendLine("时间：" + report.CreatedAt);
             sb.AppendLine("视图数：" + report.ScannedViews.ToString(CultureInfo.InvariantCulture) +
                           "，标注数：" + report.ScannedAnnotations.ToString(CultureInfo.InvariantCulture));
+            sb.AppendLine("隐藏或状态未知 " + report.HiddenCount + "，识别直线尺寸 " + report.AxisCount + "，投影线缺失视图 " + report.MissingViews);
             sb.AppendLine("错误 E：" + report.ErrorCount.ToString(CultureInfo.InvariantCulture) +
                           "，警告 W：" + report.WarningCount.ToString(CultureInfo.InvariantCulture) +
                           "，提示 I：" + report.InfoCount.ToString(CultureInfo.InvariantCulture));
