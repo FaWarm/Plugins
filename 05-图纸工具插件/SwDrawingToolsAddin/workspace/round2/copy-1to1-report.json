@@ -1,0 +1,91 @@
+{
+ "fresh_flow": {
+  "before": {
+   "DIMSTYLE": "线性标注",
+   "DIMSCALE": 1.0,
+   "DIMTXT": 5.0,
+   "DIMASZ": 3.0,
+   "DIMEXO": 0.0625,
+   "DIMEXE": 2.0,
+   "DIMGAP": 1.0,
+   "DIMLFAC": 1.0,
+   "DIMTXSTY": "Standard",
+   "DIMCLRT": 2,
+   "DIMTAD": 1,
+   "LTSCALE": 0.2
+  },
+  "after_paste": {
+   "DIMSTYLE": "线性标注",
+   "DIMSCALE": 1.0,
+   "DIMTXT": 5.0,
+   "DIMASZ": 3.0,
+   "DIMEXO": 0.0625,
+   "DIMEXE": 2.0,
+   "DIMGAP": 1.0,
+   "DIMLFAC": 1.0,
+   "DIMTXSTY": "Standard",
+   "DIMCLRT": 2,
+   "DIMTAD": 1,
+   "LTSCALE": 0.2
+  },
+  "new_dim": {
+   "Handle": "81D4",
+   "StyleName": "线性标注",
+   "Measurement": 200.0,
+   "TextHeight": 5.0,
+   "ArrowheadSize": 3.0,
+   "TextGap": 1.0,
+   "ExtensionLineOffset": 0.0625,
+   "ExtensionLineExtend": 2.0,
+   "TextOverride": "",
+   "Layer": "08标注层",
+   "Color": 256,
+   "DimScale": "ERR:AddDimAligned.DimScale"
+  }
+ },
+ "edit_pasted_dim_51D6": {
+  "handle": "51D6",
+  "before": {
+   "StyleName": "SLDDIMSTYLE3",
+   "Measurement": 100.0,
+   "TextHeight": 3.5,
+   "ArrowheadSize": 3.0,
+   "TextGap": 1.0,
+   "ExtensionLineOffset": 0.0625,
+   "ExtensionLineExtend": 2.0,
+   "TextOverride": "<>",
+   "TextPosition": [
+    2466.179763785586,
+    2938.6100351346918,
+    0.0
+   ]
+  },
+  "after": {
+   "StyleName": "SLDDIMSTYLE3",
+   "Measurement": 100.0,
+   "TextHeight": 3.5,
+   "ArrowheadSize": 3.0,
+   "TextGap": 1.0,
+   "ExtensionLineOffset": 0.0625,
+   "ExtensionLineExtend": 2.0,
+   "TextOverride": "(<> )",
+   "TextPosition": [
+    2466.179763785586,
+    2938.6100351346918,
+    0.0
+   ]
+  }
+ },
+ "new_dim_on_pasted_geometry_821B": {
+  "Handle": "821B",
+  "StyleName": "线性标注",
+  "Measurement": 200.0000000000009,
+  "TextHeight": 5.0,
+  "ArrowheadSize": 3.0,
+  "TextGap": 1.0,
+  "ExtensionLineOffset": 0.0625,
+  "ExtensionLineExtend": 2.0,
+  "TextOverride": "",
+  "Layer": "08标注层"
+ }
+}

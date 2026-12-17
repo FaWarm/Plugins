@@ -1,0 +1,25 @@
+{
+  "note": "AutoCAD 2021 实测：修复后成品副本编辑/重生成典型标注（handle 191B，文本替代 (<>)，测量 200），修改 TextOverride 并 Update + REGEN 前后 COM 回读",
+  "handle": "191B",
+  "style": "SLDDIMSTYLE3",
+  "before_edit": {
+    "ObjectName": "AcDbRotatedDimension",
+    "StyleName": "SLDDIMSTYLE3",
+    "TextOverride": "(<>)",
+    "TextHeight": 3.5,
+    "ArrowheadSize": 3.0,
+    "TextGap": 1.0,
+    "ExtensionLineOffset": 0.0625,
+    "ExtensionLineExtend": 2.0
+  },
+  "after_edit": {
+    "Measurement": 200.00000000000034,
+    "TextHeight": 3.5,
+    "ArrowheadSize": 3.0,
+    "TextGap": 1.0
+  },
+  "screenshots": [
+    "v10_fix_before_edit.png",
+    "v10_fix_after_edit.png"
+  ]
+}

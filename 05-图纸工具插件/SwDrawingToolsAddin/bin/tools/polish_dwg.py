@@ -1172,34 +1172,185 @@ def calibrate_tolerance_frames(doc, note_positions, sheet, style_factors, stats)
             pass
 
 
-def staticize_tolerance_frames(doc, stats):
-    """把原生 TOLERANCE 换成固定格子尺寸的静态块框。
+def _block_geometry_bbox(block):
+    """返回块内几何的包围盒 (minx, miny, maxx, maxy)，无法取得时返回 None。"""
+    try:
+        from ezdxf import bbox as _ez_bbox
+        ext = _ez_bbox.extents(block)
+        if ext.has_data:
+            return (ext.extmin.x, ext.extmin.y, ext.extmax.x, ext.extmax.y)
+    except Exception:
+        pass
+    xs, ys = [], []
+    for ent in block:
+        t = ent.dxftype()
+        if t == "LINE":
+            xs += [ent.dxf.start.x, ent.dxf.end.x]
+            ys += [ent.dxf.start.y, ent.dxf.end.y]
+        elif t == "LWPOLYLINE":
+            for p in ent.get_points():
+                xs.append(p[0]); ys.append(p[1])
+        elif t == "POLYLINE":
+            for v in ent.vertices:
+                xs.append(v.dxf.location.x); ys.append(v.dxf.location.y)
+        elif t in ("CIRCLE", "ARC"):
+            c = ent.dxf.center
+            r = ent.dxf.radius
+            xs += [c.x - r, c.x + r]; ys += [c.y - r, c.y + r]
+    if xs and ys:
+        return (min(xs), min(ys), max(xs), max(ys))
+    return None
 
-    AutoCAD 会按文字内容自动伸缩 TOLERANCE 的符号格/基准格，导致与 SW 固定格子的
-    公差框不一致。这里按 SW 静态块量出的固定尺寸重建框线：符号格 35、公差值格
-    55.863、基准格 35、行高 35（模型单位）；只替换渲染，不改锚点/字高。
-    """
-    tols = [e for e in list(doc.modelspace()) if e.dxftype() == "TOLERANCE"]
-    if not tols:
-        return
 
-    symbol_width = 35.0
-    value_width = 55.863
-    datum_width = 35.0
-    row_height = 35.0
-    symbol_scale = 0.004593768615219528
-    symbol_offset_x = 3.0625
-    symbol_offset_y = -8.3622
-    text_offset_x = 43.742
-    datum_text_offset_x = 13.672
-    text_offset_y = -5.7692
+def _symbol_center_offset(block, scale):
+    """返回把符号块几何包围盒中心平移到插入点的偏移量（已乘以缩放）。"""
+    bb = _block_geometry_bbox(block)
+    if bb is None:
+        cx = cy = 0.0
+    else:
+        cx = (bb[0] + bb[2]) / 2.0
+        cy = (bb[1] + bb[3]) / 2.0
+    return (-cx * scale, -cy * scale)
+
+
+def _symbol_fit_scale(block, target_height):
+    """按 GB/T 1182 符号与字同高：把符号块放进字高为 target_height 的方框。"""
+    bb = _block_geometry_bbox(block)
+    if bb is None:
+        return 1.0
+    w = bb[2] - bb[0]
+    h = bb[3] - bb[1]
+    if h > 1e-6:
+        return target_height / h
+    if w > 1e-6:
+        return target_height / w
+    return 1.0
+
+
+# GB/T 131 长仿宋工程字（hyswlongfangsong.ttf）ASCII 字符推进宽/字高：
+# 350/1000 em ÷ 0.699 cap × 0.8767 字体度量系数 ≈ 0.439 h（与 CAD 实际渲染一致）。
+_ASCII_TEXT_ADVANCE = 0.4384
+
+
+def _estimate_text_width(text, height):
+    """估算 GB 工程字在给定字高下的文本宽度（模型单位），用于框格自适应宽度。"""
+    if not text:
+        return 0.0
+    w = 0.0
+    for ch in text:
+        o = ord(ch)
+        if ch == " ":
+            w += 0.25 * height
+        elif o < 128:
+            w += _ASCII_TEXT_ADVANCE * height
+        elif ch in "±×÷°φΦ":
+            w += 0.6 * height
+        else:
+            w += 1.0 * height
+    return w
+
+
+def _build_gb_tolerance_block(doc, block_name, rows, text_height, text_style, top_y=0.0):
+    """按 GB/T 1182 创建固定框格公差块（独立块、逐实例填充文字/符号）。"""
     symbol_blocks = {
         "b": "SW_SYMBOL_IGTOL_PERP",
         "c": "SW_SYMBOL_IGTOL_FLAT",
         "f": "SW_SYMBOL_IGTOL_STRAIGHT",
     }
-    dim_line_attribs = {"layer": "08标注层", "color": 0, "lineweight": BYLAYER}
-    text_attribs_base = {"layer": "08标注层", "color": 0}
+    dim_line_attribs = {"layer": DIM_LAYER, "color": 0, "lineweight": BYLAYER}
+    text_attribs_base = {"layer": DIM_LAYER, "color": 0}
+    # GB/T 1182：框内文字左右留白取 0.5h（与上下各 0.5h 留白对称），
+    # 满足“第二格/基准格宽度与内容相适应”且不显臃肿。
+    cell_pad = 0.5
+    try:
+        block = doc.blocks.new(name=block_name)
+    except Exception:
+        return None
+
+    # GB/T 1182：框格高 H=2h；第一格为 H×H 正方形；文字/字母/符号与字同高 h。
+    row_height = 2.0 * text_height
+    symbol_width = row_height
+    pad = cell_pad * text_height
+
+    for i, (code, value, datums) in enumerate(rows):
+        y_top = top_y - row_height * i
+        y_bottom = y_top - row_height
+        value_txt_w = _estimate_text_width(value, text_height)
+        value_width = max(row_height, value_txt_w + 2.0 * pad) if value else row_height
+        datum_widths = [max(text_height * 0.9, _estimate_text_width(d, text_height) + 2.0 * pad)
+                        for d in datums]
+        width = symbol_width + value_width + sum(datum_widths)
+        xs = [0.0, symbol_width, symbol_width + value_width]
+        acc = symbol_width + value_width
+        for dw in datum_widths:
+            acc += dw
+            xs.append(acc)
+        for x in xs:
+            block.add_line((x, y_top), (x, y_bottom), dxfattribs=dim_line_attribs)
+        block.add_line((0.0, y_top), (width, y_top), dxfattribs=dim_line_attribs)
+        block.add_line((0.0, y_bottom), (width, y_bottom), dxfattribs=dim_line_attribs)
+        cell_cy = y_top - row_height * 0.5
+
+        sym_name = symbol_blocks.get(code)
+        sym_block = _find_block_case_insensitive(doc, sym_name) if sym_name else None
+        if sym_block is not None:
+            try:
+                # GB/T 1182：符号高度与框内字高 h 相同（符号块按几何包围盒高度缩放到 h），
+                # 再按包围盒中心对齐 2h×2h 正方形符号格中心。
+                symbol_scale = _symbol_fit_scale(sym_block, text_height)
+                symbol_offset_x, symbol_offset_y = _symbol_center_offset(sym_block, symbol_scale)
+                block.add_blockref(
+                    sym_block.name,
+                    (symbol_width * 0.5 + symbol_offset_x,
+                     cell_cy + symbol_offset_y),
+                    dxfattribs={
+                        "layer": DIM_LAYER, "color": 0,
+                        "xscale": symbol_scale, "yscale": symbol_scale,
+                        "zscale": symbol_scale,
+                    },
+                )
+            except Exception:
+                pass
+        # 关键：TEXT 一旦设置 halign/valign，DXF 以 align_point(组码11) 定位，
+        # 而这里只写 insert(组码10)，经 LibreDWG 往返后 align_point 丢失归零，
+        # 导致所有行的文字重叠到原点（"B0.001" 叠字）。改为纯 insert 定位，
+        # 手动按格子中心计算基线坐标，保证每行每格文字互不重叠且上下居中。
+        def _centered_text(cell_x0, cell_w, s, txt_w):
+            x = cell_x0 + (cell_w - txt_w) / 2.0
+            # TEXT 默认左下基线：字高 h 的字形从基线向上 h，居中时基线=格中心-h/2。
+            y = cell_cy - text_height * 0.5
+            return x, y
+
+        if value:
+            x, y = _centered_text(symbol_width, value_width, value, value_txt_w)
+            block.add_text(value, dxfattribs=dict(
+                text_attribs_base,
+                height=text_height, style=text_style or "Standard",
+                insert=(x, y, 0.0)))
+        cell_x0 = symbol_width + value_width
+        for j, datum in enumerate(datums):
+            dw = datum_widths[j]
+            d_txt_w = _estimate_text_width(datum, text_height)
+            x, y = _centered_text(cell_x0, dw, datum, d_txt_w)
+            block.add_text(datum, dxfattribs=dict(
+                text_attribs_base,
+                height=text_height, style=text_style or "Standard",
+                insert=(x, y, 0.0)))
+            cell_x0 += dw
+    return block
+
+
+def staticize_tolerance_frames(doc, stats):
+    """把原生 TOLERANCE 换成按 GB/T 1182 尺寸定义的静态块框。
+
+    GB/T 1182-1996 9.2.3：框格高度 H = 2h（h 为框内文字/字母/符号字高）；
+    第一格为正方形且宽度等于高度 H；第二格宽度与公差值内容长度相适应；
+    第三格以后各格宽度与基准字母宽度相适应；框内符号与文字同高 h。
+    每个公差框仍为独立块（SW_GTOL_FIX_<句柄>），逐实例单独填充文字，不改锚点。
+    """
+    tols = [e for e in list(doc.modelspace()) if e.dxftype() == "TOLERANCE"]
+    if not tols:
+        return
 
     def parse_rows(content):
         rows = []
@@ -1238,61 +1389,10 @@ def staticize_tolerance_frames(doc, stats):
         block_name = "SW_GTOL_FIX_%s" % re.sub(r"[^0-9A-Fa-f]", "", old_handle)
         if _find_block_case_insensitive(doc, block_name) is not None:
             continue
-        try:
-            block = doc.blocks.new(name=block_name)
-        except Exception:
+        block = _build_gb_tolerance_block(doc, block_name, rows, text_height,
+                                          text_style or "Standard", top_y=0.0)
+        if block is None:
             continue
-
-        for i, (code, value, datums) in enumerate(rows):
-            y_top = -row_height * i
-            y_bottom = y_top - row_height
-            width = symbol_width + value_width + datum_width * len(datums)
-            xs = [0.0, symbol_width, symbol_width + value_width]
-            xs.extend(symbol_width + value_width + datum_width * j
-                      for j in range(1, len(datums) + 1))
-            for x in xs:
-                block.add_line((x, y_top), (x, y_bottom), dxfattribs=dim_line_attribs)
-            block.add_line((0.0, y_top), (width, y_top), dxfattribs=dim_line_attribs)
-            block.add_line((0.0, y_bottom), (width, y_bottom), dxfattribs=dim_line_attribs)
-
-            sym_name = symbol_blocks.get(code)
-            if sym_name and _find_block_case_insensitive(doc, sym_name) is not None:
-                try:
-                    block.add_blockref(
-                        sym_name,
-                        (symbol_offset_x, symbol_offset_y + y_top),
-                        dxfattribs={
-                            "layer": "08标注层", "color": 0,
-                            "xscale": symbol_scale, "yscale": symbol_scale,
-                            "zscale": symbol_scale,
-                        },
-                    )
-                except Exception:
-                    pass
-            # 关键：TEXT 一旦设置 halign/valign，DXF 以 align_point(组码11) 定位，
-            # 而这里只写 insert(组码10)，经 LibreDWG 往返后 align_point 丢失归零，
-            # 导致所有行的文字重叠到原点（"B0.001" 叠字）。改为纯 insert 定位，
-            # 手动按格子中心计算基线坐标，保证每行每格文字互不重叠。
-            def _centered_text(cell_x0, cell_w, s, halign_center):
-                txt_w = len(s) * text_height * 0.6
-                x = cell_x0 + (cell_w - txt_w) / 2.0 if halign_center else cell_x0 + 2.0
-                # TEXT 默认左下基线：把基线放到格子垂直中心偏下 text_height*0.35 处
-                y = y_top - row_height * 0.5 - text_height * 0.35
-                return x, y
-
-            if value:
-                x, y = _centered_text(symbol_width, value_width, value, True)
-                block.add_text(value, dxfattribs=dict(
-                    text_attribs_base,
-                    height=text_height, style=text_style or "Standard",
-                    insert=(x, y, 0.0)))
-            for j, datum in enumerate(datums):
-                cell_x0 = symbol_width + value_width + datum_width * j
-                x, y = _centered_text(cell_x0, datum_width, datum, True)
-                block.add_text(datum, dxfattribs=dict(
-                    text_attribs_base,
-                    height=text_height, style=text_style or "Standard",
-                    insert=(x, y, 0.0)))
 
         msp = doc.modelspace()
         try:
@@ -1306,6 +1406,912 @@ def staticize_tolerance_frames(doc, stats):
             if leader.dxf.get("annotation_handle") == old_handle:
                 leader.dxf.annotation_handle = new_ent.dxf.handle
         stats["tolerance_static"] += 1
+
+
+def convert_legacy_gtol_blocks(doc, stats):
+    """把 SW 导出的多行公差框原生块（如 SW_GTOL_0，非 TOLERANCE）也按 GB/T 1182 重建。
+
+    SolidWorks 只在单行公差时输出 DXF TOLERANCE；多行叠放框会导出为 SW_GTOL_* 块，
+    里面仍是旧的 35/55.863/35 固定尺寸与旧符号，此前会被遗漏。这里解析其行/值/基准，
+    复用 GB/T 1182 固定框格生成新的 SW_GTOL_FIX_* 块，并保留旧块中不属于框格/文字的
+    附加图元（内嵌引线等）到模型空间。
+    """
+    msp = doc.modelspace()
+    targets = [e for e in list(msp) if e.dxftype() == "INSERT"
+               and (e.dxf.name or "").upper().startswith("SW_GTOL_")
+               and not (e.dxf.name or "").upper().startswith("SW_GTOL_FIX_")]
+    if not targets:
+        return
+    for ins in targets:
+        blk = _find_block_case_insensitive(doc, ins.dxf.name)
+        if blk is None:
+            continue
+        try:
+            entries = list(blk)
+        except Exception:
+            continue
+        sym_rows = []
+        for e in entries:
+            if e.dxftype() != "INSERT":
+                continue
+            nm = (e.dxf.name or "").upper()
+            code = "b" if "PERP" in nm else ("c" if "FLAT" in nm else ("f" if "STRAIGHT" in nm else ""))
+            if code:
+                sym_rows.append((float(e.dxf.insert.y), code))
+        if not sym_rows:
+            continue
+        sym_rows.sort(key=lambda t: -t[0])
+        ys = [y for y, _ in sym_rows]
+        codes = [c for _, c in sym_rows]
+        # 以框格水平边线作为行边界：MTEXT 是贴行顶排版的（比行中心高约 0.5h+），
+        # 不能用符号插入点的中点作为分界，否则下一行文字会归到上一行。
+        row_bounds = set()
+        frame_xmax = max((max(float(e.dxf.start.x), float(e.dxf.end.x))
+                          for e in entries if e.dxftype() == "LINE"
+                          and min(float(e.dxf.start.x), float(e.dxf.end.x)) >= -1.0), default=0.0)
+        for e in entries:
+            if e.dxftype() != "LINE":
+                continue
+            s, en = e.dxf.start, e.dxf.end
+            if (min(s.x, en.x) >= -1.0 and max(s.x, en.x) <= frame_xmax + 1.0
+                    and abs(s.y - en.y) <= 1e-3):
+                row_bounds.add(round(float(s.y), 4))
+        row_bounds = sorted(row_bounds, reverse=True)
+        if len(row_bounds) >= len(ys) + 1:
+            bounds = row_bounds[:len(ys) + 1]
+        else:
+            bounds = [ys[0] + 0.5 * (abs(ys[0] - ys[1]) if len(ys) > 1 else 35.0)]
+            for i in range(len(ys) - 1):
+                bounds.append((ys[i] + ys[i + 1]) / 2.0 - 8.0)
+            bounds.append(ys[-1] - 0.5 * (abs(ys[0] - ys[1]) if len(ys) > 1 else 35.0))
+        rows_mt = [[] for _ in ys]
+        for e in entries:
+            if e.dxftype() not in ("MTEXT", "TEXT"):
+                continue
+            y = float(e.dxf.insert.y)
+            idx = len(ys) - 1
+            for k in range(len(ys)):
+                if y <= bounds[k] and y > bounds[k + 1]:
+                    idx = k
+                    break
+            rows_mt[idx].append(e)
+        rows = []
+        for idx, code in enumerate(codes):
+            ents = sorted(rows_mt[idx], key=lambda t: float(t.dxf.insert.x))
+            texts = []
+            for e in ents:
+                s = e.text if e.dxftype() == "MTEXT" else e.dxf.text
+                s = (s or "").strip()
+                if s:
+                    texts.append(s)
+            if not texts:
+                continue
+            rows.append((code, texts[0], texts[1:4]))
+        if not rows:
+            continue
+
+        # 字高/字体与单行公差框静态化保持一致：优先沿用本次已生成的 GB 固定框所用
+        # 字高/字体（保证多行框与其余公差框视觉一致），没有再取旧块/标注样式。
+        text_height = 0.0
+        text_style = ""
+        ref_heights = []
+        for b in doc.blocks:
+            if not (b.name or "").startswith("SW_GTOL_FIX"):
+                continue
+            for e in b:
+                if e.dxftype() == "TEXT":
+                    try:
+                        ref_heights.append(float(e.dxf.height))
+                        text_style = e.dxf.get("style") or text_style
+                    except Exception:
+                        pass
+        if ref_heights:
+            ref_heights.sort()
+            text_height = ref_heights[len(ref_heights) // 2]
+        for e in entries:
+            if e.dxftype() == "MTEXT":
+                if text_height <= 0:
+                    try:
+                        text_height = max(text_height, float(e.dxf.char_height))
+                    except Exception:
+                        pass
+                text_style = text_style or (e.dxf.get("style") or "")
+        try:
+            dimstyle = _find_symbol_by_name(doc.dimstyles, ins.dxf.get("dimstyle") or "Standard")
+            if dimstyle is not None:
+                h2 = float(dimstyle.dxf.get("dimtxt") or 0.0)
+                if h2 > 0:
+                    text_height = h2
+                ts = (dimstyle.dxf.get("dimtxsty") or "").strip()
+                if ts:
+                    text_style = ts
+        except Exception:
+            pass
+        if text_height <= 0:
+            text_height = 15.34
+        if text_style and _find_symbol_by_name(doc.styles, text_style) is None:
+            text_style = "Standard"
+
+        block_name = "SW_GTOL_FIX_" + re.sub(r"[^0-9A-Fa-f]", "", str(ins.dxf.handle))
+        if _find_block_case_insensitive(doc, block_name) is not None:
+            block_name += "_M"
+            if _find_block_case_insensitive(doc, block_name) is not None:
+                continue
+        row_height = 2.0 * text_height
+        # SW_GTOL_* 块基点在首行左侧中点（首行上下各 17.5）；新块同样把首行中心放在 y=0，
+        # 保持插入点不变即保持框格位置不变。
+        block = _build_gb_tolerance_block(doc, block_name, rows, text_height,
+                                          text_style or "Standard", top_y=row_height * 0.5)
+        if block is None:
+            continue
+
+        # 旧框边界必须从块内实际框格线（含顶/底横线）量取：符号插入点在行内偏心，
+        # ys[0]+17.5 会低于框顶 17.5，导致顶行横线被当成“附加图元”复制成游离残线。
+        frame_ys = []
+        for e in entries:
+            if e.dxftype() == "LINE":
+                s, en = e.dxf.start, e.dxf.end
+                if min(float(s.x), float(en.x)) >= -1.0 and max(float(s.x), float(en.x)) <= frame_xmax + 1.0:
+                    frame_ys += [float(s.y), float(en.y)]
+        old_row_h = abs(ys[0] - ys[1]) if len(ys) >= 2 else 35.0
+        old_top = max(frame_ys) if frame_ys else ys[0] + old_row_h * 0.5
+        old_bottom = min(frame_ys) if frame_ys else ys[-1] - old_row_h * 0.5
+        extras = []
+        for e in entries:
+            t = e.dxftype()
+            if t == "INSERT":
+                nm = (e.dxf.name or "").upper()
+                if "PERP" in nm or "FLAT" in nm or "STRAIGHT" in nm:
+                    continue
+            elif t in ("MTEXT", "TEXT"):
+                continue
+            elif t == "LINE":
+                s, en = e.dxf.start, e.dxf.end
+                if (min(s.x, en.x) >= -1.0 and min(s.y, en.y) >= old_bottom - 1.0
+                        and max(s.y, en.y) <= old_top + 1.0):
+                    continue  # 框格线由新按国标重建
+            extras.append(e)
+
+        old_handle = ins.dxf.handle
+        old_insert = ins.dxf.insert
+        old_rotation = ins.dxf.get("rotation", 0.0) or 0.0
+        old_xscale = ins.dxf.get("xscale", 1.0) or 1.0
+        old_yscale = ins.dxf.get("yscale", 1.0) or 1.0
+        old_layer = ins.dxf.layer or DIM_LAYER
+        mat = ins.matrix44()
+        for e in extras:
+            try:
+                ec = e.copy()
+                ec.transform(mat)
+                if (ec.dxf.get("layer") or "0") == "0":
+                    ec.dxf.layer = old_layer
+                ec.dxf.color = 256
+                msp.add_entity(ec)
+            except Exception:
+                pass
+        try:
+            msp.delete_entity(ins)
+        except Exception:
+            continue
+        new_ent = msp.add_blockref(
+            block_name, (old_insert.x, old_insert.y, old_insert.z if len(old_insert) > 2 else 0.0),
+            dxfattribs={"layer": old_layer, "color": 256, "lineweight": BYLAYER,
+                        "rotation": old_rotation, "xscale": old_xscale, "yscale": old_yscale})
+        for leader in msp.query("LEADER"):
+            if leader.dxf.get("annotation_handle") == old_handle:
+                leader.dxf.annotation_handle = new_ent.dxf.handle
+        stats["tolerance_static"] += 1
+        stats["gtol_legacy_converted"] = stats.get("gtol_legacy_converted", 0) + 1
+
+def normalize_roughness_symbols(doc, stats):
+    """按 GB/T 131-2006 定义粗糙度符号块并保持每实例独立填充。
+
+    标准尺寸（表 A.1，h 为字高）：
+      - 短边高度 H1 = 1.4h；长边高度 H2(min) = 3h；两臂与表面成 60°；
+      - 完整图形符号（去除材料）在短边高度处画水平横线连接两臂；
+      - 线宽 d' = h/10（保持随 08标注层线宽，图层色黄色）。
+    现有 SW_SFSYMBOL_* 为 SW 按旧尺寸生成的每实例块（短边 25、长边 50、比例 1:2），
+    此处保留块名与块内文字（独立填充），将块内符号几何按当前字高重定义为标准
+    60° 对勾（短臂高 1.4h、长臂高 3h），横线与数值文字相对位置同步平移，
+    尖端仍锚在块原位（贴合被注表面），不改动外部引线/插入点。
+    """
+    import math as _math
+
+    tol = 1e-2
+
+    def _eq(p, q):
+        return abs(p[0] - q[0]) <= tol and abs(p[1] - q[1]) <= tol
+
+    def _rot(x, y, deg):
+        if deg == 0:
+            return (x, y)
+        if deg == 90:
+            return (-y, x)
+        if deg == 180:
+            return (-x, -y)
+        if deg == -90:
+            return (y, -x)
+        a = _math.radians(deg)
+        c, s = _math.cos(a), _math.sin(a)
+        return (x * c - y * s, x * s + y * c)
+
+    def _line_endpoints(e):
+        s = e.dxf.start
+        t = e.dxf.end
+        return (float(s[0]), float(s[1])), (float(t[0]), float(t[1]))
+
+    blocks = [b for b in doc.blocks if (b.name or "").upper().startswith("SW_SFSYMBOL")]
+    if not blocks:
+        return
+    text_heights = []
+    for b in blocks:
+        for e in b:
+            if e.dxftype() == "MTEXT":
+                try:
+                    text_heights.append(float(e.dxf.char_height))
+                except Exception:
+                    pass
+    text_heights = sorted(v for v in text_heights if v > 0)
+    default_h = text_heights[len(text_heights) // 2] if text_heights else 15.34
+    tan60 = _math.tan(_math.radians(60.0))
+
+    for block in blocks:
+        lines = [e for e in block if e.dxftype() == "LINE"]
+        circles = [e for e in block if e.dxftype() == "CIRCLE"]
+        mtexts = [e for e in block if e.dxftype() == "MTEXT"]
+        if len(lines) < 2:
+            continue
+        for ent in mtexts:
+            try:
+                h = float(ent.dxf.char_height)
+            except Exception:
+                h = default_h
+            if h > 0:
+                break
+        else:
+            h = default_h
+
+        # 找两条共用顶点、长度比约 1:2、夹角约 60° 的“对勾”双臂线（长臂/短臂）。
+        best_legs = None
+        n = len(lines)
+        for i in range(n):
+            s1, e1 = _line_endpoints(lines[i])
+            for j in range(i + 1, n):
+                s2, e2 = _line_endpoints(lines[j])
+                for a1, u1 in ((s1, e1), (e1, s1)):
+                    for a2, u2 in ((s2, e2), (e2, s2)):
+                        if not _eq(a1, a2):
+                            continue
+                        v1 = (u1[0] - a1[0], u1[1] - a1[1])
+                        v2 = (u2[0] - a2[0], u2[1] - a2[1])
+                        l1 = _math.hypot(*v1)
+                        l2 = _math.hypot(*v2)
+                        if l1 <= 1e-3 or l2 <= 1e-3:
+                            continue
+                        ratio = max(l1, l2) / min(l1, l2)
+                        if not (1.7 <= ratio <= 2.3):
+                            continue
+                        ang = _math.degrees(_math.acos(max(-1.0, min(1.0, (v1[0] * v2[0] + v1[1] * v2[1]) / (l1 * l2)))))
+                        if not (45.0 <= ang <= 75.0):
+                            continue
+                        score = abs(ratio - 2.0) + abs(ang - 60.0) / 30.0
+                        if best_legs is None or score < best_legs[0]:
+                            if l1 >= l2:
+                                best_legs = (score, i, j, a1, u2, u1)  # short=j, long=i
+                            else:
+                                best_legs = (score, j, i, a1, u1, u2)
+        if best_legs is None:
+            continue
+        _, idx_short, idx_long, apex, short_end, long_end = best_legs
+        short_line = lines[idx_short]
+        long_line = lines[idx_long]
+
+        base_angle = _math.degrees(_math.atan2(short_end[1] - apex[1], short_end[0] - apex[0]))
+        best_rot = None
+        for rot in (0, 90, 180, -90):
+            exp_angle = 120.0 + rot
+            diff = abs((base_angle - exp_angle + 180.0) % 360.0 - 180.0)
+            if best_rot is None or diff < best_rot[0]:
+                best_rot = (diff, rot)
+        rot = best_rot[1]
+
+        # 横线（完整图形符号）：连接短臂端点与长臂等高点的线。
+        bar_line = None
+        bar_orig_mid = None
+        for k, line in enumerate(lines):
+            if k in (idx_short, idx_long):
+                continue
+            p, q = _line_endpoints(line)
+            if _eq(p, short_end) or _eq(q, short_end):
+                bar_line = line
+                bar_orig_mid = ((p[0] + q[0]) / 2.0, (p[1] + q[1]) / 2.0)
+                break
+
+        h1 = 1.4 * h
+        h2 = 3.0 * h
+        sx = h1 / tan60
+        lx = h2 / tan60
+        # 块局部坐标系中相对尖端的标准 60° 对勾端点。
+        new_short_rel = _rot(-sx, h1, rot)
+        new_long_rel = _rot(lx, h2, rot)
+        new_short_end = (apex[0] + new_short_rel[0], apex[1] + new_short_rel[1])
+        new_long_end = (apex[0] + new_long_rel[0], apex[1] + new_long_rel[1])
+
+        def _set_line(e, p, q):
+            e.dxf.start = (round(p[0], 5), round(p[1], 5), 0.0)
+            e.dxf.end = (round(q[0], 5), round(q[1], 5), 0.0)
+
+        _set_line(short_line, apex, new_short_end)
+        _set_line(long_line, apex, new_long_end)
+        new_bar_mid = None
+        if bar_line is not None:
+            bar_a_rel = new_short_rel
+            bar_b_rel = _rot(sx, h1, rot)
+            bar_a = (apex[0] + bar_a_rel[0], apex[1] + bar_a_rel[1])
+            bar_b = (apex[0] + bar_b_rel[0], apex[1] + bar_b_rel[1])
+            _set_line(bar_line, bar_a, bar_b)
+            new_bar_mid = ((bar_a[0] + bar_b[0]) / 2.0, (bar_a[1] + bar_b[1]) / 2.0)
+
+        # “不去除材料”变体的小圆：按 SW 原比例（圆心距尖端 0.7H1、半径 0.35H1）
+        # 随标准短边高度重算。
+        unit_u = _rot(0.0, 1.0, rot)
+        for c in circles:
+            old_c = c.dxf.center
+            if h > 0:
+                c.dxf.center = (round(apex[0] + unit_u[0] * 0.7 * h1, 5),
+                                round(apex[1] + unit_u[1] * 0.7 * h1, 5), 0.0)
+                c.dxf.radius = round(0.35 * h1, 5)
+
+        # 数值文字独立填充位置：随横线平移，保持 SW 原相对横线的间距与朝向。
+        if new_bar_mid is not None and bar_orig_mid is not None:
+            dx = new_bar_mid[0] - bar_orig_mid[0]
+            dy = new_bar_mid[1] - bar_orig_mid[1]
+            for ent in mtexts:
+                ins = ent.dxf.insert
+                ent.dxf.insert = (ins[0] + dx, ins[1] + dy, ins[2] if len(ins) > 2 else 0.0)
+        stats["roughness_gb"] = stats.get("roughness_gb", 0) + 1
+
+
+_SW_WRAPPER_PREFIXES = (
+    "SW_NOTE", "SW_HATCH", "SW_CENTERMARKSYMBOL", "SW_DATUMTAG",
+    "SW_DOWELSYMBOL", "SW_PROJECTIONARROW", "SW_BROKEN",
+)
+
+
+def explode_sw_wrapper_blocks(doc, stats):
+    """炸开 SolidWorks 导出附带的包装块，让注释/剖面线/基准/中心线等恢复为可编辑原生实体。
+
+    SW 原生 DWG 导出会把技术说明、标题栏标签、剖面线、中心标记、基准符号、投影箭头、
+    断裂线等整体包成 SW_NOTE_*/SW_HATCH_*/SW_CENTERMARKSYMBOL_*/SW_DATUMTAG_* 等块，
+    在 AutoCAD 中点击任何内容都是“块参照”、无法直接改字/改线。这里仅保留按国标定义的
+    形位公差框（SW_GTOL_FIX_*）与粗糙度符号（SW_SFSYMBOL_*）块，其余包装块拆回原生实体；
+    拆出实体的颜色/线型/线宽统一随层，图层与插入块所在层一致，保持国标图层配置生效。
+    """
+    msp = doc.modelspace()
+    targets = []
+    for e in list(msp):
+        if e.dxftype() != "INSERT":
+            continue
+        nm = (e.dxf.name or "").upper()
+        if any(nm.startswith(p) for p in _SW_WRAPPER_PREFIXES):
+            targets.append(e)
+    used_names = set()
+    for ins in targets:
+        blk = _find_block_case_insensitive(doc, ins.dxf.name)
+        if blk is None:
+            continue
+        used_names.add(blk.name)
+        try:
+            produced = list(ins.virtual_entities())
+        except Exception:
+            continue
+        ins_layer = ins.dxf.layer or "0"
+        added = 0
+        for ve in produced:
+            try:
+                lay = ve.dxf.get("layer") or "0"
+                if lay == "0":
+                    ve.dxf.layer = ins_layer
+                ve.dxf.color = 256       # ByLayer
+                ve.dxf.linetype = "BYLAYER"
+                ve.dxf.lineweight = BYLAYER
+                msp.add_entity(ve)
+                added += 1
+            except Exception:
+                pass
+        try:
+            msp.delete_entity(ins)
+        except Exception:
+            continue
+        stats["sw_wrapper_blocks"] = stats.get("sw_wrapper_blocks", 0) + 1
+        stats["sw_wrapper_entities"] = stats.get("sw_wrapper_entities", 0) + added
+
+    # 清理已无任何引用的 SW 包装块定义（含之前残留/已被移出图框的孤立定义）。
+    for _pass in range(3):
+        referenced = set()
+        for blk in doc.blocks:
+            try:
+                for e in blk:
+                    if e.dxftype() == "INSERT":
+                        referenced.add((e.dxf.name or "").upper())
+            except Exception:
+                pass
+        for layout in doc.layouts:
+            try:
+                for e in layout:
+                    if e.dxftype() == "INSERT":
+                        referenced.add((e.dxf.name or "").upper())
+            except Exception:
+                pass
+        candidates = []
+        for blk in list(doc.blocks):
+            nm = blk.name or ""
+            up = nm.upper()
+            if not up.startswith(_SW_WRAPPER_PREFIXES):
+                continue
+            if blk.is_any_layout:
+                continue
+            if up not in referenced:
+                candidates.append(nm)
+        if not candidates:
+            break
+        removed = 0
+        for nm in candidates:
+            try:
+                doc.blocks.delete_block(nm, safe=True)
+                removed += 1
+            except Exception:
+                pass
+        if not removed:
+            break
+
+
+def fix_leader_render_color(doc, stats):
+    """让 LEADER 引线的渲染颜色跟随标注图层（08标注层=绿），而不是标注样式的 DIMCLRD。
+
+    AutoCAD 中旧式 LEADER 的引线与箭头颜色由所属标注样式的 DIMCLRD 决定，实体自身
+    颜色/图层颜色都不起作用；08标注层与尺寸线同为绿色，因此把引线统一放到
+    08标注层，并为被引线引用的标注样式克隆一个 *_LDR 样式把 dimclrd/dimclre/
+    dimclrt 改为 ByLayer(256)，尺寸样式仍保持文字固定黄(2)、线随层绿(256)。
+    """
+    leaders = []
+    for space in layout_spaces(doc):
+        for e in space:
+            if e.dxftype() == "LEADER":
+                leaders.append(e)
+    if not leaders:
+        return
+    clone_map = {}
+    changed = 0
+    for ld in leaders:
+        try:
+            ld.dxf.layer = DIM_LAYER
+            ld.dxf.color = 256  # ByLayer
+        except Exception:
+            pass
+        src_name = (ld.dxf.get("dimstyle") or "").strip()
+        src = _find_symbol_by_name(doc.dimstyles, src_name) if src_name else None
+        if src is None:
+            cur = (doc.header.get("$DIMSTYLE") or "").strip()
+            src = _find_symbol_by_name(doc.dimstyles, cur)
+        if src is None:
+            continue
+        key = src.dxf.name
+        clone_name = clone_map.get(key)
+        if not clone_name:
+            clone_name = key + "_LDR"
+            existing = _find_symbol_by_name(doc.dimstyles, clone_name)
+            if existing is None:
+                attrs = {}
+                for k, v in src.dxf.all_existing_dxf_attribs().items():
+                    if k in ("handle", "owner", "name"):
+                        continue
+                    attrs[k] = v
+                attrs["dimclrd"] = 256
+                attrs["dimclre"] = 256
+                attrs["dimclrt"] = 256
+                try:
+                    existing = doc.dimstyles.new(clone_name, dxfattribs=attrs)
+                except Exception:
+                    existing = None
+            if existing is not None:
+                for k, v in (("dimclrd", 256), ("dimclre", 256), ("dimclrt", 256)):
+                    try:
+                        existing.dxf.set(k, v)
+                    except Exception:
+                        pass
+            clone_map[key] = clone_name
+        try:
+            ld.dxf.dimstyle = clone_name
+            changed += 1
+        except Exception:
+            pass
+    stats["leader_color_style"] = changed
+
+
+def regroup_leader_parts(doc, stats):
+    """把 08标注层上的引线 LINE/SOLID 组合保持为随层(ByLayer)绿色标注线。
+
+    SW 导出时常把引线拆成 SOLID(箭头)+LINE(折线)，或把 LEADER 的直线段单独作为 LINE
+    导出；标注图层 08标注层 的图层色为绿色，尺寸线/引线/公差框连接线统一随层为绿色，
+    标注文字另由固定黄色控制。这里把组合内实体颜色清为 ByLayer，避免 SW 遗留显式色。
+    """
+    msp = doc.modelspace()
+    lverts = []
+    for space in layout_spaces(doc):
+        for e in space:
+            if e.dxftype() == "LEADER":
+                try:
+                    lverts.extend(list(e.vertices))
+                except Exception:
+                    pass
+    items = [e for e in msp if e.dxf.layer in (DIM_LAYER, LEADER_LAYER) and e.dxftype() in ("LINE", "SOLID")]
+    if not items:
+        return
+    frame_boxes = []
+    try:
+        from ezdxf import bbox as _bbox
+        for ins in msp.query("INSERT"):
+            if ins.dxf.layer != DIM_LAYER or "GTOL" not in str(ins.dxf.get("name") or "").upper():
+                continue
+            try:
+                ext = _bbox.extents([ins])
+                frame_boxes.append((ext.extmin.x, ext.extmin.y, ext.extmax.x, ext.extmax.y))
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+    def near_frame(pt, tol=60.0):
+        px, py = float(pt[0]), float(pt[1])
+        for (x0, y0, x1, y1) in frame_boxes:
+            dx = max(x0 - px, 0.0, px - x1)
+            dy = max(y0 - py, 0.0, py - y1)
+            if math.hypot(dx, dy) <= tol:
+                return True
+        return False
+
+    def pts(e):
+        if e.dxftype() == "LINE":
+            return [e.dxf.start, e.dxf.end]
+        out = []
+        for k in ("vtx0", "vtx1", "vtx2", "vtx3"):
+            p = e.dxf.get(k)
+            if p is not None:
+                out.append(p)
+        return out
+
+    def close(p, q, tol=1.0):
+        return abs(float(p[0]) - float(q[0])) <= tol and abs(float(p[1]) - float(q[1])) <= tol
+
+    def on_seg(p, a, b, eps=0.6):
+        ax, ay = float(a[0]), float(a[1])
+        bx, by = float(b[0]), float(b[1])
+        px, py = float(p[0]), float(p[1])
+        dx, dy = bx - ax, by - ay
+        l2 = dx * dx + dy * dy
+        if l2 <= 1e-12:
+            return abs(px - ax) <= eps and abs(py - ay) <= eps
+        t = ((px - ax) * dx + (py - ay) * dy) / l2
+        if t < -0.02 or t > 1.02:
+            return False
+        return abs(px - (ax + t * dx)) <= eps and abs(py - (ay + t * dy)) <= eps
+
+    parent = list(range(len(items)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    ptlist = [pts(e) for e in items]
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if any(close(a, b) for a in ptlist[i] for b in ptlist[j]):
+                ri, rj = find(i), find(j)
+                if ri != rj:
+                    parent[ri] = rj
+    groups = {}
+    for i in range(len(items)):
+        groups.setdefault(find(i), []).append(items[i])
+    moved = 0
+    for grp in groups.values():
+        has_line = any(e.dxftype() == "LINE" for e in grp)
+        has_solid = any(e.dxftype() == "SOLID" for e in grp)
+        if not has_line:
+            continue
+        touch_leader = False
+        for e in grp:
+            if e.dxftype() != "LINE":
+                continue
+            s, en = e.dxf.start, e.dxf.end
+            for v in lverts:
+                if on_seg(v, s, en):
+                    touch_leader = True
+                    break
+            if touch_leader:
+                break
+        if touch_leader or has_solid:
+            grp_pts = [p for e in grp for p in pts(e)]
+            is_dim_grp = any(e.dxf.layer == DIM_LAYER for e in grp)
+            # 09参考引线层上的参考标注（如 K/P 向视图箭头）保持不变；只有与公差框相连的
+            # 连接线组合并入 08标注层，与尺寸线同层同色（绿）。
+            if is_dim_grp or any(near_frame(p) for p in grp_pts):
+                for e in grp:
+                    e.dxf.layer = DIM_LAYER
+                    e.dxf.color = 256  # ByLayer（随 08标注层绿色）
+                    moved += 1
+    stats["leader_parts_moved"] = moved
+
+
+def apply_annotation_text_color(doc, spec, stats):
+    """标注文字统一为黄色（固定色），线条随图层；覆盖公差框/粗糙度/基准/引线标注文字。"""
+    dim_cfg = spec.get("dim") or {}
+    tc = as_int(dim_cfg.get("text_color", 2), 2)
+    targets = (DIM_LAYER, LEADER_LAYER)
+    changed = 0
+    spaces = list(layout_spaces(doc))
+    for block in doc.blocks:
+        if block.name.startswith("*"):
+            continue
+        spaces.append(block)
+    for sp in spaces:
+        for e in sp:
+            if e.dxftype() not in ("TEXT", "MTEXT"):
+                continue
+            try:
+                if (e.dxf.get("layer") or "") not in targets:
+                    continue
+                if e.dxf.get("color") != tc:
+                    e.dxf.color = tc
+                    changed += 1
+            except Exception:
+                pass
+    stats["annotation_text_color"] = changed
+
+
+def dedupe_annotation_entities(doc, stats):
+    """删除模型空间内完全重复的线/箭头/文字实体（SW 包装块拆分残留的重复副本）。"""
+    msp = doc.modelspace()
+    seen = set()
+    removed = 0
+
+    def rp(p):
+        return (round(float(p[0]), 2), round(float(p[1]), 2))
+
+    for e in list(msp):
+        t = e.dxftype()
+        try:
+            layer = e.dxf.get("layer")
+            # 只清理标注/引线层上的重复副本；轮廓、中心线等其它层允许重叠图线。
+            if layer not in (DIM_LAYER, LEADER_LAYER):
+                continue
+            col = e.dxf.get("color")
+            lt = e.dxf.get("linetype")
+            if t == "LINE":
+                sig = (t, layer, col, lt, rp(e.dxf.start), rp(e.dxf.end))
+            elif t == "SOLID":
+                pts = tuple(rp(getattr(e.dxf, "vtx%d" % i)) for i in range(4) if e.dxf.get("vtx%d" % i) is not None)
+                sig = (t, layer, col, lt, pts)
+            elif t == "CIRCLE":
+                sig = (t, layer, col, lt, rp(e.dxf.center), round(float(e.dxf.radius), 2))
+            elif t == "ARC":
+                sig = (t, layer, col, lt, rp(e.dxf.center), round(float(e.dxf.radius), 2),
+                       round(float(e.dxf.get("start_angle", 0)), 2), round(float(e.dxf.get("end_angle", 0)), 2))
+            elif t == "TEXT":
+                sig = (t, layer, col, lt, str(e.dxf.get("text", "")), rp(e.dxf.insert),
+                       round(float(e.dxf.get("height", 0)), 2), e.dxf.get("style"))
+            elif t == "MTEXT":
+                sig = (t, layer, col, lt, str(e.text), rp(e.dxf.insert),
+                       round(float(e.dxf.get("char_height", 0)), 2), e.dxf.get("style"))
+            else:
+                continue
+        except Exception:
+            continue
+        if sig in seen:
+            try:
+                msp.delete_entity(e)
+                removed += 1
+            except Exception:
+                pass
+        else:
+            seen.add(sig)
+    stats["dup_removed"] = removed
+
+
+def fit_tolerance_leaders(doc, stats):
+    """修正公差框连接线：贴合框边（消除缝隙/压入框内）并修剪拐点过冲。"""
+    from ezdxf import bbox
+
+    msp = doc.modelspace()
+    frames = []
+    for ins in msp.query("INSERT"):
+        if ins.dxf.layer != DIM_LAYER:
+            continue
+        if "GTOL" not in str(ins.dxf.get("name") or "").upper():
+            continue
+        try:
+            ext = bbox.extents([ins])
+            frames.append((float(ext.extmin.x), float(ext.extmin.y), float(ext.extmax.x), float(ext.extmax.y)))
+        except Exception:
+            pass
+    if not frames:
+        stats["tolerance_leaders_fitted"] = 0
+        return
+
+    lines = [e for e in msp if e.dxftype() == "LINE" and e.dxf.layer in (DIM_LAYER, LEADER_LAYER)]
+    leaders = [e for e in msp if e.dxftype() == "LEADER" and e.dxf.layer in (DIM_LAYER, LEADER_LAYER)]
+    solids = [e for e in msp if e.dxftype() == "SOLID" and e.dxf.layer in (DIM_LAYER, LEADER_LAYER)]
+    if not lines:
+        stats["tolerance_leaders_fitted"] = 0
+        return
+
+    def lpts(e):
+        if e.dxftype() == "LINE":
+            return [(float(e.dxf.start.x), float(e.dxf.start.y)), (float(e.dxf.end.x), float(e.dxf.end.y))]
+        if e.dxftype() == "LEADER":
+            return [(float(p[0]), float(p[1])) for p in e.vertices]
+        if e.dxftype() == "SOLID":
+            return [(float(e.dxf.vtx0.x), float(e.dxf.vtx0.y))]
+        return []
+
+    def close(a, b, tol=1.0):
+        return abs(a[0] - b[0]) <= tol and abs(a[1] - b[1]) <= tol
+
+    def on_seg(p, a, b, eps=0.6):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        l2 = dx * dx + dy * dy
+        if l2 < 1e-12:
+            return close(p, a, eps)
+        t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2
+        if t < -0.01 or t > 1.01:
+            return False
+        return abs(p[0] - (a[0] + t * dx)) <= eps and abs(p[1] - (a[1] + t * dy)) <= eps
+
+    # 连通分组（LINE/LEADER/SOLID）
+    pool = lines + leaders + solids
+    n = len(pool)
+    parent = list(range(n))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(i, j):
+        ri, rj = find(i), find(j)
+        if ri != rj:
+            parent[ri] = rj
+
+    for i in range(n):
+        pi = lpts(pool[i])
+        if not pi:
+            continue
+        for j in range(i + 1, n):
+            pj = lpts(pool[j])
+            if not pj:
+                continue
+            linked = any(close(a, b) for a in pi for b in pj)
+            if not linked:
+                # 端点落在对方线段上（拐点/丁字接头）
+                for a in pi:
+                    if pool[j].dxftype() == "LINE" and on_seg(a, pj[0], pj[1]):
+                        linked = True
+                        break
+                if not linked and pool[i].dxftype() == "LINE":
+                    for b in pj:
+                        if on_seg(b, pi[0], pi[1]):
+                            linked = True
+                            break
+            if linked:
+                union(i, j)
+    has_marker = {}
+    for i, e in enumerate(pool):
+        r = find(i)
+        if e.dxftype() in ("LEADER", "SOLID"):
+            has_marker[r] = True
+    connector_ids = set()
+    for i, e in enumerate(pool):
+        if e.dxftype() == "LINE" and has_marker.get(find(i)):
+            connector_ids.add(e.dxf.handle)
+    if not connector_ids:
+        stats["tolerance_leaders_fitted"] = 0
+        return
+
+    conn_lines = [e for e in lines if e.dxf.handle in connector_ids]
+    conn_comps = set(find(i) for i, e in enumerate(pool)
+                     if e.dxftype() == "LINE" and e.dxf.handle in connector_ids)
+    segs_other = []  # (entity handle, a, b) 其它连接线/引线折线
+    for e in conn_lines:
+        segs_other.append((e.dxf.handle, (float(e.dxf.start.x), float(e.dxf.start.y)),
+                           (float(e.dxf.end.x), float(e.dxf.end.y))))
+    for i, e in enumerate(pool):
+        if e.dxftype() == "LEADER" and find(i) in conn_comps:
+            vs = lpts(e)
+            for k in range(len(vs) - 1):
+                segs_other.append((e.dxf.handle, vs[k], vs[k + 1]))
+
+    trimmed = 0
+    fitted = 0
+    for e in conn_lines:
+        p0 = [float(e.dxf.start.x), float(e.dxf.start.y)]
+        p1 = [float(e.dxf.end.x), float(e.dxf.end.y)]
+        pts = [p0, p1]
+        # 标记拐点（与其它连接线/引线端点相接的端点），这些端点不能再吸附到公差框，否则会拉断折线。
+        joints = [False, False]
+        for idx in (0, 1):
+            p = pts[idx]
+            for h, a, b in segs_other:
+                if h == e.dxf.handle:
+                    continue
+                if close(p, a, 1.0) or close(p, b, 1.0):
+                    joints[idx] = True
+                    break
+        # 1) 修剪拐点过冲：端点在其它连接线上有交点且越过交点不超过 15
+        for idx in (0, 1):
+            p = pts[idx]
+            q = pts[1 - idx]
+            best = None
+            for h, a, b in segs_other:
+                if h == e.dxf.handle:
+                    continue
+                rx, ry = q[0] - p[0], q[1] - p[1]
+                sx, sy = b[0] - a[0], b[1] - a[1]
+                den = rx * sy - ry * sx
+                if abs(den) < 1e-9:
+                    continue
+                t = ((a[0] - p[0]) * sy - (a[1] - p[1]) * sx) / den
+                u = ((a[0] - p[0]) * ry - (a[1] - p[1]) * rx) / den
+                if -0.005 <= t <= 1.005 and -0.02 <= u <= 1.02:
+                    ix, iy = p[0] + t * rx, p[1] + t * ry
+                    dist = math.hypot(ix - p[0], iy - p[1])
+                    if 0.2 <= dist <= 15.0 and 0.02 <= t <= 0.98:
+                        if best is None or dist < best[0]:
+                            best = (dist, ix, iy)
+            if best is not None:
+                p[0], p[1] = best[1], best[2]
+                trimmed += 1
+        # 2) 贴合公差框边缘：仅对自由端点，缝隙/嵌入 <=60 时投到框边
+        for idx in (0, 1):
+            if joints[idx]:
+                continue
+            p = pts[idx]
+            q = pts[1 - idx]
+            dx, dy = abs(q[0] - p[0]), abs(q[1] - p[1])
+            best = None
+            for (x0, y0, x1, y1) in frames:
+                if dx >= dy:
+                    if y0 - 1.5 <= p[1] <= y1 + 1.5:
+                        if q[0] > x1 + 0.01 and x1 - 60 <= p[0] <= x1 + 60:
+                            d = abs(p[0] - x1)
+                            if best is None or d < best[0]:
+                                best = (d, x1, p[1])
+                        elif q[0] < x0 - 0.01 and x0 - 60 <= p[0] <= x0 + 60:
+                            d = abs(p[0] - x0)
+                            if best is None or d < best[0]:
+                                best = (d, x0, p[1])
+                else:
+                    if x0 - 1.5 <= p[0] <= x1 + 1.5:
+                        if q[1] > y1 + 0.01 and y1 - 60 <= p[1] <= y1 + 60:
+                            d = abs(p[1] - y1)
+                            if best is None or d < best[0]:
+                                best = (d, p[0], y1)
+                        elif q[1] < y0 - 0.01 and y0 - 60 <= p[1] <= y0 + 60:
+                            d = abs(p[1] - y0)
+                            if best is None or d < best[0]:
+                                best = (d, p[0], y0)
+            if best is not None and best[0] > 1e-4:
+                p[0], p[1] = best[1], best[2]
+                fitted += 1
+        try:
+            e.dxf.start = (pts[0][0], pts[0][1], 0.0)
+            e.dxf.end = (pts[1][0], pts[1][1], 0.0)
+        except Exception:
+            pass
+    stats["tolerance_leaders_fitted"] = fitted
+    stats["tolerance_leaders_trimmed"] = trimmed
 
 
 def calibrate_note_text_heights(doc, note_positions, sheet, style_factors, stats):
@@ -1495,9 +2501,10 @@ def apply_template_styles(doc, spec, scale_factor, stats):
             attrs["dimtxt"] = paper_letter
         attrs["dimdsep"] = as_int(dim_cfg.get("decimal_separator", 46), 46)
         if fixed_dim_color:
+            # 固定文字色（黄），尺寸线/箭头/尺寸界线随 08标注层（绿）。
             attrs["dimclrt"] = text_color
-            attrs["dimclrd"] = text_color
-            attrs["dimclre"] = text_color
+            attrs["dimclrd"] = 256
+            attrs["dimclre"] = 256
         else:
             # ByLayer：模板样式里残留的显式颜色（如 dimclrt=黄2）也要清成随层，
             # 保证手工标注文字与实体颜色一致、由所在图层决定。
@@ -1726,6 +2733,73 @@ def patch_table_style_file(dxf_path, spec, stats):
     return changed
 
 
+def patch_dimstyle_text_fields(dxf_path, spec, stats):
+    """ezdxf 保存 DXF 时不写出 DIMSTYLE 的 DIMPOST(3)/DIMAPOST(4) 字段；
+    按模板值补写原始标签，确保 AM_GB 等样式的单位后缀与模板完全一致。"""
+    template = spec.get("template_styles") or {}
+    defs = template.get("dim_styles") or []
+    wanted = {}
+    for ds in defs:
+        name = str(ds.get("name") or "").strip()
+        dp = ds.get("dimpost")
+        dap = ds.get("dimapost")
+        dp = dp if isinstance(dp, str) else ""
+        dap = dap if isinstance(dap, str) else ""
+        if name and (dp or dap):
+            wanted[name.lower()] = (dp, dap)
+    if not wanted:
+        stats["dimstyle_text_fields"] = 0
+        return 0
+    with open(dxf_path, "r", encoding="utf-8", errors="surrogateescape") as fh:
+        lines = fh.read().splitlines()
+    out = []
+    i = 0
+    changed = 0
+    n = len(lines)
+    in_dimtable = False
+    while i < n:
+        if (i + 3 < n and lines[i].strip() == "0" and lines[i + 1].strip() == "TABLE"
+                and lines[i + 2].strip() == "2" and lines[i + 3].strip() == "DIMSTYLE"):
+            in_dimtable = True
+        if in_dimtable and i + 1 < n and lines[i].strip() == "0" and lines[i + 1].strip() == "ENDTAB":
+            in_dimtable = False
+        if (in_dimtable and i + 1 < n and lines[i].strip() == "0"
+                and lines[i + 1].strip() == "DIMSTYLE"):
+            j = i + 2
+            while j + 1 < n and lines[j].strip() != "0":
+                j += 2
+            rec = lines[i:j]
+            name = ""
+            for k in range(0, len(rec) - 1, 2):
+                if rec[k].strip() == "2":
+                    name = rec[k + 1].strip()
+                    break
+            if name.lower() in wanted:
+                dp, dap = wanted[name.lower()]
+                newrec = []
+                for k in range(0, len(rec) - 1, 2):
+                    if rec[k].strip() in ("3", "4"):
+                        continue
+                    newrec.extend([rec[k], rec[k + 1]])
+                if dp:
+                    newrec.extend(["  3", dp])
+                if dap:
+                    newrec.extend(["  4", dap])
+                out.extend(newrec)
+                changed += 1
+            else:
+                out.extend(rec)
+            i = j
+            continue
+        out.append(lines[i])
+        i += 1
+    if changed:
+        with open(dxf_path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(out) + "\n")
+    stats["dimstyle_text_fields"] = changed
+    return changed
+
+
 def resolve_drawing_scale(spec, sheet):
     """返回 (比例系数, 来源)：优先使用 C# 从 SolidWorks 读到的图纸比例，其次图框识别。"""
     info = spec.get("drawing_scale") or {}
@@ -1746,48 +2820,146 @@ def resolve_drawing_scale(spec, sheet):
     return 1.0, "默认"
 
 
-def sync_dimstyles_to_sheet_scale(doc, spec, factor, stats):
-    """统一所有标注样式到"纸面字高 × dimscale"机制，使标注随图纸比例联动。
+# 尺寸标注中承载“测量语义”的字段：每个 SW 样式可能有自己的比例/公差/后缀，
+# 统一外观时不能覆盖，否则数值或公差会改变。
+_SW_STYLE_SEMANTIC_KEYS = (
+    "dimlfac", "dimtol", "dimlim", "dimtp", "dimtm", "dimtdec", "dimtolj",
+    "dimalt", "dimaltf", "dimaltd", "dimaltu", "dimaltrnd", "dimaltz",
+    "dimalttz", "dimalttd", "dimpost", "dimapost", "dimaunit", "dimarcsym",
+)
 
-    SW 导出的 SLDDIMSTYLE* 系列把文字高度直接写成模型高度（如 15.34），
-    dimscale 留空。这类标注被复制到不同比例的图纸后仍是写死高度，不会随
-    新图纸比例缩放（用户反馈的"缩放比例没应用"）。这里把 dimtxt 换算回纸面
-    字高（原模型高度 / factor），dimscale 显式设为图纸比例系数 factor，
-    视觉高度不变（纸面字高 × factor = 原模型高度），但此后修改图纸比例或
-    复制到同比例体系图纸时，标注能随 dimscale 正确联动。
+
+def sync_dimstyles_to_sheet_scale(doc, spec, factor, stats):
+    """统一 SW 原生 SLDDIMSTYLE* 的外观到模板默认标注样式（如“线性标注”）。
+
+    背景：SW 导出的 SLDDIMSTYLE* 把模型高度/箭头等直接写成模型值（dimscale=1），
+    旧逻辑只把 dimtxt 除以比例并设 dimscale=factor，其他长度（dimasz=20.4、
+    dimgap=4.375 等）被 dimscale 二次放大，编辑尺寸触发重生成后箭头变成巨块、
+    文字与尺寸线间距失控。这里把视觉相关字段整体对齐到模板默认样式（已应用
+    dimscale/dimtxt/dimdsep/颜色/文字样式等覆盖），同时保留各 SW 样式的测量
+    语义字段（dimlfac、公差、前后缀等），使已有标注与新建默认标注外观一致。
     """
-    if not factor or factor <= 0:
-        return
+    template = spec.get("template_styles") or {}
+    active_name = ""
+    if isinstance(template, dict):
+        active_name = str(template.get("default_dim_style") or "").strip()
+    if not active_name:
+        active_name = "线性标注"
+    target = _find_symbol_by_name(doc.dimstyles, active_name)
+    if target is None:
+        stats["dimstyle_normalized"] = 0
+        stats["dimstyle_normalize_style"] = ""
+        return 0
+    target_attrs = {}
+    for key, value in target.dxf.all_existing_dxf_attribs().items():
+        if key in ("handle", "owner", "name") or key in _SW_STYLE_SEMANTIC_KEYS:
+            continue
+        target_attrs[key] = value
     dim = spec.get("dim", {}) or {}
     prefix = dim.get("style_prefix") or "SLDDIMSTYLE"
-    # 模板样式（线性标注/Standard 等）已由 apply_template_styles 设好 dimscale，
-    # 这里只处理 SW 原生、dimscale 为空的 SLDDIMSTYLE* 系列。
-    converted = 0
+    normalized = 0
     for style in doc.dimstyles:
         name = style.dxf.name
         if not name.startswith(prefix):
             continue
-        raw_scale = style.dxf.get("dimscale")
-        try:
-            cur_scale = float(raw_scale) if raw_scale else 0.0
-        except (TypeError, ValueError):
-            cur_scale = 0.0
-        if cur_scale > 0:
-            # 已有有效 dimscale，只校准到图纸比例，不动 dimtxt。
-            if abs(cur_scale - factor) >= 1e-4:
-                style.dxf.dimscale = factor
-                converted += 1
+        if name.upper().endswith("_LDR"):
+            # 引线样式可能单独控制箭头比例，不作为普通尺寸重生成处理。
             continue
+        preserved = {}
+        for key in _SW_STYLE_SEMANTIC_KEYS:
+            try:
+                if style.dxf.hasattr(key):
+                    preserved[key] = style.dxf.get(key)
+            except Exception:
+                pass
         try:
-            model_txt = float(style.dxf.get("dimtxt") or 0.0)
-        except (TypeError, ValueError):
-            model_txt = 0.0
-        if model_txt > 0:
-            # 模型高度 -> 纸面高度，dimscale 承担比例放大。
-            style.dxf.dimtxt = round(model_txt / factor, 4)
-        style.dxf.dimscale = factor
-        converted += 1
-    stats["dimscale_synced"] = converted
+            for key, value in target_attrs.items():
+                if key == "dimscale" and factor and factor > 0:
+                    value = float(factor)
+                if isinstance(value, float):
+                    value = round(value, 10)
+                style.dxf.set(key, value)
+            for key, value in preserved.items():
+                style.dxf.set(key, value)
+            normalized += 1
+        except Exception:
+            pass
+    stats["dimstyle_normalized"] = normalized
+    stats["dimstyle_normalize_style"] = target.dxf.name
+    stats["dimscale_synced"] = normalized
+    return normalized
+
+
+# 标注样式字段 -> DXF 头变量（AutoCAD 当前标注变量/新建标注默认值）。
+# 默认线性标注与模板中其他标注样式的“当前值”必须以模板默认样式（线性标注）最终参数为准，
+# 否则 SW/旧版后处理残留在头里的覆盖值（如 $DIMGAP=7.62、$DIMEXE=10、$DIMCLRD=0）
+# 会让新建默认标注与模板样式不一致。
+_STYLE_TO_HEADER_DIM_VARS = {
+    "dimscale": "$DIMSCALE", "dimasz": "$DIMASZ", "dimexo": "$DIMEXO", "dimdli": "$DIMDLI",
+    "dimexe": "$DIMEXE", "dimrnd": "$DIMRND", "dimdle": "$DIMDLE", "dimtp": "$DIMTP",
+    "dimtm": "$DIMTM", "dimtxt": "$DIMTXT", "dimcen": "$DIMCEN", "dimtsz": "$DIMTSZ",
+    "dimaltf": "$DIMALTF", "dimlfac": "$DIMLFAC", "dimtvp": "$DIMTVP", "dimtfac": "$DIMTFAC",
+    "dimgap": "$DIMGAP", "dimaltrnd": "$DIMALTRND", "dimtol": "$DIMTOL", "dimlim": "$DIMLIM",
+    "dimtih": "$DIMTIH", "dimtoh": "$DIMTOH", "dimse1": "$DIMSE1", "dimse2": "$DIMSE2",
+    "dimtad": "$DIMTAD", "dimzin": "$DIMZIN", "dimazin": "$DIMAZIN", "dimalt": "$DIMALT",
+    "dimaltd": "$DIMALTD", "dimtofl": "$DIMTOFL", "dimsah": "$DIMSAH", "dimtix": "$DIMTIX",
+    "dimsoxd": "$DIMSOXD", "dimclrd": "$DIMCLRD", "dimclre": "$DIMCLRE",
+    "dimclrt": "$DIMCLRT", "dimadec": "$DIMADEC", "dimdec": "$DIMDEC",
+    "dimtdec": "$DIMTDEC", "dimaltu": "$DIMALTU", "dimalttd": "$DIMALTTD",
+    "dimaunit": "$DIMAUNIT", "dimfrac": "$DIMFRAC", "dimlunit": "$DIMLUNIT",
+    "dimdsep": "$DIMDSEP", "dimtmove": "$DIMTMOVE", "dimjust": "$DIMJUST",
+    "dimsd1": "$DIMSD1", "dimsd2": "$DIMSD2", "dimtolj": "$DIMTOLJ",
+    "dimtzin": "$DIMTZIN", "dimaltz": "$DIMALTZ", "dimalttz": "$DIMALTTZ",
+    "dimupt": "$DIMUPT", "dimatfit": "$DIMATFIT", "dimlwd": "$DIMLWD",
+    "dimlwe": "$DIMLWE", "dimtfill": "$DIMTFILL", "dimtfillclr": "$DIMTFILLCLR",
+    "dimltype": "$DIMLTYPE", "dimltex1": "$DIMLTEX1", "dimltex2": "$DIMLTEX2",
+    "dimtxsty": "$DIMTXSTY", "dimldrblk": "$DIMLDRBLK", "dimblk": "$DIMBLK",
+    "dimblk1": "$DIMBLK1", "dimblk2": "$DIMBLK2", "dimpost": "$DIMPOST",
+    "dimapost": "$DIMAPOST", "dimfxl": "$DIMFXL", "dimjogang": "$DIMJOGANG",
+}
+
+
+def sync_current_dim_vars(doc, spec, stats):
+    """把当前标注样式（模板默认标注样式，如“线性标注”）的最终参数同步到头变量 $DIM*。"""
+    template = spec.get("template_styles") or {}
+    active_name = ""
+    if isinstance(template, dict):
+        active_name = str(template.get("default_dim_style") or "").strip()
+    if not active_name:
+        active_name = str(doc.header.get("$DIMSTYLE") or "").strip()
+    style = _find_symbol_by_name(doc.dimstyles, active_name) if active_name else None
+    if style is None:
+        stats["dim_vars_synced"] = 0
+        stats["dim_vars_style"] = ""
+        return 0
+    try:
+        doc.header["$DIMSTYLE"] = style.dxf.name
+    except Exception:
+        pass
+    existing = None
+    try:
+        existing = set(str(v).upper() for v in doc.header.varnames())
+    except Exception:
+        existing = None
+    synced = 0
+    for attr, var in _STYLE_TO_HEADER_DIM_VARS.items():
+        try:
+            if not style.dxf.hasattr(attr):
+                continue
+            value = style.dxf.get(attr)
+            if value is None:
+                continue
+            if existing is not None and var.upper() not in existing:
+                continue
+            if isinstance(value, float):
+                value = round(value, 10)
+            doc.header[var] = value
+            synced += 1
+        except Exception:
+            pass
+    stats["dim_vars_synced"] = synced
+    stats["dim_vars_style"] = style.dxf.name
+    return synced
 
 
 def apply_drawing_scale_vars(doc, spec, factor, stats):
@@ -1815,8 +2987,15 @@ def apply_drawing_scale_vars(doc, spec, factor, stats):
         doc.header["$DIMZIN"] = as_int(dim_cfg.get("zero_suppress", 10), 10)
         doc.header["$DIMLUNIT"] = as_int(dim_cfg.get("linear_unit", 2), 2)
         if str(dim_cfg.get("color_mode") or "fixed").lower() == "fixed":
-            doc.header["$DIMCLRT"] = as_int(dim_cfg.get("text_color", 2), 2)
+            # 手工标注（DIM）文字固定黄色；尺寸线/箭头/尺寸界线 ByLayer 随 08标注层（绿色）。
+            # 不能把 DIMCLRD/DIMCLRE 写成固定黄，否则与标注图层颜色不一致。
+            tc = as_int(dim_cfg.get("text_color", 2), 2)
+            doc.header["$DIMCLRD"] = 256  # ByLayer
+            doc.header["$DIMCLRE"] = 256  # ByLayer
+            doc.header["$DIMCLRT"] = tc
         else:
+            doc.header["$DIMCLRD"] = 256  # ByLayer
+            doc.header["$DIMCLRE"] = 256  # ByLayer
             doc.header["$DIMCLRT"] = 256  # ByLayer
     except Exception:
         pass
@@ -1838,6 +3017,25 @@ def apply_drawing_scale_vars(doc, spec, factor, stats):
                     doc.header["$TEXTSTYLE"] = style.dxf.name
                 except Exception:
                     pass
+    # 5) 标注文字统一引用配置的标注文本样式（dim.text_style），尺寸数值/公差值/基准/粗糙度等
+    #    文字与 11文本层同源；颜色由 dimclrt=text_color(黄) 固定，手工新标注与已有标注一致。
+    want_dim_txsty = (dim_cfg.get("text_style") or "").strip()
+    if want_dim_txsty:
+        target_tx = _find_symbol_by_name(doc.styles, want_dim_txsty)
+        if target_tx is not None:
+            aligned = 0
+            for style in doc.dimstyles:
+                try:
+                    cur = (style.dxf.get("dimtxsty") or "").strip()
+                    if cur.lower() != target_tx.dxf.name.lower():
+                        style.dxf.dimtxsty = target_tx.dxf.name
+                        aligned += 1
+                except Exception:
+                    pass
+            stats["dim_txsty_aligned"] = aligned
+    # 6) 当前标注变量（新建默认线性标注等）逐个对齐到模板默认标注样式的最终值，
+    #    清掉 SW 导出残留在头里的 $DIMGAP/$DIMEXE/$DIMCLRD 等覆盖值。
+    sync_current_dim_vars(doc, spec, stats)
     stats["scale_factor"] = float(factor)
 
 
@@ -1853,10 +3051,14 @@ def polish(doc, spec, note_positions=None):
              "metric_adjusted": 0, "metric_factors": {}, "dim_txt_scaled": 0,
              "recenter_note": 0, "recenter_formula": 0, "recenter_label": 0,
              "tolerance_reposition": 0, "tolerance_height": 0, "tolerance_static": 0,
+             "roughness_gb": 0, "gtol_legacy_converted": 0,
+             "sw_wrapper_blocks": 0, "sw_wrapper_entities": 0,
              "note_height_calibrated": 0,
              "entity_color": 0, "off_sheet_removed": 0,
              "sheet": None, "dim_height": None, "scale": 1.0, "scale_source": "默认",
-             "scale_factor": 1.0, "template_styles": {}, "template_tables": 0}
+             "scale_factor": 1.0, "template_styles": {}, "template_tables": 0,
+             "dim_txsty_aligned": 0, "dim_vars_synced": 0, "dim_vars_style": "",
+             "dimstyle_text_fields": 0, "dimstyle_normalized": 0, "dimstyle_normalize_style": ""}
 
     layers = spec.get("layers", {}) or {}
     keep_lw = set(spec.get("keep_layer_lineweight", []) or [])
@@ -2113,9 +3315,10 @@ def polish(doc, spec, note_positions=None):
                 except (TypeError, ValueError):
                     pass
             if color_mode == "fixed":
+                # 标注文字固定黄色；尺寸线/箭头/尺寸界线 ByLayer 随 08标注层（绿色）。
                 style.dxf.dimclrt = text_color
-                style.dxf.dimclrd = text_color
-                style.dxf.dimclre = text_color
+                style.dxf.dimclrd = 256
+                style.dxf.dimclre = 256
                 stats["dimcolor"] += 1
             else:
                 # ByLayer：显式清掉 SW 导出遗留的写死颜色（如 dimclrt=黄2），
@@ -2145,6 +3348,10 @@ def polish(doc, spec, note_positions=None):
         calibrate_note_text_heights(doc, note_positions, sheet, style_factors, stats)
     # 公差框固定格子尺寸：必须替换 AutoCAD 动态 TOLERANCE，否则符号格/基准格随内容自动伸缩。
     staticize_tolerance_frames(doc, stats)
+    # 多行公差框（SW 原生 SW_GTOL_* 块）同样按 GB/T 1182 重建，避免漏掉 35 旧尺寸旧符号。
+    convert_legacy_gtol_blocks(doc, stats)
+    # 粗糙度符号块按 GB/T 131 尺寸重定义（每实例仍为独立块、数值单独填充）。
+    normalize_roughness_symbols(doc, stats)
 
     # 5) 固化标注数值去尾随 0（DIMSTYLE 的 dimzin 对已生成文字无效）。
     if spec.get("normalize_dimension_text", True):
@@ -2163,6 +3370,15 @@ def polish(doc, spec, note_positions=None):
     apply_drawing_scale_vars(doc, spec, scale_factor, stats)
     # 统一 SW 原生标注样式到 dimscale 机制，使标注随图纸比例联动。
     sync_dimstyles_to_sheet_scale(doc, spec, scale_factor, stats)
+    # 拆开 SW 原生包装块（注释/剖面线/基准/中心符号/引线箭头等），只保留国标公差框与粗糙度符号块。
+    explode_sw_wrapper_blocks(doc, stats)
+    # 08 层上被拆散的引线图元保持 ByLayer 随 08标注层（绿）；LEADER 颜色改用随层样式。
+    regroup_leader_parts(doc, stats)
+    fix_leader_render_color(doc, stats)
+    # 清理重复副本，修正公差框连接线贴合/过冲，标注文字固定黄色。
+    dedupe_annotation_entities(doc, stats)
+    fit_tolerance_leaders(doc, stats)
+    apply_annotation_text_color(doc, spec, stats)
 
     return stats
 
@@ -2265,6 +3481,7 @@ def main():
             pass
         doc.saveas(out_dxf, encoding="utf-8")
         patch_table_style_file(out_dxf, spec, stats)
+        patch_dimstyle_text_fields(out_dxf, spec, stats)
         out_dwg = os.path.join(work, "out.dwg")
         try:
             converter = convert_dxf_to_dwg(out_dxf, out_dwg)
@@ -2274,6 +3491,7 @@ def main():
             doc.dxfversion = "AC1018"
             doc.saveas(out_dxf, encoding="utf-8")
             patch_table_style_file(out_dxf, spec, stats)
+            patch_dimstyle_text_fields(out_dxf, spec, stats)
             converter = convert_dxf_to_dwg(out_dxf, out_dwg) + "/AC1018"
         shutil.copyfile(out_dwg, dst)
         sheet = stats.get("sheet") or {}
@@ -2302,9 +3520,18 @@ def main():
                  stats.get("template_tables", 0), ts_counts.get("arrow_block", 0),
                  stats.get("scale_source", "?"), ("%g" % stats.get("scale", 1.0)),
                  stats.get("scale", 1.0), stats.get("scale", 1.0)))
-        print("公差框校准: 定位 %d, 字高 %d, 固定格子静态化 %d; 注释字高校准 %d" % (
+        print("公差框校准: 定位 %d, 字高 %d, 固定格子静态化 %d(多行旧块 %d); 注释字高校准 %d; 粗糙度国标块 %d; SW包装块拆开 %d→%d 实体; 引线归08标注层 %d(随层样式 %d); 连接线贴合 %d/修剪 %d; 重复清理 %d; 标注文字黄 %d; 标注文字样式对齐 %d; 当前标注变量对齐 %d(%s); 模板后缀字段补写 %d; SW标注样式统一 %d(%s)" % (
             stats.get("tolerance_reposition", 0), stats.get("tolerance_height", 0),
-            stats.get("tolerance_static", 0), stats.get("note_height_calibrated", 0)))
+            stats.get("tolerance_static", 0), stats.get("gtol_legacy_converted", 0),
+            stats.get("note_height_calibrated", 0), stats.get("roughness_gb", 0),
+            stats.get("sw_wrapper_blocks", 0), stats.get("sw_wrapper_entities", 0),
+            stats.get("leader_parts_moved", 0), stats.get("leader_color_style", 0),
+            stats.get("tolerance_leaders_fitted", 0), stats.get("tolerance_leaders_trimmed", 0),
+            stats.get("dup_removed", 0), stats.get("annotation_text_color", 0),
+            stats.get("dim_txsty_aligned", 0),
+            stats.get("dim_vars_synced", 0), stats.get("dim_vars_style", ""),
+            stats.get("dimstyle_text_fields", 0),
+            stats.get("dimstyle_normalized", 0), stats.get("dimstyle_normalize_style", "")))
         if sheet:
             print("图幅识别: %s %s x%g -> 字母数字字高 %.2f 模型单位" % (
                 sheet["paper"], sheet["orientation"], sheet["scale"], sheet["letter_model"]))
