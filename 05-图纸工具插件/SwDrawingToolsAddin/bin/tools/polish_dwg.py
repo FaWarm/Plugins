@@ -2125,18 +2125,40 @@ def fit_tolerance_leaders(doc, stats):
     from ezdxf import bbox
 
     msp = doc.modelspace()
-    frames = []
+    # 公差框实际边线（WCS）：多行阶梯框各行宽度不同，必须用块内边线而非外接矩形；
+    # 否则位于窄行高度的连接线会被吸到宽行的外接边（如 11E 下宽上窄，13A 停在宽行右边线上方留缝）。
+    frame_segs = []  # (x0, y0, x1, y1)
     for ins in msp.query("INSERT"):
         if ins.dxf.layer != DIM_LAYER:
             continue
         if "GTOL" not in str(ins.dxf.get("name") or "").upper():
             continue
         try:
-            ext = bbox.extents([ins])
-            frames.append((float(ext.extmin.x), float(ext.extmin.y), float(ext.extmax.x), float(ext.extmax.y)))
+            blk = doc.blocks.get(ins.dxf.name)
+            mat = ins.matrix44()
         except Exception:
-            pass
-    if not frames:
+            continue
+        if blk is None:
+            continue
+        for b in blk:
+            bt = b.dxftype()
+            if bt == "LINE":
+                try:
+                    a = mat.transform((float(b.dxf.start.x), float(b.dxf.start.y), 0.0))
+                    c = mat.transform((float(b.dxf.end.x), float(b.dxf.end.y), 0.0))
+                except Exception:
+                    continue
+                frame_segs.append((float(a.x), float(a.y), float(c.x), float(c.y)))
+            elif bt == "LWPOLYLINE":
+                try:
+                    vs = [mat.transform((float(p[0]), float(p[1]), 0.0)) for p in b.get_points()]
+                except Exception:
+                    continue
+                for k in range(len(vs) - 1):
+                    frame_segs.append((float(vs[k].x), float(vs[k].y), float(vs[k + 1].x), float(vs[k + 1].y)))
+                if getattr(b, "closed", False) and len(vs) > 2:
+                    frame_segs.append((float(vs[-1].x), float(vs[-1].y), float(vs[0].x), float(vs[0].y)))
+    if not frame_segs:
         stats["tolerance_leaders_fitted"] = 0
         return
 
@@ -2233,6 +2255,76 @@ def fit_tolerance_leaders(doc, stats):
             for k in range(len(vs) - 1):
                 segs_other.append((e.dxf.handle, vs[k], vs[k + 1]))
 
+    # 其它 08 层块（粗糙度符号等）的几何范围：LEADER/连接线端点落在这些块边线上视为接头
+    other_boxes = []
+    for ins in msp.query("INSERT"):
+        if ins.dxf.layer != DIM_LAYER:
+            continue
+        if "GTOL" in str(ins.dxf.get("name") or "").upper():
+            continue
+        try:
+            ext = bbox.extents([ins])
+            other_boxes.append((float(ext.extmin.x), float(ext.extmin.y), float(ext.extmax.x), float(ext.extmax.y)))
+        except Exception:
+            pass
+
+    def on_box_edge(p, box, eps=0.8):
+        x0, y0, x1, y1 = box
+        x, y = p
+        if not (x0 - eps <= x <= x1 + eps and y0 - eps <= y <= y1 + eps):
+            return False
+        return min(abs(x - x0), abs(x - x1), abs(y - y0), abs(y - y1)) <= eps
+
+    def snap_to_frame(p, q):
+        """沿 p->q 方向把自由端点 p 的垂直投影投到相邻公差框边缘（<=60，保持水平/竖直）。
+
+        只匹配端点高度/宽度范围内的实际边线段（阶梯框窄行边线），不取整块外接矩形。
+        """
+        px, py = float(p[0]), float(p[1])
+        qx, qy = float(q[0]), float(q[1])
+        dx, dy = abs(qx - px), abs(qy - py)
+        best = None
+        for (x0, y0, x1, y1) in frame_segs:
+            if dx >= dy:
+                # 水平引线：只匹配竖边，且该竖边在 py 高度范围内
+                if abs(x1 - x0) > 0.05:
+                    continue
+                lo, hi = (y0, y1) if y0 <= y1 else (y1, y0)
+                if not (lo - 1.5 <= py <= hi + 1.5):
+                    continue
+                sx = x0
+                if qx > sx + 0.05:
+                    if not (sx - 5.0 <= px <= sx + 60.0):
+                        continue
+                elif qx < sx - 0.05:
+                    if not (sx - 60.0 <= px <= sx + 5.0):
+                        continue
+                else:
+                    continue
+                d = abs(px - sx)
+                if best is None or d < best[0]:
+                    best = (d, sx, py)
+            else:
+                # 竖直引线：只匹配横边，且该横边在 px 宽度范围内
+                if abs(y1 - y0) > 0.05:
+                    continue
+                lo, hi = (x0, x1) if x0 <= x1 else (x1, x0)
+                if not (lo - 1.5 <= px <= hi + 1.5):
+                    continue
+                sy = y0
+                if qy > sy + 0.05:
+                    if not (sy - 5.0 <= py <= sy + 60.0):
+                        continue
+                elif qy < sy - 0.05:
+                    if not (sy - 60.0 <= py <= sy + 5.0):
+                        continue
+                else:
+                    continue
+                d = abs(py - sy)
+                if best is None or d < best[0]:
+                    best = (d, px, sy)
+        return best
+
     trimmed = 0
     fitted = 0
     for e in conn_lines:
@@ -2279,29 +2371,7 @@ def fit_tolerance_leaders(doc, stats):
                 continue
             p = pts[idx]
             q = pts[1 - idx]
-            dx, dy = abs(q[0] - p[0]), abs(q[1] - p[1])
-            best = None
-            for (x0, y0, x1, y1) in frames:
-                if dx >= dy:
-                    if y0 - 1.5 <= p[1] <= y1 + 1.5:
-                        if q[0] > x1 + 0.01 and x1 - 60 <= p[0] <= x1 + 60:
-                            d = abs(p[0] - x1)
-                            if best is None or d < best[0]:
-                                best = (d, x1, p[1])
-                        elif q[0] < x0 - 0.01 and x0 - 60 <= p[0] <= x0 + 60:
-                            d = abs(p[0] - x0)
-                            if best is None or d < best[0]:
-                                best = (d, x0, p[1])
-                else:
-                    if x0 - 1.5 <= p[0] <= x1 + 1.5:
-                        if q[1] > y1 + 0.01 and y1 - 60 <= p[1] <= y1 + 60:
-                            d = abs(p[1] - y1)
-                            if best is None or d < best[0]:
-                                best = (d, p[0], y1)
-                        elif q[1] < y0 - 0.01 and y0 - 60 <= p[1] <= y0 + 60:
-                            d = abs(p[1] - y0)
-                            if best is None or d < best[0]:
-                                best = (d, p[0], y0)
+            best = snap_to_frame(p, q)
             if best is not None and best[0] > 1e-4:
                 p[0], p[1] = best[1], best[2]
                 fitted += 1
@@ -2310,7 +2380,59 @@ def fit_tolerance_leaders(doc, stats):
             e.dxf.end = (pts[1][0], pts[1][1], 0.0)
         except Exception:
             pass
-    stats["tolerance_leaders_fitted"] = fitted
+
+    # 3) 公差框连接引线（LEADER）端点吸附：SW 导出的两点 LEADER 端头常停在框外几十单位
+    #    （例如 handle 2259 左端距框 34.8 单位），与连接线一样把自由端点投到框边；接头不动。
+    def _ldr_joint(p, self_handle):
+        for e2 in pool:
+            if e2.dxf.handle == self_handle:
+                continue
+            t2 = e2.dxftype()
+            if t2 == "LINE":
+                a2 = (float(e2.dxf.start.x), float(e2.dxf.start.y))
+                b2 = (float(e2.dxf.end.x), float(e2.dxf.end.y))
+                if close(p, a2, 1.0) or close(p, b2, 1.0) or on_seg(p, a2, b2, eps=0.8):
+                    return True
+            elif t2 == "LEADER":
+                vs2 = lpts(e2)
+                for k in range(len(vs2) - 1):
+                    if on_seg(p, vs2[k], vs2[k + 1], eps=0.9):
+                        return True
+            elif t2 == "SOLID":
+                for k in ("vtx0", "vtx1", "vtx2"):
+                    vv = e2.dxf.get(k)
+                    if vv is not None and close(p, (float(vv[0]), float(vv[1])), 1.0):
+                        return True
+        for bx in other_boxes:
+            if on_box_edge(p, bx):
+                return True
+        return False
+
+    leader_fitted = 0
+    for e in leaders:
+        try:
+            verts = [(float(p[0]), float(p[1])) for p in e.vertices]
+        except Exception:
+            continue
+        if len(verts) < 2:
+            continue
+        changed = False
+        for idx, v in enumerate(verts):
+            p = [v[0], v[1]]
+            if _ldr_joint(p, e.dxf.handle):
+                continue
+            q = verts[idx - 1] if idx > 0 else verts[idx + 1]
+            best = snap_to_frame(p, q)
+            if best is not None and best[0] > 1e-4:
+                verts[idx] = (best[1], best[2])
+                changed = True
+                leader_fitted += 1
+        if changed:
+            try:
+                e.set_vertices([(x, y, 0.0) for x, y in verts])
+            except Exception:
+                pass
+    stats["tolerance_leaders_fitted"] = fitted + leader_fitted
     stats["tolerance_leaders_trimmed"] = trimmed
 
 
@@ -3427,7 +3549,38 @@ def convert_dxf_to_dwg_autocad(in_dxf, out_dwg):
         raise RuntimeError("AutoCAD SaveAs 未生成有效 DWG")
 
 
-def convert_dxf_to_dwg(in_dxf, out_dwg):
+def patch_libredwg_dimstyle_colors(doc, stats):
+    """LibreDWG dxf2dwg 回退路径的颜色兼容补丁。
+
+    LibreDWG 会把 DIMSTYLE 里 ByLayer(256) 的 dimclrd/dimclre/dimclrt 位编码写坏，
+    AutoCAD 打开后这些值变成 ACI 18（近黑）：引线（LEADER）实时按 DIMCLRD 绘制直接变黑，
+    尺寸重生成后尺寸线也会变黑。回退 LibreDWG 前把 ByLayer/ByBlock 颜色落成 08标注层
+    的显式绿色 ACI 3（文字色 ACI 2 保持黄），保证无 AutoCAD 环境导出外观一致。
+    """
+    changed = 0
+    for st in doc.dimstyles:
+        for attr in ("dimclrd", "dimclre", "dimclrt"):
+            try:
+                v = st.dxf.get(attr)
+            except Exception:
+                v = None
+            if v in (0, 256):
+                st.dxf.set(attr, 3)
+                changed += 1
+    # 头部 $DIMCLR* 同样会被 LibreDWG 写成坏值（AutoCAD 读成 ACI 18），一并落成显式色
+    for var in ("$DIMCLRD", "$DIMCLRE", "$DIMCLRT"):
+        try:
+            v = doc.header.get(var)
+        except Exception:
+            v = None
+        if v in (0, 256):
+            doc.header[var] = 3
+            changed += 1
+    stats["libredwg_color_patch"] = int(stats.get("libredwg_color_patch") or 0) + changed
+    return changed
+
+
+def convert_dxf_to_dwg(in_dxf, out_dwg, fallback_prepare=None):
     """优先 AutoCAD COM；显式要求或 AutoCAD 不可用时回退 LibreDWG dxf2dwg。"""
     mode = (os.environ.get("SW_POLISH_DWG_CONVERTER") or "autocad").strip().lower()
     if mode != "libredwg":
@@ -3436,6 +3589,11 @@ def convert_dxf_to_dwg(in_dxf, out_dwg):
             return "autocad"
         except Exception as exc:
             print("AutoCAD 转 DWG 失败，回退 LibreDWG（尺寸标注可能需 AutoCAD 重新生成）: %s" % exc)
+    if fallback_prepare is not None:
+        try:
+            fallback_prepare()
+        except Exception as pexc:
+            print("LibreDWG 回退颜色兼容补丁失败: %s" % pexc)
     convert(in_dxf, out_dwg, find_tool("dxf2dwg"))
     return "libredwg"
 
@@ -3482,9 +3640,18 @@ def main():
         doc.saveas(out_dxf, encoding="utf-8")
         patch_table_style_file(out_dxf, spec, stats)
         patch_dimstyle_text_fields(out_dxf, spec, stats)
+
+        def _prepare_libredwg_fallback():
+            # 回退 LibreDWG 前处理 ByLayer(256) 颜色位编码损坏问题，重写 DXF 并补丁
+            n = patch_libredwg_dimstyle_colors(doc, stats)
+            doc.saveas(out_dxf, encoding="utf-8")
+            patch_table_style_file(out_dxf, spec, stats)
+            patch_dimstyle_text_fields(out_dxf, spec, stats)
+            return n
+
         out_dwg = os.path.join(work, "out.dwg")
         try:
-            converter = convert_dxf_to_dwg(out_dxf, out_dwg)
+            converter = convert_dxf_to_dwg(out_dxf, out_dwg, fallback_prepare=_prepare_libredwg_fallback)
         except Exception as exc:
             # 本机 LibreDWG dxf2dwg 对 AC1024 会崩溃；AutoCAD 不可用时降级 AC1018 保底出图。
             print("AC1024 转 DWG 失败，降级 AC1018 重试: %s" % exc)
@@ -3492,7 +3659,7 @@ def main():
             doc.saveas(out_dxf, encoding="utf-8")
             patch_table_style_file(out_dxf, spec, stats)
             patch_dimstyle_text_fields(out_dxf, spec, stats)
-            converter = convert_dxf_to_dwg(out_dxf, out_dwg) + "/AC1018"
+            converter = convert_dxf_to_dwg(out_dxf, out_dwg, fallback_prepare=_prepare_libredwg_fallback) + "/AC1018"
         shutil.copyfile(out_dwg, dst)
         sheet = stats.get("sheet") or {}
         ts_counts = stats.get("template_styles") or {}
@@ -3536,6 +3703,8 @@ def main():
             print("图幅识别: %s %s x%g -> 字母数字字高 %.2f 模型单位" % (
                 sheet["paper"], sheet["orientation"], sheet["scale"], sheet["letter_model"]))
         print("DWG 转换器:", converter)
+        if stats.get("libredwg_color_patch"):
+            print("LibreDWG 回退颜色兼容: DIMSTYLE ByLayer→显式色 3 ×%d" % stats["libredwg_color_patch"])
         print("输出:", dst)
         return 0
     except Exception as exc:

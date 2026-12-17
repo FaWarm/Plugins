@@ -65,6 +65,8 @@
 | D10 | 默认线性标注与其他默认标注样式取模板值 | 以模板源 DWG `C:\Users\yujia\Desktop\SW-Tpl-Test\不要改\CJ01012585转台主轴1.dwg`（SHA256 `072ad089…02a18c`）为准：在 AutoCAD 中逐个激活 16 个模板标注样式并读取全部 `DIM*` 系统变量，保存 `workspace\round2\tpl_effective_styles.json`（16 样式 × 73 字段）；导出后对成品 DWG 以 AutoCAD COM 逐样式读取同 73 字段（`workspace\round2\exp_tpl3_effective.json`），用 `verify_d10_template.py` 逐字段比对；核对 `$DIMSTYLE` 与当前 70 项 `$DIM*` 变量；最后在 AutoCAD 中不指定 StyleName 用默认线性标注新建标注并截图 | ① 模板 16 个标注样式（线性标注/单箭头标注/直径标注/坐标标注/半径标注/角度标注/连续单箭头标注/AM_GB/AM_GB$3/AM_GB$0/AM_GB$2/00A-SCAIL 1/00A-SCAIL 1$2/副本 AM_GB/DIM1/ISO-25）全部存在于导出 DWG；② 仅项目规则固定覆盖 7 项：`dimscale=5`（图纸比例 1:5）、`dimtxt=3.5`（纸面字高）、`dimdsep='.'`、`dimclrt=2`（黄）、`dimclrd/dimclre=256`（ByLayer 随 08 标注层绿）、`dimtxsty=SLDTEXTSTYLE0`；其余 66 字段逐项等于模板生效值（线性标注：`dimasz=3.0`、`dimexo=0.0625`、`dimexe=2.0`、`dimdli=8.0`、`dimgap=1.0`、`dimtad=1`、`dimzin=8`、`dimdec=2`、`dimtdec=2`、`dimtfac=0.7`、`dimcen=0.09`、`dimadec=0`、`dimazin=0`、`dimtzin=0`、`dimtih=0`、`dimtoh=0`、`dimtolj=0`、`dimaltf=25.4`、`dimaltd=2`、`dimlunit=2`、`dimtofl=1`、`dimsah=1`、`dimatfit=3`、`dimjogang=45°`、`dimlwd=-2`、`dimlwe=-2`；AM_GB 等 `dimapost='"'`、`dimcen=0.0`、`dimazin=2`、`dimtzin=8` 保留；00A-SCAIL 的 `_Open30`、副本 AM_GB 的 `_Oblique` 箭头块引用保留）；③ `$DIMSTYLE=线性标注`，当前标注变量 70 项与线性标注最终生效值一致（`DIMEXO=0.0625`、`DIMEXE=2.0`、`DIMGAP=1.0`、`DIMDLI=8.0`、`DIMTFAC=0.7`、`DIMZIN=8`、`DIMCEN=0.09`、`DIMADEC=0`、`DIMAZIN=0`、`DIMTZIN=0`、`DIMCLRD=256`、`DIMCLRE=256`、`DIMCLRT=2`、`DIMTXSTY=SLDTEXTSTYLE0` 等）；④ AutoCAD 内不指定 StyleName 新建默认线性标注：`StyleName=线性标注`、`ArrowheadSize=3.0`、`ExtensionLineOffset=0.0625`、`ExtensionLineExtend=2.0`、`TextGap=1.0`、`TextHeight=3.5`；08标注层新建标注线绿/字黄、0 层线白/字黄；任一样式缺失或非覆盖字段偏离即失败 | 新增（本轮起必检） | `round2/verify_d10_template.py` 输出 ALL PASS；`round2/tpl_effective_styles.json`、`round2/exp_tpl3_effective.json`、`round2/final-tpl-20261216-2204.dwg`、`round2/v9_newdefault.png` |
 | D11 | 已有标注样式统一与编辑重生成一致 | 检查全部 35 个普通 `SLDDIMSTYLE*` 样式（排除 `*_LDR`）：以 AutoCAD 逐样式读取的生效值与模板 `线性标注` 叠加 7 项项目规则对比，除测量语义字段（`dimlfac`/公差/前后缀/角度单位等）外逐字段零偏差，重点 `dimasz=3.0`、`dimgap=1.0`、`dimtxt=3.5`、`dimcen=0.09`、`dimtad=1`、`dimzin=8`、`dimadec=0`、`dimtfac=0.7`；各样式语义字段相对修复前导出零变化；259 个 DIMENSION 全保留在 08标注层；AutoCAD 打开成品副本编辑/更新典型标注（如 191B，修改 TextOverride + Update + REGEN）前后字高 3.5/箭头 3.0/间距 1.0 不变、无巨箭头；证据 `round2/verify_d11_sw_styles.py`、`round2/exp_fix1_effective.json`、`round2/edit_retest.json`、`round2/final-fix-20261216-2245.dwg`、`round2/v10_bug_before_fix.png`、`round2/v10_fix_before_edit.png`、`round2/v10_fix_after_edit.png` |
 | D12 | 跨图纸拷贝到 1:1 图纸与再次标注/编辑 | 将最新导出成品（1:5，`round2/final-fix-20261216-2245.dwg`，259 标注）在 AutoCAD 中以真实 `COPYBASE(0,0,0)/_ALL` → 1:1 模板 `C:\Users\yujia\Desktop\SW-Tpl-Test\不要改\CJ01013348滚珠丝杠副.dwg` 副本（$DIMSCALE=1.0、DIMTXT=5.0）`PASTEORIG`；用 `verify_d12_copy_1to1.py` 比对源/模板/目标 DXF 与 AutoCAD 逐样式生效值；粘贴后不指定 StyleName 新建默认标注，并在粘贴几何真实端点间新建标注；再编辑一个粘贴来的标注（51D6，SLDDIMSTYLE3）触发 Update/REGEN 并回读截图 | ① 源 259 个 DIMENSION 逐项在目标中存在：样式名/测量值/文字替代/类型均不变（集合差 0）；② 1:1 模板原有 39 个标注完整保留，目标共 300 个 = 源 259 + 原图 39 + 新建 2；③ 粘贴前后当前变量一致：DIMSTYLE=线性标注、DIMSCALE=1.0、DIMTXT=5.0、DIMASZ=3.0、DIMEXO=0.0625、DIMEXE=2.0、DIMGAP=1.0、DIMTXSTY=Standard；导入 33 个 SLDDIMSTYLE* 样式 AutoCAD 生效值与源图零偏差（`SLDDIMSTYLE3`: dimscale=5/dimtxt=3.5/dimasz=3.0/dimgap=1.0/dimtxsty=SLDTEXTSTYLE0）；④ 复制后新建默认标注正常：StyleName=线性标注、TextHeight=5.0、ArrowheadSize=3.0、TextGap=1.0、ExtensionLineOffset=0.0625、ExtensionLineExtend=2.0，在粘贴几何真实端点间测量=200.0000（与源标注 231 一致），08标注层、黄字/随层线；⑤ 编辑粘贴标注 51D6 触发 Update/REGEN 后样式/测量 100/字高 3.5/箭头 3.0/间距 1.0/偏移 0.0625/延伸 2.0 前后不变，无巨箭头或间距跳变；⑥ 跨比例说明：粘贴标注保持 1:5 样式（dimscale=5，模型字高 17.5/箭头 15），1:1 图纸新建标注用其默认样式（dimscale=1，字高 5/箭头 3），两者各自符合所在图纸比例，测量值/几何真实尺寸无误 | 新增（本轮起必检） | `round2/verify_d12_copy_1to1.py` 输出 ALL PASS；`round2/final-copy-1to1-20261216-2317.dwg`、`round2/copy-1to1-audit.dxf`、`round2/copy-1to1-template-raw.dxf`、`round2/copy-1to1-effective.json`、`round2/copy-1to1-report.json`、`round2/v11_copy_1to1_full.png`、`round2/v11_copy_1to1_newdim_small.png`、`round2/v11_copy_1to1_geom_newdim.png`、`round2/v11_copy_1to1_edit_after.png` |
+| D13 | 公差框连接线贴合与引线/尺寸线颜色（黑色引线） | 在成品 DWG 的 AutoCAD 审计 DXF 与逐样式生效值上核验：① 6 条 `LEADER` 均在 08标注层、颜色 ByLayer、样式 `*_LDR`；② 引线 2259 左端贴合 `SW_GTOL_FIX_2258` 右边界（修复前缝隙 34.8→0.0000），225C→225B 左边界、2FE1→2257 左边界距离均 0；08标注层 LINE/LEADER 端点无 0.05~5 单位悬空缝隙；③ 56 个样式生效值 `dimclrd/dimclre` ∈{256 ByLayer, 3 绿}、无 ACI 18（近黑）；`*_LDR` `dimclrt`∈{256,3}，主样式 `dimclrt=2` 黄；头部 `$DIMCLRD/$DIMCLRE=256`；④ 08标注层 LINE/SOLID/LEADER 实体无显式黑/异色覆盖；⑤ 强制 LibreDWG 回退导出（`SW_POLISH_DWG_CONVERTER=libredwg`）全部样式 `dimclrd/dimclre=3`、`*_LDR dimclrt=3`、头部 `DIMCLRD/E=3`，无 18。证据：`round2/verify_d13_leaders.py`（ALL PASS）、`round2/final-leaderfix-20261217-0906.dwg`、`final-leaderfix-20261217-0906-audit.dxf`、`leaderfix-effective.json`、`exp_ldr2-effective.json`、`export-leaderfix-20261217-0906.log`、`export-ldr-20261217-0910.log`、`v13_bug_before_fix.png`、`v13_fix_view.png`、`v13_fallback_fix_view.png` |
+| D14 | 阶梯公差框（多行不同宽）连接线贴合实际边线（D13 补充：11E/13A 缝隙） | 公差框块 `SW_GTOL_FIX_11E` 为两行阶梯框：上行（2 格）宽 81.103，下行（4 格，含 C/D）宽 126.041；原 `snap_to_frame` 用整块外接矩形，把位于上行高度(y=1025.975)的连接线 13A 左端吸到外接右边 359.894（属下行），距上行实际右边 314.956 仍有 44.94 单位缝隙且悬在下方宽行上方 13.74 单位。现 `snap_to_frame` 改为按块内 LINE 实际边线段（竖边覆盖端点 y / 横边覆盖端点 x）吸附，不再用 bbox | ① `polish_dwg.py` 三处同步 MD5 `5b5a06c651b3c705f317e500662caacd`；从 SolidWorks 重新导出 `EXPORT OK`（`DWG 转换器: autocad`，`连接线贴合 5/修剪 2`）；新旧审计 DXF 全实体比对仅 1 处变化：13A 左端 359.8942→314.9563（=11E 上行右边线）；② `verify_d13_leaders.py`（已改为按实际边线段判定）新增 13A 专项与通用“连接线/引线自由端点无可吸附间隙”：新导出 ALL PASS（13A 实际距离 0.0000，异常间隙 []），旧导出对照在同一检查 FAIL（13A 缺口 44.938，证明判据能抓住该缺陷）；③ D10/D9、D11 回归 ALL PASS（259 DIMENSION、16 模板样式零偏差、35 SW 样式与编辑重测不变）；④ AutoCAD 截图 `v14_fix_view.png`、`v14_fix_seam_zoom.png`：13A 左端贴紧 11E 上行右边线无缝隙、引线全绿 | 新增（D13 二轮补充） | `round2/verify_d13_leaders.py`（ALL PASS）、`round2/final-gap2-20261217-0930.dwg`（390,787 B，MD5 `064bd9da7c035466bd29eac0b26e1d88`）、`round2/final-gap2-20261217-0930-audit.dxf`、`round2/gap2-effective.json`、`round2/v14_fix_view.png`、`round2/v14_fix_seam_zoom.png` |
 
 ---
 
@@ -530,3 +532,89 @@ AutoCAD 中固定公差框内符号（垂直度 ⊥、平面度平行四边形�
 - 测试输出 DWG 拷贝到 1:1 DWG 后：259 个标注全部完整保留，1:1 原图 39 标注及当前默认样式/变量未受影响；导入样式生效值与源图零偏差。
 - 复制过去后在 1:1 图纸中新建标注正常（默认 `线性标注` 1:1 数值 5.0/3.0/1.0，测量真实 200.0）；编辑粘贴标注重生成正常稳定，不再出现巨箭头/间距异常。
 - 未发现需要修改代码的故障，本轮无代码改动；跨比例尺寸外观差异按说明记录（源 1:5 标注 dimscale=5 vs 宿主 1:1 新建标注 dimscale=1）。
+
+## 新增检查项 D13：公差框连接线贴合与黑色引线修复 + 再次导出复验（2026-12-17 09:10）
+
+### 现象（用户截图 `v13_bug_before_fix.png`）
+1. 与形位公差框连接的引线端头与框边之间有空隙；
+2. 有几条与公差框连接的线显示为黑色（其余标注线为绿色）。
+
+### 根因
+1. **缝隙**：SW 导出的两点 `LEADER 2259` 左端点停在 `(441.400, 1189.012)`，
+   距 `SW_GTOL_FIX_2258` 右边界 `x=406.588` 尚有 **34.8 单位**；原 `fit_tolerance_leaders`
+   只吸附连接线 `LINE`，不处理 `LEADER` 端点，因此缝隙一直存在。
+2. **黑色线**：`CJ03000218滑座.dwg` 08:39 那次导出时 AutoCAD COM 不可用，回退到
+   LibreDWG `dxf2dwg`；该转换器把 DIMSTYLE 中 ByLayer(256) 的 `dimclrd/dimclre/dimclrt`
+   位编码写坏，AutoCAD 打开后读成 **ACI 18**（`GetVariable('DIMCLRD')=18`，近黑）。
+   旧式 `LEADER` 引线按所属标注样式的 `DIMCLRD` 实时绘制，故 2259/225C/2FE1 三条引线变黑
+   （已归档的正确 AutoCAD 转换版 `final-fix-20261216-2245.dwg` 同视图实测全绿，证实为转换器回退问题）。
+
+### 修复（`tools/polish_dwg.py`，MD5 `57f647f9e6f78f82738faf7b58559f99`，三处同步）
+1. `fit_tolerance_leaders()` 增加 `LEADER` 端点吸附：
+   - 以公差框块内 LINE 几何边界为准，把自由端点沿引线方向投影到框边（≤60 单位）；
+   - 端点接在其它 LINE/LEADER/SOLID 或 08标注层粗糙度等块边界上判为接头，不移动；
+   - 引线 2259 左端 `(441.400,1189.012)` → `(406.588,1189.012)`（精确落在框 2258 右边界）。
+2. `convert_dxf_to_dwg()` 回退 LibreDWG 时执行 `patch_libredwg_dimstyle_colors()`：
+   在 DXF 落盘前把 DIMSTYLE 及头部 `$DIMCLRD/$DIMCLRE/$DIMCLRT` 的 ByLayer/ByBlock(256/0)
+   改为显式绿色 ACI 3（08标注层色），避免被 LibreDWG 写成 ACI 18 近黑；日志输出
+   `LibreDWG 回退颜色兼容: DIMSTYLE ByLayer→显式色 3 ×N`。AutoCAD 主路径不变。
+
+### 再次导出（AutoCAD 转换路径，`workspace/round2/export-leaderfix-20261217-0906.log`）
+- `连接线贴合 5/修剪 2`（原 4/2，+1 即 LEADER 2259 补吸附）；`引线归08标注层 29(随层样式 6)`；
+  `当前标注变量对齐 71(线性标注)`；`模板后缀字段写 5`；`SW标注样式统一 35(线性标注)`。
+- `DWG 转换器: autocad`、`DWGSize=390787`、`EXPORT OK`。
+- 成品：`round2/final-leaderfix-20261217-0906.dwg`（390,787 B，MD5 `5e66d5ec7364b6155f166afcd13e0d6c`）。
+
+### 核验结果
+- `verify_d13_leaders.py`：**RESULT: ALL PASS**
+  - 2259 左端→框 2258 右边界距离 **0.0000**（修复前 34.8）；225C→225B、2FE1→2257 均 0；
+  - 08标注层 LINE/LEADER 端点无 0.05~5 单位悬空缝隙；
+  - 56 个样式 `dimclrd/dimclre` 均为 256(ByLayer)/3(绿)，`*_LDR` `dimclrt`=256，主样式 `dimclrt=2` 黄；
+    头部 `$DIMCLRD/$DIMCLRE=256`，无 ACI 18；
+  - 08标注层 LINE/SOLID/LEADER 全部 ByLayer；6 条 LEADER 全部 `*_LDR`。
+- `verify_d10_template.py`：**ALL PASS**（16 个模板样式×73 字段、259 DIMENSION、65 块内文字等 D9/D10 无回归）。
+- `verify_d11_sw_styles.py`：**ALL PASS**（35 个 SW 样式外观统一、语义不变、编辑重生成正常）。
+- AutoCAD 2021 实测截图：`v13_fix_view.png`（新成品全部引线/尺寸线绿色，2259 与框边无缝隙）；
+  LibreDWG 回退导出强制验证（`export-ldr-20261217-0910.log`：`DWG 转换器: libredwg`、
+  `LibreDWG 回退颜色兼容: DIMSTYLE ByLayer→显式色 3 ×116`）：56 个样式 `dimclrd/dimclre=3`、
+  `*_LDR dimclrt=3`、头部 `DIMCLRD/E=3`（`exp_ldr2-effective.json`）；截图 `v13_fallback_fix_view.png`
+  同视图无黑线、无缝隙。
+
+### 结论
+- 公差框连接引线缝隙（34.8 单位）已修复为 0；黑色引线根因（LibreDWG 回退破坏 ByLayer 颜色位编码）
+  已在回退路径用显式绿色补丁消除，AutoCAD 主路径保持 ByLayer 256。再次从 SolidWorks 导出后
+  D13/D10/D11 全部 ALL PASS，无回归。
+
+## 新增检查项 D14（D13 二轮补充）：阶梯公差框实际边线吸附 — 11E/13A 缝隙修复（2026-12-17 09:30）
+### 现象
+- 用户再次截图（放大 11E 位置）：D13 修复后此处仍有缝隙。核对截图：两行阶梯公差框（上行 ⏥ 0.005 两格；下行 — 0.005 C D 四格），右侧水平绿引线起点悬空，未接触框边。
+
+### 根因
+- `SW_GTOL_FIX_11E` 块内边线：上行（local y 0..-31.242）仅到 x=81.103，底行（local y -31.242..-62.483）到 x=126.041，为阶梯形。
+- 连接线 `13A`（08标注层，水平，y=1025.975，位于上行高度）左端原在 x=359.894 = 11E 插入点 233.853 + 126.041 = 整块 bbox 右边（属底行）。
+- D13 的 `snap_to_frame()` 用 `bbox.extents([ins])` 的外接矩形，左端已等于 bbox 右边（d=0）不再移动 → 距上行的实际右边线 233.853+81.103=314.956 仍差 **44.938** 单位；且该线悬在下行顶边(y=1012.232)上方 13.74 单位。
+- 该连线是 AutoCAD 风格引线：13A 水平段 + 139 竖直段 + SOLID 138 箭头（箭头指向零件），13A 右端 (518.247,1025.975) 与 139 端点相接为拐点，左端为自由端应吸附到框边。
+
+### 修复（`tools/polish_dwg.py` → `fit_tolerance_leaders`）
+- 不再保存公差框 bbox；改为按 GTOL 块内全部 `LINE`（及 `LWPOLYLINE`）经 `ins.matrix44()` 变换得到 WCS 实际边线段 `frame_segs`。
+- `snap_to_frame(p,q)` 重写为按边线段吸附：水平引线只匹配覆盖 py 的竖边段（`sx`，且 q 在分侧、px 距边 ≤60），竖直引线只匹配覆盖 px 的横边段；取最近段，d≤1e-4 则不移动。
+- 其余（接头判定、修剪拐点、LEADER `set_vertices`、LibreDWG 颜色兼容）逻辑不变。
+- 三处同步 MD5 `5b5a06c651b3c705f317e500662caacd`（项目 `tools/`、`bin/tools/`、`%LOCALAPPDATA%/SwDrawingToolsAddin/tools/`）；配置与 C# 未改。
+
+### 再次导出（AutoCAD 转换路径，`export-gap2-20261217-092854.log`）
+- `连接线贴合 5/修剪 2`、`标注文字黄 404`、`SW标注样式统一 35(线性标注)`、`DWG 转换器: autocad`、`DWGSize=390787`、`EXPORT OK`。
+- 成品 `round2/final-gap2-20261217-0930.dwg`（390,787 B，MD5 `064bd9da7c035466bd29eac0b26e1d88`），已覆盖桌面 `C:/Users/yujia/Desktop/SW-Tpl-Test/CJ03000218滑座.dwg`（同 MD5）并在 AutoCAD 打开。
+
+### 核验结果
+- 新旧审计 DXF（`final-leaderfix-20261217-0906-audit.dxf` vs `final-gap2-20261217-0930-audit.dxf`）全 msp 实体逐 handle 比对：7122=7122、0 增删、**仅 1 处变化**：`13A` LINE `(518.2467,1025.9745)->(359.8942,1025.9745)` ⇒ `(518.2467,1025.9745)->(314.9563,1025.9745)`。
+- `verify_d13_leaders.py`（更新为按实际边线段判定，新增 13A 专项 + 通用可吸附间隙扫描）：新导出 **ALL PASS**：
+  - 13A 框侧端 (314.9563,1025.9745) 贴合 11E 窄行右边线 x=314.9563，实际距离 0.0000（修复前为 bbox 边 359.8942，缝隙 44.94）；
+  - 2259/225C/2FE1 到各自框实际边线 0.0000；通用检查“08层带箭头连接线/引线自由端点无可吸附间隙”异常 []。
+  - 旧导出对照：同脚本 **FAIL**（13A 缺口 44.938），证明检查项能抓住阶梯框缝隙。
+  - 颜色项全部 PASS（56 样式 `dimclrd/dimclre`∈{256,3}、`*_LDR dimclrt`∈{256,3}、主样式黄 2、头部 256；DXF 08层 LINE/SOLID/LEADER 全 ByLayer、6 LEADER 全 `*_LDR`；LibreDWG 回退成品 3/3 无 ACI 18）。
+- 回归：`verify_d10_template.py` **ALL PASS**（D9/D10 无回归）；`verify_d11_sw_styles.py` **ALL PASS**（35 SW 样式与编辑重测不变）。
+- AutoCAD 截图：`round2/v14_fix_view.png`（11E+13A 全貌：线端贴紧上行右边线无缝隙、引线绿色）、`round2/v14_fix_seam_zoom.png`（缝隙处放大：13A 水平线落在上行右边线交点）
+
+### 结论
+- 11E/13A 的 44.94 单位缝隙已修复为 0；根因是阶梯框不得按整块 bbox 吸附，已改为按块内实际边线几何逐段吸附。D14/D13/D10/D11 全部 PASS 无回归。
+
