@@ -1,0 +1,12 @@
+ORIGINAL_ACTIVE 
+PLANNED BatchSame_6 / BatchSame_7
+批量 3：成功 2，失败 1，验证失败 0，部分成功 0，跳过 0，取消 0，耗时 116835 ms，峰值 53 MB
+ITEM BatchSame.SLDDRW 成功 attempts=1 output=D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\out\BatchSame_6.dwg verify=Passed 准备 0 / 打开 1830 / 导出 57031 / 关闭 138 / 合计 59004 ms
+ITEM BatchSame.slddrw 成功 attempts=1 output=D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\out\BatchSame_7.dwg verify=Passed 准备 0 / 打开 1893 / 导出 55786 / 关闭 143 / 合计 57827 ms
+ITEM missing.SLDDRW 失败 attempts=0 output= verify=NotRun 准备 0 / 打开 0 / 导出 0 / 关闭 0 / 合计 0 ms
+  ERROR 源文件不存在或不是 .slddrw：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\missing.SLDDRW
+CHECK PASS
+CANCEL 批量 2：成功 1，失败 0，验证失败 0，部分成功 0，跳过 0，取消 1，耗时 60699 ms，峰值 58 MB
+CANCEL_CHECK PASS
+FINAL_ACTIVE 
+RESTORE_CHECK PASS

@@ -25,6 +25,33 @@ namespace SwDrawingToolsAddin
             get { return Path.Combine(ToolConfig.WorkspaceDir, "backup", "drawfontmap.original.txt"); }
         }
 
+        /// <summary>
+        /// P0-A：在改动任何全局偏好之前检查字体映射写入条件。返回 null 表示可写，否则为原因。
+        /// </summary>
+        public static string CheckWriteCondition(string targetPath)
+        {
+            if (string.IsNullOrEmpty(targetPath))
+                targetPath = DefaultFontMapPath;
+            if (!File.Exists(targetPath))
+                return "未找到 SolidWorks drawfontmap.txt（" + targetPath + "）";
+            try
+            {
+                using (FileStream probe = new FileStream(targetPath, FileMode.Open,
+                    FileAccess.ReadWrite, FileShare.ReadWrite)) { }
+            }
+            catch (Exception exc)
+            {
+                return "drawfontmap.txt 不可写（" + exc.Message + "）";
+            }
+            string backupDir = Path.GetDirectoryName(BackupPath);
+            if (!string.IsNullOrEmpty(backupDir) && !Directory.Exists(backupDir))
+            {
+                try { Directory.CreateDirectory(backupDir); }
+                catch (Exception exc) { return "备份目录不可创建（" + exc.Message + "）"; }
+            }
+            return null;
+        }
+
         public static string Apply(string fragmentPath, string targetPath)
         {
             return Apply(fragmentPath, targetPath, BackupPath);

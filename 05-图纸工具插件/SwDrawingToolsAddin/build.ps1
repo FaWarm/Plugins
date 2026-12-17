@@ -43,7 +43,7 @@ $refs = @(
   (Join-Path $swRedist "SolidWorks.Interop.swpublished.dll")
 ) | ForEach-Object { "/r:$_" }
 
-foreach ($name in @("CoreSmoke", "PaneSmoke", "LiveSmoke", "LayoutProbe", "PerViewLayoutProbe")) {
+foreach ($name in @("CoreSmoke", "PaneSmoke", "PaneLive", "LiveSmoke", "LayoutProbe", "PerViewLayoutProbe", "RegionProbe", "TemplateProbe", "RegionScanProbe", "TextProbe", "CheckProbe", "PageProbe", "PageScopeProbe", "MultiSheetProbe", "BatchProbe", "SwApiProbe", "QuickOpenProbe", "CrossFrame", "TableProbe", "EvidenceProbe")) {
   $exe = Join-Path $outDir ($name + ".exe")
   $args = @("/nologo", "/target:exe", "/codepage:65001", "/platform:x64", "/out:$exe") +
           $refs + (Join-Path $PSScriptRoot ("Tests\" + $name + ".cs"))
@@ -72,3 +72,7 @@ if (Test-Path -LiteralPath $iconsRoot) {
 }
 
 Write-Host "Built: $dll"
+
+
+
+

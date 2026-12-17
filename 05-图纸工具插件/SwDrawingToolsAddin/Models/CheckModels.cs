@@ -61,6 +61,8 @@ namespace SwDrawingToolsAddin
         public string Document { get; set; }
         public string CreatedAt { get; set; }
         public int HiddenCount, AxisCount, MissingViews;
+        /// <summary>P1-B 精度统计：实际文字块数/回退估算次数/实际线段与圆弧数/精确配对数。</summary>
+        public int ActualTextCount, EstimatedTextCount, ActualLineCount, ActualArcCount, PrecisePairCount;
         public int ScannedViews { get; set; }
         public int ScannedAnnotations { get; set; }
         public int ErrorCount { get; set; }

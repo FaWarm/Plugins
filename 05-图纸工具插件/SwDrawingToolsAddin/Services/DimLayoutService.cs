@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
@@ -107,7 +107,7 @@ namespace SwDrawingToolsAddin
             return views;
         }
 
-        public LayoutReport Analyze(LayoutOptions options)
+        public LayoutReport Analyze(LayoutOptions options, ICollection<IView> viewsOverride = null)
         {
             if (options == null)
                 throw new ArgumentNullException("options");
@@ -116,9 +116,13 @@ namespace SwDrawingToolsAddin
             if (doc == null)
                 throw new InvalidOperationException(error);
 
-            List<IView> views = SelectedViews(doc);
+            List<IView> views = viewsOverride == null
+                ? SelectedViews(doc)
+                : new List<IView>(viewsOverride);
             if (views.Count == 0)
-                throw new InvalidOperationException("请先在工程图中选中一个或多个视图，再执行尺寸布局优化。");
+                throw new InvalidOperationException(viewsOverride == null
+                    ? "请先在工程图中选中一个或多个视图，再执行尺寸布局优化。"
+                    : "指定图纸页没有可用视图。");
 
             var report = new LayoutReport();
             report.Document = doc.GetPathName();
@@ -135,6 +139,16 @@ namespace SwDrawingToolsAddin
             var sheet = (ISheet)((DrawingDoc)doc).GetCurrentSheet();
             double width = 0, height = 0;
             sheet.GetSize(ref width, ref height);
+            // P1-D：逐页比例与局部放大视图计数（只读）。
+            SheetPageInfo page = PageScopeService.ReadSheet(sheet, report.SheetName);
+            report.SheetScale = page.SheetScale;
+            report.DetailViewCount = page.DetailViews.Count;
+            // P1-C：页级避让区，所有选中视图共用；排除自身视图的标注。
+            AvoidanceReport avoidance = AvoidanceService.Scan(sheet, views, options,
+                options.AvoidTables ? new DrawingRegionService(_sw).Scan(new RegionOptions()) : null,
+                ((IDrawingDoc)doc).IGetFirstView());
+            report.AvoidZones.AddRange(avoidance.Zones);
+            report.AvoidanceNotes.AddRange(avoidance.Notes);
             double margin = options.MarginMm;
             if (!(width * 1000 > 2 * margin && height * 1000 > 2 * margin && margin >= 0))
                 throw new InvalidOperationException("图纸尺寸无效或留边过大。");
@@ -157,13 +171,14 @@ namespace SwDrawingToolsAddin
                 var space = new LayoutSpace { Bounds = new[] { margin, margin, width * 1000 - margin, height * 1000 - margin } };
                 foreach (var pair in outlines)
                     if (pair.Key != view) space.Neighbors.Add(pair.Value);
+                space.AvoidZones.AddRange(avoidance.Zones);
                 ReadProjection(view, space);
                 report.SegmentCount += space.SegmentCount;
                 if (space.SegmentCount == 0) report.MissingGeometryViews++;
                 // Keep each view independent even when two view names match.
                 var items = DrawingDimensionReader.Read(view.GetDisplayDimensions() as object[],
                     viewName, options.TextHeightMm, true);
-                DimLayoutEngine.Plan(items, outline, options, space);
+                // 锁定项在规划前排除，保证不会被避让/重叠规则推动。
                 if (_locks.Count != 0)
                     foreach (var item in items)
                         if (!item.Hidden && _locks.Contains(Key(item)))
@@ -171,6 +186,7 @@ namespace SwDrawingToolsAddin
                             item.Locked = true;
                             item.Included = false;
                         }
+                DimLayoutEngine.Plan(items, outline, options, space);
                 report.Items.AddRange(items);
             }
 
@@ -213,7 +229,7 @@ namespace SwDrawingToolsAddin
             return n;
         }
 
-        internal static string CurrentSheet(ModelDoc2 doc)
+        public static string CurrentSheet(ModelDoc2 doc)
         {
             return ((ISheet)((DrawingDoc)doc).GetCurrentSheet()).GetName();
         }

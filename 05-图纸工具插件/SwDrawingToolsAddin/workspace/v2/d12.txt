@@ -1,0 +1,12 @@
+=== D12 copy to 1:1 verification ===
+OK: 源标注 259 个在目标中逐项存在（含样式/测量值/文字/类型）
+OK: 1:1 原图 39 标注完整保留
+OK: 目标标注总数 300 = 源 259 + 1:1 原图 39 + 新建 2
+OK: 粘贴前后当前变量一致: DIMSTYLE=线性标注 DIMSCALE=1.0 DIMTXT=5.0 DIMASZ=3.0 DIMEXO=0.0625 DIMEXE=2.0 DIMGAP=1.0 DIMTXSTY=Standard
+OK: 导入 33 个 SLDDIMSTYLE* 样式 AutoCAD 生效值较源图零偏差
+OK: 粘贴标注保持 1:5 样式: SLDDIMSTYLE3 dimscale=5.0 dimtxt=3.5 dimasz=3.0 dimgap=1.0 dimtxsty=SLDTEXTSTYLE0
+OK: 粘贴后新建默认标注: 样式=线性标注 测量=200.0000 字高=5.0 箭头=3.0 间距=1.0 偏移=0.0625 延伸=2.0 层=08标注层
+OK: 在粘贴几何真实端点间新建标注(821B): 测量=200.000000(=源标注200.0) 样式=线性标注 字高=5.0 箭头=3.0 间距=1.0
+OK: 编辑粘贴标注 51D6(SLDDIMSTYLE3, 测量 100): 样式/测量/字高 3.5/箭头 3.0/间距 1.0 编辑前后不变，TextOverride→'(<> )'
+OK: 跨比例说明: 粘贴标注沿用 1:5 样式(dimscale=5→模型字高 17.5/箭头 15)；1:1 图纸新建标注用其 线性标注(dimscale=1→字高 5/箭头 3)；同一几何真实 1:1 尺寸 200 在两者均正确
+RESULT: ALL PASS

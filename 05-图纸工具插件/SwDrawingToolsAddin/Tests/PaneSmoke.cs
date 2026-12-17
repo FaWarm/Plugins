@@ -1,5 +1,8 @@
-using System;
+﻿using System;
 using System.Threading;
+using System.IO;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -15,7 +18,7 @@ namespace SwDrawingToolsAddin.Smoke
 
         public static int Main(string[] args)
         {
-            var thread = new Thread(Run);
+            var thread = new Thread(() => Run(args.Length == 0 ? null : args[0]));
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
             thread.Join();
@@ -29,7 +32,7 @@ namespace SwDrawingToolsAddin.Smoke
             return _code;
         }
 
-        private static void Run()
+        private static void Run(string previewFolder)
         {
             try
             {
@@ -51,6 +54,17 @@ namespace SwDrawingToolsAddin.Smoke
                 Check(Find<TextBox>(view, "RowGapBox") == null, "行距输入框应已移除。");
                 Check(Find<TextBox>(view, "PerRowBox") == null, "每行数量输入框应已移除。");
                 Check(Find<CheckBox>(view, "NonLinearCheck") != null, "缺少非线性尺寸复选框。");
+                Check(Find<CheckBox>(view, "AvoidNeighborTextCheck").IsChecked == true, "邻视图标注避让应默认开启。");
+                Check(Find<CheckBox>(view, "AvoidTablesCheck").IsChecked == false &&
+                      Find<CheckBox>(view, "AvoidSymbolsCheck").IsChecked == false,
+                    "表区与符号边界未确认，避让应默认关闭。");
+                Check(Find<ComboBox>(view, "PageScopeBox") != null && Find<ComboBox>(view, "SheetBox") != null,
+                    "缺少页范围选择控件。");
+                Check(!Find<ComboBox>(view, "SheetBox").IsEnabled, "指定页列表默认应禁用。");
+                Check(Find<Button>(view, "ScanPagesButton") != null && Find<Button>(view, "AnalyzePagesButton") != null,
+                    "缺少页扫描/页分析按钮。");
+                Check(Find<TextBlock>(view, "PageSummaryText") != null && Find<ComboBox>(view, "PageReportBox") != null,
+                    "缺少页汇总或页结果选择控件。");
                 Check(Find<Button>(view, "AnalyzeButton") != null, "缺少分析按钮。");
                 Check(Find<Button>(view, "ApplyButton") != null, "缺少应用按钮。");
                 Check(Find<Button>(view, "UndoButton") != null, "缺少撤销按钮。");
@@ -111,6 +125,12 @@ namespace SwDrawingToolsAddin.Smoke
                 Check(Find<TextBlock>(view, "CheckSummaryText") != null, "缺少检查汇总文本。");
                 Check(Find<DataGrid>(view, "CheckGrid") != null, "缺少检查结果列表 CheckGrid。");
                 Check(Find<TextBox>(view, "ManualReviewBox") != null, "缺少人工复核清单 ManualReviewBox。");
+                Check(Find<DataGrid>(view, "RegionGrid") != null, "缺少视图范围列表 RegionGrid。");
+                Check(Find<Button>(view, "RegionScanButton") != null, "缺少识别视图范围按钮。");
+                Check(!Find<Button>(view, "RegionAuxButton").IsEnabled &&
+                      !Find<Button>(view, "RegionReportButton").IsEnabled &&
+                      !Find<Button>(view, "RegionCollapseButton").IsEnabled,
+                    "未识别前视图范围操作应禁用。");
 
                 TextBlock status = Find<TextBlock>(view, "StatusText");
                 Check(status != null, "缺少状态栏 StatusText。");
@@ -119,12 +139,66 @@ namespace SwDrawingToolsAddin.Smoke
                 Check(status.Text.IndexOf("SolidWorks 未连接", StringComparison.Ordinal) >= 0,
                     "未连接 SolidWorks 时应显示降级提示；实际：" + status.Text);
 
+                VerifyLayout(view, previewFolder);
                 _code = 0;
             }
             catch (Exception exc)
             {
                 _error = exc;
                 _code = 1;
+            }
+        }
+
+        private static void VerifyLayout(ToolPaneView view, string previewFolder)
+        {
+            var tabs = Find<TabControl>(view, "ToolTabs");
+            var modes = Find<TabControl>(view, "ExportModeTabs");
+            Check(!Find<Button>(view,"LocateIssueButton").IsEnabled &&
+                !Find<Button>(view,"SaveCheckReportButton").IsEnabled,
+                "检查结果为空时应禁用定位和导出");
+            var size = new Size(265, 630);
+            if (previewFolder != null) Directory.CreateDirectory(previewFolder);
+            for (int page = 0; page < 4; page++)
+            {
+                tabs.SelectedIndex = page == 0 ? 0 : (page == 3 ? 2 : 1);
+                if (page == 1 || page == 2) modes.SelectedIndex = page - 1;
+                view.Measure(size);
+                view.Arrange(new Rect(size));
+                view.UpdateLayout();
+                string[] names = page == 0 ? new[] {"AnalyzeButton","ApplyButton","UndoButton","SaveButton"} :
+                    page == 1 ? new[] {"ExportButton","BuildMapButton","BrowseButton"} :
+                    page == 2 ? new[] {"BatchStartButton","BatchCancelButton","BatchAddButton"} :
+                    new[] {"CheckButton","LocateIssueButton","SaveCheckReportButton"};
+                foreach (string name in names)
+                {
+                    var control = Find<Button>(view,name);
+                    Rect bounds = control.TransformToAncestor(view).TransformBounds(new Rect(control.RenderSize));
+                    Check(bounds.Left >= 0 && bounds.Right <= size.Width + .5 && bounds.Bottom <= size.Height,
+                        "窄窗格操作超出可视范围：" + name + " " + bounds);
+                }
+                if (previewFolder != null)
+                {
+                    var bitmap = new RenderTargetBitmap(265,630,96,96,PixelFormats.Pbgra32);
+                    bitmap.Render(view);
+                    var encoder = new PngBitmapEncoder();
+                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    using (var file = File.Create(Path.Combine(previewFolder,"pane-"+page+".png"))) encoder.Save(file);
+                }
+                if (page == 2)
+                {
+                    var toggle = typeof(ToolPaneView).GetMethod("SetBatchRunning",
+                        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                    toggle.Invoke(view,new object[] {true});
+                    Check(!Find<TabItem>(view,"LayoutTab").IsEnabled &&
+                        !Find<TabItem>(view,"SingleExportTab").IsEnabled &&
+                        Find<Button>(view,"BatchCancelButton").IsEnabled &&
+                        Find<TextBox>(view,"BatchFilesBox").IsReadOnly,"批处理期间应保留取消并锁定队列");
+                    toggle.Invoke(view,new object[] {false});
+                    Check(Find<TabItem>(view,"LayoutTab").IsEnabled &&
+                        Find<TabItem>(view,"SingleExportTab").IsEnabled &&
+                        !Find<Button>(view,"BatchCancelButton").IsEnabled &&
+                        !Find<TextBox>(view,"BatchFilesBox").IsReadOnly,"批处理完成后应恢复操作");
+                }
             }
         }
 

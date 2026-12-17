@@ -1,0 +1,6 @@
+ADD_SHEET ok
+SAVE_AS False
+SCAN 页 2，视图 16，局部放大 2，恢复活动页 成功
+SHEET 图纸1 1189x841 scale=1:5 views=16 detail=2
+SHEET P1D-Sheet2 279.4x215.9 scale=未知 views=0 detail=0
+DONE

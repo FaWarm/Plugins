@@ -32,6 +32,7 @@ namespace SwDrawingToolsAddin
             double midY = (bottom + top) / 2;
             double gap = Math.Max(0, options.GapMm);
             double textH = Math.Max(1, options.TextHeightMm);
+            space.AvoidPadMm = options.AvoidPadMm;
 
             foreach (DimItem item in items)
             {
@@ -46,6 +47,12 @@ namespace SwDrawingToolsAddin
                 {
                     item.Skipped = true;
                     item.Reason = "不可见或可见性未知，保持原位";
+                    continue;
+                }
+                if (item.Locked)
+                {
+                    item.Skipped = true;
+                    item.Reason = "已锁定，保持原位";
                     continue;
                 }
                 if (item.WidthM <= 0) item.WidthM = EstimateWidth(item.Text, textH);

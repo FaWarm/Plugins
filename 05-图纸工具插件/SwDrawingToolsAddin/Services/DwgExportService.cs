@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -211,11 +211,36 @@ namespace SwDrawingToolsAddin
 
         public ExportResult Export(string profilePath, string outputFolder)
         {
+            return Export(profilePath, outputFolder, true, "");
+        }
+
+        /// <summary>
+        /// P2：批处理可显式指定输出基名；仍未通过 UniquePath 覆盖任何已有文件。
+        /// </summary>
+        public ExportResult Export(string profilePath, string outputFolder, bool saveApproved)
+        {
+            return Export(profilePath, outputFolder, saveApproved, "");
+        }
+
+        public ExportResult Export(string profilePath, string outputFolder, bool saveApproved, string outputName)
+        {
+            return ExportCore(profilePath, outputFolder, saveApproved, outputName);
+        }
+
+        /// <summary>
+        /// P0-A：saveApproved=false 表示用户明确拒绝了保存；此时不得改动原图、偏好或全局字体映射。
+        /// </summary>
+        private ExportResult ExportCore(string profilePath, string outputFolder, bool saveApproved, string outputName)
+        {
             ToolConfig.EnsureDirectories();
             string error;
             ModelDoc2 doc = RequireDrawing(out error);
             if (doc == null)
                 throw new InvalidOperationException(error);
+            if (doc.IsOpenedReadOnly())
+                throw new InvalidOperationException("原图只读，已停止导出；未改动任何文件。");
+            if (!saveApproved && doc.GetSaveFlag())
+                throw new InvalidOperationException("用户未确认保存改动，已取消导出；原图保持不变。");
 
             if (string.IsNullOrEmpty(outputFolder))
                 outputFolder = Path.GetDirectoryName(doc.GetPathName());
@@ -244,9 +269,18 @@ namespace SwDrawingToolsAddin
             result.FontFragmentPath = fontPath;
             // drawfontmap is only used by AutoCAD Standard font mode (0). In TrueType mode (1)
             // no Program Files write is needed, so keep the export free of permission warnings.
-            result.FontMapMessage = options.FontMode == 0
-                ? FontMapInstaller.Apply(fontPath, FontMapInstaller.DefaultFontMapPath)
-                : "TrueType 模式跳过 drawfontmap 合并（片段已生成：" + fontPath + "）";
+            // P0-A：先检查写入条件，条件不满足时跳过全局字体映射合并，不产生伪成功结果。
+            if (options.FontMode == 0)
+            {
+                string fontIssue = FontMapInstaller.CheckWriteCondition(FontMapInstaller.DefaultFontMapPath);
+                result.FontMapMessage = fontIssue == null
+                    ? FontMapInstaller.Apply(fontPath, FontMapInstaller.DefaultFontMapPath)
+                    : "字体映射写入条件不满足，已跳过合并（" + fontIssue + "）；片段：" + fontPath;
+            }
+            else
+            {
+                result.FontMapMessage = "TrueType 模式跳过 drawfontmap 合并（片段已生成：" + fontPath + "）";
+            }
             result.Messages.Add("映射文件：" + mapPath);
             result.Messages.Add("SolidWorks 运行时映射副本：" + runtimeMapPath);
             result.Messages.Add("字体映射：" + result.FontMapMessage);
@@ -265,12 +299,20 @@ namespace SwDrawingToolsAddin
 
             string sourcePath = doc.GetPathName();
             string sourceDir = Path.GetDirectoryName(sourcePath);
-            string baseName = Path.GetFileNameWithoutExtension(sourcePath);
+            string baseName = string.IsNullOrEmpty(outputName)
+                ? Path.GetFileNameWithoutExtension(sourcePath)
+                : Path.GetFileNameWithoutExtension(outputName);
             string targetPath = UniquePath(outputFolder, baseName);
 
             // P1-1：只保留导出前这一次保存；副本方案已消除原先导出后的第二次 Save()。
-            DimLayoutService.SaveChecked(doc);
-            result.SavedBeforeExport = true;
+            // P0-A：未获保存授权时已有前置检查；这里只在确认后写原图。
+            if (saveApproved)
+            {
+                DimLayoutService.SaveChecked(doc);
+                result.SavedBeforeExport = true;
+            }
+            else if (doc.GetSaveFlag())
+                throw new InvalidOperationException("原图仍有未保存改动，已停止导出。");
 
             // P0-2：在源目录建立临时副本再导出。SaveAs4 只切换副本，用户当前 SLDDRW 始终不动，
             // 因此不再需要 CloseDoc(DWG) + OpenDoc6(原图) 这两个最慢的 COM 往返。
@@ -356,6 +398,21 @@ namespace SwDrawingToolsAddin
             }
             try { DwgPostProcessor.Run(targetPath, specJson, result, notePositions); }
             catch (Exception ex) { result.Messages.Add("样式处理失败：" + ex.Message); }
+            // P0-B：核验失败不改 DWG、不删除产物，只标记状态并附证据路径。
+            if (!result.PolishComplete)
+            {
+                result.VerificationStatus = "Failed";
+                result.VerificationDetail = "样式后处理未完成，原始 DWG 不能作为线宽合格成品。";
+                result.Messages.Add(result.VerificationDetail);
+                return result;
+            }
+            try { new DwgVerificationService().Run(result.OutputPath, result, specJson); }
+            catch (Exception ex)
+            {
+                result.VerificationStatus = "Failed";
+                result.VerificationDetail = ex.Message;
+                result.Messages.Add("导出核验失败：" + ex.Message);
+            }
             return result;
         }
 

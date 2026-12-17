@@ -1,0 +1,16 @@
+图框表格：55 格
+图框表格：24 格
+图框表格：3 格
+图框表格：3 格
+PASS avoided cell 100,250,130,263
+PASS avoided cell 130,250,170,263
+PASS avoided cell 100,263,170,280
+PASS avoided cell 250,250,280,262
+PASS avoided cell 280,250,335,262
+PASS avoided cell 250,262,280,283
+PASS free 306,273
+PASS free 485,267
+PASS free 605,265
+PASS free 550,550
+PASS planner moved outside merged table: 283.1
+PASS merged cells, irregular outline and frame controls

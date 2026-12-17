@@ -1,0 +1,38 @@
+﻿REGION 视图 16（框内 11 / 跨框 2 / 框外 3 / 无法判定 0），尺寸 279，越界 20（D07 20），图框 模板草图
+FRAME 模板草图 (0.0,0.0)-(1189.0,841.0) 模板格式：图纸格式1
+PAPER (0.0,0.0)-(1189.0,841.0)
+TABLE 未定位表区（标题栏/明细表/修订表）：无法读取边界，禁入区待人工复核。
+VIEW 工程图视图11 type=7 跨框 body=(375.8,559.9)-(629.4,849.2) markups=(359.4,549.3)-(645.1,818.8) dims=71 outside=0 d07=0 projectionMissing=False
+  BASIS 主体重叠 97%；主体 (375.8,559.9)-(629.4,849.2)，标注 (359.4,549.3)-(645.1,818.8)。须逐项核对越界对象。
+VIEW 工程图视图12 type=4 框外 body=(1250.1,559.9)-(1461.8,849.2) markups=(1255.2,638.8)-(1453.5,795.4) dims=11 outside=11 d07=11 projectionMissing=False
+  BASIS 视图主体完全在模板草图外；主体 (1250.1,559.9)-(1461.8,849.2)，图框 (0.0,0.0)-(1189.0,841.0)。
+  OUTSIDE RD1,RD2,RD3,RD5,RD6,RD7,RD8,RD9,RD4,RD10,RD11
+VIEW 工程图视图13 type=4 框内 body=(375.8,302.3)-(629.4,513.9) markups=(385.0,285.2)-(644.1,514.9) dims=37 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 剖面视图 A-A type=2 框内 body=(82.5,559.9)-(294.1,791.5) markups=(76.2,557.2)-(281.8,798.4) dims=22 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 工程图视图16 type=5 框内 body=(67.1,300.5)-(320.7,512.1) markups=(48.2,305.5)-(284.8,530.0) dims=23 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 工程图视图17 type=5 框内 body=(665.6,276.1)-(919.2,565.4) markups=(670.6,295.3)-(922.9,517.1) dims=38 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 剖面视图 B-B type=2 框内 body=(70.8,16.7)-(324.4,228.3) markups=(172.4,38.7)-(317.8,213.0) dims=7 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 局部视图 I (1 : 2) type=3 框内 body=(929.5,560.3)-(1173.0,738.3) markups=(988.2,677.1)-(1148.5,734.9) dims=20 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 局部视图 II (1 : 2) type=3 框内 body=(928.4,295.1)-(1168.9,471.4) markups=(973.2,397.2)-(1111.0,470.1) dims=16 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 工程图视图22 type=4 框内 body=(847.7,46.9)-(1022.1,266.1) markups=n/a dims=0 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 工程图视图23 type=4 框内 body=(1005.5,51.1)-(1179.9,270.3) markups=n/a dims=0 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 剖面视图 C-C type=2 框外 body=(-695.0,180.8)-(-441.3,412.4) markups=(-653.6,236.1)-(-628.7,378.9) dims=9 outside=9 d07=9 projectionMissing=True
+  BASIS 视图主体完全在模板草图外；主体 (-695.0,180.8)-(-441.3,412.4)，图框 (0.0,0.0)-(1189.0,841.0)。 缺投影线，分类仅供复核。
+  OUTSIDE RD1,RD2,RD3,RD4,RD5,RD6,RD7,RD8,RD9
+VIEW 工程图视图26 type=4 跨框 body=(686.2,559.9)-(897.9,849.2) markups=(691.3,564.9)-(910.4,801.8) dims=14 outside=0 d07=0 projectionMissing=False
+  BASIS 主体重叠 97%；主体 (686.2,559.9)-(897.9,849.2)，标注 (691.3,564.9)-(910.4,801.8)。须逐项核对越界对象。
+VIEW 剖面视图 H-H type=2 框内 body=(366.4,56.9)-(425.1,180.0) markups=(389.3,71.6)-(441.2,192.9) dims=11 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。
+VIEW 工程图视图28 type=5 框外 body=(1439.1,559.9)-(1692.7,849.2) markups=n/a dims=0 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体完全在模板草图外；主体 (1439.1,559.9)-(1692.7,849.2)，图框 (0.0,0.0)-(1189.0,841.0)。
+VIEW 工程图视图29 type=4 框内 body=(510.7,19.2)-(731.9,300.3) markups=n/a dims=0 outside=0 d07=0 projectionMissing=False
+  BASIS 视图主体与标注均在模板草图内（主体重叠 100%）。

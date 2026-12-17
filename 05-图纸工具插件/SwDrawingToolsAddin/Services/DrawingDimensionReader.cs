@@ -26,6 +26,7 @@ namespace SwDrawingToolsAddin
                     OldZ = pos.Length > 2 ? pos[2] : 0
                 };
                 item.WidthM = DimLayoutEngine.EstimateWidth(item.Text, textHeightMm);
+                item.DisplayDimension = dd;
                 try { item.Name = ann.GetName(); }
                 catch (Exception) { item.Name = null; }
                 if (string.IsNullOrEmpty(item.Name)) item.Name = SafeName(dd);

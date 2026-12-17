@@ -1,0 +1,6 @@
+x=100, count=4/4, area=2400.000, top left=True, bottom left=True
+x=275, count=4/4, area=2400.000, top left=True, bottom left=True
+x=450, count=3/3, area=1800.000, top left=False, bottom left=True
+x=625, count=4/4, area=2400.000, top left=True, bottom left=True
+x=800, count=3/3, area=1800.000, top left=False, bottom left=True
+PASS threshold, polygons, frame and isolated breaks, planner Y=533.1

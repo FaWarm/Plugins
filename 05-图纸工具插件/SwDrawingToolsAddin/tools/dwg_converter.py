@@ -7,11 +7,11 @@ from postprocess_geometry_layers import convert, find_tool
 
 def _acad_retry(operation):
     # Retry only RPC_E_CALL_REJECTED while AutoCAD is busy.
-    for attempt in range(21):
+    for attempt in range(61):
         try:
             return operation()
         except Exception as exc:
-            if getattr(exc, "hresult", None) != -2147418111 or attempt == 20:
+            if getattr(exc, "hresult", None) != -2147418111 or attempt == 60:
                 raise
             time.sleep(0.25)
 
@@ -43,6 +43,10 @@ def convert_dxf_to_dwg_autocad(in_dxf, out_dwg):
                     app = win32com.client.Dispatch("AutoCAD.Application")
         doc = _acad_retry(lambda: app.Documents.Open(os.path.abspath(in_dxf), False))
         time.sleep(0.3)
+        # Defaults for new objects only. Never change existing dimensions.
+        _acad_retry(lambda: doc.SetVariable("CECOLOR", "BYLAYER"))
+        if _acad_retry(lambda: any(layer.Name == "08标注层" for layer in doc.Layers)):
+            _acad_retry(lambda: doc.SetVariable("DIMLAYER", "08标注层"))
         _acad_retry(lambda: doc.SaveAs(os.path.abspath(out_dwg)))
         try:
             _acad_retry(lambda: doc.Close(False))
@@ -105,3 +109,5 @@ def convert_dxf_to_dwg(in_dxf, out_dwg, fallback_prepare=None):
         in_dxf = fallback_prepare()
     convert(in_dxf, out_dwg, find_tool("dxf2dwg"))
     return "libredwg"
+
+

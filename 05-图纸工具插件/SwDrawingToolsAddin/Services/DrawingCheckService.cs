@@ -47,6 +47,8 @@ namespace SwDrawingToolsAddin
             public string Layer;
             public int AnnType;
             public bool HasText;
+            public TextGeometry Geometry;
+            public List<Segment2D> PrimaryLines;
         }
 
         private static bool Visible(IAnnotation ann)
@@ -83,6 +85,54 @@ namespace SwDrawingToolsAddin
                 return found;
             }
             catch (System.Runtime.InteropServices.COMException) { return null; }
+        }
+
+        /// <summary>P1-B：用实际显示几何判定斜向/断开尺寸线与圆弧；端点接触不报交叉。</summary>
+        private static void CheckGeometryPair(ScanItem a, ScanItem b, CheckOptions options, CheckReport report)
+        {
+            bool crossed = false;
+            double minGap = double.PositiveInfinity;
+            report.PrecisePairCount++;
+
+            if (options.Crossings)
+            {
+                foreach (Segment2D sa in a.PrimaryLines)
+                    foreach (Segment2D sb in b.PrimaryLines)
+                        if (sa.ProperIntersects(sb, .02)) crossed = true;
+
+                foreach (Arc2D arc in a.Geometry.Arcs)
+                {
+                    foreach (Segment2D seg in arc.Segments(16))
+                        foreach (Segment2D sb in b.PrimaryLines)
+                            if (seg.ProperIntersects(sb, .02)) crossed = true;
+                }
+                foreach (Arc2D arc in b.Geometry.Arcs)
+                {
+                    foreach (Segment2D seg in arc.Segments(16))
+                        foreach (Segment2D sa in a.PrimaryLines)
+                            if (seg.ProperIntersects(sa, .02)) crossed = true;
+                }
+            }
+
+            if (options.Spacing)
+            {
+                foreach (Segment2D sa in a.PrimaryLines)
+                    foreach (Segment2D sb in b.PrimaryLines)
+                    {
+                        double? gap = sa.ParallelGap(sb);
+                        if (!gap.HasValue) continue;
+                        double g = gap.Value;
+                        if (g > .05 && g + .001 < options.MinLineGapMm && g < minGap) minGap = g;
+                    }
+            }
+
+            if (crossed)
+                report.Issues.Add(Geometry(a.Dim, b.Dim, "D02", "疑似尺寸线交叉",
+                    "实际显示几何在各自线段内部相交；端点相接不计。"));
+            if (minGap < double.PositiveInfinity)
+                report.Issues.Add(Geometry(a.Dim, b.Dim, "D03", "平行尺寸线间距偏小",
+                    "实际显示几何间距 " + minGap.ToString("0.###", CultureInfo.InvariantCulture) +
+                    " mm，低于设定参考值 " + options.MinLineGapMm + " mm。"));
         }
 
         private static CheckIssue Geometry(DimItem item, DimItem other, string id, string title, string detail)
@@ -144,17 +194,41 @@ namespace SwDrawingToolsAddin
                 {
                     if (!Visible(item.Annotation)) { report.HiddenCount++; continue; }
                     item.Side = CheckRules.Side(item, outline);
-                    var scan = new ScanItem { Dim = item, HasText = item.Text.Length > 0 };
+                    TextGeometry geometry = TextGeometryReader.Read(item.DisplayDimension, item, textH, item.Side);
+                    if (geometry.HasActualData) report.ActualTextCount += geometry.Texts.Count;
+                    else report.EstimatedTextCount++;
+                    report.ActualLineCount += geometry.Lines.Count;
+                    report.ActualArcCount += geometry.Arcs.Count;
+                    var scan = new ScanItem {
+                        Dim = item, HasText = item.Text.Length > 0, Geometry = geometry,
+                        PrimaryLines = TextGeometryReader.PrimaryLines(geometry, item)
+                    };
                     try { scan.Layer = item.Annotation.Layer ?? ""; } catch (Exception) { scan.Layer = ""; }
                     try { scan.AnnType = item.Annotation.GetType(); } catch (Exception) { scan.AnnType = -1; }
                     if (options.Crossings || options.Spacing) scan.Axis = ReadAxis(item);
                     if (scan.Axis.HasValue) report.AxisCount++;
                     double w = CheckRules.HalfW(item, item.Side, textH), h = CheckRules.HalfH(item, item.Side, textH);
                     double x = item.OldX, y = item.OldY, margin = options.Inset;
-                    if (options.Projection && space.HitsLine(x,y,w*.75,h*.75))
-                        report.Issues.Add(Geometry(item,null,"D05","疑似文字压线","估算文字框中心区域与视图投影线相交。"));
-                    if (options.Bounds && (x-w < margin || y-h < margin || x+w > width-margin || y+h > height-margin))
-                        report.Issues.Add(Geometry(item,null,"D07","疑似超出纸张可用区","估算文字框越过纸张边界或进入留边区，留边 " + margin + " mm。"));
+                    bool textHit = false;
+                    if (options.Projection && geometry.HasActualData)
+                    {
+                        foreach (TextRect rect in geometry.Texts)
+                            if (space.HitsText(rect)) { textHit = true; break; }
+                    }
+                    else if (options.Projection)
+                    {
+                        textHit = space.HitsLine(x,y,w*.75,h*.75);
+                    }
+                    if (textHit)
+                        report.Issues.Add(Geometry(item,null,"D05","疑似文字压线",
+                            (geometry.HasActualData ? "实际文字范围（含旋转/多行）" : "估算文字框中心区域") + "与视图投影线相交。"));
+                    double[] bounds = geometry.HasActualData ? geometry.Bounds() : null;
+                    if (bounds == null) bounds = new[] { x-w, y-h, x+w, y+h };
+                    if (options.Bounds && (bounds[0] < margin || bounds[1] < margin ||
+                                           bounds[2] > width-margin || bounds[3] > height-margin))
+                        report.Issues.Add(Geometry(item,null,"D07","疑似超出纸张可用区",
+                            (geometry.HasActualData ? "实际文字范围" : "估算文字框") +
+                            "越过纸张边界或进入留边区，留边 " + margin + " mm。"));
                     items.Add(scan);
                 }
 
@@ -206,7 +280,12 @@ namespace SwDrawingToolsAddin
                 for (int j = i + 1; j < items.Count; j++)
                 {
                     if (items[i].Dim.ViewName != items[j].Dim.ViewName) continue;
-                    if (items[i].Axis.HasValue && items[j].Axis.HasValue)
+                    bool precisePair = items[i].Geometry.HasActualData && items[j].Geometry.HasActualData;
+                    if (precisePair && (options.Crossings || options.Spacing))
+                    {
+                        CheckGeometryPair(items[i], items[j], options, report);
+                    }
+                    else if (items[i].Axis.HasValue && items[j].Axis.HasValue)
                     {
                         var a = items[i].Axis.Value;
                         var b = items[j].Axis.Value;
@@ -216,7 +295,9 @@ namespace SwDrawingToolsAddin
                             report.Issues.Add(Geometry(items[i].Dim,items[j].Dim,"D03","平行尺寸线间距偏小",
                                 "实测 " + Math.Abs(a.Fixed-b.Fixed).ToString("0.###") + " mm，低于设定参考值 " + options.MinLineGapMm + " mm。"));
                     }
-                    double ratio = CheckRules.OverlapRatio(items[i].Dim, items[j].Dim, textH);
+                    double ratio = precisePair
+                        ? items[i].Geometry.OverlapRatio(items[j].Geometry)
+                        : CheckRules.OverlapRatio(items[i].Dim, items[j].Dim, textH);
                     if (ratio >= options.OverlapRatio)
                     {
                         report.Issues.Add(new CheckIssue
@@ -228,7 +309,8 @@ namespace SwDrawingToolsAddin
                             Title = "尺寸文字框重叠",
                             ViewName = items[i].Dim.ViewName,
                             ObjectName = items[i].Dim.Name + " / " + items[j].Dim.Name,
-                            Detail = "两个尺寸文字框重叠约 " + (ratio * 100).ToString("0", CultureInfo.InvariantCulture) +
+                            Detail = "两个" + (precisePair ? "实际文字范围" : "估算文字框") + "重叠约 " +
+                                     (ratio * 100).ToString("0", CultureInfo.InvariantCulture) +
                                      "%，可能造成数字难以辨认。",
                             Suggestion = "在“尺寸布局”页分析并应用自动布局，或手工移动其中一个尺寸。"
                         });
@@ -305,7 +387,8 @@ namespace SwDrawingToolsAddin
             report.ManualReview.Add("D05/D06 文字与图线冲突、引出标注可读性 ——人工确认");
             report.ManualReview.Add("E03/E04 导出 DWG 字体可渲染、线宽组一致 ——导出后按映射说明校验");
 
-            report.ManualReview.Add("交叉和间距仅检查同视图可识别的水平和竖直线性尺寸线。斜线、弧线、断开线和标题栏需手工复核。");
+            report.ManualReview.Add("P1-B：文字框优先取实际显示范围（旋转/多行/上下偏差）；交叉与间距按实际线段/圆弧判定，端点接触不报。");
+            report.ManualReview.Add("断开线按实际分段判定；复杂组合标注、标题栏与明细表仍需人工复核。");
             report.Recount();
             return report;
         }
@@ -330,6 +413,9 @@ namespace SwDrawingToolsAddin
             sb.AppendLine("视图数：" + report.ScannedViews.ToString(CultureInfo.InvariantCulture) +
                           "，标注数：" + report.ScannedAnnotations.ToString(CultureInfo.InvariantCulture));
             sb.AppendLine("隐藏或状态未知 " + report.HiddenCount + "，识别直线尺寸 " + report.AxisCount + "，投影线缺失视图 " + report.MissingViews);
+            sb.AppendLine("P1-B 精度：实际文字块 " + report.ActualTextCount + "，回退估算 " + report.EstimatedTextCount +
+                          "，实际线段 " + report.ActualLineCount + "，实际圆弧 " + report.ActualArcCount +
+                          "，精确配对 " + report.PrecisePairCount);
             sb.AppendLine("错误 E：" + report.ErrorCount.ToString(CultureInfo.InvariantCulture) +
                           "，警告 W：" + report.WarningCount.ToString(CultureInfo.InvariantCulture) +
                           "，提示 I：" + report.InfoCount.ToString(CultureInfo.InvariantCulture));

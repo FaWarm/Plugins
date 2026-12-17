@@ -1,0 +1,9 @@
+SCAN 页 1，视图 16，局部放大 2，恢复活动页 成功
+SHEET 图纸1 1189x841 scale=1:5 views=16 detail=2
+  DETAIL 局部视图 I (1 : 2) type=3 scale=1:2
+  DETAIL 局部视图 II (1 : 2) type=3 scale=1:2
+ANALYZE reports=1
+LAYOUT 图纸1 scale=1:5 detail=2 views=16 dims=307 moved=0 skipped=51 zones=0(actual=0,est=0) segs=21989
+SINGLE_VIEW zones=256(actual=232,est=24) dims=75
+SYMBOL_ON zones=1045 notes=1
+DONE

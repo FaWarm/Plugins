@@ -1,0 +1,94 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
+using SolidWorks.Interop.sldworks;
+using SwDrawingToolsAddin;
+
+class PaneLive
+{
+    static void Inject(ToolPaneView view,string field,object value)
+    {
+        typeof(ToolPaneView).GetField(field,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(view,value);
+    }
+    static T Get<T>(ToolPaneView view,string name) where T:FrameworkElement
+    { return (T)view.FindName(name); }
+    static void Click(ToolPaneView view,string name)
+    {
+        var btn=Get<Button>(view,name);
+        if(!btn.IsEnabled)throw new InvalidOperationException(name+" disabled");
+        btn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,btn));
+    }
+    [STAThread]
+    static int Main(string[] args)
+    {
+        try
+        {
+            var sw=(ISldWorks)Marshal.GetActiveObject("SldWorks.Application");
+            var doc=sw.ActiveDoc as ModelDoc2;
+            if(doc==null || !string.Equals(doc.GetPathName(),Path.GetFullPath(args[0]),StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Active document is not the UI test copy.");
+            typeof(ToolConfig).GetField("_installDir",BindingFlags.Static|BindingFlags.NonPublic)
+                .SetValue(null,ToolConfig.AssemblyDir);
+            ToolConfig.EnsureDirectories();
+            var view=new ToolPaneView();
+            var layout=new DimLayoutService(sw);
+            Inject(view,"_pages",new PageScopeService(sw,layout));
+            Inject(view,"_checker",new DrawingCheckService(sw));
+            Inject(view,"_region",new DrawingRegionService(sw));
+            var tabs=Get<TabControl>(view,"ToolTabs");
+            Get<Expander>(view,"PageSection").IsExpanded=true;
+            Click(view,"AnalyzePagesButton");
+            if(Get<DataGrid>(view,"DimGrid").Items.Count==0)throw new Exception("No analyzed dimensions");
+            Console.WriteLine("Layout menu: "+Get<DataGrid>(view,"DimGrid").Items.Count+" visible dimensions");
+            tabs.SelectedIndex=2;
+            Click(view,"CheckButton");
+            var check=Get<DataGrid>(view,"CheckGrid");
+            if(check.Items.Count==0 || !Get<Button>(view,"SaveCheckReportButton").IsEnabled)
+                throw new Exception("No check results");
+            check.SelectedIndex=0;
+            if(!Get<Button>(view,"LocateIssueButton").IsEnabled)throw new Exception("Locate did not enable");
+            Console.WriteLine("Check menu: "+check.Items.Count+" items and locate enabled");
+            if (!args.Contains("--skip-region"))
+            {
+                Get<Expander>(view,"RegionSection").IsExpanded=true;
+                Click(view,"RegionScanButton");
+                if(Get<DataGrid>(view,"RegionGrid").Items.Count==0)throw new Exception("No view ranges");
+                Console.WriteLine("View scope: "+Get<DataGrid>(view,"RegionGrid").Items.Count+" views");
+            }
+            tabs.SelectedIndex=1;
+            var modes=Get<TabControl>(view,"ExportModeTabs");
+            Get<TextBox>(view,"ProfileBox").Text=args[1];
+            Click(view,"BuildMapButton");
+            string map=Get<TextBox>(view,"ResultBox").Text;
+            if(!map.Contains("字体片段"))throw new Exception("Mapping button failed");
+            modes.SelectedIndex=1;
+            Get<TextBox>(view,"OutputBox").Text=Path.GetDirectoryName(Path.GetFullPath(args[0]));
+            Get<TextBox>(view,"BatchFilesBox").Text=Path.Combine(Path.GetDirectoryName(args[0]),"missing-for-ui-test.SLDDRW");
+            Click(view,"BatchStartButton");
+            var frame=new DispatcherFrame();
+            var timer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(100)};
+            var deadline=DateTime.UtcNow.AddSeconds(45);
+            timer.Tick+=(sender,e)=>
+            {
+                if(Get<Button>(view,"BatchStartButton").IsEnabled || DateTime.UtcNow>=deadline)
+                    frame.Continue=false;
+            };
+            timer.Start();
+            Dispatcher.PushFrame(frame);
+            timer.Stop();
+            var row=Get<DataGrid>(view,"BatchGrid").Items.OfType<BatchItemResult>().Single();
+            if(!row.Status.Contains("失败") || !Get<Button>(view,"BatchReportButton").IsEnabled ||
+                !Get<TabItem>(view,"LayoutTab").IsEnabled || map!=Get<TextBox>(view,"ResultBox").Text ||
+                string.IsNullOrWhiteSpace(Get<TextBox>(view,"BatchDetailsBox").Text))
+                throw new Exception("Batch failure isolation or UI recovery failed");
+            Console.WriteLine("Batch menu: failure isolated, actions restored, original single-document log intact");
+            return 0;
+        }
+        catch(Exception ex) { Console.Error.WriteLine(ex.Message); return 1; }
+    }
+}

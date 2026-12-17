@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -61,6 +61,11 @@
     </Compile>
     <Compile Include="Models\LayoutModels.cs" />
     <Compile Include="Models\CheckModels.cs" />
+    <Compile Include="Models\RegionModels.cs" />
+    <Compile Include="Models\TextGeometryModels.cs" />
+    <Compile Include="Models\AvoidanceModels.cs" />
+    <Compile Include="Models\PageModels.cs" />
+    <Compile Include="Models\BatchModels.cs" />
     <Compile Include="Models\DwgProfileModels.cs" />
     <Compile Include="Services\ToolsJson.cs" />
     <Compile Include="Services\ToolConfig.cs" />
@@ -75,6 +80,13 @@
     <Compile Include="Services\DrawingFontService.cs" />
     <Compile Include="Services\DwgExportService.cs" />
     <Compile Include="Services\DwgPostProcessor.cs" />
+    <Compile Include="Services\DwgVerificationService.cs" />
+    <Compile Include="Services\DrawingRegionService.cs" />
+    <Compile Include="Services\TemplateCells.cs" />
+    <Compile Include="Services\TextGeometryReader.cs" />
+    <Compile Include="Services\AvoidanceService.cs" />
+    <Compile Include="Services\PageScopeService.cs" />
+    <Compile Include="Services\BatchExportService.cs" />
     <Compile Include="Models\DwgExportOptions.cs" />
     <Compile Include="Services\DrawingLayerService.cs" />
     <Compile Include="Services\CheckRules.cs" />

@@ -1,0 +1,13 @@
+DWG 批量导出报告（P2）
+开始：2026-12-17T15:23:47  结束：2026-12-17T15:23:47
+样式配置：C:\Users\yujia\AppData\Local\SwDrawingToolsAddin\config\dwg-style-profile.json
+输出目录：
+批量 1：成功 0，失败 1，验证失败 0，部分成功 0，跳过 0，取消 0，耗时 3 ms，峰值 912 MB
+
+---- 1. missing-ui.SLDDRW ----
+状态：失败  尝试：0  核验：NotRun  可重试：False
+输出：无
+摘要：
+错误：源文件不存在或不是 .slddrw：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\v3\missing-ui.SLDDRW
+计时：准备 0 / 打开 0 / 导出 0 / 关闭 0 / 合计 0 ms
+内存：起始 25.5 MB，结束 25.5 MB，增量 0.0 MB

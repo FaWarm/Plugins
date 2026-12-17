@@ -1,0 +1,10 @@
+{
+  "dwg": "D:\\09-功能测试（临时文件）\\SW插件研究\\05-图纸工具插件\\SwDrawingToolsAddin\\workspace\\p0-verify-1325\\out2\\Verify-Slide.dwg",
+  "name": "Verify-Slide.dwg",
+  "regen": "failed: (-2147418111, '被呼叫方拒绝接收呼叫。', None, None)",
+  "layers": 17,
+  "dimstyles": 56,
+  "textstyles": 21,
+  "modelspace_entities": 6449,
+  "dimscale": 5.0
+}

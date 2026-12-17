@@ -8,6 +8,9 @@ namespace SwDrawingToolsAddin
     {
         public double[] Bounds;
         public readonly List<double[]> Neighbors = new List<double[]>();
+        // P1-C：表区/符号/邻视图标注等避让区。
+        public readonly List<AvoidZone> AvoidZones = new List<AvoidZone>();
+        public double AvoidPadMm;
         private readonly List<Segment> lines = new List<Segment>();
         public int SegmentCount { get { return lines.Count; } }
 
@@ -75,13 +78,24 @@ namespace SwDrawingToolsAddin
             return false;
         }
 
-        internal string Obstacle(double x, double y, double w, double h)
+        /// <summary>P1-B：用实际有向文字框逐段判定与投影线相交。</summary>
+        internal bool HitsText(TextRect rect)
+        {
+            foreach (var line in lines)
+                if (rect.Hits(new Segment2D { X1 = line.X, Y1 = line.Y, X2 = line.X + line.Dx, Y2 = line.Y + line.Dy }))
+                    return true;
+            return false;
+        }
+
+        public string Obstacle(double x, double y, double w, double h)
         {
             if (Bounds != null && (x-w < Bounds[0] || y-h < Bounds[1] || x+w > Bounds[2] || y+h > Bounds[3]))
                 return "图纸留边";
             foreach (var box in Neighbors)
                 if (x+w > box[0] && y+h > box[1] && x-w < box[2] && y-h < box[3])
                     return "相邻视图";
+            string zone = AvoidanceRules.FirstHit(AvoidZones, new[] { x-w, y-h, x+w, y+h }, AvoidPadMm);
+            if (zone != null) return zone;
             return HitsLine(x, y, w, h) ? "投影线" : null;
         }
     }

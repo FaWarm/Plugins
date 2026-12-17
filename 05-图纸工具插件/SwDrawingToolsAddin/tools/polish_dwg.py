@@ -3531,6 +3531,7 @@ def main():
         convert(src, mid_dxf, find_tool("dwg2dxf"))
         doc = ezdxf.readfile(mid_dxf)
         stats = polish(doc, spec, note_positions)
+        doc.header["$CECOLOR"] = 256
         # LibreDWG 的 dwg2dxf 输出 UTF-8 DXF（SW 导出的 R2010 版本即 AC1024），dxf2dwg 也按 UTF-8 解析。
         # 两个关键点：
         # 1) saveas 必须显式 encoding="utf-8"：ezdxf 默认按 $DWGCODEPAGE(ANSI_936) 用 GBK 落盘，
@@ -3626,3 +3627,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

@@ -1,0 +1,16 @@
+图框网格 (5.0,594.5)-(90.0,831.0) mm，24 格
+图框网格 (999.0,10.0)-(1179.0,50.0) mm，55 格
+图框网格 (100.0,250.0)-(170.0,280.0) mm，3 格
+图框网格 (250.0,250.0)-(335.0,283.0) mm，3 格
+PASS avoided cell 100,250,130,263
+PASS avoided cell 130,250,170,263
+PASS avoided cell 100,263,170,280
+PASS avoided cell 250,250,280,262
+PASS avoided cell 280,250,335,262
+PASS avoided cell 250,262,280,283
+PASS free 306,273
+PASS free 485,267
+PASS free 605,265
+PASS free 550,550
+PASS planner moved outside merged table: 283.1
+PASS merged cells, irregular outline and frame controls

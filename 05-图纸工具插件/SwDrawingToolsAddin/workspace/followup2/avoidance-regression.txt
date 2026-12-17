@@ -1,0 +1,8 @@
+TABLE 100.000,250.000,170.000,270.500
+TABLE 325.390,339.601,360.218,355.668
+PASS sketch table 模板表区 100.000,250.000,170.000,270.500
+PASS native titled table 模板表区 325.390,339.601,360.218,355.668
+PASS geometric tolerance frame 细节项目1401 181.834,220.072,213.975,234.072
+PASS first line of note 细节项目1424 200.000,233.250,219.216,236.750
+PASS second line of note 细节项目1424 200.000,228.750,214.836,232.250
+PASS: layout entry point and both opt-out switches

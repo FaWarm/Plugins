@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -121,7 +121,7 @@ namespace SwDrawingToolsAddin
                             try
                             {
                                 File.Copy(tempOut, staged);
-                                File.Replace(staged, targetPath, null);
+                                Publish(staged, targetPath, result);
                             }
                             finally
                             {
@@ -141,7 +141,7 @@ namespace SwDrawingToolsAddin
             }
             catch (Exception exc)
             {
-                message = "样式后处理跳过：" + exc.Message;
+                message = "样式后处理失败：" + targetPath + " " + exc.ToString();
             }
             finally
             {
@@ -153,6 +153,26 @@ namespace SwDrawingToolsAddin
                 catch (Exception) { }
             }
             result.Messages.Add(message);
+        }
+
+        internal static void Publish(string staged, string target, ExportResult result)
+        {
+            for (int i = 0; ; i++)
+            {
+                try { File.Replace(staged, target, null); return; }
+                catch (IOException ex)
+                {
+                    int code = ex.HResult & 65535;
+                    if (code != 32 && code != 33) throw;
+                    if (i < 5) { System.Threading.Thread.Sleep(200 * (i+1)); continue; }
+                    string alternate = Path.Combine(Path.GetDirectoryName(target),
+                        Path.GetFileNameWithoutExtension(target) + "_已处理_" + Guid.NewGuid().ToString("N").Substring(0,8) + ".dwg");
+                    File.Move(staged, alternate);
+                    result.OutputPath = alternate;
+                    result.Messages.Add("原始文件被占用：" + target + "，请使用另存的成品：" + alternate);
+                    return;
+                }
+            }
         }
 
         /// <summary>

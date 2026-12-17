@@ -1,0 +1,9 @@
+OPEN D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\batch-input-a\BatchSame.SLDDRW -> D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\batch-input-a\BatchSame.SLDDRW e=0 w=128 count=2
+CLOSE count=1 path=D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\batch-input-a\BatchSame.SLDDRW
+REMAIN null
+OPEN D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\batch-input-b\BatchSame.slddrw -> D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\batch-input-b\BatchSame.slddrw e=0 w=0 count=2
+CLOSE count=1 path=D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\batch-input-b\BatchSame.slddrw
+REMAIN null
+OPEN D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\batch-input-a\BatchSame.SLDDRW -> D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\batch-input-a\BatchSame.SLDDRW e=0 w=0 count=2
+CLOSE count=1 path=D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\p2-batch\batch-input-a\BatchSame.SLDDRW
+REMAIN null

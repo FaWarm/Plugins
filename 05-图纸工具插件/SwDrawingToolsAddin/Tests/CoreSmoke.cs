@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
@@ -19,6 +19,16 @@ namespace SwDrawingToolsAddin.Smoke
             try
             {
                 var export = new ExportResult();
+                var publish = typeof(ExportResult).Assembly.GetType("SwDrawingToolsAddin.DwgPostProcessor")
+                    .GetMethod("Publish", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+                string raw = Path.Combine(temp,"raw.dwg"), staged = raw + ".tmp";
+                File.WriteAllText(raw,"raw");
+                File.WriteAllText(staged,"finished");
+                var locked = new ExportResult { OutputPath = raw };
+                using (File.Open(raw,FileMode.Open,FileAccess.Read,FileShare.Read))
+                    publish.Invoke(null,new object[] { staged,raw,locked });
+                Check(locked.OutputPath != raw && File.ReadAllText(locked.OutputPath) == "finished" &&
+                    File.ReadAllText(raw) == "raw","Locked DWG fallback");
                 if (!export.Summary.StartsWith("导出失败")) throw new Exception("Missing DWG");
                 export.OutputPath = "sample.dwg";
                 if (!export.Summary.StartsWith("部分成功")) throw new Exception("Incomplete polish");
@@ -47,6 +57,11 @@ namespace SwDrawingToolsAddin.Smoke
                 TestTemplateStyles(temp);
                 TestFontMap(temp);
                 TestCheckRules();
+                TestTextGeometry();
+                TestRegionClassification();
+                TestAvoidanceAndPages();
+                TestExportVerification(temp);
+                TestBatch(temp);
                 var axis = new CheckRules.Axis(false, 5, 10, 0);
                 Check(axis.Crosses(new CheckRules.Axis(true, 3, 0, 10)), "Interior crossing");
                 Check(!axis.Crosses(new CheckRules.Axis(true, 0, 0, 10)), "Endpoint contact");
@@ -438,6 +453,219 @@ namespace SwDrawingToolsAddin.Smoke
 
             Check(CheckRules.UnitIssue("50 mm") != null, "显式长度单位应判定为 A05 问题。");
             Check(CheckRules.UnitIssue("(20)") == null, "(20) 属参考尺寸 C05，不应判定为单位问题。");
+        }
+
+        private static void TestTextGeometry()
+        {
+            var horizontal = new TextRect(50, 50, 0, 10, 3.5, true);
+            var rotated = new TextRect(53, 50, Math.PI / 2, 10, 3.5, true);
+            Check(horizontal.OverlapRatio(rotated) < .8,
+                "旋转文字应按实际有向范围判定，不按轴对齐框误报 D01。");
+
+            var endpoint = new Segment2D { X1 = 0, Y1 = 0, X2 = 10, Y2 = 0 };
+            var atEnd = new Segment2D { X1 = 10, Y1 = -5, X2 = 10, Y2 = 5 };
+            var inside = new Segment2D { X1 = 5, Y1 = -5, X2 = 5, Y2 = 5 };
+            Check(!endpoint.ProperIntersects(atEnd, .02), "端点相接不得报交叉。");
+            Check(endpoint.ProperIntersects(inside, .02), "内部交叉必须报交叉。");
+
+            var brokenA = new Segment2D { X1 = 0, Y1 = 0, X2 = 10, Y2 = 0 };
+            var brokenB = new Segment2D { X1 = 12, Y1 = 0, X2 = 20, Y2 = 0 };
+            var inGap = new Segment2D { X1 = 11, Y1 = -5, X2 = 11, Y2 = 5 };
+            Check(!brokenA.ProperIntersects(inGap, .02) && !brokenB.ProperIntersects(inGap, .02),
+                "断开线间隙内的线段不得误报交叉。");
+
+            var diagonal = new Segment2D { X1 = 0, Y1 = 0, X2 = 10, Y2 = 10 };
+            var parallel = new Segment2D { X1 = 0, Y1 = 5, X2 = 10, Y2 = 15 };
+            Check(diagonal.ProperIntersects(new Segment2D { X1 = 0, Y1 = 10, X2 = 10, Y2 = 0 }, .02),
+                "斜向内部交叉必须检出。");
+            double? gap = diagonal.ParallelGap(parallel);
+            Check(gap.HasValue && gap.Value > 3 && gap.Value < 4, "斜向平行线间距计算错误。");
+            Check(!diagonal.ParallelGap(new Segment2D { X1 = 20, Y1 = 20, X2 = 30, Y2 = 30 }).HasValue,
+                "无投影重叠的平行线不应计入间距。");
+
+            var arc = new Arc2D { Cx = 0, Cy = 0, R = 10, Start = 0, End = Math.PI / 2 };
+            var geometry = new TextGeometry();
+            geometry.Texts.Add(new TextRect(10, 0, 0, 2, 2, true));
+            geometry.Arcs.Add(arc);
+            Check(geometry.TextHits(arc), "文字实际范围压到圆弧必须检出。");
+            var clear = new TextGeometry();
+            clear.Texts.Add(new TextRect(40, 40, 0, 2, 2, true));
+            Check(!clear.TextHits(arc), "远离圆弧的文字不得误报压弧。");
+        }
+
+        private static void TestRegionClassification()
+        {
+            var report = new RegionReport {
+                Paper = new RegionRect(0, 0, 1189, 841),
+                Frame = new RegionRect(5, 5, 1184, 836),
+                FrameFrom = "模板草图"
+            };
+            var options = new RegionOptions();
+            var inside = new ViewRegion { Body = new RegionRect(100, 100, 300, 250) };
+            DrawingRegionService.Classify(inside, report, options);
+            Check(inside.Classification == "框内", "框内视图分类错误：" + inside.Classification);
+            var outside = new ViewRegion { Body = new RegionRect(1250, 100, 1400, 250) };
+            DrawingRegionService.Classify(outside, report, options);
+            Check(outside.Classification == "框外", "纸外视图分类错误：" + outside.Classification);
+            var cross = new ViewRegion { Body = new RegionRect(1150, 100, 1400, 250) };
+            DrawingRegionService.Classify(cross, report, options);
+            Check(cross.Classification == "跨框", "跨框视图分类错误：" + cross.Classification);
+            var unknown = new ViewRegion();
+            DrawingRegionService.Classify(unknown, report, options);
+            Check(unknown.Classification == "无法判定", "缺投影视图应保留为无法判定。");
+            var markupsOutside = new ViewRegion {
+                Body = new RegionRect(100, 100, 300, 250),
+                Markups = new RegionRect(60, 100, 330, 250)
+            };
+            DrawingRegionService.Classify(markupsOutside, report, options);
+            Check(markupsOutside.Classification == "框内", "标注在留边内仍应算框内。");
+            var crossMarkup = new ViewRegion {
+                Body = new RegionRect(100, 100, 300, 250),
+                Markups = new RegionRect(60, 100, 1200, 250)
+            };
+            DrawingRegionService.Classify(crossMarkup, report, options);
+            Check(crossMarkup.Classification == "跨框", "局部越界标注不得整视图漏报。");
+            var all = new List<ViewRegion> { inside, outside, cross, unknown, markupsOutside, crossMarkup };
+            var summary = new RegionReport { Views = all, FrameFrom = "模板草图" };
+            Check(summary.Summary().Contains("视图 6"), "范围汇总数量错误。");
+            RegionSelection.ToggleAuxiliary(outside);
+            Check(outside.IsAuxiliary && !outside.IncludeInCheck, "辅助视图应默认退出检查汇总。");
+            Check(RegionSelection.VisibleCount(summary, true) == 5, "收起辅助视图后数量错误。");
+            Check(RegionSelection.VisibleCount(summary, false) == 6, "展开后应恢复全部视图。");
+            RegionSelection.SelectAll(summary);
+            Check(!outside.IsAuxiliary && outside.IncludeInCheck &&
+                  RegionSelection.VisibleCount(summary, true) == 6, "恢复全选后数量应一致。");
+        }
+
+        private static void TestAvoidanceAndPages()
+        {
+            var zone = new AvoidZone("表区", "测试表区", new double[] { 40, 0, 60, 10 }, "实际");
+            var space = new LayoutSpace { Bounds = new double[] { 0, 0, 200, 100 } };
+            space.AvoidZones.Add(zone);
+            Check(space.Obstacle(50, 5, 2, 2) == "表区", "布局空间应识别表区避让。");
+            Check(space.Obstacle(10, 5, 2, 2) == null, "远离避让区不得误判。");
+            Check(AvoidanceRules.Hits(zone.Rect, new double[] { 61, 0, 70, 10 }, 2), "避让外扩 2 mm 应命中。");
+            Check(!AvoidanceRules.Hits(zone.Rect, new double[] { 62.5, 0, 70, 10 }, 2), "超出外扩范围不应命中。");
+
+            var avoidance = new AvoidanceReport { SheetName = "S1" };
+            avoidance.Zones.Add(zone);
+            avoidance.Zones.Add(new AvoidZone("符号说明", "注释1", new double[] { 5, 5, 8, 7 }, "估算"));
+            AvoidanceRules.Count(avoidance);
+            Check(avoidance.ExactCount == 1 && avoidance.EstimatedCount == 1, "避让区统计错误。");
+
+            var options = new LayoutOptions { MaxMoveMm = 10, GapMm = 3 };
+            var locked = new DimItem { Name = "LOCK", Text = "123", OldX = 20, OldY = 20, Side = "右", Locked = true };
+            var free = new DimItem { Name = "FREE", Text = "123", OldX = 20, OldY = 20, Side = "右" };
+            DimLayoutEngine.Plan(new List<DimItem> { locked }, new[] { 0d, 0d, 100d, 100d }, options, space);
+            Check(locked.Skipped && !locked.Moved && locked.OldX == locked.NewX && locked.OldY == locked.NewY,
+                "锁定尺寸不得参与避让移动。");
+            DimLayoutEngine.Plan(new List<DimItem> { free }, new[] { 0d, 0d, 100d, 100d }, options, space);
+            Check(!free.Locked && !free.Skipped && free.Reason == "保持原位置", "未锁定尺寸不应被当作锁定跳过。");
+
+            var scope = new PageScopeSpec { Scope = "当前页" };
+            Check(scope.Includes("S1", "S1"), "当前页范围应包含活动页。");
+            Check(!scope.Includes("S2", "S1"), "当前页范围不得包含其他页。");
+            scope.Scope = "指定页";
+            scope.SheetName = "S2";
+            Check(scope.Includes("S2", "S1") && !scope.Includes("S1", "S1"), "指定页范围错误。");
+            scope.Scope = "全部页";
+            Check(scope.Includes("S1", "S1") && scope.Includes("S2", "S1"), "全部页范围错误。");
+
+            var scales = new List<double> { .2, .2, .5, .1 };
+            Check(Math.Abs(PageRules.ModeScale(scales) - .2) < 1e-9, "页比例众数错误。");
+            Check(PageRules.IsDetail(3, "局部视图 I (1:2)", .5, .2), "局部放大视图应被识别。");
+            Check(!PageRules.IsDetail(4, "工程图视图12", .2, .2), "同页比例普通视图不应误判放大。");
+            Check(PageRules.ScaleText(.2) == "1:5" && PageRules.ScaleText(.5) == "1:2", "比例文本格式错误。");
+        }
+
+        private static void TestExportVerification(string temp)
+        {
+            Check(DwgVerificationService.ParseOutcome(0, "VERIFY_OK entities=3", "", false) == "Passed",
+                "核验 PASS 分支失败。");
+            Check(DwgVerificationService.ParseOutcome(1, "VERIFY_OK entities=3", "", false) == "Failed",
+                "非零退出码必须判为核验失败。");
+            Check(DwgVerificationService.ParseOutcome(0, "FAILED: 颜色位编码异常", "", false) == "Failed",
+                "颜色异常输出必须判为核验失败。");
+            Check(DwgVerificationService.ParseOutcome(0, "", "", true) == "Failed",
+                "超时必须判为核验失败。");
+            Check(DwgVerificationService.ParseOutcome(0, "验证通过但没有成功标记", "", false) == "Failed",
+                "缺少成功标记必须判为核验失败。");
+
+            var r = new ExportResult();
+            r.OutputPath = "sample.dwg";
+            r.VerificationStatus = "Passed";
+            Check(r.Summary.StartsWith("验证通过"), "验证通过摘要不正确。");
+            r.VerificationStatus = "Failed";
+            r.VerificationEvidence = "evidence.log";
+            Check(r.Summary.StartsWith("验证失败") && r.Summary.Contains("evidence.log"),
+                "验证失败摘要必须含证据路径。");
+            r.VerificationStatus = "NotRun";
+            Check(r.Summary.StartsWith("部分成功"), "未核验时摘要应保持部分成功。");
+
+            var missing = new DwgVerificationService(Path.Combine(temp, "missing-verify.py"), 1000);
+            var missingResult = new ExportResult();
+            missing.Run("missing.dwg", missingResult);
+            Check(missingResult.VerificationStatus == "Failed" &&
+                  missingResult.VerificationDetail.Contains("missing-verify.py"),
+                "核验脚本缺失必须返回失败原因。");
+
+            string absent = Path.Combine(temp, "no-drawfontmap.txt");
+            Check(FontMapInstaller.CheckWriteCondition(absent) != null,
+                "字体映射目标不存在时必须阻止写入。");
+            string writable = Path.Combine(temp, "drawfontmap.txt");
+            File.WriteAllText(writable, "FONT_MAP");
+            Check(FontMapInstaller.CheckWriteCondition(writable) == null,
+                "可写字体映射目标应通过写入条件检查。");
+        }
+
+        private static void TestBatch(string temp)
+        {
+            string dirA = Path.Combine(temp, "batch-a");
+            string dirB = Path.Combine(temp, "batch-b");
+            string outDir = Path.Combine(temp, "batch-out");
+            Directory.CreateDirectory(dirA);
+            Directory.CreateDirectory(dirB);
+            Directory.CreateDirectory(outDir);
+            string a = Path.Combine(dirA, "SameName.SLDDRW");
+            string b = Path.Combine(dirB, "SameName.slddrw");
+            string c = Path.Combine(dirB, "Other.SLDDRW");
+            File.WriteAllText(a, "a");
+            File.WriteAllText(b, "b");
+            File.WriteAllText(c, "c");
+            File.WriteAllText(Path.Combine(outDir, "Other.dwg"), "existing");
+
+            var sources = BatchRules.Normalize(new string[] { a, b, c, a, Path.Combine(temp, "missing.SLDDRW") }, outDir);
+            Check(sources.Count == 4, "批处理队列应去除重复文件，缺失文件保留由逐张报告说明。");
+            Check(sources[0].OutputName == "SameName" && sources[1].OutputName == "SameName_2",
+                "同名图纸必须分配不同输出基名。");
+            Check(sources[2].OutputName == "Other_2", "已有 DWG 不得被同名输出覆盖。");
+
+            var options = new BatchOptions { MaxRetries = 99 };
+            Check(options.Clamped().MaxRetries == 5, "重试次数必须收敛到 0–5。");
+            var failing = new BatchItemResult { Status = "失败", Error = "打开图纸失败（errors=1）。", Retryable = true };
+            var permanent = new BatchItemResult { Status = "失败", Error = "图纸只读，已停止。" };
+            var verification = new BatchItemResult { Status = "验证失败", Error = "核验失败" };
+            Check(BatchRules.IsRetryable(failing), "打开失败应允许重试。");
+            Check(!BatchRules.IsRetryable(permanent), "只读等前置失败不应重试。");
+            Check(!BatchRules.IsRetryable(verification), "核验失败应保留 DWG 供人工复核，不重试。");
+
+            var report = new BatchReport();
+            report.Items.Add(new BatchItemResult { Status = "成功" });
+            report.Items.Add(new BatchItemResult { Status = "失败" });
+            report.Items.Add(new BatchItemResult { Status = "跳过" });
+            report.Items.Add(new BatchItemResult { Status = "取消" });
+            report.Items.Add(new BatchItemResult { Status = "部分成功" });
+            report.Recompute();
+            Check(report.SuccessCount == 1 && report.FailedCount == 1 && report.SkippedCount == 1 &&
+                  report.CancelledCount == 1 && report.PartialCount == 1, "批处理汇总统计错误。");
+            string reportPath = BatchRules.WriteReport(report, temp);
+            Check(File.Exists(reportPath) && File.ReadAllText(reportPath).Contains("成功 1"),
+                "批处理报告未写入统计。");
+
+            var cancel = new BatchCancel();
+            Check(!cancel.IsRequested, "取消标志默认应为 false。");
+            cancel.Cancel();
+            Check(cancel.IsRequested, "取消标志应可置位。");
         }
 
         private static void TestPythonOutputEncoding(string temp)
