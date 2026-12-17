@@ -31,3 +31,6 @@ venv/
 ~$*
 Thumbs.db
 Desktop.ini
+
+# DWG 导出中间临时副本
+*-dwgtmp-*.slddrw
