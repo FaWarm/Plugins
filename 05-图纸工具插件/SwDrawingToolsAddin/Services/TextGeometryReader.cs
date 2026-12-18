@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using SolidWorks.Interop.sldworks;
 
@@ -29,11 +29,10 @@ namespace SwDrawingToolsAddin
                         if (!(height > 0)) height = textHeightMm;
                         if (!(width > 0)) width = Math.Max(textHeightMm, item.WidthM);
                         if (!(width > 0)) continue;
-                        double ux = Math.Cos(angle), uy = Math.Sin(angle);
-                        geometry.Texts.Add(new TextRect(
-                            pos[0] * 1000 + ux * width / 2,
-                            pos[1] * 1000 + uy * width / 2,
-                            angle, width, height, true));
+                        TextRect rect = FromAnchor(pos[0] * 1000, pos[1] * 1000, angle, width, height, true);
+                        string label = null;
+                        try { label = data.GetTextAtIndex(i) as string; } catch (Exception) { }
+                        geometry.Texts.Add(TextLineRules.TrimToInk(rect, label));
                     }
 
                     int lineCount = data.GetLineCount();
@@ -74,6 +73,33 @@ namespace SwDrawingToolsAddin
             geometry.HasActualData = true;
             foreach (TextRect rect in geometry.Texts) geometry.HasActualData &= rect.Exact;
             return geometry;
+        }
+
+        /// <summary>
+        /// 由 SolidWorks 文字锚点（文本框底边中点）换算有向文字框中心。
+        /// 沿文字方向偏移半个框宽，再沿文字法向（-sin, cos）偏移半个字高；
+        /// 旧实现只加了沿字向的半宽，导致水平文字框整体下移半个字高、竖排文字向一侧偏斜。
+        /// </summary>
+        internal static TextRect FromAnchor(double anchorXmm, double anchorYmm, double angle,
+            double widthMm, double heightMm, bool exact)
+        {
+            return TextLineRules.FromAnchor(anchorXmm, anchorYmm, angle, widthMm, heightMm, exact);
+        }
+
+        /// <summary>由 IDisplayData 的文字项构造实际文字框，供避让区等复用同一锚点口径。</summary>
+        internal static TextRect FromDisplay(DisplayData data, int index)
+        {
+            if (data == null) return new TextRect();
+            double[] pos = data.GetTextPositionAtIndex(index) as double[];
+            if (pos == null || pos.Length < 2) return new TextRect();
+            double angle = data.GetTextAngleAtIndex(index);
+            double width = data.GetTextInBoxWidthAtIndex(index) * 1000;
+            double height = data.GetTextHeightAtIndex(index) * 1000;
+            if (!(width > 0 && height > 0)) return new TextRect();
+            TextRect rect = FromAnchor(pos[0] * 1000, pos[1] * 1000, angle, width, height, true);
+            string label = null;
+            try { label = data.GetTextAtIndex(index) as string; } catch (Exception) { }
+            return TextLineRules.TrimToInk(rect, label);
         }
 
         /// <summary>筛选穿过文字标注点的尺寸线段；端点接触允许 0.05 mm 容差。</summary>

@@ -77,6 +77,13 @@ namespace SwDrawingToolsAddin
         public bool ConnectToSW(object ThisSW, int Cookie)
         {
             Log("ConnectToSW start");
+            // 运行时兜底：缺失字体自动补齐（用户级，无需管理员）。失败不阻断插件加载。
+            try
+            {
+                var fontResult = FontProvisionService.EnsureAll(false);
+                Log("FontProvision: " + fontResult.Summary);
+            }
+            catch (Exception fontExc) { Log("FontProvision skipped: " + fontExc.Message); }
             try
             {
                 string asmLocation = typeof(SwDrawingToolsConnect).Assembly.Location;

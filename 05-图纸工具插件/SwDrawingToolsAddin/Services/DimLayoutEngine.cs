@@ -1,16 +1,18 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace SwDrawingToolsAddin
 {
     /// <summary>
     /// 工程图尺寸布局算法（纯计算，不依赖 SolidWorks COM，可离线冒烟）。
-    /// 坐标单位为 mm。策略：保留工程图中已经合理的尺寸定位，默认仅处理文字框严重重叠，
-    /// 沿垂直于尺寸文字方向、朝远离视图中心的方向做最小位移。
+    /// 坐标单位为 mm。策略：保留工程图中已经合理的尺寸定位，只处理实际文字框的严重重叠与
+    /// 文字被可见图线（尺寸线/尺寸界线/引线/符号框线）穿过的情况，沿最小位移方向避开。
+    /// 文字框取 SolidWorks 实际显示范围（含旋转/多行/上下偏差）；读不到时才回退估算框。
     /// </summary>
     public static class DimLayoutEngine
     {
         private const double Eps = 0.2;
+        private const double StepMm = 0.5;
 
         public static void Plan(List<DimItem> items, double[] outlineMm, LayoutOptions options)
         {
@@ -30,7 +32,6 @@ namespace SwDrawingToolsAddin
             double top = outlineMm[3];
             double midX = (left + right) / 2;
             double midY = (bottom + top) / 2;
-            double gap = Math.Max(0, options.GapMm);
             double textH = Math.Max(1, options.TextHeightMm);
             space.AvoidPadMm = options.AvoidPadMm;
 
@@ -41,6 +42,8 @@ namespace SwDrawingToolsAddin
                 item.Moved = false;
                 item.Skipped = false;
                 item.Reason = "";
+                item.ConflictBox = null;
+                item.ConflictAnnotations = null;
                 Classify(item, left, bottom, right, top);
 
                 if (item.Hidden)
@@ -62,34 +65,335 @@ namespace SwDrawingToolsAddin
                     item.Reason = "非线性尺寸（半径/直径/角度）保持原位";
                     continue;
                 }
-
             }
 
+            // 国标自动布局：可选，先于冲突整理执行；只处理视图外部水平/竖直线性尺寸，
+            // 已移动项不再进入后续重叠/压线移动，避免二次位移破坏分层。
+            if (options.AutoArrange)
+                AutoLayoutPlanner.Plan(items, space, options, textH);
+
+            // 第二阶段：文字严重重叠。按实际文字框（墨迹口径）判定，朝远离另一方的最小方向移动。
             for (int i = 0; i < items.Count; i++)
             {
                 var a = items[i];
                 for (int j = i + 1; j < items.Count; j++)
                 {
                     var b = items[j];
-                    if (a.Hidden || b.Hidden || (a.Skipped && b.Skipped) || !BoxesOverlap(a, b, textH)) continue;
-                    var mover = a.Skipped ? b : b.Skipped ? a : ChooseMover(a, b, midX, midY);
-                    var other = mover == a ? b : a;
-                    bool vertical = IsVertical(mover);
-                    double sign = Direction(mover);
-                    double start = vertical
-                        ? sign * (other.NewX - mover.OldX) + HalfW(mover, textH) + HalfW(other, textH)
-                        : sign * (other.NewY - mover.OldY) + HalfH(mover, textH) + HalfH(other, textH);
-                    Place(mover, items, space, options.MaxMoveMm, textH, start + gap + .1, "文字重叠");
+                    if (a.Hidden || b.Hidden || (a.Skipped && b.Skipped)) continue;
+                    if (OverlapAtCurrent(a, b, textH) < TextLineRules.PreciseOverlapRatio) continue;
+                    DimItem mover;
+                    if (a.Moved || b.Moved)
+                    {
+                        if (a.Moved && !b.Moved && !b.Skipped) mover = b;
+                        else if (b.Moved && !a.Moved && !a.Skipped) mover = a;
+                        else continue;
+                    }
+                    else mover = a.Skipped ? b : b.Skipped ? a : ChooseMover(a, b, midX, midY);
+                    var other = ReferenceEquals(mover, a) ? b : a;
+                    SolveMove(mover, other, items, space, options.MaxMoveMm, textH, "文字重叠", true);
                 }
             }
+
+            // 第三阶段：文字压线（仅实际标注图线：尺寸线/尺寸界线/引线/符号框线）。
+            // 非线性尺寸（半径/直径/角度/孔标注）默认不参与重叠移动，但文字压线属于国标可读性硬约束：
+            // 开启压线整理后同样按最小位移避开，除非人工偏移文字或受边界/障碍限制。
             foreach (var item in items)
             {
-                if (item.Skipped || item.Moved) continue;
-                if (options.FixLineConflicts && space.HitsLine(item.OldX, item.OldY,
-                    HalfW(item, textH) * .75, HalfH(item, textH) * .75))
-                    Place(item, items, space, options.MaxMoveMm, textH, .5, "文字压线");
-                else item.Reason = "保持原位置";
+                if (item.Hidden || item.Locked || item.Moved) continue;
+                bool nonLinearPending = item.Skipped && item.Reason == "非线性尺寸（半径/直径/角度）保持原位";
+                if (item.Skipped && !nonLinearPending) continue;
+                if (!options.FixLineConflicts)
+                {
+                    if (!item.Skipped) item.Reason = "保持原位置";
+                    continue;
+                }
+                List<TextRect> hitRects;
+                List<DimItem> owners;
+                List<Segment2D> hitSegs;
+                if (!FindLineConflicts(item, space, textH, out hitRects, out owners, out hitSegs))
+                {
+                    if (!item.Skipped) item.Reason = "保持原位置";
+                    continue;
+                }
+                if (nonLinearPending)
+                {
+                    item.Skipped = false;
+                    item.Reason = "";
+                }
+                RecordLineConflict(item, hitRects, owners, hitSegs);
+                if (item.OldOffsetText)
+                {
+                    item.Skipped = true;
+                    item.Reason = "文字压线，偏移文字保留原位待复核";
+                    continue;
+                }
+                SolveLineConflict(item, items, space, options.MaxMoveMm, textH);
             }
+
+            // 其余未处理项保持原位置文案。
+            foreach (var item in items)
+                if (!item.Skipped && !item.Moved && string.IsNullOrEmpty(item.Reason))
+                    item.Reason = "保持原位置";
+        }
+
+        private static void RecordLineConflict(DimItem item, List<TextRect> hitRects,
+            List<DimItem> owners, List<Segment2D> hitSegs)
+        {
+            if (owners != null)
+                foreach (DimItem owner in owners)
+                    if (owner != null) item.AddConflictAnnotation(owner.Annotation);
+            if (hitRects == null || hitSegs == null) return;
+            double[] box = null;
+            foreach (TextRect rect in hitRects)
+                foreach (Segment2D seg in hitSegs)
+                    box = SheetLineRules.UnionBox(box, SheetLineRules.FocusBox(rect, seg, 2.0));
+            item.MergeConflictBox(box);
+        }
+
+        /// <summary>检出穿过文字墨迹框的实际标注图线（不含自身标注的图线）。</summary>
+        private static bool FindLineConflicts(DimItem item, LayoutSpace space, double textH,
+            out List<TextRect> hitRects, out List<DimItem> owners, out List<Segment2D> hitSegs)
+        {
+            hitRects = new List<TextRect>();
+            owners = new List<DimItem>();
+            hitSegs = new List<Segment2D>();
+            if (space == null || space.SheetLines.Count == 0) return false;
+            // TextLineRules.Crosses 内部已按墨迹边距缩框，这里必须传原始实际文字框，避免二次缩框漏检边缘压线。
+            List<TextRect> rects = RectsOf(item, textH);
+            foreach (TextRect rect in rects)
+            {
+                foreach (SheetLine line in space.SheetLines)
+                {
+                    if (ReferenceEquals(line.Owner, item)) continue;
+                    if (!TextLineRules.Crosses(rect, line.Segment)) continue;
+                    hitRects.Add(rect);
+                    hitSegs.Add(line.Segment);
+                    if (line.Owner != null && !owners.Contains(line.Owner)) owners.Add(line.Owner);
+                }
+            }
+            return hitRects.Count > 0;
+        }
+
+        /// <summary>压线时的移动方向：优先沿文字法向/字向远离冲突图线，按最小位移选取可行方向。</summary>
+        private static void SolveLineConflict(DimItem item, List<DimItem> items, LayoutSpace space,
+            double limit, double textH)
+        {
+            List<TextRect> rects = RectsOf(item, textH);
+            List<DimItem> owners;
+            List<TextRect> hitRects;
+            List<Segment2D> hitSegs;
+            FindLineConflicts(item, space, textH, out hitRects, out owners, out hitSegs);
+            double angle = rects[0].Angle;
+            double ux = Math.Cos(angle), uy = Math.Sin(angle);
+            double vx = -uy, vy = ux;
+            double cx = rects[0].CenterX, cy = rects[0].CenterY;
+            double mx = 0, my = 0;
+            foreach (Segment2D seg in hitSegs)
+            {
+                mx += (seg.X1 + seg.X2) / 4;
+                my += (seg.Y1 + seg.Y2) / 4;
+            }
+            mx /= hitSegs.Count; my /= hitSegs.Count;
+            double dotV = vx * (mx - cx) + vy * (my - cy);
+            double dotU = ux * (mx - cx) + uy * (my - cy);
+            int sv = dotV > 1e-6 ? -1 : dotV < -1e-6 ? 1 : (IsVertical(item) ? 0 : Direction(item));
+            int su = dotU > 1e-6 ? -1 : dotU < -1e-6 ? 1 : (IsVertical(item) ? Direction(item) : 0);
+            if (sv == 0 && su == 0) sv = IsVertical(item) ? 1 : Direction(item);
+            var dirs = new List<double[]> {
+                new[] { vx * sv, vy * sv }, new[] { -vx * sv, -vy * sv },
+                new[] { ux * su, uy * su }, new[] { -ux * su, -uy * su }
+            };
+
+            double bestShift = double.PositiveInfinity;
+            double bestDx = 0, bestDy = 0;
+            string lastObstacle = "移动上限";
+            foreach (double[] dir in dirs)
+            {
+                if (Math.Abs(dir[0]) < 1e-9 && Math.Abs(dir[1]) < 1e-9) continue;
+                for (double shift = StepMm; shift <= limit + 1e-9; shift += StepMm)
+                {
+                    double dx = dir[0] * shift, dy = dir[1] * shift;
+                    string obstacle;
+                    if (CanPlace(item, dx, dy, items, space, textH, out obstacle))
+                    {
+                        if (shift < bestShift - 1e-9)
+                        {
+                            bestShift = shift; bestDx = dx; bestDy = dy;
+                        }
+                        break;
+                    }
+                    lastObstacle = obstacle;
+                    if (obstacle == "图纸留边" || obstacle == "相邻视图") break;
+                }
+            }
+
+            if (!double.IsInfinity(bestShift))
+            {
+                item.NewX = item.OldX + bestDx;
+                item.NewY = item.OldY + bestDy;
+                item.Moved = true;
+                item.Reason = "文字压线，移动 " + bestShift.ToString("0.0") + " mm";
+            }
+            else
+            {
+                item.Skipped = true;
+                item.Reason = "文字压线，受" + lastObstacle + "限制，保留原位待复核";
+            }
+        }
+
+        private static void SolveMove(DimItem mover, DimItem other, List<DimItem> items, LayoutSpace space,
+            double limit, double textH, string reason, bool awayFromOther)
+        {
+            if (mover.OldOffsetText)
+            {
+                mover.Skipped = true;
+                mover.Reason = reason + "，偏移文字保留原位待复核";
+                if (other != null) mover.AddConflictAnnotation(other.Annotation);
+                return;
+            }
+            List<TextRect> rects = RectsOf(mover, textH);
+            double angle = rects[0].Angle;
+            bool vertical = Math.Abs(Math.Sin(angle)) > Math.Abs(Math.Cos(angle));
+            double primaryDx = vertical ? 1 : 0, primaryDy = vertical ? 0 : 1;
+            double c1x = rects[0].CenterX, c1y = rects[0].CenterY;
+            double c2x = other != null && other.TextRects != null && other.TextRects.Count > 0
+                ? other.TextRects[0].CenterX : (other != null ? other.OldX : c1x);
+            double c2y = other != null && other.TextRects != null && other.TextRects.Count > 0
+                ? other.TextRects[0].CenterY : (other != null ? other.OldY : c1y);
+            int sp = Math.Sign((c1x - c2x) * primaryDx + (c1y - c2y) * primaryDy);
+            if (sp == 0) sp = Direction(mover);
+            string obstacle = "移动上限";
+            double dirX = primaryDx * sp, dirY = primaryDy * sp;
+            for (double shift = StepMm; shift <= limit + 1e-9; shift += StepMm)
+            {
+                double dx = dirX * shift, dy = dirY * shift;
+                if (CanPlace(mover, dx, dy, items, space, textH, out obstacle))
+                {
+                    mover.NewX = mover.OldX + dx;
+                    mover.NewY = mover.OldY + dy;
+                    mover.Moved = true;
+                    mover.Reason = reason + "，移动 " + shift.ToString("0.0") + " mm";
+                    if (other != null)
+                    {
+                        mover.AddConflictAnnotation(other.Annotation);
+                        List<TextRect> otherRects = RectsOf(other, textH);
+                        mover.MergeConflictBox(SheetLineRules.FocusBoxOfRects(
+                            RectsOf(mover, textH), otherRects, 2.0));
+                    }
+                    return;
+                }
+                if (obstacle == "图纸留边" || obstacle == "相邻视图") break;
+            }
+            mover.Skipped = true;
+            mover.Reason = reason + "，受" + obstacle + "限制，保留原位待复核";
+            if (other != null)
+            {
+                mover.AddConflictAnnotation(other.Annotation);
+                mover.MergeConflictBox(SheetLineRules.FocusBoxOfRects(
+                    RectsOf(mover, textH), RectsOf(other, textH), 2.0));
+            }
+        }
+
+        /// <summary>候选位移是否可行：文字框不越界、不入避让/邻视图、不压其他标注图线、不与文字重叠。</summary>
+        internal static bool CanPlace(DimItem item, double dx, double dy, List<DimItem> items,
+            LayoutSpace space, double textH, out string obstacle)
+        {
+            obstacle = "移动上限";
+            List<TextRect> rects = RectsOf(item, textH);
+            var moved = new List<TextRect>();
+            foreach (TextRect r in rects)
+                moved.Add(new TextRect(r.CenterX + dx, r.CenterY + dy, r.Angle, r.Width, r.Height, r.Exact));
+
+            // 1) 纸张留边、相邻视图、表区/符号/邻视图标注避让区。
+            foreach (TextRect r in moved)
+            {
+                double[] b = r.Bounds();
+                if (space != null && space.Bounds != null &&
+                    (b[0] < space.Bounds[0] || b[1] < space.Bounds[1] || b[2] > space.Bounds[2] || b[3] > space.Bounds[3]))
+                { obstacle = "图纸留边"; return false; }
+                if (space != null)
+                {
+                    foreach (double[] nb in space.Neighbors)
+                        if (b[2] > nb[0] && b[3] > nb[1] && b[0] < nb[2] && b[1] < nb[3])
+                        { obstacle = "相邻视图"; return false; }
+                    string zone = AvoidanceRules.FirstHit(space.AvoidZones, b, space.AvoidPadMm);
+                    if (zone != null) { obstacle = zone; return false; }
+                }
+            }
+
+            // 2) 其他标注的实际图线（按各标注当前目标位置平移）。
+            if (space != null)
+            {
+                foreach (SheetLine line in space.SheetLines)
+                {
+                    if (ReferenceEquals(line.Owner, item)) continue; // 自身标注随文字一起移动
+                    double odx = 0, ody = 0;
+                    if (line.Owner != null)
+                    {
+                        odx = line.Owner.NewX - line.Owner.OldX;
+                        ody = line.Owner.NewY - line.Owner.OldY;
+                    }
+                    Segment2D shifted = SheetLineRules.Displace(line, odx, ody);
+                    foreach (TextRect r in moved)
+                    {
+                        if (!TextLineRules.Crosses(r, shifted)) continue;
+                        obstacle = line.Owner != null ? "其他标注图线" : "标注图线";
+                        return false;
+                    }
+                }
+            }
+
+            // 3) 其他标注的文字框（墨迹口径重叠比例）。
+            foreach (DimItem other in items)
+            {
+                if (ReferenceEquals(other, item) || other.Hidden) continue;
+                double odx = other.NewX - other.OldX, ody = other.NewY - other.OldY;
+                foreach (TextRect orect in RectsOf(other, textH))
+                {
+                    TextRect o = new TextRect(orect.CenterX + odx, orect.CenterY + ody,
+                        orect.Angle, orect.Width, orect.Height, orect.Exact);
+                    foreach (TextRect r in moved)
+                        if (TextLineRules.InkOverlapRatio(r, o) >= TextLineRules.PreciseOverlapRatio)
+                        { obstacle = "其他标注"; return false; }
+                }
+            }
+            return true;
+        }
+
+        private static double OverlapAtCurrent(DimItem a, DimItem b, double textH)
+        {
+            double dxa = a.NewX - a.OldX, dya = a.NewY - a.OldY;
+            double dxb = b.NewX - b.OldX, dyb = b.NewY - b.OldY;
+            double best = 0;
+            foreach (TextRect ra in RectsOf(a, textH))
+                foreach (TextRect rb in RectsOf(b, textH))
+                {
+                    var ta = new TextRect(ra.CenterX + dxa, ra.CenterY + dya, ra.Angle, ra.Width, ra.Height, ra.Exact);
+                    var tb = new TextRect(rb.CenterX + dxb, rb.CenterY + dyb, rb.Angle, rb.Width, rb.Height, rb.Exact);
+                    best = Math.Max(best, TextLineRules.InkOverlapRatio(ta, tb));
+                }
+            return best;
+        }
+
+        /// <summary>尺寸的实际文字框；没有读取到实际几何时按方位/估算宽度合成，保持与旧版一致的估算口径。</summary>
+        internal static List<TextRect> RectsOf(DimItem item, double textH)
+        {
+            if (item.TextRects != null && item.TextRects.Count > 0) return item.TextRects;
+            double w = item.WidthM > 0 ? item.WidthM : EstimateWidth(item.Text, textH);
+            w = Math.Max(w, textH);
+            double angle = IsVertical(item) ? Math.PI / 2 : 0;
+            return new List<TextRect> { new TextRect(item.OldX, item.OldY, angle, w, textH, false) };
+        }
+
+        private static List<TextRect> InkRectsOf(DimItem item, double textH)
+        {
+            var result = new List<TextRect>();
+            foreach (TextRect r in RectsOf(item, textH))
+            {
+                TextRect ink = r.Shrink(TextLineRules.InkMarginMm);
+                if (ink.Width > 0 && ink.Height > 0) result.Add(ink);
+            }
+            return result;
         }
 
         private static int Direction(DimItem item)
@@ -97,52 +401,9 @@ namespace SwDrawingToolsAddin
             return item.Side == "右" || item.Side == "上" ? 1 : -1;
         }
 
-        private static void Place(DimItem item, List<DimItem> items, LayoutSpace space,
-            double limit, double height, double start, string reason)
-        {
-            if (item.OldOffsetText)
-            {
-                item.Skipped = true;
-                item.Reason = reason + "，偏移文字保留原位待复核";
-                return;
-            }
-            double w = HalfW(item, height), h = HalfH(item, height);
-            string obstacle = "移动上限";
-            bool vertical = IsVertical(item);
-            for (double shift = start; shift <= limit; shift += .5)
-            {
-                double x = item.OldX + (vertical ? Direction(item) * shift : 0);
-                double y = item.OldY + (vertical ? 0 : Direction(item) * shift);
-                obstacle = space.Obstacle(x, y, w, h);
-                if (obstacle == "图纸留边" || obstacle == "相邻视图") break;
-                if (obstacle != null) continue;
-                foreach (var other in items)
-                {
-                    if (other == item || other.Hidden) continue;
-                    // Any proposal may be unchecked, locked or fail to move.
-                    double width = w + HalfW(other, height), tall = h + HalfH(other, height);
-                    if ((Math.Abs(x - other.NewX) < width && Math.Abs(y - other.NewY) < tall) ||
-                        (Math.Abs(x - other.OldX) < width && Math.Abs(y - other.OldY) < tall))
-                    {
-                        obstacle = "其他标注";
-                        break;
-                    }
-                }
-                if (obstacle != null) continue;
-                item.NewX = x;
-                item.NewY = y;
-                item.Moved = true;
-                item.Reason = reason + "，向外移动 " + shift.ToString("0.0") + " mm";
-                return;
-            }
-            item.Skipped = true;
-            item.Reason = reason + "，受" + obstacle + "限制，保留原位待复核";
-        }
-
         /// <summary>
         /// 判断文字沿哪个方向排布：上/下尺寸文字水平，左/右尺寸文字竖直。
         /// 先按与视图四条边的距离判断，再退回到相对视图中心的方位判断。
-        /// 这样既能识别视图外侧尺寸，也能保留视图内部已有的链尺寸。
         /// </summary>
         private static void Classify(DimItem item, double left, double bottom, double right, double top)
         {
@@ -184,32 +445,6 @@ namespace SwDrawingToolsAddin
                 return h * 3;
             double w = s.Length * h * 0.62;
             return Math.Max(h * 2, w);
-        }
-
-        private static double HalfW(DimItem item, double textH)
-        {
-            return IsVertical(item) ? textH / 2 : Math.Max(item.WidthM, textH) / 2;
-        }
-
-        private static double HalfH(DimItem item, double textH)
-        {
-            return IsVertical(item) ? Math.Max(item.WidthM, textH) / 2 : textH / 2;
-        }
-
-        private static bool BoxesOverlap(DimItem a, DimItem b, double textH)
-        {
-            double aw = HalfW(a, textH);
-            double bw = HalfW(b, textH);
-            double ah = HalfH(a, textH);
-            double bh = HalfH(b, textH);
-
-            // 只有文字框在 X/Y 两个方向都几乎完全重合时才处理。
-            // 普通相邻尺寸即使有少量交叠也保持原样，避免连锁推动破坏工程图布局。
-            double overlapX = Math.Min(a.NewX + aw, b.NewX + bw) - Math.Max(a.NewX - aw, b.NewX - bw);
-            double overlapY = Math.Min(a.NewY + ah, b.NewY + bh) - Math.Max(a.NewY - ah, b.NewY - bh);
-            double minW = 2 * Math.Min(aw, bw);
-            double minH = 2 * Math.Min(ah, bh);
-            return overlapX > minW * 0.8 && overlapY > minH * 0.8;
         }
 
         private static DimItem ChooseMover(DimItem a, DimItem b, double midX, double midY)

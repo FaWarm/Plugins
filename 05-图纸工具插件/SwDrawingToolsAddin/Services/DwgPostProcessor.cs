@@ -81,12 +81,11 @@ namespace SwDrawingToolsAddin
             {
                 ToolConfig.WriteTextUtf8(spec, specJson);
                 bool started = false;
-                string[] commands = new string[] { "python", "py -3" };
+                string[] commands = PythonCommands();
                 foreach (string command in commands)
                 {
-                    int split = command.IndexOf(' ');
-                    string file = split < 0 ? command : command.Substring(0, split);
-                    string prefix = split < 0 ? "" : command.Substring(split + 1) + " ";
+                    string file, prefix;
+                    SplitPythonCommand(command, out file, out prefix);
                     var psi = CreatePythonProcess(file, prefix + args);
                     Process child;
                     try { child = Process.Start(psi); }
@@ -173,6 +172,42 @@ namespace SwDrawingToolsAddin
                     return;
                 }
             }
+        }
+
+        /// <summary>
+        /// 优先用安装包自带的精简 Python（InstallDir\python\python.exe），缺失时回退系统 python/py -3。
+        /// 这样普通电脑无需预装 Python/ezdxf/pywin32/LibreDWG 即可完整导出 DWG。
+        /// 路径含空格/中文时整段加引号；调用方按下标拆分命令与前缀。
+        /// </summary>
+        public static string[] PythonCommands()
+        {
+            var list = new List<string>();
+            string bundled = Path.Combine(ToolConfig.InstallDir, "python", "python.exe");
+            if (File.Exists(bundled))
+                list.Add("\"" + bundled + "\"");
+            list.Add("python");
+            list.Add("py -3");
+            return list.ToArray();
+        }
+
+        /// <summary>
+        /// 拆分 PythonCommands 中的条目为可执行文件与参数前缀，兼容带引号的含空格路径。
+        /// </summary>
+        public static void SplitPythonCommand(string command, out string file, out string prefix)
+        {
+            if (!string.IsNullOrEmpty(command) && command[0] == '"')
+            {
+                int end = command.IndexOf('"', 1);
+                if (end > 1)
+                {
+                    file = command.Substring(1, end - 1);
+                    prefix = (end + 1 < command.Length ? command.Substring(end + 1).Trim() : "") + " ";
+                    return;
+                }
+            }
+            int split = command.IndexOf(' ');
+            file = split < 0 ? command : command.Substring(0, split);
+            prefix = split < 0 ? "" : command.Substring(split + 1) + " ";
         }
 
         /// <summary>

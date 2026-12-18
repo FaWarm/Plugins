@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace SwDrawingToolsAddin
@@ -43,6 +43,20 @@ namespace SwDrawingToolsAddin
             double nx = -dy / len, ny = dx / len;
             double radius = Math.Abs(nx * Ux + ny * Uy) * Width / 2 + Math.Abs(nx * Vx + ny * Vy) * Height / 2;
             return Math.Abs(nx * mx + ny * my) <= radius + eps;
+        }
+
+        /// <summary>四边各内缩 margin 后的框；用于排除框边留白接触。</summary>
+        public TextRect Shrink(double margin)
+        {
+            return new TextRect(CenterX, CenterY, Angle,
+                Math.Max(0, Width - 2 * margin), Math.Max(0, Height - 2 * margin), Exact);
+        }
+
+        /// <summary>沿文字方向内缩 alongMm、法向内缩 normalMm；Width 沿文字方向，Height 沿法向。</summary>
+        public TextRect ShrinkAxis(double alongMm, double normalMm)
+        {
+            return new TextRect(CenterX, CenterY, Angle,
+                Math.Max(0, Width - 2 * alongMm), Math.Max(0, Height - 2 * normalMm), Exact);
         }
 
         /// <summary>两有向矩形交叠面积 / 较小矩形面积。</summary>
@@ -139,6 +153,110 @@ namespace SwDrawingToolsAddin
         }
     }
 
+    /// <summary>
+    /// 文字—图线冲突的纯计算口径（GB/T 4458.4：尺寸数字不可被任何图线通过）。
+    /// 实际文字框的基线边与尺寸线/引线贴边是标准排布（文字在尺寸线上方或左侧），
+    /// 因此先按墨迹边距内缩再判定，只有图线真正进入字形区域才计为压线。
+    /// </summary>
+    public static class TextLineRules
+    {
+        /// <summary>兼容旧口径（保留给诊断），实际字形范围请用 GlyphCore。</summary>
+        public const double InkMarginMm = 0.3;
+        /// <summary>
+        /// SolidWorks GetTextPositionAtIndex 返回的标注点位于文字框底边下方：
+        /// 文字与尺寸线/引线的间距约为 0.22 倍字高（默认 3.5mm 字高约 0.77mm，与
+        /// Annotation.GetTextFormat(0).CharHeightInPts 乘 0.000064m 一致）。
+        /// </summary>
+        public const double NormalGapFactor = 0.22;
+        /// <summary>
+        /// GetTextInBoxWidth 给出的框宽含字距留白；Reader 会按文字内容收紧 Width 到字形宽度，
+        /// 此处再给笔画外沿留少量安全边距（0.04 倍字高）。
+        /// </summary>
+        public const double AlongPadFactor = 0.04;
+        /// <summary>文字框高度方向的上下留白（字形墨迹高约 0.77 倍框高）。</summary>
+        public const double NormalPadFactor = 0.115;
+        /// <summary>实际文字框重叠判定比例（相对较小框，字形框口径）。</summary>
+        public const double PreciseOverlapRatio = 0.25;
+
+        /// <summary>
+        /// 由 SolidWorks 文字位置点换算有向文字框中心：
+        /// 沿字向偏移半个框宽；法向 (-sin, cos) 偏移半字高再加文字与尺寸线间距（0.22 倍字高）。
+        /// </summary>
+        public static TextRect FromAnchor(double anchorXmm, double anchorYmm, double angle,
+            double widthMm, double heightMm, bool exact)
+        {
+            double ux = Math.Cos(angle), uy = Math.Sin(angle);
+            double vx = -uy, vy = ux;
+            double normal = heightMm * (0.5 + NormalGapFactor);
+            return new TextRect(
+                anchorXmm + ux * widthMm / 2 + vx * normal,
+                anchorYmm + uy * widthMm / 2 + vy * normal,
+                angle, widthMm, heightMm, exact);
+        }
+
+        /// <summary>
+        /// 依据 IDisplayData.GetTextAtIndex 的实际显示字符串，把 GetTextInBoxWidth 的
+        /// 宽框（含两端留白）收紧为字形宽度；超出框宽的按框宽处理。占位符按单个符号估宽。
+        /// </summary>
+        public static TextRect TrimToInk(TextRect rect, string text)
+        {
+            double h = Math.Max(0, rect.Height);
+            if (h <= 0 || string.IsNullOrEmpty(text)) return rect;
+            text = text.Trim();
+            if (text.Length == 0) return rect;
+            double sum = 0;
+            for (int i = 0; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (c == '<')
+                {
+                    int close = text.IndexOf('>', i + 1);
+                    if (close > i)
+                    {
+                        sum += 0.65 * h;
+                        i = close;
+                        continue;
+                    }
+                }
+                if (c == '\r' || c == '\n') continue;
+                if (c >= 0x2E80) sum += 0.92 * h;
+                else if (c == ' ') sum += 0.30 * h;
+                else if (c == '.' || c == ',' || c == ':' || c == '\'') sum += 0.20 * h;
+                else if (c == '-' || c == '~') sum += 0.35 * h;
+                else sum += 0.38 * h;
+            }
+            double tight = Math.Max(0.4 * h, Math.Min(rect.Width, sum));
+            return new TextRect(rect.CenterX, rect.CenterY, rect.Angle, tight, rect.Height, rect.Exact);
+        }
+
+        /// <summary>从显示文字框扣除两端空白与上下行距，得到实际字形范围。</summary>
+        public static TextRect GlyphCore(TextRect rect)
+        {
+            double h = Math.Max(0, rect.Height);
+            return rect.ShrinkAxis(AlongPadFactor * h, NormalPadFactor * h);
+        }
+
+        public static bool Crosses(TextRect rect, Segment2D seg)
+        {
+            if (!seg.Valid || seg.Length < .05) return false;
+            TextRect ink = GlyphCore(rect);
+            if (ink.Width <= 0 || ink.Height <= 0) return false;
+            return ink.Hits(seg);
+        }
+
+        public static bool Crosses(TextRect rect, Arc2D arc)
+        {
+            foreach (Segment2D seg in arc.Segments(16))
+                if (Crosses(rect, seg)) return true;
+            return false;
+        }
+
+        public static double InkOverlapRatio(TextRect a, TextRect b)
+        {
+            return GlyphCore(a).OverlapRatio(GlyphCore(b));
+        }
+    }
+
     /// <summary>圆弧，按短弧采样为折线用于相交判定。</summary>
     public struct Arc2D
     {
@@ -196,6 +314,16 @@ namespace SwDrawingToolsAddin
             return best;
         }
 
+        /// <summary>按墨迹框（扣除框边行距）计算两标注文字的重叠比例。</summary>
+        public double InkOverlapRatio(TextGeometry other)
+        {
+            double best = 0;
+            foreach (TextRect a in Texts)
+                foreach (TextRect b in other.Texts)
+                    best = Math.Max(best, TextLineRules.InkOverlapRatio(a, b));
+            return best;
+        }
+
         public bool TextHits(Segment2D seg)
         {
             foreach (TextRect rect in Texts) if (rect.Hits(seg)) return true;
@@ -209,4 +337,5 @@ namespace SwDrawingToolsAddin
         }
     }
 }
+
 

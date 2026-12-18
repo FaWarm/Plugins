@@ -13,6 +13,8 @@ namespace SwDrawingToolsAddin
         /// <summary>D03 同侧平行尺寸间距推荐下限，mm（教材推荐值，非国标强制）。</summary>
         public double MinLineGapMm { get; set; }
         public bool Crossings = true, Spacing = true, Projection = true, Bounds = true;
+        /// <summary>实际文字框（墨迹框口径）重叠比例阈值；用于 D01 精确判定。</summary>
+        public double PreciseOverlapRatio { get; set; }
         public double Inset = 5;
         public bool CheckLayers { get; set; }
         public bool CheckDuplicates { get; set; }
@@ -21,6 +23,7 @@ namespace SwDrawingToolsAddin
         {
             TextHeightMm = 3.5;
             OverlapRatio = 0.8;
+            PreciseOverlapRatio = TextLineRules.PreciseOverlapRatio;
             MinLineGapMm = 5.0;
             CheckLayers = true;
             CheckDuplicates = true;
@@ -31,6 +34,8 @@ namespace SwDrawingToolsAddin
     public class CheckIssue
     {
         internal SolidWorks.Interop.sldworks.IAnnotation[] Targets;
+        /// <summary>定位视图框 [left,bottom,right,top]（mm）：实际文字框与冲突图线的并集，定位时只聚焦这里。</summary>
+        public double[] FocusBox { get; set; }
         public string Id { get; set; }
         public string Level { get; set; }
         public string Category { get; set; }

@@ -87,6 +87,38 @@ class PaneLive
                 string.IsNullOrWhiteSpace(Get<TextBox>(view,"BatchDetailsBox").Text))
                 throw new Exception("Batch failure isolation or UI recovery failed");
             Console.WriteLine("Batch menu: failure isolated, actions restored, original single-document log intact");
+            if (args.Contains("--export"))
+            {
+                var connect=new SwDrawingToolsConnect();
+                typeof(SwDrawingToolsConnect).GetField("_sw",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(connect,sw);
+                typeof(SwDrawingToolsConnect).GetProperty("Instance").GetSetMethod(true).Invoke(null,new object[]{connect});
+                Inject(view,"_exporter",new DwgExportService(sw));
+                modes.SelectedIndex=0;
+                Click(view,"ExportButton");
+                if(Get<Button>(view,"ExportButton").IsEnabled)throw new Exception("Export did not enter busy state");
+                var exportFrame=new DispatcherFrame();
+                var exportTimer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(100)};
+                int pumpTicks=0;
+                var exportDeadline=DateTime.UtcNow.AddSeconds(180);
+                exportTimer.Tick+=(sender,e)=>
+                {
+                    pumpTicks++;
+                    if(Get<Button>(view,"ExportButton").IsEnabled || DateTime.UtcNow>=exportDeadline)
+                        exportFrame.Continue=false;
+                };
+                exportTimer.Start();
+                Dispatcher.PushFrame(exportFrame);
+                exportTimer.Stop();
+                if(!Get<Button>(view,"ExportButton").IsEnabled)throw new Exception("Export did not finish in 180s");
+                if(pumpTicks<2)throw new Exception("UI dispatcher did not pump during export");
+                string exportLog=Get<TextBox>(view,"ResultBox").Text;
+                if(!exportLog.Contains("导出核验：Passed"))throw new Exception("Export verification did not pass: "+exportLog);
+                if(!exportLog.Contains("流程") || exportLog.Contains("公差框校准") || exportLog.Contains("LINEWEIGHTS_OK") || exportLog.Contains("完整日志"))
+                    throw new Exception("Export result was not simplified: "+exportLog);
+                Console.WriteLine("Export menu: async + UI responsive ("+pumpTicks+" dispatcher ticks) + verification passed");
+                Console.WriteLine("---EXPORT RESULT---");
+                Console.WriteLine(exportLog);
+            }
             return 0;
         }
         catch(Exception ex) { Console.Error.WriteLine(ex.Message); return 1; }

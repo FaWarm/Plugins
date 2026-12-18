@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using SolidWorks.Interop.sldworks;
@@ -37,7 +37,19 @@ namespace SwDrawingToolsAddin
                 !ReferenceEquals(_sw.ActiveDoc, report.Source) ||
                 report.SheetName != DimLayoutService.CurrentSheet(report.Source))
                 throw new InvalidOperationException("请回到原图纸页重新检查。");
-            DimLayoutService.Highlight(report.Source, issue.Targets);
+            DimLayoutService.Highlight(report.Source, issue.FocusBox, issue.Targets);
+        }
+
+        /// <summary>D05 定位目标：文字所属标注 + 冲突图线所属标注（去重，不含无关对象）。</summary>
+        private static IAnnotation[] TargetsFor(DimItem text, List<DimItem> owners)
+        {
+            var targets = new List<IAnnotation> { text.Annotation };
+            if (owners != null)
+                foreach (DimItem owner in owners)
+                    if (owner != null && owner.Annotation != null &&
+                        !targets.Exists(t => ReferenceEquals(t, owner.Annotation)))
+                        targets.Add(owner.Annotation);
+            return targets.ToArray();
         }
 
         private sealed class ScanItem
@@ -174,10 +186,21 @@ namespace SwDrawingToolsAddin
 
             IView view = dd.IGetFirstView();
             int guard = 0;
+            int hiddenViews = 0;
             while (view != null && guard < 500)
             {
                 string viewName = "";
                 try { viewName = view.Name; } catch (Exception) { viewName = "视图" + guard.ToString(CultureInfo.InvariantCulture); }
+                // 隐藏视图不显示、不打印：其标注与图线不参与任何检查，避免对隐藏视图误报压线/重叠等。
+                bool viewVisible = true;
+                try { viewVisible = view.GetVisible(); } catch (Exception) { }
+                if (!viewVisible)
+                {
+                    hiddenViews++;
+                    try { view = view.IGetNextView(); } catch (Exception) { view = null; }
+                    guard++;
+                    continue;
+                }
                 double[] outline = null;
                 try { outline = DrawingDimensionReader.OutlineMm(view); } catch (Exception) { }
 
@@ -209,19 +232,7 @@ namespace SwDrawingToolsAddin
                     if (scan.Axis.HasValue) report.AxisCount++;
                     double w = CheckRules.HalfW(item, item.Side, textH), h = CheckRules.HalfH(item, item.Side, textH);
                     double x = item.OldX, y = item.OldY, margin = options.Inset;
-                    bool textHit = false;
-                    if (options.Projection && geometry.HasActualData)
-                    {
-                        foreach (TextRect rect in geometry.Texts)
-                            if (space.HitsText(rect)) { textHit = true; break; }
-                    }
-                    else if (options.Projection)
-                    {
-                        textHit = space.HitsLine(x,y,w*.75,h*.75);
-                    }
-                    if (textHit)
-                        report.Issues.Add(Geometry(item,null,"D05","疑似文字压线",
-                            (geometry.HasActualData ? "实际文字范围（含旋转/多行）" : "估算文字框中心区域") + "与视图投影线相交。"));
+                    // D05 文字压线在收集完全部标注的实际图线后统一判定（需与同视图其他标注的尺寸线/界线/引线比对）。
                     double[] bounds = geometry.HasActualData ? geometry.Bounds() : null;
                     if (bounds == null) bounds = new[] { x-w, y-h, x+w, y+h };
                     if (options.Bounds && (bounds[0] < margin || bounds[1] < margin ||
@@ -271,10 +282,82 @@ namespace SwDrawingToolsAddin
                 guard++;
             }
 
-            report.ScannedViews = guard;
+            report.ScannedViews = guard - hiddenViews;
             report.ScannedAnnotations = items.Count + report.HiddenCount;
 
-            // D01 文字框重叠（W）。对所有尺寸生效：文字读不到时按保守宽度估算。
+            // D05 文字压线：只与实际显示的标注图线（尺寸线/尺寸界线/引线/符号框线）比对。
+            // 说明：视图投影多段线包含被遮挡/隐藏边（分离工程图无法枚举可见实体），纳入会把不可见图线误报为压线，
+            // 故投影线仅用于 P1-A/P1-B 视图几何统计与 D02/D03，不再作为压线判据。
+            if (options.Projection)
+            {
+                var sheetLines = new List<SheetLine>();
+                foreach (ScanItem scan in items)
+                {
+                    foreach (Segment2D seg in scan.Geometry.Lines)
+                        if (seg.Valid && seg.Length > .05) sheetLines.Add(new SheetLine { Segment = seg, Owner = scan.Dim });
+                    foreach (Arc2D arc in scan.Geometry.Arcs)
+                        foreach (Segment2D seg in arc.Segments(16))
+                            if (seg.Valid && seg.Length > .02) sheetLines.Add(new SheetLine { Segment = seg, Owner = scan.Dim });
+                }
+                foreach (ScanItem scan in items)
+                {
+                    var hitRects = new List<TextRect>();
+                    var hitSegs = new List<Segment2D>();
+                    var owners = new List<DimItem>();
+                    bool fallbackHit = false;
+                    if (scan.Geometry.HasActualData)
+                    {
+                        foreach (TextRect rect in scan.Geometry.Texts)
+                            foreach (SheetLine line in sheetLines)
+                            {
+                                if (ReferenceEquals(line.Owner, scan.Dim)) continue; // 自身尺寸线在文字框基线边，属标准排布
+                                if (!TextLineRules.Crosses(rect, line.Segment)) continue;
+                                hitRects.Add(rect);
+                                hitSegs.Add(line.Segment);
+                                if (line.Owner != null && !owners.Contains(line.Owner)) owners.Add(line.Owner);
+                            }
+                    }
+                    else
+                    {
+                        // 无实际文字框时按估算框与标注图线判定。
+                        double w = CheckRules.HalfW(scan.Dim, scan.Dim.Side, textH), h = CheckRules.HalfH(scan.Dim, scan.Dim.Side, textH);
+                        var probe = new TextRect(scan.Dim.OldX, scan.Dim.OldY, 0, 2 * w, 2 * h, false);
+                        foreach (SheetLine line in sheetLines)
+                        {
+                            if (ReferenceEquals(line.Owner, scan.Dim)) continue;
+                            if (!TextLineRules.Crosses(probe, line.Segment)) continue;
+                            hitRects.Add(probe); hitSegs.Add(line.Segment);
+                            if (line.Owner != null && !owners.Contains(line.Owner)) owners.Add(line.Owner);
+                        }
+                        fallbackHit = hitRects.Count > 0;
+                    }
+                    if (hitRects.Count == 0) continue;
+                    double[] focus = null;
+                    foreach (TextRect rect in hitRects)
+                        foreach (Segment2D seg in hitSegs)
+                            focus = SheetLineRules.UnionBox(focus, SheetLineRules.FocusBox(rect, seg, 2.0));
+                    string ownerText = owners.Count == 0 ? "" :
+                        "；冲突线属于：" + string.Join("、", owners.ConvertAll(o => o.Name).ToArray()) + " 的尺寸线/尺寸界线/引线";
+                    report.Issues.Add(new CheckIssue
+                    {
+                        Targets = TargetsFor(scan.Dim, owners),
+                        FocusBox = focus,
+                        Id = "D05",
+                        Level = "W",
+                        Category = "清晰性/冲突",
+                        Title = "疑似文字压线",
+                        ViewName = scan.Dim.ViewName,
+                        ObjectName = scan.Dim.Name + ownerText,
+                        Detail = (scan.Geometry.HasActualData
+                            ? "实际字形范围（含旋转/多行/上下偏差，已按显示文字收紧框宽并扣除上下行距）"
+                            : "估算文字框中心区域") + "被标注图线（尺寸线/尺寸界线/引线）穿过" +
+                            (fallbackHit ? "。" : "，位于文字框内部" + ownerText + "。"),
+                        Suggestion = "尺寸数字不可被任何图线通过（GB/T 4458.4）；点击定位只选中该文字与冲突线，在“尺寸布局”页分析并应用自动布局或手工调整。"
+                    });
+                }
+            }
+
+            // D01 文字框重叠（W）。实际几何按墨迹框口径（扣除框边行距），估算框沿用可配置比例。
             for (int i = 0; i < items.Count; i++)
             {
                 for (int j = i + 1; j < items.Count; j++)
@@ -296,20 +379,23 @@ namespace SwDrawingToolsAddin
                                 "实测 " + Math.Abs(a.Fixed-b.Fixed).ToString("0.###") + " mm，低于设定参考值 " + options.MinLineGapMm + " mm。"));
                     }
                     double ratio = precisePair
-                        ? items[i].Geometry.OverlapRatio(items[j].Geometry)
+                        ? items[i].Geometry.InkOverlapRatio(items[j].Geometry)
                         : CheckRules.OverlapRatio(items[i].Dim, items[j].Dim, textH);
-                    if (ratio >= options.OverlapRatio)
+                    double threshold = precisePair ? options.PreciseOverlapRatio : options.OverlapRatio;
+                    if (ratio >= threshold)
                     {
                         report.Issues.Add(new CheckIssue
                         {
                             Targets = new[] { items[i].Dim.Annotation, items[j].Dim.Annotation },
+                            FocusBox = precisePair ? SheetLineRules.FocusBoxOfRects(
+                                items[i].Geometry.Texts, items[j].Geometry.Texts, 2.0) : null,
                             Id = "D01",
                             Level = "W",
                             Category = "清晰性/冲突",
                             Title = "尺寸文字框重叠",
                             ViewName = items[i].Dim.ViewName,
                             ObjectName = items[i].Dim.Name + " / " + items[j].Dim.Name,
-                            Detail = "两个" + (precisePair ? "实际文字范围" : "估算文字框") + "重叠约 " +
+                            Detail = "两个" + (precisePair ? "实际文字范围（墨迹框）" : "估算文字框") + "重叠约 " +
                                      (ratio * 100).ToString("0", CultureInfo.InvariantCulture) +
                                      "%，可能造成数字难以辨认。",
                             Suggestion = "在“尺寸布局”页分析并应用自动布局，或手工移动其中一个尺寸。"

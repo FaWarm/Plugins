@@ -44,6 +44,9 @@ namespace SwDrawingToolsAddin
                 int type = -1;
                 try { type = view.Type; } catch (Exception) { }
                 if (type == 1) continue; // 图纸页自身
+                bool visible = true;
+                try { visible = view.GetVisible(); } catch (Exception) { }
+                if (!visible) continue; // 隐藏视图不显示，不纳入页面分析与布局
                 result.Add(view);
             }
             return result;

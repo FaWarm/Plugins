@@ -70,12 +70,11 @@ namespace SwDrawingToolsAddin
                     args += " \"" + evidence + ".json\"";
                 }
                 bool started = false;
-                string[] commands = new string[] { "python", "py -3" };
+                string[] commands = DwgPostProcessor.PythonCommands();
                 foreach (string command in commands)
                 {
-                    int split = command.IndexOf(' ');
-                    string file = split < 0 ? command : command.Substring(0, split);
-                    string prefix = split < 0 ? "" : command.Substring(split + 1) + " ";
+                    string file, prefix;
+                    DwgPostProcessor.SplitPythonCommand(command, out file, out prefix);
                     var psi = DwgPostProcessor.CreatePythonProcess(file, prefix + args);
                     Process child;
                     try { child = Process.Start(psi); }

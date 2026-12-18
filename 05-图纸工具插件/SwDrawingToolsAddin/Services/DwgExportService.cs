@@ -275,7 +275,8 @@ namespace SwDrawingToolsAddin
                 string fontIssue = FontMapInstaller.CheckWriteCondition(FontMapInstaller.DefaultFontMapPath);
                 result.FontMapMessage = fontIssue == null
                     ? FontMapInstaller.Apply(fontPath, FontMapInstaller.DefaultFontMapPath)
-                    : "字体映射写入条件不满足，已跳过合并（" + fontIssue + "）；片段：" + fontPath;
+                    : "字体映射（非阻断提示，不影响本次 DWG）：未合并全局 drawfontmap.txt（" +
+                      fontIssue + "）；片段：" + fontPath;
             }
             else
             {

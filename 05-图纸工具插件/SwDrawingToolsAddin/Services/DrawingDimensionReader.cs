@@ -93,22 +93,44 @@ namespace SwDrawingToolsAddin
             catch (Exception) { return "DIM"; }
         }
 
+        /// <summary>
+        /// 读取尺寸显示文字：实测 SolidWorks 2022 的自定义文字/标注件位于 1~4 号分项
+        /// （旧代码读取的枚举分项 2~5 只覆盖其中两项，导致自定义标注文字大量为空、宽度回退失真）。
+        /// 无自定义文字时回退到求值后的尺寸值，供内容列显示与宽度估算使用。
+        /// </summary>
         private static string TextOf(IDisplayDimension dd)
         {
-            string prefix = "";
-            string suffix = "";
-            string above = "";
-            string below = "";
-            try { prefix = dd.GetText((int)swDimensionTextParts_e.swDimensionTextPrefix) ?? ""; }
-            catch (Exception) { }
-            try { suffix = dd.GetText((int)swDimensionTextParts_e.swDimensionTextSuffix) ?? ""; }
-            catch (Exception) { }
-            try { above = dd.GetText((int)swDimensionTextParts_e.swDimensionTextCalloutAbove) ?? ""; }
-            catch (Exception) { }
-            try { below = dd.GetText((int)swDimensionTextParts_e.swDimensionTextCalloutBelow) ?? ""; }
-            catch (Exception) { }
-            string text = prefix + above + below + suffix;
-            return text.Trim();
+            var sb = new System.Text.StringBuilder();
+            for (int part = 1; part <= 4; part++)
+            {
+                try
+                {
+                    string t = dd.GetText(part) ?? "";
+                    if (t.Length == 0) continue;
+                    // 前缀与后缀之间保留尺寸值占位，避免把 "9×60（=" 与 "）" 直接拼接。
+                    if (sb.Length > 0 && part == 2 && sb[sb.Length - 1] != ' ')
+                        sb.Append(ValueOf(dd));
+                    sb.Append(t);
+                }
+                catch (Exception) { }
+            }
+            string text = sb.ToString().Trim();
+            if (text.Length > 0) return text;
+            return ValueOf(dd);
+        }
+
+        private static string ValueOf(IDisplayDimension dd)
+        {
+            try
+            {
+                object raw = dd.GetDimension2(0);
+                if (raw == null) return "";
+                double value = Convert.ToDouble(raw, System.Globalization.CultureInfo.InvariantCulture);
+                if (double.IsNaN(value) || double.IsInfinity(value)) return "";
+                // 求值结果已是图纸单位 mm（60 mm 尺寸返回 60.00000000000006）。
+                return Math.Round(value, 3).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+            }
+            catch (Exception) { return ""; }
         }
 
     }

@@ -1,0 +1,4 @@
+Layout menu: 307 visible dimensions
+Check menu: 50 items and locate enabled
+Batch menu: failure isolated, actions restored, original single-document log intact
+Export menu: async + UI responsive (475 dispatcher ticks) + verification passed

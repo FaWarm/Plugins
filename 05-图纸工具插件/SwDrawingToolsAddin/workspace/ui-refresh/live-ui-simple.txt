@@ -1,0 +1,19 @@
+Layout menu: 307 visible dimensions
+Check menu: 50 items and locate enabled
+Batch menu: failure isolated, actions restored, original single-document log intact
+Export menu: async + UI responsive (466 dispatcher ticks) + verification passed
+---EXPORT RESULT---
+流程
+1. 映射生成：map-20261217-170926-d2d0af54.txt
+2. SW 运行时映射：已写入
+3. 图纸比例：1:5（模型空间放大系数 5）
+4. 标注分层：999 个标注已分配到配置图层
+5. 输出字体：沿用图纸原有字体（未设置替换字体）
+6. DWG 生成：UI-Review-simple_20261217-170926.dwg
+7. 样式后处理：完成
+8. 导出核验：Passed（VERIFY_OK entities=6449 layers=17 dimstyles=56）
+
+异常/提示
+- 提示：字体映射未合并（Program Files 不可写）；片段已保留
+
+完整日志：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\bin\workspace\export\run-20261217-171017-216e8445.txt

@@ -49,6 +49,29 @@ namespace SwDrawingToolsAddin
                               issue.ObjectName + " | " + issue.Detail);
                 File.WriteAllLines(args[1], lines, System.Text.Encoding.UTF8);
                 Console.WriteLine(string.Join(System.Environment.NewLine, lines.GetRange(0, 11).ToArray()));
+
+                if (args.Length >= 3 && args[2] == "--locate")
+                {
+                    foreach (string targetId in new[] { "D05", "D01" })
+                    {
+                        CheckIssue picked = null;
+                        foreach (CheckIssue candidate in report.Issues)
+                            if (candidate.Id == targetId) { picked = candidate; break; }
+                        if (picked == null) { Console.WriteLine("LOCATE " + targetId + " none"); continue; }
+                        service.Locate(report, picked);
+                        SelectionMgr sel = (SelectionMgr)doc.SelectionManager;
+                        int n = sel.GetSelectedObjectCount2(-1);
+                        var names = new List<string>();
+                        for (int i = 1; i <= n; i++)
+                        {
+                            object obj = sel.GetSelectedObject6(i, -1);
+                            var ann = obj as IAnnotation;
+                            names.Add(ann != null ? (ann.GetName() ?? "annotation") : (obj == null ? "null" : obj.GetType().Name));
+                        }
+                        Console.WriteLine("LOCATE " + targetId + " " + picked.ObjectName +
+                            " selected=" + n + " [" + string.Join(" | ", names.ToArray()) + "]");
+                    }
+                }
                 return 0;
             }
             finally

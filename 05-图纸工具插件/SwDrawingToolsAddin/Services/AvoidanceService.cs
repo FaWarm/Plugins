@@ -65,13 +65,8 @@ namespace SwDrawingToolsAddin
                         }
                         for (int i=0; i<data.GetTextCount(); i++)
                         {
-                            var pos=data.GetTextPositionAtIndex(i) as double[];
-                            double angle=data.GetTextAngleAtIndex(i);
-                            double width=data.GetTextInBoxWidthAtIndex(i)*1000;
-                            double height=data.GetTextHeightAtIndex(i)*1000;
-                            if (pos==null || pos.Length<2 || !(width>0 && height>0)) continue;
-                            var rect=new TextRect(pos[0]*1000+Math.Cos(angle)*width/2,
-                                pos[1]*1000+Math.Sin(angle)*width/2,angle,width,height,true);
+                            TextRect rect = TextGeometryReader.FromDisplay(data, i);
+                            if (!(rect.Width > 0 && rect.Height > 0)) continue;
                             report.Zones.Add(new AvoidZone("符号说明",name,rect.Bounds(),"实际"));
                         }
                     }

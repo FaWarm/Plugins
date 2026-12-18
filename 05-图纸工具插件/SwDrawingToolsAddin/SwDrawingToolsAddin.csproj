@@ -71,12 +71,14 @@
     <Compile Include="Services\ToolConfig.cs" />
     <Compile Include="Services\LayoutSpace.cs" />
     <Compile Include="Services\DimLayoutEngine.cs" />
+    <Compile Include="Services\AutoLayoutPlanner.cs" />
     <Compile Include="Services\DrawingDimensionReader.cs" />
     <Compile Include="Services\DimLayoutService.cs" />
     <Compile Include="Services\HiddenDimensionCleaner.cs" />
     <Compile Include="Services\DwgMappingBuilder.cs" />
     <Compile Include="Services\DwgProfileService.cs" />
     <Compile Include="Services\FontMapInstaller.cs" />
+    <Compile Include="Services\FontProvisionService.cs" />
     <Compile Include="Services\DrawingFontService.cs" />
     <Compile Include="Services\DwgExportService.cs" />
     <Compile Include="Services\DwgPostProcessor.cs" />

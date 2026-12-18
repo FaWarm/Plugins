@@ -51,6 +51,7 @@ namespace SwDrawingToolsAddin.Smoke
                     throw new Exception("Invalid export accepted: " + bad);
                 }
                 TestLayout();
+                TestAutoLayout();
                 TestLayoutSpace();
                 TestMapping(temp);
                 TestProfileEditor(temp);
@@ -115,6 +116,124 @@ namespace SwDrawingToolsAddin.Smoke
             return item;
         }
 
+        private static DimItem AutoDim(List<DimItem> items, LayoutSpace space, string name,
+            double ax, double ay, double from, double to, bool horizontal, double textW)
+        {
+            double textH = 3.5;
+            DimItem item = Add(items, name, "25", ax, ay);
+            item.TypeCode = 2;
+            var g = new TextGeometry { HasActualData = true };
+            if (horizontal)
+            {
+                g.Lines.Add(new Segment2D { X1 = from, Y1 = ay, X2 = to, Y2 = ay });
+                g.Lines.Add(new Segment2D { X1 = from, Y1 = ay - 20, X2 = from, Y2 = ay + 2 });
+                g.Lines.Add(new Segment2D { X1 = to, Y1 = ay - 20, X2 = to, Y2 = ay + 2 });
+                g.Texts.Add(new TextRect(ax, ay + 0.72 * textH, 0, textW, textH, true));
+            }
+            else
+            {
+                g.Lines.Add(new Segment2D { X1 = ax, Y1 = from, X2 = ax, Y2 = to });
+                g.Lines.Add(new Segment2D { X1 = ax + 20, Y1 = from, X2 = ax - 2, Y2 = from });
+                g.Lines.Add(new Segment2D { X1 = ax + 20, Y1 = to, X2 = ax - 2, Y2 = to });
+                g.Texts.Add(new TextRect(ax - 0.72 * textH, (from + to) / 2,
+                    Math.PI / 2, textW, textH, true));
+            }
+            item.Geometry = g;
+            item.TextRects = g.Texts;
+            if (space != null) space.AddAnnotationGeometry(item, g);
+            return item;
+        }
+
+        private static void TestAutoLayout()
+        {
+            var defaults = new LayoutOptions();
+            Check(!defaults.AutoArrange && Close(defaults.AutoFirstMm, 7) &&
+                  Close(defaults.AutoSpacingMm, 7) && Close(defaults.AutoMaxMoveMm, 60),
+                "国标自动布局默认参数不符。");
+
+            // 1) 上侧两条重叠：小尺寸在内、大尺寸在外；当前反置时应互换到 7 / 14 mm 标准层。
+            var items = new List<DimItem>();
+            var body = new double[] { 0, 0, 100, 80 };
+            var space = new LayoutSpace { Bounds = new double[] { -200, -200, 400, 400 }, BodyBounds = body };
+            var small = AutoDim(items, space, "S", 42.5, 100, 40, 45, true, 5);
+            var big = AutoDim(items, space, "B", 40, 90, 10, 70, true, 5);
+            var opts = new LayoutOptions { AutoArrange = true };
+            DimLayoutEngine.Plan(items, body, opts, space);
+            Check(space.AutoStats != null && space.AutoStats.CandidateCount == 2 &&
+                  space.AutoStats.MovedCount == 2 && space.AutoStats.LimitedCount == 0,
+                "上侧自动分层统计不符：" + (space.AutoStats == null ? "null" : space.AutoStats.MovedCount.ToString()));
+            Check(small.Moved && Close(small.NewY, 87.0) && small.Reason.Contains("按国标自动分层"),
+                "小尺寸应移到内层 7 mm；实际 Y=" + small.NewY + " 原因=" + small.Reason);
+            Check(big.Moved && Close(big.NewY, 94.0) && big.Reason.Contains("按国标自动分层"),
+                "大尺寸应移到外层 14 mm；实际 Y=" + big.NewY + " 原因=" + big.Reason);
+
+            // 2) 小尺寸箭头在外导致尺寸线两端伸出：跨度应取尺寸界线间距 10，而不是尺寸线总长 40。
+            items = new List<DimItem>();
+            space = new LayoutSpace { Bounds = new double[] { -200, -200, 400, 400 }, BodyBounds = body };
+            var tail = AutoDim(items, null, "T", 50, 100, 45, 55, true, 4);
+            tail.Geometry.Lines[0] = new Segment2D { X1 = 30, Y1 = 100, X2 = 70, Y2 = 100 };
+            space.AddAnnotationGeometry(tail, tail.Geometry);
+            var cover = AutoDim(items, space, "U", 50, 100, 40, 65, true, 4);
+            DimLayoutEngine.Plan(items, body, opts, space);
+            Check(tail.Moved && Close(tail.NewY, 87.0) && cover.Moved && Close(cover.NewY, 94.0),
+                "箭头在外时跨度应按尺寸界线计算：tail=" + tail.NewY + " cover=" + cover.NewY);
+
+            // 3) 左侧竖直尺寸：向右(内)收拢到距轮廓 7 / 14 mm。
+            items = new List<DimItem>();
+            space = new LayoutSpace { Bounds = new double[] { -200, -200, 400, 400 }, BodyBounds = body };
+            var leftSmall = AutoDim(items, space, "L1", -10, 30, 20, 40, false, 4);
+            var leftBig = AutoDim(items, space, "L2", -20, 30, 10, 50, false, 4);
+            DimLayoutEngine.Plan(items, body, opts, space);
+            Check(leftSmall.Moved && Close(leftSmall.NewX, -7.0) && leftBig.Moved && Close(leftBig.NewX, -14.0),
+                "左侧竖直尺寸分层不符：L1=" + leftSmall.NewX + " L2=" + leftBig.NewX);
+
+            // 4) 超过自动布局位移上限：保留原位并注明待复核。
+            items = new List<DimItem>();
+            space = new LayoutSpace { Bounds = new double[] { -200, -200, 400, 400 }, BodyBounds = body };
+            var tooFar = AutoDim(items, space, "F", 50, 100, 40, 60, true, 4);
+            DimLayoutEngine.Plan(items, body, new LayoutOptions { AutoArrange = true, AutoMaxMoveMm = 5 }, space);
+            Check(!tooFar.Moved && space.AutoStats.LimitedCount == 1 && tooFar.Reason.Contains("超过上限") &&
+                  tooFar.Reason.Contains("待复核"), "超上限项处理不符：" + tooFar.Reason);
+
+            // 5) 目标位置受纸张留边限制：不得越出纸张，保留原位并提示。
+            items = new List<DimItem>();
+            space = new LayoutSpace { Bounds = new double[] { 0, 0, 100, 88 }, BodyBounds = body };
+            var sheetBound = AutoDim(items, space, "P", 50, 90, 40, 60, true, 4);
+            DimLayoutEngine.Plan(items, body, opts, space);
+            Check(!sheetBound.Moved && space.AutoStats.LimitedCount == 1 &&
+                  sheetBound.Reason.Contains("图纸留边") && sheetBound.Reason.Contains("待复核"),
+                "纸张留边约束不符：" + sheetBound.Reason);
+
+            // 6) 视图内部尺寸、隐藏/锁定尺寸不参与自动分层。
+            items = new List<DimItem>();
+            space = new LayoutSpace { Bounds = new double[] { -200, -200, 400, 400 }, BodyBounds = body };
+            var inner = AutoDim(items, space, "I", 50, 40, 30, 60, true, 4);
+            var hidden = AutoDim(items, space, "H", 50, 100, 40, 60, true, 4);
+            hidden.Hidden = true;
+            var locked = AutoDim(items, space, "K", 50, 100, 40, 60, true, 4);
+            locked.Locked = true;
+            DimLayoutEngine.Plan(items, body, opts, space);
+            Check(!inner.Moved && !hidden.Moved && !locked.Moved &&
+                  space.AutoStats.CandidateCount == 0, "内部/隐藏/锁定尺寸不应参与自动分层。");
+
+            // 7) 位移换算：尺寸界线靠尺寸线一端随动、靠轮廓一端固定。
+            var stretchOwner = AutoDim(new List<DimItem>(), null, "E", 50, 100, 40, 60, true, 4);
+            var ext = new SheetLine {
+                Owner = stretchOwner,
+                Segment = new Segment2D { X1 = 40, Y1 = 80, X2 = 40, Y2 = 102 }
+            };
+            Segment2D movedExt = SheetLineRules.Displace(ext, 0, -5);
+            Check(Close(movedExt.X1, 40) && Close(movedExt.Y1, 80) &&
+                  Close(movedExt.X2, 40) && Close(movedExt.Y2, 97),
+                "尺寸界线应仅靠尺寸线一端随动：(" + movedExt.Y1 + "," + movedExt.Y2 + ")");
+            var dimLine = new SheetLine {
+                Owner = stretchOwner,
+                Segment = new Segment2D { X1 = 40, Y1 = 100, X2 = 60, Y2 = 100 }
+            };
+            Segment2D movedDim = SheetLineRules.Displace(dimLine, 0, -5);
+            Check(Close(movedDim.Y1, 95) && Close(movedDim.Y2, 95), "尺寸线应整体随法向位移。");
+        }
+
         private static void TestLayoutSpace()
         {
             var items = new List<DimItem>();
@@ -124,9 +243,13 @@ namespace SwDrawingToolsAddin.Smoke
             var outline = new double[] { 0, 0, 100, 80 };
             var space = new LayoutSpace { Bounds = new double[] { 5, 5, 95, 94 } };
             DimLayoutEngine.Plan(items, outline, opts, space);
+            Check(b.Moved && b.Reason.Contains("文字重叠") && Close(b.NewX, b.OldX) && b.NewY > 85 && b.NewY < 94,
+                "Minimal separation move failed");
+            space.Bounds = new double[] { 5, 5, 95, 86.5 };
+            DimLayoutEngine.Plan(items, outline, opts, space);
             Check(!b.Moved && b.Reason.Contains("留边"), "Full text box must stay on sheet");
             space.Bounds = null;
-            space.Neighbors.Add(new double[] { 48, 90, 70, 94 });
+            space.Neighbors.Add(new double[] { 48, 86.2, 70, 94 });
             DimLayoutEngine.Plan(items, outline, opts, space);
             Check(!b.Moved && b.Reason.Contains("相邻"), "Neighbor guard failed");
             space.Neighbors.Clear();
@@ -134,22 +257,44 @@ namespace SwDrawingToolsAddin.Smoke
             DimLayoutEngine.Plan(items, outline, opts, space);
             Check(!a.Moved && !b.Moved && b.Skipped, "Hidden dimension must not cause a collision");
             b.Hidden = false;
-            opts.MaxMoveMm = 5;
+            opts.MaxMoveMm = 2;
             DimLayoutEngine.Plan(items, outline, opts, space);
             Check(!b.Moved && b.Skipped && b.NewY == 85, "Travel cap failed");
             opts.MaxMoveMm = 15;
             Check(!space.ReadPolylines(new double[] { 0, 0, 1 }), "Truncated polyline");
             Check(space.ReadPolylines(new double[] { 0,17,0,0,0,0,0,0,2,.1,.015,0,.4,.015,0,0,0,0 },
                 new double[] { 1,0,0,0,1,0,0,0,1,0,.09,0,.2 }), "Line parse");
+            var mapped = new LayoutSpace();
+            Check(mapped.ReadPolylines(new double[] { 0,17,0,0,0,0,0,0,2,.1,.015,0,.4,.015,0,0,0,0 }), "Raw line parse");
+            mapped.MapProjection(0.2, 500, 600);
+            double[] mappedBounds = mapped.ProjectionBounds();
+            Check(mappedBounds != null && Close(mappedBounds[0], 520) && Close(mappedBounds[2], 580) &&
+                  Close(mappedBounds[1], 603) && Close(mappedBounds[3], 603), "Projection map failed");
+            // 视图投影线含被遮挡边，不再作为压线判据或避让障碍。
             DimLayoutEngine.Plan(items, outline, opts, space);
-            Check(b.Moved && b.NewY > 94.75 && b.NewY <= 100, "Candidate crosses a line");
+            Check(b.Moved, "Projection polylines must not block layout");
             items.Remove(b);
             a.OldY = 93;
+            // 非线性（半径/直径/角度）默认不动；开启压线整理后仍按国标避开穿字图线。
+            var radial = Add(new List<DimItem>(), "R1", "R5", 50, 50);
+            var radialItems = new List<DimItem> { radial };
+            radialItems[0].TypeName = "Radial";
+            var radialSpace = new LayoutSpace { Bounds = new double[] { 5, 5, 195, 195 } };
+            radialSpace.SheetLines.Add(new SheetLine { Segment = new Segment2D { X1 = 50, Y1 = 40, X2 = 50, Y2 = 60 } });
+            var lineOpts = new LayoutOptions { FixLineConflicts = true, IncludeNonLinear = false };
+            DimLayoutEngine.Plan(radialItems, new double[] { 0, 0, 200, 200 }, lineOpts, radialSpace);
+            Check(radial.Moved && radial.Reason.Contains("文字压线"), "非线性标注开启压线整理后也应避开穿字图线。");
+            var radial2 = Add(new List<DimItem>(), "R2", "R5", 50, 50);
+            var radialItems2 = new List<DimItem> { radial2 };
+            radialItems2[0].TypeName = "Radial";
+            DimLayoutEngine.Plan(radialItems2, new double[] { 0, 0, 200, 200 }, new LayoutOptions(), radialSpace);
+            Check(radial2.Skipped && !radial2.Moved, "未开启压线整理时非线性标注保持原位。");
+            space.SheetLines.Add(new SheetLine { Segment = new Segment2D { X1 = 30, Y1 = 93, X2 = 70, Y2 = 93 } });
             DimLayoutEngine.Plan(items, outline, opts, space);
-            Check(!a.Moved, "Existing line conflicts require opt-in");
+            Check(!a.Moved && a.Reason == "保持原位置", "Existing line conflicts require opt-in");
             opts.FixLineConflicts = true;
             DimLayoutEngine.Plan(items, outline, opts, space);
-            Check(a.Moved && a.NewY > 94.75, "Line avoidance failed");
+            Check(a.Moved && a.NewY > 93 && a.NewY <= 100, "Line avoidance failed");
             a.OldOffsetText = true;
             DimLayoutEngine.Plan(items, outline, opts, space);
             Check(!a.Moved && a.Skipped && a.NewY == 93, "Offset dimension was changed");
@@ -491,6 +636,62 @@ namespace SwDrawingToolsAddin.Smoke
             var clear = new TextGeometry();
             clear.Texts.Add(new TextRect(40, 40, 0, 2, 2, true));
             Check(!clear.TextHits(arc), "远离圆弧的文字不得误报压弧。");
+
+            // 锚点换算：文本框底边贴尺寸线属标准排布，不判压线；图线进入字形区域才判压线。
+            TextRect viaAnchor = TextLineRules.FromAnchor(100, 50, 0, 20, 3.5, true);
+            Check(Math.Abs(viaAnchor.CenterY - (50 + 3.5 * 0.72)) < 1e-9 && Math.Abs(viaAnchor.CenterX - 110) < 1e-9,
+                "文字框中心应按锚点沿字向+法向换算。");
+            var baseline = new Segment2D { X1 = 90, Y1 = 50, X2 = 130, Y2 = 50 };
+            var through = new Segment2D { X1 = 110, Y1 = 40, X2 = 110, Y2 = 60 };
+            Check(!TextLineRules.Crosses(viaAnchor, baseline), "文字框底边贴尺寸线不得误判压线。");
+            Check(TextLineRules.Crosses(viaAnchor, through), "穿过文字框内部的图线必须判压线。");
+            TextRect rotatedAnchor = TextLineRules.FromAnchor(0, 0, Math.PI / 2, 20, 3.5, true);
+            Check(Math.Abs(rotatedAnchor.CenterX + 3.5 * 0.72) < 1e-9 && Math.Abs(rotatedAnchor.CenterY - 10) < 1e-9,
+                "竖排文字框中心换算错误。");
+            var stackedA = new TextRect(0, 1.76, 0, 7.67, 3.5, true);
+            var stackedB = new TextRect(0, 0, 0, 7.67, 3.5, true);
+            Check(TextLineRules.InkOverlapRatio(stackedA, stackedB) >= TextLineRules.PreciseOverlapRatio,
+                "偏置 1.76 mm 的上下文字墨迹重叠应超过阈值。");
+            Check(TextLineRules.InkOverlapRatio(stackedA, new TextRect(0, 5.0, 0, 7.67, 3.5, true)) == 0,
+                "墨迹框分离的上下文字不得判重叠。");
+
+            // 实测实图标定：框宽含两端留白，用实际文字收紧；基线下方 0.22×字高为与尺寸线间距。
+            TextRect trimmed = TextLineRules.TrimToInk(new TextRect(0, 0, 0, 6.135, 3.5, true), " 25 ");
+            Check(Math.Abs(trimmed.Width - 2.66) < 0.02, "数字文字框应按字形收紧（2×0.38×字高）。");
+            Check(TextLineRules.TrimToInk(new TextRect(0, 0, 0, 6.12, 3.5, true), "配作").Width > 6.1,
+                "汉字文字框已紧贴字形，不得继续大幅内缩。");
+            Check(TextLineRules.TrimToInk(new TextRect(0, 0, 0, 4.11, 3.5, true), "<MOD-DIAM>").Width < 4.1,
+                "符号占位符按单符号估宽。");
+            TextRect rd34 = TextLineRules.TrimToInk(
+                TextLineRules.FromAnchor(571.646, 797.371, 0, 6.135, 3.5, true), " 25 ");
+            Check(!TextLineRules.Crosses(rd34, new Segment2D { X1 = 572.41, Y1 = 754.5, X2 = 572.41, Y2 = 799.37 }),
+                "落在文字框两端留白内的竖线不得误判压线。");
+            Check(!TextLineRules.Crosses(rd34, new Segment2D { X1 = 566.06, Y1 = 797.37, X2 = 583.76, Y2 = 797.37 }),
+                "尺寸线位于文字下方标准间距处不得误判压线。");
+            Check(TextLineRules.Crosses(rd34, new Segment2D { X1 = 574.7, Y1 = 787, X2 = 574.7, Y2 = 809 }),
+                "穿过数字字形内部的竖线必须判压线。");
+
+            // 实图回归（CJ03000218 滑座）：竖排 90° 文字锚点沿 -X 偏移 0.72×字高。
+            TextRect rd6 = TextLineRules.TrimToInk(
+                TextLineRules.FromAnchor(1297.618, 679.08, Math.PI / 2, 6.13, 3.5, true), " 60 ");
+            Check(Math.Abs(rd6.CenterX - 1295.098) < 0.01 && Math.Abs(rd6.CenterY - 682.145) < 0.01,
+                "竖排文字框中心换算错误（实图 RD6）。");
+            Check(TextLineRules.Crosses(rd6, new Segment2D { X1 = 1295.43, Y1 = 636.03, X2 = 1295.43, Y2 = 753.63 }),
+                "竖排数字被其他标注竖线穿过字形时必须判压线（实图 RD6）。");
+            Check(!TextLineRules.Crosses(rd6, new Segment2D { X1 = 1297.618, Y1 = 670.33, X2 = 1297.618, Y2 = 695.03 }),
+                "竖排文字自身尺寸线位于文字右侧留白处，不得误判压线。");
+            TextRect rd9 = TextLineRules.TrimToInk(
+                TextLineRules.FromAnchor(1297.618, 651.357, Math.PI / 2, 7.671, 3.5, true), " 255 ");
+            Check(TextLineRules.Crosses(rd9, new Segment2D { X1 = 1295.43, Y1 = 636.03, X2 = 1295.43, Y2 = 753.63 }) &&
+                  TextLineRules.Crosses(rd9, new Segment2D { X1 = 1296.38, Y1 = 636.03, X2 = 1296.38, Y2 = 674.3 }),
+                "竖排三位数字被两条竖线穿过时必须判压线（实图 RD9）。");
+            // 实图 RD19：横向尺寸界线端点抵住竖排个位数字上沿（间隙≈0），按贴线压线计入，布局避让 0.5mm。
+            TextRect rd19 = TextLineRules.TrimToInk(
+                TextLineRules.FromAnchor(1052.996, 419.907, Math.PI / 2, 4.599, 3.5, true), " 3 ");
+            Check(TextLineRules.Crosses(rd19, new Segment2D { X1 = 1036.195, Y1 = 422.711, X2 = 1049.928, Y2 = 422.711 }),
+                "与竖排个位数字贴边的横向标注线必须判压线（实图 RD19）。");
+            Check(!TextLineRules.Crosses(rd19, new Segment2D { X1 = 1036.195, Y1 = 423.6, X2 = 1049.928, Y2 = 423.6 }),
+                "距竖排文字 0.9mm 以上的平行线不得误判压线。");
         }
 
         private static void TestRegionClassification()

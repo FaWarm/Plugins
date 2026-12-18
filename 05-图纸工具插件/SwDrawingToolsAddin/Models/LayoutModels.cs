@@ -15,6 +15,12 @@ namespace SwDrawingToolsAddin
         public double MarginMm { get; set; }
         public bool FixLineConflicts { get; set; }
         public bool IncludeNonLinear { get; set; }
+        // 国标自动布局：对视图外部线性尺寸按层位重新排布（小尺寸在内、大尺寸在外，层间距统一）。
+        // 默认关闭，只有显式开启或点击“自动布局（国标）”时参与分析；仍先预览、勾选后再应用。
+        public bool AutoArrange { get; set; }
+        public double AutoFirstMm { get; set; }
+        public double AutoSpacingMm { get; set; }
+        public double AutoMaxMoveMm { get; set; }
         // P1-C：避让区开关。默认关闭表区/符号（边界常需人工复核），开启邻视图实际文字框。
         public bool AvoidTables { get; set; }
         public bool AvoidSymbols { get; set; }
@@ -28,6 +34,10 @@ namespace SwDrawingToolsAddin
             MarginMm = 5;
             TextHeightMm = 3.5;
             IncludeNonLinear = false;
+            AutoArrange = false;
+            AutoFirstMm = 7;
+            AutoSpacingMm = 7;
+            AutoMaxMoveMm = 60;
             AvoidTables = false;
             AvoidSymbols = false;
             AvoidNeighborText = true;
@@ -70,6 +80,41 @@ namespace SwDrawingToolsAddin
         [ScriptIgnore]
         public bool OldOffsetText { get; set; }
 
+        /// <summary>实际文字框（图纸 mm，已按锚点换算）；布局判定与检查共用同一口径。</summary>
+        [ScriptIgnore]
+        public List<TextRect> TextRects { get; set; }
+
+        /// <summary>该标注实际显示几何（文字框、尺寸线/尺寸界线/引线、圆弧）；国标自动布局据此识别尺寸线走向与跨度。</summary>
+        [ScriptIgnore]
+        public TextGeometry Geometry { get; set; }
+
+        /// <summary>布局“文字压线/文字重叠”定位时的聚焦范围 [left,bottom,right,top]（mm）。</summary>
+        [ScriptIgnore]
+        public double[] ConflictBox { get; set; }
+
+        /// <summary>冲突线/重叠文字的所属标注，定位时与自身标注一并只选中这些对象。</summary>
+        [ScriptIgnore]
+        public List<IAnnotation> ConflictAnnotations { get; set; }
+
+        internal void AddConflictAnnotation(IAnnotation annotation)
+        {
+            if (annotation == null || ReferenceEquals(annotation, Annotation)) return;
+            if (ConflictAnnotations == null) ConflictAnnotations = new List<IAnnotation>();
+            foreach (IAnnotation existing in ConflictAnnotations)
+                if (ReferenceEquals(existing, annotation)) return;
+            ConflictAnnotations.Add(annotation);
+        }
+
+        internal void MergeConflictBox(double[] box)
+        {
+            if (box == null || box.Length < 4) return;
+            if (ConflictBox == null || ConflictBox.Length < 4) { ConflictBox = (double[])box.Clone(); return; }
+            ConflictBox[0] = Math.Min(ConflictBox[0], box[0]);
+            ConflictBox[1] = Math.Min(ConflictBox[1], box[1]);
+            ConflictBox[2] = Math.Max(ConflictBox[2], box[2]);
+            ConflictBox[3] = Math.Max(ConflictBox[3], box[3]);
+        }
+
         public DimItem()
         {
             Included = true;
@@ -97,6 +142,11 @@ namespace SwDrawingToolsAddin
         public int RequestedCount { get { return Items.FindAll(i => i.Requested).Count; } }
         public int MovedCount { get; set; }
         public int SkippedCount { get; set; }
+        public bool AutoLayoutEnabled { get; set; }
+        public int AutoCandidateCount { get; set; }
+        public int AutoMovedCount { get; set; }
+        public int AutoKeptCount { get; set; }
+        public int AutoLimitedCount { get; set; }
         public string CreatedAt { get; set; }
         public List<DimItem> Items { get; set; }
 

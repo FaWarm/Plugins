@@ -1,0 +1,35 @@
+VIEW 0 图纸1 displayDims=0
+VIEW 1 工程图视图11 displayDims=75
+VIEW 2 工程图视图12 displayDims=11
+VIEW 3 工程图视图13 displayDims=38
+VIEW 4 剖面视图 A-A displayDims=24
+VIEW 5 工程图视图16 displayDims=25
+VIEW 6 工程图视图17 displayDims=38
+VIEW 7 剖面视图 B-B displayDims=7
+VIEW 8 局部视图 I (1 : 2) displayDims=28
+VIEW 9 局部视图 II (1 : 2) displayDims=26
+VIEW 10 工程图视图22 displayDims=0
+VIEW 11 工程图视图23 displayDims=0
+VIEW 12 剖面视图 C-C displayDims=9 (hidden, skipped)
+VIEW 13 工程图视图26 displayDims=15
+VIEW 14 剖面视图 H-H displayDims=11
+VIEW 15 工程图视图28 displayDims=0
+VIEW 16 工程图视图29 displayDims=0
+--- PER VIEW ANALYSIS ---
+VIEW 0 工程图视图11 dims=75 moved=2 skipped=12
+  MOVED RD22 右 (619.1,739.0) -> (610.1,739.0) 文字压线，移动 9.0 mm
+  MOVED RD28 左 (431.0,621.6) -> (430.5,621.6) 文字压线，移动 0.5 mm
+  APPLY_UNDO applied=2 undone=2
+VIEW 1 工程图视图12 dims=11 moved=0 skipped=2
+VIEW 2 工程图视图13 dims=38 moved=0 skipped=6
+VIEW 3 剖面视图 A-A dims=24 moved=0 skipped=3
+VIEW 4 工程图视图16 dims=25 moved=0 skipped=5
+VIEW 5 工程图视图17 dims=38 moved=0 skipped=4
+VIEW 6 剖面视图 B-B dims=7 moved=0 skipped=0
+VIEW 7 局部视图 I (1 : 2) dims=28 moved=0 skipped=8
+VIEW 8 局部视图 II (1 : 2) dims=26 moved=1 skipped=10
+  MOVED RD19 上 (1053.0,422.2) -> (1053.0,421.7) 文字压线，移动 0.5 mm
+  APPLY_UNDO applied=1 undone=1
+VIEW 9 工程图视图26 dims=15 moved=0 skipped=2
+VIEW 10 剖面视图 H-H dims=11 moved=0 skipped=0
+TOTAL views=11 dims=298 moved=3 skipped=52

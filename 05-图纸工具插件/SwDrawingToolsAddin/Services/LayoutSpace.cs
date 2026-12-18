@@ -3,16 +3,111 @@ using System.Collections.Generic;
 
 namespace SwDrawingToolsAddin
 {
+    /// <summary>一条参与“文字压线/避让”判定的实际图线及其所属标注（尺寸线、界线、引线、符号框线）。</summary>
+    public sealed class SheetLine
+    {
+        public Segment2D Segment;
+        public DimItem Owner;
+    }
+
+    /// <summary>文字框与实际图线/重叠的纯几何判定，检查服务与布局引擎共用。</summary>
+    public static class SheetLineRules
+    {
+        public static Segment2D Translate(Segment2D seg, double dx, double dy)
+        {
+            return new Segment2D { X1 = seg.X1 + dx, Y1 = seg.Y1 + dy, X2 = seg.X2 + dx, Y2 = seg.Y2 + dy };
+        }
+
+        /// <summary>
+        /// 按标注计划的位移（dx,dy）换算其显示图线的新位置：线性尺寸的尺寸线只随法向位移平移，
+        /// 尺寸界线靠尺寸线一端随动、靠轮廓一端固定（伸长/缩短），沿尺寸线方向滑动文字不移动尺寸线。
+        /// 无实际几何/角度数据时退回整体平移，保持与旧逻辑一致。
+        /// </summary>
+        public static Segment2D Displace(SheetLine line, double dx, double dy)
+        {
+            if (line == null || (Math.Abs(dx) < 1e-9 && Math.Abs(dy) < 1e-9)) return line.Segment;
+            DimItem owner = line.Owner;
+            if (owner == null || owner.Geometry == null || owner.TextRects == null || owner.TextRects.Count == 0)
+                return Translate(line.Segment, dx, dy);
+            double angle = owner.TextRects[0].Angle;
+            double ux = Math.Cos(angle), uy = Math.Sin(angle);
+            double nx = -uy, ny = ux;
+            double sdx = line.Segment.X2 - line.Segment.X1, sdy = line.Segment.Y2 - line.Segment.Y1;
+            double len = Math.Sqrt(sdx * sdx + sdy * sdy);
+            if (len < 1e-6) return line.Segment;
+            double du = Math.Abs((sdx * ux + sdy * uy) / len);
+            double dn = Math.Abs((sdx * nx + sdy * ny) / len);
+            double deltaN = dx * nx + dy * ny;
+            double tx = deltaN * nx, ty = deltaN * ny;
+            if (du >= dn) return Translate(line.Segment, tx, ty); // 尺寸线/箭头延长段：仅法向随动
+            // 尺寸界线（垂直尺寸线）：靠近尺寸线的一端移动，另一端固定。
+            double annN = owner.OldX * nx + owner.OldY * ny;
+            double d1 = Math.Abs(line.Segment.X1 * nx + line.Segment.Y1 * ny - annN);
+            double d2 = Math.Abs(line.Segment.X2 * nx + line.Segment.Y2 * ny - annN);
+            if (Math.Abs(d1 - d2) < 0.5) return Translate(line.Segment, tx, ty);
+            if (d1 < d2)
+                return new Segment2D { X1 = line.Segment.X1 + tx, Y1 = line.Segment.Y1 + ty, X2 = line.Segment.X2, Y2 = line.Segment.Y2 };
+            return new Segment2D { X1 = line.Segment.X1, Y1 = line.Segment.Y1, X2 = line.Segment.X2 + tx, Y2 = line.Segment.Y2 + ty };
+        }
+
+        /// <summary>文字框（墨迹口径）是否被平移后的图线穿过。</summary>
+        public static bool Crosses(TextRect rect, SheetLine line, double ownerDx, double ownerDy, out Segment2D moved)
+        {
+            moved = Translate(line.Segment, ownerDx, ownerDy);
+            return TextLineRules.Crosses(rect, moved);
+        }
+
+        public static double[] UnionBox(double[] a, double[] b)
+        {
+            if (a == null || a.Length < 4) return b == null ? null : (double[])b.Clone();
+            if (b == null || b.Length < 4) return (double[])a.Clone();
+            return new[] { Math.Min(a[0], b[0]), Math.Min(a[1], b[1]), Math.Max(a[2], b[2]), Math.Max(a[3], b[3]) };
+        }
+
+        /// <summary>文字框与线段端点的并集外框，再向四周留 pad mm，作为定位聚焦范围。</summary>
+        public static double[] FocusBox(TextRect rect, Segment2D seg, double pad)
+        {
+            double[] b = rect.Bounds();
+            double l = Math.Min(b[0], Math.Min(seg.X1, seg.X2)) - pad;
+            double r = Math.Max(b[2], Math.Max(seg.X1, seg.X2)) + pad;
+            double d = Math.Min(b[1], Math.Min(seg.Y1, seg.Y2)) - pad;
+            double t = Math.Max(b[3], Math.Max(seg.Y1, seg.Y2)) + pad;
+            return new[] { l, d, r, t };
+        }
+
+        public static double[] FocusBoxOfRects(List<TextRect> a, List<TextRect> b, double pad)
+        {
+            double l = double.PositiveInfinity, d = double.PositiveInfinity;
+            double r = double.NegativeInfinity, t = double.NegativeInfinity;
+            foreach (TextRect rect in a) Expand(rect, ref l, ref d, ref r, ref t);
+            foreach (TextRect rect in b) Expand(rect, ref l, ref d, ref r, ref t);
+            if (double.IsInfinity(l)) return null;
+            return new[] { l - pad, d - pad, r + pad, t + pad };
+        }
+
+        private static void Expand(TextRect rect, ref double l, ref double d, ref double r, ref double t)
+        {
+            double[] b = rect.Bounds();
+            l = Math.Min(l, b[0]); d = Math.Min(d, b[1]);
+            r = Math.Max(r, b[2]); t = Math.Max(t, b[3]);
+        }
+    }
+
     // All coordinates are sheet millimetres. Rectangles use left, bottom, right, top.
     public sealed class LayoutSpace
     {
         public double[] Bounds;
+        /// <summary>视图本体范围（由投影折线求包围框；不可用时退回视图外框），供国标分层计算尺寸线距轮廓距离。</summary>
+        public double[] BodyBounds;
+        public AutoLayoutStats AutoStats;
         public readonly List<double[]> Neighbors = new List<double[]>();
         // P1-C：表区/符号/邻视图标注等避让区。
         public readonly List<AvoidZone> AvoidZones = new List<AvoidZone>();
         public double AvoidPadMm;
         private readonly List<Segment> lines = new List<Segment>();
         public int SegmentCount { get { return lines.Count; } }
+        /// <summary>实际标注图线（尺寸线/尺寸界线/引线/符号框线）；文字压线与避让只以此为准。</summary>
+        public readonly List<SheetLine> SheetLines = new List<SheetLine>();
 
         private struct Segment
         {
@@ -71,6 +166,41 @@ namespace SwDrawingToolsAddin
             return lines.Count > 0;
         }
 
+        /// <summary>
+        /// 把按原始投影坐标（视图本地轴向，模型米）解析的折线映射到图纸毫米：
+        /// x,y 取 IView.GetXform 的视图中心与比例（GetPolylines7 原始坐标即视图轴向、
+        /// 无需 ModelToViewTransform 的旋转/平移；实测该矩阵在部分剖视/局部视图上平移不可靠）。
+        /// </summary>
+        public void MapProjection(double scale, double centerX, double centerY)
+        {
+            for (int i = 0; i < lines.Count; i++)
+            {
+                Segment s = lines[i];
+                s.X = s.X * scale + centerX;
+                s.Y = s.Y * scale + centerY;
+                s.Dx *= scale;
+                s.Dy *= scale;
+                lines[i] = s;
+            }
+        }
+
+        /// <summary>投影折线（可见/不可见模型边）的包围框 [left,bottom,right,top]（mm）；无投影返回 null。</summary>
+        public double[] ProjectionBounds()
+        {
+            if (lines.Count == 0) return null;
+            double l = double.PositiveInfinity, b = double.PositiveInfinity;
+            double r = double.NegativeInfinity, t = double.NegativeInfinity;
+            foreach (Segment s in lines)
+            {
+                l = Math.Min(l, Math.Min(s.X, s.X + s.Dx));
+                r = Math.Max(r, Math.Max(s.X, s.X + s.Dx));
+                b = Math.Min(b, Math.Min(s.Y, s.Y + s.Dy));
+                t = Math.Max(t, Math.Max(s.Y, s.Y + s.Dy));
+            }
+            if (double.IsInfinity(l)) return null;
+            return new[] { l, b, r, t };
+        }
+
         internal bool HitsLine(double x, double y, double w, double h)
         {
             foreach (var line in lines)
@@ -78,13 +208,26 @@ namespace SwDrawingToolsAddin
             return false;
         }
 
-        /// <summary>P1-B：用实际有向文字框逐段判定与投影线相交。</summary>
+        /// <summary>P1-B：用实际有向文字框逐段判定与投影线相交（保留作证据/诊断，不再用于压线判定）。</summary>
         internal bool HitsText(TextRect rect)
         {
             foreach (var line in lines)
                 if (rect.Hits(new Segment2D { X1 = line.X, Y1 = line.Y, X2 = line.X + line.Dx, Y2 = line.Y + line.Dy }))
                     return true;
             return false;
+        }
+
+        /// <summary>登记一个标注的全部显示图线：尺寸线/尺寸界线/引线为线段，圆弧按短弧采样。</summary>
+        public void AddAnnotationGeometry(DimItem owner, TextGeometry geometry)
+        {
+            if (owner == null || geometry == null) return;
+            foreach (Segment2D seg in geometry.Lines)
+                if (seg.Valid && seg.Length > .05)
+                    SheetLines.Add(new SheetLine { Segment = seg, Owner = owner });
+            foreach (Arc2D arc in geometry.Arcs)
+                foreach (Segment2D seg in arc.Segments(16))
+                    if (seg.Valid && seg.Length > .02)
+                        SheetLines.Add(new SheetLine { Segment = seg, Owner = owner });
         }
 
         public string Obstacle(double x, double y, double w, double h)
@@ -96,7 +239,10 @@ namespace SwDrawingToolsAddin
                     return "相邻视图";
             string zone = AvoidanceRules.FirstHit(AvoidZones, new[] { x-w, y-h, x+w, y+h }, AvoidPadMm);
             if (zone != null) return zone;
-            return HitsLine(x, y, w, h) ? "投影线" : null;
+            var probe = new TextRect(x, y, 0, 2 * w, 2 * h, false);
+            foreach (SheetLine line in SheetLines)
+                if (TextLineRules.Crosses(probe, line.Segment)) return "标注图线";
+            return null;
         }
     }
 }

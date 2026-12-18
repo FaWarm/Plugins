@@ -36,6 +36,15 @@ namespace SwDrawingToolsAddin
 
         internal static void Highlight(ModelDoc2 doc, params IAnnotation[] targets)
         {
+            Highlight(doc, null, targets);
+        }
+
+        /// <summary>
+        /// 只选中给定标注，并优先缩放到 focusBox（文字框+冲突图线的并集，mm）；
+        /// 无 focusBox 时退回缩放到所选对象。用于“文字压线”只定位文本与线，不选中无关对象。
+        /// </summary>
+        internal static void Highlight(ModelDoc2 doc, double[] focusBox, params IAnnotation[] targets)
+        {
             if (targets == null || targets.Length == 0)
                 throw new InvalidOperationException("当前结果没有关联标注，请重新分析。");
             foreach (var ann in targets)
@@ -48,7 +57,14 @@ namespace SwDrawingToolsAddin
                     if (!ann.Select3(true, null)) throw new InvalidOperationException("选择标注失败，请刷新结果。");
                 if (((SelectionMgr)doc.SelectionManager).GetSelectedObjectCount2(-1) != targets.Length)
                     throw new InvalidOperationException("选择结果不完整，请刷新结果。");
-                doc.ViewZoomToSelection();
+                if (focusBox != null && focusBox.Length >= 4 &&
+                    focusBox[2] - focusBox[0] > .1 && focusBox[3] - focusBox[1] > .1)
+                {
+                    double pad = 2.0;
+                    doc.ViewZoomTo2((focusBox[0] - pad) / 1000.0, (focusBox[1] - pad) / 1000.0, 0.0,
+                        (focusBox[2] + pad) / 1000.0, (focusBox[3] + pad) / 1000.0, 0.0);
+                }
+                else doc.ViewZoomToSelection();
             }
             catch
             {
@@ -61,7 +77,11 @@ namespace SwDrawingToolsAddin
         {
             Validate(report);
             if (!report.Items.Contains(item)) throw new InvalidOperationException("请选择当前分析结果。");
-            Highlight(report.Source, item.Annotation);
+            var targets = new List<IAnnotation> { item.Annotation };
+            if (item.ConflictAnnotations != null)
+                foreach (IAnnotation ann in item.ConflictAnnotations)
+                    if (ann != null && !targets.Contains(ann)) targets.Add(ann);
+            Highlight(report.Source, item.ConflictBox, targets.ToArray());
         }
 
         public DimLayoutService(ISldWorks sw)
@@ -129,6 +149,7 @@ namespace SwDrawingToolsAddin
             report.Source = doc;
             report.SheetName = CurrentSheet(doc);
             report.ViewCount = views.Count;
+            report.AutoLayoutEnabled = options.AutoArrange;
             if (!ReferenceEquals(_lockDoc, doc) || _lockSheet != report.SheetName)
             {
                 _locks.Clear();
@@ -175,9 +196,26 @@ namespace SwDrawingToolsAddin
                 ReadProjection(view, space);
                 report.SegmentCount += space.SegmentCount;
                 if (space.SegmentCount == 0) report.MissingGeometryViews++;
+                // 视图本体包围框：优先取投影折线范围（不含标注），缺失/退化或超出视图外框时退回视图外框。
+                double[] body = space.ProjectionBounds();
+                if (body == null || body[2] - body[0] < 1 || body[3] - body[1] < 1
+                    || body[0] < outline[0] - 2 || body[1] < outline[1] - 2
+                    || body[2] > outline[2] + 2 || body[3] > outline[3] + 2) body = outline;
+                space.BodyBounds = body;
                 // Keep each view independent even when two view names match.
                 var items = DrawingDimensionReader.Read(view.GetDisplayDimensions() as object[],
                     viewName, options.TextHeightMm, true);
+                // 实际文字框与标注显示图线：文字重叠/文字压线按真实几何判定，读不到时布局引擎回退估算框。
+                foreach (var item in items)
+                {
+                    if (item.Hidden || item.DisplayDimension == null) continue;
+                    item.Side = CheckRules.Side(item, outline);
+                    TextGeometry geometry = TextGeometryReader.Read(item.DisplayDimension, item,
+                        options.TextHeightMm, item.Side);
+                    item.TextRects = geometry.Texts;
+                    item.Geometry = geometry;
+                    space.AddAnnotationGeometry(item, geometry);
+                }
                 // 锁定项在规划前排除，保证不会被避让/重叠规则推动。
                 if (_locks.Count != 0)
                     foreach (var item in items)
@@ -187,6 +225,13 @@ namespace SwDrawingToolsAddin
                             item.Included = false;
                         }
                 DimLayoutEngine.Plan(items, outline, options, space);
+                if (space.AutoStats != null)
+                {
+                    report.AutoCandidateCount += space.AutoStats.CandidateCount;
+                    report.AutoMovedCount += space.AutoStats.MovedCount;
+                    report.AutoKeptCount += space.AutoStats.KeptCount;
+                    report.AutoLimitedCount += space.AutoStats.LimitedCount;
+                }
                 report.Items.AddRange(items);
             }
 
@@ -206,11 +251,33 @@ namespace SwDrawingToolsAddin
             {
                 object data;
                 view.GetPolylines7((short)swCrossHatchFilter_e.swCrossHatchExclude, out data);
+                double[] polylines = data as double[];
+                if (polylines == null) return;
+                // GetPolylines7 返回视图本地轴向的模型坐标（米）；GetXform 给视图在图纸上的中心(x,y)与比例。
+                double[] xf = ToDoubles(view.GetXform());
+                if (xf != null && xf.Length >= 3 && xf[2] > 0)
+                {
+                    space.ReadPolylines(polylines);
+                    space.MapProjection(xf[2], xf[0] * 1000, xf[1] * 1000);
+                    return;
+                }
                 var transform = view.ModelToViewTransform;
                 if (transform != null)
-                    space.ReadPolylines(data as double[], (double[])transform.ArrayData);
+                    space.ReadPolylines(polylines, (double[])transform.ArrayData);
             }
             catch (COMException) { /* Some display modes have no projected curves. */ }
+        }
+
+        private static double[] ToDoubles(object value)
+        {
+            double[] d = value as double[];
+            if (d != null) return d;
+            object[] o = value as object[];
+            if (o == null) return null;
+            d = new double[o.Length];
+            for (int i = 0; i < o.Length; i++)
+                try { d[i] = Convert.ToDouble(o[i]); } catch (Exception) { return null; }
+            return d;
         }
 
         private static int CountMoved(List<DimItem> items)

@@ -32,6 +32,8 @@ namespace SwDrawingToolsAddin
         private BatchCancel _batchCancel;
         private System.Threading.Thread _batchThread;
         private bool _batchRunning;
+        private System.Threading.Thread _exportThread;
+        private bool _exportRunning;
 
         private DwgMappingWindow _mappingWindow;
 
@@ -115,6 +117,18 @@ namespace SwDrawingToolsAddin
             options.MaxMoveMm = v;
             if (!Num(SheetInsetBox, "纸张留边", out v)) return null;
             options.MarginMm = v;
+            options.AutoArrange = AutoLayoutCheck.IsChecked == true;
+            if (options.AutoArrange)
+            {
+                if (!Num(AutoFirstBox, "层首距", out v)) return null;
+                options.AutoFirstMm = v;
+                if (!Num(AutoSpaceBox, "层间距", out v)) return null;
+                options.AutoSpacingMm = v;
+                if (!Num(AutoMoveLimitBox, "自动布局上限", out v)) return null;
+                options.AutoMaxMoveMm = v;
+                if (options.AutoSpacingMm < 1) { MessageBox.Show("层间距须不小于 1 mm。", "图纸工具", MessageBoxButton.OK, MessageBoxImage.Warning); return null; }
+                if (options.AutoFirstMm < 1) { MessageBox.Show("层首距须不小于 1 mm。", "图纸工具", MessageBoxButton.OK, MessageBoxImage.Warning); return null; }
+            }
             options.FixLineConflicts = LineCheck.IsChecked == true;
             options.IncludeNonLinear = NonLinearCheck.IsChecked == true;
             options.AvoidTables = AvoidTablesCheck.IsChecked == true;
@@ -207,6 +221,12 @@ namespace SwDrawingToolsAddin
             if (report != null) ShowPageReport(report);
         }
 
+        private void AutoLayout_Click(object sender, RoutedEventArgs e)
+        {
+            AutoLayoutCheck.IsChecked = true;
+            Analyze_Click(sender, e);
+        }
+
         private void Analyze_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -216,11 +236,15 @@ namespace SwDrawingToolsAddin
                 if (options == null) return;
                 _report = _layout.Analyze(options);
                 ShowPageReport(_report);
+                string auto = _report.AutoLayoutEnabled
+                    ? "，国标自动分层：候选 " + _report.AutoCandidateCount + "、移动 " + _report.AutoMovedCount +
+                      "、保持 " + _report.AutoKeptCount + "、受限 " + _report.AutoLimitedCount
+                    : "";
                 Status("分析完成：页比例 " + PageRules.ScaleText(_report.SheetScale) +
                        "，局部放大 " + _report.DetailViewCount +
                        "，视图 " + _report.ViewCount + "，尺寸 " + _report.DimensionCount +
                        "，可优化 " + _report.MovedCount + "，跳过 " + _report.SkippedCount +
-                       "，避让区 " + _report.AvoidZones.Count +
+                       "，避让区 " + _report.AvoidZones.Count + auto +
                        "，未读取到投影线的视图 " + _report.MissingGeometryViews + "。");
             }
             catch (Exception exc)
@@ -434,6 +458,7 @@ namespace SwDrawingToolsAddin
             try
             {
                 if (_exporter == null) { Status("SolidWorks 未连接。"); return; }
+                if (_exportRunning) { Status("导出正在进行中，请等待本次完成。"); return; }
                 SldWorks.ISldWorks sw = SwDrawingToolsConnect.Instance == null
                     ? null : SwDrawingToolsConnect.Instance.SwApp;
                 SldWorks.ModelDoc2 doc = sw == null ? null : sw.ActiveDoc as SldWorks.ModelDoc2;
@@ -457,15 +482,163 @@ namespace SwDrawingToolsAddin
                         return;
                     }
                 }
-                ExportResult result = _exporter.Export(ProfileBox.Text, OutputBox.Text.Trim(), true);
-                ResultBox.Text = string.Join(Environment.NewLine, result.Messages.ToArray());
-                Status(result.Summary);
+
+                string profile = ProfileBox.Text;
+                string output = OutputBox.Text.Trim();
+                _exportRunning = true;
+                ExportButton.IsEnabled = false;
+                BuildMapButton.IsEnabled = false;
+                ResultBox.Text = "正在导出 DWG。SolidWorks 自身转换期间可能短暂忙碌，完成后自动显示核验结果。";
+                Status("正在导出 DWG：后台执行，界面保持可操作；完成后显示核验结果。");
+
+                System.Threading.Thread worker = new System.Threading.Thread(() =>
+                {
+                    ExportResult result = null;
+                    string error = null;
+                    try
+                    {
+                        // 与批处理一致：后台 STA 线程独立获取 COM 实例，避免占用 WPF UI 线程。
+                        var workerSw = (SldWorks.ISldWorks)
+                            System.Runtime.InteropServices.Marshal.GetActiveObject("SldWorks.Application");
+                        result = new DwgExportService(workerSw).Export(profile, output, true);
+                    }
+                    catch (Exception exc)
+                    {
+                        error = exc.Message;
+                    }
+                    Dispatcher.BeginInvoke(new Action(() => ExportFinished(result, error)));
+                });
+                worker.IsBackground = true;
+                worker.SetApartmentState(System.Threading.ApartmentState.STA);
+                _exportThread = worker;
+                try { worker.Start(); }
+                catch (Exception ex) { ExportFinished(null, ex.Message); }
             }
             catch (Exception exc)
             {
                 Status("导出失败：" + exc.Message);
                 MessageBox.Show(exc.Message, "DWG 导出", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void ExportFinished(ExportResult result, string error)
+        {
+            ExportButton.IsEnabled = true;
+            BuildMapButton.IsEnabled = true;
+            _exportRunning = false;
+            _exportThread = null;
+            if (result == null)
+            {
+                string detail = "导出失败：" + error;
+                ResultBox.Text = detail;
+                Status(detail);
+                MessageBox.Show(error, "DWG 导出", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            string fullLog = WriteExportFullLog(result);
+            ResultBox.Text = FormatExportResult(result);
+            Status(result.Summary + (string.IsNullOrEmpty(fullLog) ? "" : "；完整日志：" + fullLog));
+        }
+
+        private static string WriteExportFullLog(ExportResult result)
+        {
+            try
+            {
+                ToolConfig.EnsureDirectories();
+                string dir = Path.Combine(ToolConfig.WorkspaceDir, "export");
+                Directory.CreateDirectory(dir);
+                string name = "run-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" +
+                    Guid.NewGuid().ToString("N").Substring(0, 8) + ".txt";
+                string path = Path.Combine(dir, name);
+                var all = new List<string>();
+                all.Add("status: " + result.VerificationStatus);
+                all.Add("summary: " + result.Summary);
+                if (result.Messages != null) all.AddRange(result.Messages);
+                File.WriteAllText(path, string.Join(Environment.NewLine, all.ToArray()),
+                    new System.Text.UTF8Encoding(false));
+                return path;
+            }
+            catch (Exception) { return ""; }
+        }
+
+        private static string After(string line, string prefix)
+        {
+            return line != null && line.StartsWith(prefix, StringComparison.Ordinal)
+                ? line.Substring(prefix.Length).Trim() : null;
+        }
+
+        private static string FormatExportResult(ExportResult result)
+        {
+            var flow = new List<string>();
+            var issues = new List<string>();
+            string verifyLine = "";
+            bool postAdded = false;
+            foreach (string line in (result.VerificationDetail ?? "").Split(new char[] { '\r', '\n' }))
+            {
+                if (line.Trim().StartsWith("VERIFY_OK", StringComparison.Ordinal))
+                    verifyLine = line.Trim();
+            }
+
+            foreach (string raw in result.Messages ?? new List<string>())
+            {
+                string m = raw ?? "";
+                string v;
+                if ((v = After(m, "映射文件：")) != null)
+                { flow.Add("映射生成：" + Path.GetFileName(v)); continue; }
+                if ((v = After(m, "SolidWorks 运行时映射副本：")) != null)
+                { flow.Add("SW 运行时映射：已写入"); continue; }
+                if ((v = After(m, "字体映射：")) != null)
+                {
+                    if (v.Contains("非阻断提示") || v.Contains("未合并") || v.Contains("不可写"))
+                        issues.Add("提示：字体映射未合并（Program Files 不可写）；片段已保留");
+                    else
+                        flow.Add("字体映射：" + (v.Contains("无需修改") ? "无需修改" : "已合并"));
+                    continue;
+                }
+                if ((v = After(m, "SW 图纸比例：")) != null)
+                { flow.Add("图纸比例：" + v); continue; }
+                if ((v = After(m, "标注分层：")) != null)
+                { flow.Add("标注分层：" + v); continue; }
+                if ((v = After(m, "输出字体：")) != null)
+                { flow.Add("输出字体：" + v); continue; }
+                if ((v = After(m, "DWG 已生成：")) != null)
+                { flow.Add("DWG 生成：" + Path.GetFileName(v)); continue; }
+                if (m.StartsWith("DWG 样式后处理完成：", StringComparison.Ordinal) ||
+                    m.StartsWith("公差框校准:", StringComparison.Ordinal))
+                {
+                    if (!postAdded) { flow.Add("样式后处理：完成"); postAdded = true; }
+                    continue;
+                }
+                if (m.StartsWith("图幅识别:", StringComparison.Ordinal)) continue;
+                if ((v = After(m, "DWG 转换器:")) != null)
+                { flow.Add("转换器：" + v); continue; }
+                if ((v = After(m, "输出:")) != null)
+                { flow.Add("后处理输出：" + Path.GetFileName(v)); continue; }
+                if (m.StartsWith("导出核验：", StringComparison.Ordinal))
+                {
+                    flow.Add("导出核验：" + (result.VerificationStatus ?? "未执行") +
+                        (string.IsNullOrEmpty(verifyLine) ? "" : "（" + verifyLine + "）"));
+                    continue;
+                }
+                if (m.StartsWith("导出核验失败：", StringComparison.Ordinal) ||
+                    m.StartsWith("样式处理失败：", StringComparison.Ordinal) ||
+                    m.StartsWith("导出清理或恢复失败：", StringComparison.Ordinal) ||
+                    m.StartsWith("导出失败：", StringComparison.Ordinal) ||
+                    m.IndexOf("异常", StringComparison.Ordinal) >= 0)
+                    issues.Add("异常：" + m);
+            }
+            if (!flow.Any(x => x.StartsWith("导出核验：", StringComparison.Ordinal)))
+                flow.Add("导出核验：" + (result.VerificationStatus ?? "未执行"));
+
+            var lines = new List<string> { "流程" };
+            for (int i = 0; i < flow.Count; i++) lines.Add((i + 1).ToString(CultureInfo.InvariantCulture) + ". " + flow[i]);
+            if (issues.Count > 0)
+            {
+                lines.Add("");
+                lines.Add("异常/提示");
+                foreach (string issue in issues) lines.Add("- " + issue);
+            }
+            return string.Join(Environment.NewLine, lines.ToArray());
         }
 
         private void Check_Click(object sender, RoutedEventArgs e)
