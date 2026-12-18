@@ -67,6 +67,23 @@ namespace SwDrawingToolsAddin
             return fallback;
         }
 
+        // NotificationEventArgs.ToString() 只返回类型名；反射取 Message/Frequency 等可读文本。
+        private static string NoteText(object e)
+        {
+            if (e == null) return "";
+            try
+            {
+                System.Reflection.PropertyInfo p = e.GetType().GetProperty("Message");
+                if (p != null)
+                {
+                    string msg = p.GetValue(e, null) as string;
+                    if (!string.IsNullOrEmpty(msg)) return msg.Replace(';', ' ');
+                }
+            }
+            catch (Exception) { }
+            return e.GetType().Name;
+        }
+
         private static Color IndexColor(int index)
         {
             int v = index < 0 ? 0 : (index > 255 ? 7 : index);
@@ -337,7 +354,7 @@ namespace SwDrawingToolsAddin
                 {
                     reader.OnNotification += delegate(object sender, NotificationEventArgs e)
                     {
-                        if (readNotes++ < 8) stats.Append("read:").Append(e.ToString()).Append(";");
+                        if (readNotes++ < 8) stats.Append("read:").Append(NoteText(e)).Append(";");
                     };
                     doc = reader.Read();
                 }
@@ -373,7 +390,7 @@ namespace SwDrawingToolsAddin
                 {
                     writer.OnNotification += delegate(object sender, NotificationEventArgs e)
                     {
-                        if (writeNotes++ < 8) stats.Append("write:").Append(e.ToString()).Append(";");
+                        if (writeNotes++ < 8) stats.Append("write:").Append(NoteText(e)).Append(";");
                     };
                     writer.Write();
                 }

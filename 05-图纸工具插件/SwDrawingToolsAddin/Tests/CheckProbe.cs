@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -14,7 +14,7 @@ namespace SwDrawingToolsAddin
         internal static int Main(string[] args)
         {
             if (args.Length < 2) { Console.Error.WriteLine("Usage: CheckProbe.exe <SLDDRW> <OUT.txt>"); return 2; }
-            SldWorks sw = (SldWorks)Marshal.GetActiveObject("SldWorks.Application");
+            SldWorks sw = (SldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
             int err = 0, warn = 0;
             ModelDoc2 doc = sw.OpenDoc6(args[0], (int)swDocumentTypes_e.swDocDRAWING,
                 (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref err, ref warn);

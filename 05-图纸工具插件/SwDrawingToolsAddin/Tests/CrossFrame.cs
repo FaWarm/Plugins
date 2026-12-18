@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using System.IO;
 using SolidWorks.Interop.sldworks;
 class CrossFrame {
  [STAThread] static void Main(string[] args) {
   string path=Path.GetFullPath(args[1]);
   File.Copy(args[0],path,false);
-  var sw=(SldWorks)System.Runtime.InteropServices.Marshal.GetActiveObject("SldWorks.Application");
+  var sw=(SldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
   if(sw.GetOpenDocumentByName(Path.GetFileName(path))!=null) throw new Exception("duplicate name");
   int e=0,w=0;
   var doc=sw.OpenDoc6(path,3,1,"",ref e,ref w);

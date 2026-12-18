@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -62,7 +62,7 @@ namespace SwDrawingToolsAddin
 
         private static int Scan(string path)
         {
-            SldWorks sw = (SldWorks)System.Runtime.InteropServices.Marshal.GetActiveObject("SldWorks.Application");
+            SldWorks sw = (SldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
             int err = 0, warn = 0;
             ModelDoc2 doc = sw.OpenDoc6(path, (int)swDocumentTypes_e.swDocDRAWING, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref err, ref warn);
             if (doc == null) { Console.Error.WriteLine("OpenDoc failed " + err + "/" + warn); return 4; }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -25,7 +25,7 @@ namespace SwDrawingToolsAddin.Smoke
             SolidWorks.Interop.sldworks.ISldWorks sw = null;
             try
             {
-                sw = (SolidWorks.Interop.sldworks.ISldWorks)Marshal.GetActiveObject("SldWorks.Application");
+                sw = (SolidWorks.Interop.sldworks.ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
                 int err = 0, warn = 0;
                 doc = sw.OpenDoc6(args[0], (int)swDocumentTypes_e.swDocDRAWING,
                     (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref err, ref warn);

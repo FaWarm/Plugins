@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
@@ -29,7 +29,7 @@ namespace SwDrawingToolsAddin.Smoke
             ModelDoc2 doc = null;
             try
             {
-                sw = Marshal.GetActiveObject("SldWorks.Application") as ISldWorks;
+                sw = Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application")) as ISldWorks;
                 if (sw == null)
                     throw new InvalidOperationException("Cannot attach to running SOLIDWORKS.");
                 int errors = 0;

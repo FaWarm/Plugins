@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
@@ -17,7 +17,7 @@ namespace SwDrawingToolsAddin.Smoke
                 return 2;
             }
             var lines = new System.Collections.Generic.List<string>();
-            ISldWorks sw = (ISldWorks)Marshal.GetActiveObject("SldWorks.Application");
+            ISldWorks sw = (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
             for (int i = 0; i < 3; i++)
             {
                 string path = i == 0 ? args[0] : (i == 1 ? args[1] : args[0]);

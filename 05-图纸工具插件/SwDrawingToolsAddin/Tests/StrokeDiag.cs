@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -58,7 +58,7 @@ namespace SwDrawingToolsAddin.Smoke
             MethodInfo outline = reader.GetMethod("OutlineMm", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
             MethodInfo read = reader.GetMethod("Read", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
 
-            ISldWorks sw = (ISldWorks)Marshal.GetActiveObject("SldWorks.Application");
+            ISldWorks sw = (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
             string before = "";
             try { before = ((ModelDoc2)sw.ActiveDoc).GetPathName(); } catch (Exception) { }
             int err = 0, warn = 0;

@@ -18,7 +18,7 @@ class EvidenceProbe
 
     [STAThread] static void Main(string[] args)
     {
-        var sw=(ISldWorks)Marshal.GetActiveObject("SldWorks.Application");
+        var sw=(ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
         string path=Path.GetFullPath(args[0]);
         int e=0,w=0;
         var doc=sw.OpenDoc6(path,3,1,"",ref e,ref w);

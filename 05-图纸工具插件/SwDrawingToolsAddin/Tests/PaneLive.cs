@@ -82,10 +82,16 @@ class PaneLive
             Dispatcher.PushFrame(frame);
             timer.Stop();
             var row=Get<DataGrid>(view,"BatchGrid").Items.OfType<BatchItemResult>().Single();
-            if(!row.Status.Contains("失败") || !Get<Button>(view,"BatchReportButton").IsEnabled ||
-                !Get<TabItem>(view,"LayoutTab").IsEnabled || map!=Get<TextBox>(view,"ResultBox").Text ||
-                string.IsNullOrWhiteSpace(Get<TextBox>(view,"BatchDetailsBox").Text))
-                throw new Exception("Batch failure isolation or UI recovery failed");
+            Console.WriteLine("Batch diag: status="+row.Status+" summary="+Get<TextBlock>(view,"BatchSummaryText").Text+
+                " reportEnabled="+Get<Button>(view,"BatchReportButton").IsEnabled+
+                " layoutEnabled="+Get<TabItem>(view,"LayoutTab").IsEnabled+
+                " detailsLen="+Get<TextBox>(view,"BatchDetailsBox").Text.Length+
+                " resultChanged="+(map!=Get<TextBox>(view,"ResultBox").Text));
+            if(!row.Status.Contains("失败")) throw new Exception("Batch failure isolation failed: status="+row.Status);
+            if(!Get<Button>(view,"BatchReportButton").IsEnabled) throw new Exception("Batch report button disabled");
+            if(!Get<TabItem>(view,"LayoutTab").IsEnabled) throw new Exception("Layout tab still disabled");
+            if(map!=Get<TextBox>(view,"ResultBox").Text) throw new Exception("Mapping result changed");
+            if(string.IsNullOrWhiteSpace(Get<TextBox>(view,"BatchDetailsBox").Text)) throw new Exception("Batch details empty");
             Console.WriteLine("Batch menu: failure isolated, actions restored, original single-document log intact");
             if (args.Contains("--export"))
             {

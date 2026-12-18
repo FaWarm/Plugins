@@ -63,3 +63,4 @@ SwDrawingToolsAddin-*-ps-console.log
 05-图纸工具插件/SwDrawingToolsAddin/Tests/_OpenKeep.cs
 05-图纸工具插件/SwDrawingToolsAddin/build-verbose-tmp.ps1
 05-图纸工具插件/SwDrawingToolsAddin/backup/
+05-图纸工具插件/SwDrawingToolsAddin/workspace/package/backup/

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -28,7 +28,7 @@ namespace SwDrawingToolsAddin.Smoke
             BatchReport report = null;
             try
             {
-                sw = (ISldWorks)Marshal.GetActiveObject("SldWorks.Application");
+                sw = (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
                 string root = Path.GetDirectoryName(reportPath);
                 // 探针自清理：上一轮遗留的测试文档必须关闭，否则同名文件在 SW 中仍被占用。
                 object openDocs = sw.GetDocuments();

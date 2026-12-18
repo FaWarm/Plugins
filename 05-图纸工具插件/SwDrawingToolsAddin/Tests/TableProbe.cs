@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -13,7 +13,7 @@ internal static class TableProbe
     {
         string path = Path.GetFullPath(args[1]);
         File.Copy(args[0], path);
-        var sw = (ISldWorks)Marshal.GetActiveObject("SldWorks.Application");
+        var sw = (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
         int errors = 0, warnings = 0;
         var doc = sw.OpenDoc6(path, 3, 1, "", ref errors, ref warnings);
         if (doc == null) throw new IOException("OpenDoc6 " + errors);

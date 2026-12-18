@@ -40,6 +40,22 @@ namespace SwDrawingToolsAddin
         // LiveSmoke/PaneLive 在无 WPF Application 的容器中运行，需要通过静态引用定位结果窗口。
         public static ExportProgressWindow LastExportProgressWindow { get; private set; }
 
+        // 后台线程获取 SolidWorks：优先复用插件进程内实例；GetActiveObject 依赖 ROT 注册，
+        // 独立宿主 / 非交互会话下常抛 MK_E_UNAVAILABLE，故用 ProgID 激活回退。
+        internal static SldWorks.ISldWorks ResolveWorkerSw()
+        {
+            var connect = SwDrawingToolsConnect.Instance;
+            if (connect != null && connect.SwApp != null) return connect.SwApp;
+            try
+            {
+                return (SldWorks.ISldWorks)System.Runtime.InteropServices.Marshal.GetActiveObject("SldWorks.Application");
+            }
+            catch
+            {
+                return (SldWorks.ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
+            }
+        }
+
         public ToolPaneView()
         {
             InitializeComponent();
@@ -525,9 +541,8 @@ namespace SwDrawingToolsAddin
                     };
                     try
                     {
-                        // 与批处理一致：后台 STA 线程独立获取 COM 实例，避免占用 WPF UI 线程。
-                        var workerSw = (SldWorks.ISldWorks)
-                            System.Runtime.InteropServices.Marshal.GetActiveObject("SldWorks.Application");
+                        // 后台 STA 线程解析 COM 实例；优先复用插件连接，避免 ROT 未注册导致失败。
+                        var workerSw = ResolveWorkerSw();
                         result = new DwgExportService(workerSw).Export(profile, output, true, "", stage);
                     }
                     catch (Exception exc)
@@ -1046,7 +1061,7 @@ namespace SwDrawingToolsAddin
                 };
                 try
                 {
-                    var sw = (SldWorks.ISldWorks)System.Runtime.InteropServices.Marshal.GetActiveObject("SldWorks.Application");
+                    var sw = ResolveWorkerSw();
                     var service = new BatchExportService(sw);
                     report = service.Run(_batchItems, profile, folder, options, token, progress);
                     reportPath = BatchRules.WriteReport(report, ToolConfig.WorkspaceDir);

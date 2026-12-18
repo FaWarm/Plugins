@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
@@ -18,7 +18,7 @@ namespace SwDrawingToolsAddin.Smoke
             ModelDoc2 doc = null;
             try
             {
-                sw = Marshal.GetActiveObject("SldWorks.Application") as ISldWorks;
+                sw = Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application")) as ISldWorks;
                 int e = 0, w = 0;
                 doc = sw.OpenDoc6(args[0], (int)swDocumentTypes_e.swDocDRAWING, 1, "", ref e, ref w);
                 if (doc == null) throw new Exception("open failed " + e + "/" + w);
