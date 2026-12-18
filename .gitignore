@@ -34,3 +34,32 @@ Desktop.ini
 
 # DWG 导出中间临时副本
 *-dwgtmp-*.slddrw
+
+# ===== SW 图纸工具插件：本地调试与打包临时产物 =====
+# 安装/卸载生成的本地日志
+install-log.txt
+uninstall-log.txt
+SwDrawingToolsAddin-*-ps-console.log
+
+# 离线包构建源（体积大，仅本地保留；交付物为 zip）
+05-图纸工具插件/SwDrawingToolsAddin/workspace/package/SwDrawingToolsAddin-Setup/files/payload/
+
+# 探针 / 诊断 / 临时截图与导出副本
+05-图纸工具插件/SwDrawingToolsAddin/workspace/autolayout/*.slddrw
+05-图纸工具插件/SwDrawingToolsAddin/workspace/autolayout/*.py
+05-图纸工具插件/SwDrawingToolsAddin/workspace/autolayout/*.txt
+05-图纸工具插件/SwDrawingToolsAddin/workspace/autolayout/img*.png
+05-图纸工具插件/SwDrawingToolsAddin/workspace/autolayout/report_img*.png
+05-图纸工具插件/SwDrawingToolsAddin/workspace/autolayout/s2_crop.png
+05-图纸工具插件/SwDrawingToolsAddin/workspace/autolayout/ui_*_crop.png
+05-图纸工具插件/SwDrawingToolsAddin/workspace/autolayout/user*.png
+05-图纸工具插件/SwDrawingToolsAddin/workspace/stroke-diag/*.slddrw
+05-图纸工具插件/SwDrawingToolsAddin/workspace/stroke-diag/*.bmp
+05-图纸工具插件/SwDrawingToolsAddin/workspace/stroke-diag/*probe*.slddrw
+05-图纸工具插件/SwDrawingToolsAddin/workspace/layout-live-verification/
+05-图纸工具插件/SwDrawingToolsAddin/workspace/export/
+
+# 临时编译/探针源码
+05-图纸工具插件/SwDrawingToolsAddin/Tests/_OpenKeep.cs
+05-图纸工具插件/SwDrawingToolsAddin/build-verbose-tmp.ps1
+05-图纸工具插件/SwDrawingToolsAddin/backup/
