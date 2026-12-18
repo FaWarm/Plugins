@@ -49,7 +49,8 @@ namespace SwDrawingToolsAddin.Smoke
                 Check(!remove.IsEnabled, "关闭开关后应禁用移除");
                 Check(Find<TextBox>(view, "SheetInsetBox").Text == "5", "纸张留边默认值错误");
                 Check(Find<TextBox>(view, "MoveLimitBox").Text == "15", "最大移动默认值错误");
-                Check(Find<CheckBox>(view, "LineCheck").IsChecked == false, "压线整理应默认关闭");
+                Check(Find<CheckBox>(view, "LineCheck").IsChecked == true, "视图分析和自动布局应默认检查压线");
+                Check(Find<CheckBox>(view, "AutoLayoutCheck").IsChecked == true, "选中视图分析应默认预览视图容量分层");
                 Check(Find<TextBox>(view, "MarginBox") == null, "边距输入框应已移除。");
                 Check(Find<TextBox>(view, "RowGapBox") == null, "行距输入框应已移除。");
                 Check(Find<TextBox>(view, "PerRowBox") == null, "每行数量输入框应已移除。");

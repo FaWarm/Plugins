@@ -67,6 +67,10 @@ namespace SwDrawingToolsAddin
         public bool Requested { get { return CanInclude && Included; } }
         public bool Skipped { get; set; }
         public string Reason { get; set; }
+        public string DuplicateReview { get; set; }
+        public bool NeedsReview { get { return !string.IsNullOrEmpty(DuplicateReview); } }
+        internal string MeasurementKey;
+        internal string AttachmentKey;
 
         [ScriptIgnore]
         public IAnnotation Annotation { get; set; }
@@ -175,6 +179,8 @@ namespace SwDrawingToolsAddin
         public string VerificationStatus { get; set; }
         public string VerificationEvidence { get; set; }
         public string VerificationDetail { get; set; }
+        // 导出阶段耗时（毫秒）：key=阶段名，value=耗时文本，供进度窗口与日志展示。
+        public System.Collections.Generic.List<string> Stages { get; set; }
         public string Summary
         {
             get
@@ -190,6 +196,8 @@ namespace SwDrawingToolsAddin
             }
         }
         public bool SavedBeforeExport { get; set; }
+        // 导出阶段耗时（毫秒），供进度窗口与日志显示；不参与成功/失败判定。
+        public string TimingText { get; set; }
         public List<string> Messages { get; set; }
 
         public ExportResult()
@@ -199,6 +207,7 @@ namespace SwDrawingToolsAddin
             VerificationStatus = "NotRun";
             VerificationEvidence = "";
             VerificationDetail = "";
+            Stages = new System.Collections.Generic.List<string>();
         }
     }
 }

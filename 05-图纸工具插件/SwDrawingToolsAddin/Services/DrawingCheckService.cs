@@ -218,6 +218,7 @@ namespace SwDrawingToolsAddin
                     if (!Visible(item.Annotation)) { report.HiddenCount++; continue; }
                     item.Side = CheckRules.Side(item, outline);
                     TextGeometry geometry = TextGeometryReader.Read(item.DisplayDimension, item, textH, item.Side);
+                    item.Geometry = geometry;
                     if (geometry.HasActualData) report.ActualTextCount += geometry.Texts.Count;
                     else report.EstimatedTextCount++;
                     report.ActualLineCount += geometry.Lines.Count;
@@ -293,11 +294,8 @@ namespace SwDrawingToolsAddin
                 var sheetLines = new List<SheetLine>();
                 foreach (ScanItem scan in items)
                 {
-                    foreach (Segment2D seg in scan.Geometry.Lines)
-                        if (seg.Valid && seg.Length > .05) sheetLines.Add(new SheetLine { Segment = seg, Owner = scan.Dim });
-                    foreach (Arc2D arc in scan.Geometry.Arcs)
-                        foreach (Segment2D seg in arc.Segments(16))
-                            if (seg.Valid && seg.Length > .02) sheetLines.Add(new SheetLine { Segment = seg, Owner = scan.Dim });
+                    foreach (Segment2D seg in LayoutSpace.AnnotationSegments(scan.Geometry))
+                        sheetLines.Add(new SheetLine { Segment = seg, Owner = scan.Dim });
                 }
                 foreach (ScanItem scan in items)
                 {
@@ -401,7 +399,7 @@ namespace SwDrawingToolsAddin
                             Suggestion = "在“尺寸布局”页分析并应用自动布局，或手工移动其中一个尺寸。"
                         });
                     }
-                    else if (options.CheckDuplicates && CheckRules.IsDuplicate(items[i].Dim, items[j].Dim, 2.0))
+                    if (options.CheckDuplicates && CheckRules.IsSuspectedDuplicate(items[i].Dim, items[j].Dim))
                     {
                         report.Issues.Add(new CheckIssue
                         {
@@ -409,11 +407,11 @@ namespace SwDrawingToolsAddin
                             Id = "C01",
                             Level = "W",
                             Category = "正确性/合理性",
-                            Title = "重复标注",
+                            Title = "疑似重复标注",
                             ViewName = items[i].Dim.ViewName,
                             ObjectName = items[i].Dim.Name + " / " + items[j].Dim.Name,
-                            Detail = "两个尺寸文字相同且位置几乎一致（" + items[i].Dim.Text + "）。",
-                            Suggestion = "同一尺寸一般只标注一次，请删除其中一个。"
+                            Detail = "标注内容相同，且显示几何或标注位置相符（" + items[i].Dim.Text + "）。",
+                            Suggestion = "确认指向同一测量对象后，保留靠近轮廓且清楚的一处标注。"
                         });
                     }
                 }

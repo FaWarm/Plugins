@@ -37,6 +37,9 @@ namespace SwDrawingToolsAddin
 
         private DwgMappingWindow _mappingWindow;
 
+        // LiveSmoke/PaneLive 在无 WPF Application 的容器中运行，需要通过静态引用定位结果窗口。
+        public static ExportProgressWindow LastExportProgressWindow { get; private set; }
+
         public ToolPaneView()
         {
             InitializeComponent();
@@ -94,6 +97,17 @@ namespace SwDrawingToolsAddin
         private void Status(string text)
         {
             StatusText.Text = text;
+        }
+
+        /// <summary>醒目状态提示：成功绿/失败红加粗，普通文字恢复默认色。</summary>
+        private void StatusBanner(string text, bool ok)
+        {
+            StatusText.Text = text;
+            StatusText.Foreground = new System.Windows.Media.SolidColorBrush(
+                ok ? System.Windows.Media.Color.FromRgb(0x15, 0x80, 0x3D)
+                    : System.Windows.Media.Color.FromRgb(0xDC, 0x26, 0x26));
+            StatusText.FontWeight = FontWeights.Bold;
+            StatusText.FontSize = 13;
         }
 
         private static bool Num(TextBox box, string label, out double value)
@@ -244,6 +258,7 @@ namespace SwDrawingToolsAddin
                        "，局部放大 " + _report.DetailViewCount +
                        "，视图 " + _report.ViewCount + "，尺寸 " + _report.DimensionCount +
                        "，可优化 " + _report.MovedCount + "，跳过 " + _report.SkippedCount +
+                       "，疑似重复标注 " + _report.Items.FindAll(item => item.NeedsReview).Count +
                        "，避让区 " + _report.AvoidZones.Count + auto +
                        "，未读取到投影线的视图 " + _report.MissingGeometryViews + "。");
             }
@@ -268,7 +283,7 @@ namespace SwDrawingToolsAddin
 
         private void Filter_Click(object sender, RoutedEventArgs e)
         {
-            DimGrid.Items.Filter = value => OnlyMoves.IsChecked != true || ((DimItem)value).Moved;
+            DimGrid.Items.Filter = value => OnlyMoves.IsChecked != true || ((DimItem)value).Moved || ((DimItem)value).NeedsReview;
         }
 
         private void Choice_Click(object sender, RoutedEventArgs e)
@@ -350,14 +365,16 @@ namespace SwDrawingToolsAddin
                 UndoButton.IsEnabled = _undoReport != null;
                 if (_report.UndoItems.Count > ok)
                 {
-                    Status("有尺寸未能回退，请先撤销并复核，暂勿保存。");
+                    StatusBanner("有尺寸未能回退，请先撤销并复核，暂勿保存。", false);
                     return;
                 }
-                Status("已应用 " + ok + " 个尺寸位置，勾选后未成功 " + (requested - ok) + " 个；请确认后点击“保存图纸”。");
+                string done = "✓ 已应用 " + ok + " 个尺寸位置，勾选后未成功 " + (requested - ok) +
+                    " 个。请确认后点击“保存图纸”。";
+                StatusBanner(done, true);
             }
             catch (Exception exc)
             {
-                Status("应用失败：" + exc.Message);
+                StatusBanner("应用失败：" + exc.Message, false);
             }
         }
 
@@ -491,28 +508,54 @@ namespace SwDrawingToolsAddin
                 ResultBox.Text = "正在导出 DWG。SolidWorks 自身转换期间可能短暂忙碌，完成后自动显示核验结果。";
                 Status("正在导出 DWG：后台执行，界面保持可操作；完成后显示核验结果。");
 
+                // 模态进度窗口：置顶 + 禁用主窗，视觉/交互等效模态；不阻塞 Dispatcher，
+                // 保证后台线程与既有 Dispatcher 泵测试（PaneLive）都能正常完成。
+                var progressWindow = new ExportProgressWindow();
+                LastExportProgressWindow = progressWindow;
+                Window owner = Window.GetWindow(this);
+                if (owner != null) progressWindow.Owner = owner;
+                if (owner != null) owner.IsEnabled = false;
                 System.Threading.Thread worker = new System.Threading.Thread(() =>
                 {
                     ExportResult result = null;
                     string error = null;
+                    Action<string> stage = delegate(string text)
+                    {
+                        Dispatcher.BeginInvoke(new Action(() => progressWindow.Stage(text)));
+                    };
                     try
                     {
                         // 与批处理一致：后台 STA 线程独立获取 COM 实例，避免占用 WPF UI 线程。
                         var workerSw = (SldWorks.ISldWorks)
                             System.Runtime.InteropServices.Marshal.GetActiveObject("SldWorks.Application");
-                        result = new DwgExportService(workerSw).Export(profile, output, true);
+                        result = new DwgExportService(workerSw).Export(profile, output, true, "", stage);
                     }
                     catch (Exception exc)
                     {
                         error = exc.Message;
                     }
-                    Dispatcher.BeginInvoke(new Action(() => ExportFinished(result, error)));
+                    Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        progressWindow.Complete(result, error);
+                        if (owner != null) owner.IsEnabled = true;
+                        ExportFinished(result, error);
+                    }));
                 });
                 worker.IsBackground = true;
                 worker.SetApartmentState(System.Threading.ApartmentState.STA);
                 _exportThread = worker;
-                try { worker.Start(); }
-                catch (Exception ex) { ExportFinished(null, ex.Message); }
+                try
+                {
+                    progressWindow.Topmost = true;
+                    worker.Start();
+                    progressWindow.Show();
+                }
+                catch (Exception ex)
+                {
+                    progressWindow.Complete(null, ex.Message);
+                    if (owner != null) owner.IsEnabled = true;
+                    ExportFinished(null, ex.Message);
+                }
             }
             catch (Exception exc)
             {
@@ -553,6 +596,11 @@ namespace SwDrawingToolsAddin
                 var all = new List<string>();
                 all.Add("status: " + result.VerificationStatus);
                 all.Add("summary: " + result.Summary);
+                if (result.Stages != null && result.Stages.Count > 0)
+                {
+                    all.Add("--- 阶段耗时 ---");
+                    all.AddRange(result.Stages);
+                }
                 if (result.Messages != null) all.AddRange(result.Messages);
                 File.WriteAllText(path, string.Join(Environment.NewLine, all.ToArray()),
                     new System.Text.UTF8Encoding(false));
@@ -632,6 +680,11 @@ namespace SwDrawingToolsAddin
 
             var lines = new List<string> { "流程" };
             for (int i = 0; i < flow.Count; i++) lines.Add((i + 1).ToString(CultureInfo.InvariantCulture) + ". " + flow[i]);
+            if (result.Stages != null && result.Stages.Count > 0)
+            {
+                lines.Add("");
+                lines.Add("阶段耗时：" + string.Join(" · ", result.Stages.ToArray()));
+            }
             if (issues.Count > 0)
             {
                 lines.Add("");

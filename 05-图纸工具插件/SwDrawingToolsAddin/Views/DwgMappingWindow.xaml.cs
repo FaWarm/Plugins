@@ -296,6 +296,10 @@ namespace SwDrawingToolsAddin
             if (!string.IsNullOrEmpty(error))
             {
                 MapApplyStatus.Text = "未应用：" + error;
+                MapApplyStatus.Foreground = new System.Windows.Media.SolidColorBrush(
+                    System.Windows.Media.Color.FromRgb(0xDC, 0x26, 0x26));
+                if (string.Equals(reason, "手动应用", StringComparison.Ordinal))
+                    MessageBox.Show("未应用：" + error, "DWG 映射", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             try
@@ -305,14 +309,25 @@ namespace SwDrawingToolsAddin
                     _templateLeaderRows, _templateTableRows);
                 WriteExportOptionsFromUi();
                 DwgProfileService.ApplyResult applied = DwgProfileService.Apply(_profile, ProfileBox.Text);
-                MapApplyStatus.Text = "已生效 " + applied.AppliedAt.ToString("HH:mm:ss") +
+                string done = "✓ 已生效 " + applied.AppliedAt.ToString("HH:mm:ss") +
                     " · 配置 " + applied.ProfilePath + " · 活动映射 " + applied.MapPath;
+                MapApplyStatus.Text = done;
+                MapApplyStatus.Foreground = new System.Windows.Media.SolidColorBrush(
+                    System.Windows.Media.Color.FromRgb(0x15, 0x80, 0x3D));
                 Status("映射设置已保存并立即生效（" + reason + "）；下一次导出直接使用新配置。");
+                if (string.Equals(reason, "手动应用", StringComparison.Ordinal))
+                    MessageBox.Show("映射设置已保存并立即生效。\n下一次导出直接使用新配置。", "DWG 映射 · 应用完成",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception exc)
             {
                 MapApplyStatus.Text = "应用失败：" + exc.Message;
+                MapApplyStatus.Foreground = new System.Windows.Media.SolidColorBrush(
+                    System.Windows.Media.Color.FromRgb(0xDC, 0x26, 0x26));
                 Status("映射应用失败：" + exc.Message);
+                if (string.Equals(reason, "手动应用", StringComparison.Ordinal))
+                    MessageBox.Show("应用失败：" + exc.Message, "DWG 映射",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

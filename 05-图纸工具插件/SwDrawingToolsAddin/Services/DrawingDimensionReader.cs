@@ -7,6 +7,34 @@ namespace SwDrawingToolsAddin
 {
     internal static class DrawingDimensionReader
     {
+        internal static bool ReadMeasurementIdentity(DimItem item, ModelDoc2 drawing, IView view)
+        {
+            try
+            {
+                var model = view.ReferencedDocument as ModelDoc2;
+                string modelPath = model == null ? "" : model.GetPathName();
+                if (string.IsNullOrEmpty(modelPath) || model.GetType() != (int)swDocumentTypes_e.swDocPART)
+                    return false;
+                string scope = modelPath + "|" + view.ReferencedConfiguration + "|";
+                var dimension = item.DisplayDimension.GetDimension2(0) as IDimension;
+                if (dimension != null && !string.IsNullOrWhiteSpace(dimension.FullName))
+                    item.MeasurementKey = scope + dimension.FullName;
+                var attached = item.Annotation.GetAttachedEntities3() as object[];
+                if (attached == null || attached.Length == 0) return item.MeasurementKey != null;
+                var keys = new List<string>();
+                foreach (object entity in attached)
+                {
+                    var bytes = drawing.Extension.GetPersistReference3(entity) as byte[];
+                    if (bytes == null || bytes.Length == 0) return item.MeasurementKey != null;
+                    keys.Add(Convert.ToBase64String(bytes));
+                }
+                keys.Sort(StringComparer.Ordinal);
+                item.AttachmentKey = scope + string.Join("|", keys.ToArray());
+                return true;
+            }
+            catch (Exception) { return item.MeasurementKey != null; }
+        }
+
         internal static List<DimItem> Read(object[] dims, string viewName, double textHeightMm, bool forLayout)
         {
             var items = new List<DimItem>();
@@ -115,8 +143,23 @@ namespace SwDrawingToolsAddin
                 catch (Exception) { }
             }
             string text = sb.ToString().Trim();
-            if (text.Length > 0) return text;
-            return ValueOf(dd);
+            if (text.Length > 0 && text.IndexOf("<MOD-", StringComparison.OrdinalIgnoreCase) < 0) return text;
+            try
+            {
+                DisplayData data = dd.IGetDisplayData();
+                if (data != null)
+                {
+                    var blocks = new System.Collections.Generic.List<string>();
+                    for (int i = 0; i < data.GetTextCount(); i++)
+                    {
+                        string block = data.GetTextAtIndex(i) as string;
+                        if (!string.IsNullOrWhiteSpace(block)) blocks.Add(block.Trim());
+                    }
+                    if (blocks.Count > 0) return string.Join(" ", blocks);
+                }
+            }
+            catch (Exception) { }
+            return text.Length > 0 ? text : ValueOf(dd);
         }
 
         private static string ValueOf(IDisplayDimension dd)

@@ -115,9 +115,16 @@ class PaneLive
                 if(!exportLog.Contains("导出核验：Passed"))throw new Exception("Export verification did not pass: "+exportLog);
                 if(!exportLog.Contains("流程") || exportLog.Contains("公差框校准") || exportLog.Contains("LINEWEIGHTS_OK") || exportLog.Contains("完整日志"))
                     throw new Exception("Export result was not simplified: "+exportLog);
-                Console.WriteLine("Export menu: async + UI responsive ("+pumpTicks+" dispatcher ticks) + verification passed");
+                var progressWindow=ToolPaneView.LastExportProgressWindow;
+                if(progressWindow==null)throw new Exception("Export progress window was not created");
+                var openFile=progressWindow.FindName("OpenFileButton") as Button;
+                var openFolder=progressWindow.FindName("OpenFolderButton") as Button;
+                if(openFile==null||!openFile.IsEnabled||openFolder==null||!openFolder.IsEnabled)
+                    throw new Exception("Export result buttons were not enabled");
+                Console.WriteLine("Export menu: async + UI responsive ("+pumpTicks+" dispatcher ticks) + verification passed + result actions ready");
                 Console.WriteLine("---EXPORT RESULT---");
                 Console.WriteLine(exportLog);
+                progressWindow.Close();
             }
             return 0;
         }

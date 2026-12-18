@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace SwDrawingToolsAddin
 {
@@ -92,6 +93,136 @@ namespace SwDrawingToolsAddin
             double dx = Math.Abs(a.OldX - b.OldX);
             double dy = Math.Abs(a.OldY - b.OldY);
             return dx <= toleranceMm && dy <= toleranceMm;
+        }
+
+        internal static bool HasMatchingDimensionGeometry(DimItem a, DimItem b)
+        {
+            if (string.IsNullOrWhiteSpace(a.Text) || a.Text != b.Text ||
+                a.Geometry == null || b.Geometry == null) return false;
+
+            foreach (Arc2D first in a.Geometry.Arcs)
+                foreach (Arc2D second in b.Geometry.Arcs)
+                    if (first.Valid && second.Valid && Math.Abs(first.R - second.R) <= .15 &&
+                        SamePoint(first.Cx, first.Cy, second.Cx, second.Cy))
+                        return true;
+
+            if (IsThreadCallout(a.Text))
+            {
+                double[] first = LeaderEnd(a), second = LeaderEnd(b);
+                return (first != null && second != null && SamePoint(first[0], first[1], second[0], second[1])) ||
+                    MatchesThreadDiameter(a, b) || MatchesThreadDiameter(b, a);
+            }
+
+            // 两条尺寸界线可以有不同长度，但应连接同一对测量端点。
+            return MatchingExtensionEnds(a, b, true) || MatchingExtensionEnds(a, b, false);
+        }
+
+        internal static bool IsSuspectedDuplicate(DimItem a, DimItem b)
+        {
+            if (IsConfirmedDuplicate(a, b)) return true;
+            if (HasMatchingDimensionGeometry(a, b) || IsDuplicate(a, b, 2.0)) return true;
+            if (a.TypeCode != 2 || b.TypeCode != 2 || a.Text != b.Text || a.Geometry == null || b.Geometry == null)
+                return false;
+            double span;
+            if (!double.TryParse(a.Text, System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out span) || !(span > 0)) return false;
+            return MatchingExtensionEnds(a, b, true, span) || MatchingExtensionEnds(a, b, false, span);
+        }
+
+        internal static bool IsConfirmedDuplicate(DimItem a, DimItem b)
+        {
+            if (string.IsNullOrWhiteSpace(a.Text) || a.Text != b.Text || a.TypeCode != b.TypeCode ||
+                a.Geometry == null || b.Geometry == null ||
+                string.IsNullOrEmpty(a.Geometry.DisplaySignature) ||
+                a.Geometry.DisplaySignature != b.Geometry.DisplaySignature) return false;
+            return (!string.IsNullOrEmpty(a.MeasurementKey) && a.MeasurementKey == b.MeasurementKey) ||
+                (IsThreadCallout(a.Text) && !string.IsNullOrEmpty(a.AttachmentKey) && a.AttachmentKey == b.AttachmentKey);
+        }
+
+        internal static bool IsThreadCallout(string text)
+        {
+            return System.Text.RegularExpressions.Regex.IsMatch(text ?? "", @"(?:^|\s|×)M\d",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        }
+
+        private static double[] LeaderEnd(DimItem item)
+        {
+            foreach (Segment2D line in item.Geometry.Lines)
+            {
+                if (!line.Valid || line.Length < 3) continue;
+                if (SamePoint(line.X1, line.Y1, item.OldX, item.OldY)) return new[] { line.X2, line.Y2 };
+                if (SamePoint(line.X2, line.Y2, item.OldX, item.OldY)) return new[] { line.X1, line.Y1 };
+            }
+            return null;
+        }
+
+        private static bool MatchesThreadDiameter(DimItem leader, DimItem diameter)
+        {
+            // 倾斜孔径线的中点是孔心；另一种显示方式从两条平行尺寸界线引出。
+            foreach (Segment2D across in leader.Geometry.Lines)
+            {
+                if (!across.Valid || across.Length < 1 || Math.Abs(across.X2 - across.X1) < .1 ||
+                    Math.Abs(across.Y2 - across.Y1) < .1) continue;
+                double cx = (across.X1 + across.X2) / 2, cy = (across.Y1 + across.Y2) / 2;
+                foreach (bool horizontal in new[] { true, false })
+                {
+                    var ends = ExtensionEnds(diameter, horizontal);
+                    double along = horizontal ? cx : cy, normal = horizontal ? cy : cx;
+                    foreach (double[] p in ends)
+                        foreach (double[] q in ends)
+                        {
+                            double first = p[horizontal ? 0 : 1], second = q[horizontal ? 0 : 1];
+                            if (Math.Abs(Math.Abs(first - second) - across.Length) > .15 ||
+                                Math.Abs((first + second) / 2 - along) > .15) continue;
+                            double n1 = p[horizontal ? 1 : 0], n2 = q[horizontal ? 1 : 0];
+                            if (Math.Abs(n1 - n2) <= .15 && Math.Abs((n1 + n2) / 2 - normal) <= across.Length * 1.5)
+                                return true;
+                        }
+                }
+            }
+            return false;
+        }
+
+        private static bool MatchingExtensionEnds(DimItem a, DimItem b, bool horizontal, double projectedSpan = 0)
+        {
+            var first = ExtensionEnds(a, horizontal);
+            var second = ExtensionEnds(b, horizontal);
+            double? firstMatch = null;
+            foreach (double[] p in first)
+                foreach (double[] q in second)
+                {
+                    int i = horizontal ? 0 : 1, j = 1 - i;
+                    if (Math.Abs(p[i] - q[i]) > .15 ||
+                        Math.Abs(p[j] - q[j]) > (projectedSpan > 0 ? projectedSpan * 1.5 : .15)) continue;
+                    double along = horizontal ? p[0] : p[1];
+                    if (firstMatch.HasValue &&
+                        (projectedSpan > 0 ? Math.Abs(Math.Abs(firstMatch.Value - along) - projectedSpan) <= .15 :
+                            Math.Abs(firstMatch.Value - along) > .3)) return true;
+                    firstMatch = along;
+                }
+            return false;
+        }
+
+        private static List<double[]> ExtensionEnds(DimItem item, bool horizontal)
+        {
+            var ends = new List<double[]>();
+            foreach (Segment2D line in item.Geometry.Lines)
+            {
+                double axis1 = horizontal ? line.Y1 : line.X1;
+                double axis2 = horizontal ? line.Y2 : line.X2;
+                double along = horizontal ? line.X2 - line.X1 : line.Y2 - line.Y1;
+                double anchor = horizontal ? item.OldY : item.OldX;
+                if (!line.Valid || Math.Abs(along) > .05 || Math.Abs(axis2 - axis1) < 1 ||
+                    anchor < Math.Min(axis1, axis2) - 4 || anchor > Math.Max(axis1, axis2) + 4) continue;
+                bool firstIsFixed = Math.Abs(axis1 - anchor) > Math.Abs(axis2 - anchor);
+                ends.Add(firstIsFixed ? new[] { line.X1, line.Y1 } : new[] { line.X2, line.Y2 });
+            }
+            return ends;
+        }
+
+        private static bool SamePoint(double ax, double ay, double bx, double by)
+        {
+            return Math.Abs(ax - bx) <= .15 && Math.Abs(ay - by) <= .15;
         }
 
         /// <summary>A05 单位检查：mm 不需标注；出现显式长度单位则给出问题说明。</summary>

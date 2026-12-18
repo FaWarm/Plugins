@@ -69,8 +69,15 @@ namespace SwDrawingToolsAddin
 
             // 国标自动布局：可选，先于冲突整理执行；只处理视图外部水平/竖直线性尺寸，
             // 已移动项不再进入后续重叠/压线移动，避免二次位移破坏分层。
-            if (options.AutoArrange)
-                AutoLayoutPlanner.Plan(items, space, options, textH);
+            AutoLayoutStats auto = options.AutoArrange ? AutoLayoutPlanner.Plan(items, space, options, textH) : null;
+            if (options.FixLineConflicts)
+                foreach (DimItem item in items)
+                    if (!item.Hidden && !item.Locked && !item.OldOffsetText && item.Geometry != null &&
+                        CheckRules.IsThreadCallout(item.Text))
+                        PlanThreadLeader(item, items, space,
+                            options.AutoArrange && !double.IsNaN(options.AutoMaxMoveMm) &&
+                            !double.IsInfinity(options.AutoMaxMoveMm) && options.AutoMaxMoveMm >= 0
+                                ? options.AutoMaxMoveMm : options.MaxMoveMm, textH);
 
             // 第二阶段：文字严重重叠。按实际文字框（墨迹口径）判定，朝远离另一方的最小方向移动。
             for (int i = 0; i < items.Count; i++)
@@ -101,7 +108,8 @@ namespace SwDrawingToolsAddin
             {
                 if (item.Hidden || item.Locked || item.Moved) continue;
                 bool nonLinearPending = item.Skipped && item.Reason == "非线性尺寸（半径/直径/角度）保持原位";
-                if (item.Skipped && !nonLinearPending) continue;
+                bool autoBlocked = auto != null && auto.Blocked.Contains(item);
+                if (item.Skipped && !nonLinearPending && !autoBlocked) continue;
                 if (!options.FixLineConflicts)
                 {
                     if (!item.Skipped) item.Reason = "保持原位置";
@@ -115,7 +123,7 @@ namespace SwDrawingToolsAddin
                     if (!item.Skipped) item.Reason = "保持原位置";
                     continue;
                 }
-                if (nonLinearPending)
+                if (nonLinearPending || autoBlocked)
                 {
                     item.Skipped = false;
                     item.Reason = "";
@@ -134,6 +142,48 @@ namespace SwDrawingToolsAddin
             foreach (var item in items)
                 if (!item.Skipped && !item.Moved && string.IsNullOrEmpty(item.Reason))
                     item.Reason = "保持原位置";
+        }
+
+        private static void PlanThreadLeader(DimItem item, List<DimItem> items, LayoutSpace space,
+            double limit, double textH)
+        {
+            foreach (Segment2D segment in item.Geometry.Lines)
+            {
+                bool textAtStart;
+                if (!SheetLineRules.TryThreadLeader(item, segment, out textAtStart) ||
+                    !LeaderBlocked(item, segment, items, space, textH, 0.75)) continue;
+                var leader = new SheetLine { Segment = segment, Owner = item };
+                for (double shift = StepMm; shift <= limit + 1e-9; shift += StepMm)
+                    for (int direction = 0; direction < 16; direction++)
+                    {
+                        double angle = direction * Math.PI / 8;
+                        double dx = shift * Math.Cos(angle), dy = shift * Math.Sin(angle);
+                        string obstacle;
+                        if (LeaderBlocked(item, SheetLineRules.Displace(leader, dx, dy), items, space, textH, 1.5) ||
+                            !CanPlace(item, dx, dy, items, space, textH, out obstacle)) continue;
+                        item.NewX = item.OldX + dx;
+                        item.NewY = item.OldY + dy;
+                        item.Moved = true;
+                        item.Skipped = false;
+                        item.Reason = "螺纹引线避让，移动 " + shift.ToString("0.0") + " mm";
+                        return;
+                    }
+            }
+        }
+
+        private static bool LeaderBlocked(DimItem item, Segment2D leader, List<DimItem> items,
+            LayoutSpace space, double textH, double clearance)
+        {
+            foreach (SheetLine line in space.SheetLines)
+                if (!ReferenceEquals(line.Owner, item) && (line.Owner == null || !line.Owner.Hidden) &&
+                    SheetLineRules.CloserThan(leader, AtTarget(line), clearance)) return true;
+            foreach (DimItem other in items)
+                if (!ReferenceEquals(other, item) && !other.Hidden)
+                    foreach (TextRect text in RectsOf(other, textH))
+                        if (TextLineRules.Crosses(new TextRect(text.CenterX + other.NewX - other.OldX,
+                            text.CenterY + other.NewY - other.OldY, text.Angle, text.Width, text.Height, text.Exact), leader))
+                            return true;
+            return false;
         }
 
         private static void RecordLineConflict(DimItem item, List<TextRect> hitRects,
@@ -164,10 +214,11 @@ namespace SwDrawingToolsAddin
             {
                 foreach (SheetLine line in space.SheetLines)
                 {
-                    if (ReferenceEquals(line.Owner, item)) continue;
-                    if (!TextLineRules.Crosses(rect, line.Segment)) continue;
+                    if (ReferenceEquals(line.Owner, item) || (line.Owner != null && line.Owner.Hidden)) continue;
+                    Segment2D segment = AtTarget(line);
+                    if (!TextLineRules.Crosses(rect, segment)) continue;
                     hitRects.Add(rect);
-                    hitSegs.Add(line.Segment);
+                    hitSegs.Add(segment);
                     if (line.Owner != null && !owners.Contains(line.Owner)) owners.Add(line.Owner);
                 }
             }
@@ -203,6 +254,15 @@ namespace SwDrawingToolsAddin
                 new[] { vx * sv, vy * sv }, new[] { -vx * sv, -vy * sv },
                 new[] { ux * su, uy * su }, new[] { -ux * su, -uy * su }
             };
+            if (IsNonLinear(item))
+            {
+                // 引线标注可从斜向避开成组尺寸线，四个方向均复用同一套避让约束。
+                const double diagonal = 0.7071067811865476;
+                dirs.Add(new[] { diagonal, diagonal });
+                dirs.Add(new[] { diagonal, -diagonal });
+                dirs.Add(new[] { -diagonal, diagonal });
+                dirs.Add(new[] { -diagonal, -diagonal });
+            }
 
             double bestShift = double.PositiveInfinity;
             double bestDx = 0, bestDy = 0;
@@ -326,14 +386,8 @@ namespace SwDrawingToolsAddin
             {
                 foreach (SheetLine line in space.SheetLines)
                 {
-                    if (ReferenceEquals(line.Owner, item)) continue; // 自身标注随文字一起移动
-                    double odx = 0, ody = 0;
-                    if (line.Owner != null)
-                    {
-                        odx = line.Owner.NewX - line.Owner.OldX;
-                        ody = line.Owner.NewY - line.Owner.OldY;
-                    }
-                    Segment2D shifted = SheetLineRules.Displace(line, odx, ody);
+                    if (ReferenceEquals(line.Owner, item) || (line.Owner != null && line.Owner.Hidden)) continue;
+                    Segment2D shifted = AtTarget(line);
                     foreach (TextRect r in moved)
                     {
                         if (!TextLineRules.Crosses(r, shifted)) continue;
@@ -343,7 +397,12 @@ namespace SwDrawingToolsAddin
                 }
             }
 
-            // 3) 其他标注的文字框（墨迹口径重叠比例）。
+            // 3) 同时检查文字重叠，以及本尺寸移动后的图线是否穿过其他文字。
+            var movedLines = new List<Segment2D>();
+            if (item.Geometry != null)
+                foreach (Segment2D segment in LayoutSpace.AnnotationSegments(item.Geometry))
+                    movedLines.Add(SheetLineRules.Displace(new SheetLine { Owner = item, Segment = segment }, dx, dy));
+
             foreach (DimItem other in items)
             {
                 if (ReferenceEquals(other, item) || other.Hidden) continue;
@@ -352,12 +411,22 @@ namespace SwDrawingToolsAddin
                 {
                     TextRect o = new TextRect(orect.CenterX + odx, orect.CenterY + ody,
                         orect.Angle, orect.Width, orect.Height, orect.Exact);
+                    foreach (Segment2D segment in movedLines)
+                        if (TextLineRules.Crosses(o, segment))
+                        { obstacle = "其他标注文字"; return false; }
                     foreach (TextRect r in moved)
                         if (TextLineRules.InkOverlapRatio(r, o) >= TextLineRules.PreciseOverlapRatio)
                         { obstacle = "其他标注"; return false; }
                 }
             }
             return true;
+        }
+
+        private static Segment2D AtTarget(SheetLine line)
+        {
+            DimItem owner = line.Owner;
+            return owner == null ? line.Segment :
+                SheetLineRules.Displace(line, owner.NewX - owner.OldX, owner.NewY - owner.OldY);
         }
 
         private static double OverlapAtCurrent(DimItem a, DimItem b, double textH)
@@ -434,7 +503,8 @@ namespace SwDrawingToolsAddin
             }
             string text = item.Text ?? "";
             return text.IndexOf("%%c", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                   text.StartsWith("R", StringComparison.OrdinalIgnoreCase);
+                   text.StartsWith("R", StringComparison.OrdinalIgnoreCase) ||
+                   CheckRules.IsThreadCallout(text);
         }
 
         public static double EstimateWidth(string text, double textHeightMm)

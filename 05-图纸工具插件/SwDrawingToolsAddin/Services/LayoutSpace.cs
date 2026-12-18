@@ -29,6 +29,32 @@ namespace SwDrawingToolsAddin
             DimItem owner = line.Owner;
             if (owner == null || owner.Geometry == null || owner.TextRects == null || owner.TextRects.Count == 0)
                 return Translate(line.Segment, dx, dy);
+            bool textAtStart;
+            if (TryThreadLeader(owner, line.Segment, out textAtStart))
+            {
+                Segment2D leader = line.Segment;
+                if (textAtStart) { leader.X1 += dx; leader.Y1 += dy; }
+                else { leader.X2 += dx; leader.Y2 += dy; }
+                double fx = textAtStart ? leader.X2 : leader.X1;
+                double fy = textAtStart ? leader.Y2 : leader.Y1;
+                foreach (Segment2D diameter in owner.Geometry.Lines)
+                {
+                    if (!diameter.Valid || diameter.Length < 1 || diameter.Length >= line.Segment.Length) continue;
+                    if (PointDistance(fx, fy, diameter.X1, diameter.Y1) > .05 &&
+                        PointDistance(fx, fy, diameter.X2, diameter.Y2) > .05) continue;
+                    double cx = (diameter.X1 + diameter.X2) / 2;
+                    double cy = (diameter.Y1 + diameter.Y2) / 2;
+                    double vx = (textAtStart ? leader.X1 : leader.X2) - cx;
+                    double vy = (textAtStart ? leader.Y1 : leader.Y2) - cy;
+                    double length = PointDistance(0, 0, vx, vy);
+                    if (length <= diameter.Length / 2) break;
+                    double radiusFactor = diameter.Length / (2 * length);
+                    if (textAtStart) { leader.X2 = cx + vx * radiusFactor; leader.Y2 = cy + vy * radiusFactor; }
+                    else { leader.X1 = cx + vx * radiusFactor; leader.Y1 = cy + vy * radiusFactor; }
+                    break;
+                }
+                return leader;
+            }
             double angle = owner.TextRects[0].Angle;
             double ux = Math.Cos(angle), uy = Math.Sin(angle);
             double nx = -uy, ny = ux;
@@ -48,6 +74,50 @@ namespace SwDrawingToolsAddin
             if (d1 < d2)
                 return new Segment2D { X1 = line.Segment.X1 + tx, Y1 = line.Segment.Y1 + ty, X2 = line.Segment.X2, Y2 = line.Segment.Y2 };
             return new Segment2D { X1 = line.Segment.X1, Y1 = line.Segment.Y1, X2 = line.Segment.X2 + tx, Y2 = line.Segment.Y2 + ty };
+        }
+
+        internal static bool TryThreadLeader(DimItem item, Segment2D line, out bool textAtStart)
+        {
+            double first = Math.Abs(line.X1 - item.OldX) + Math.Abs(line.Y1 - item.OldY);
+            double second = Math.Abs(line.X2 - item.OldX) + Math.Abs(line.Y2 - item.OldY);
+            textAtStart = first < second;
+            return line.Valid && line.Length >= 5 && Math.Min(first, second) <= 6 &&
+                Math.Max(first, second) >= 9 && CheckRules.IsThreadCallout(item.Text) &&
+                item.Geometry != null && item.Geometry.Lines.Count <= 2;
+        }
+
+        internal static bool ProperlyCrosses(Segment2D a, Segment2D b)
+        {
+            return Side(a, b.X1, b.Y1) * Side(a, b.X2, b.Y2) < -1e-6 &&
+                Side(b, a.X1, a.Y1) * Side(b, a.X2, a.Y2) < -1e-6;
+        }
+
+        internal static bool CloserThan(Segment2D a, Segment2D b, double clearance)
+        {
+            return ProperlyCrosses(a, b) ||
+                DistanceToSegment(a.X1, a.Y1, b) < clearance || DistanceToSegment(a.X2, a.Y2, b) < clearance ||
+                DistanceToSegment(b.X1, b.Y1, a) < clearance || DistanceToSegment(b.X2, b.Y2, a) < clearance;
+        }
+
+        private static double DistanceToSegment(double x, double y, Segment2D s)
+        {
+            double dx = s.X2 - s.X1, dy = s.Y2 - s.Y1;
+            double lengthSquared = dx * dx + dy * dy;
+            double t = lengthSquared > 0
+                ? Math.Max(0, Math.Min(1, ((x - s.X1) * dx + (y - s.Y1) * dy) / lengthSquared))
+                : 0;
+            return PointDistance(x, y, s.X1 + t * dx, s.Y1 + t * dy);
+        }
+
+        private static double PointDistance(double x1, double y1, double x2, double y2)
+        {
+            double dx = x1 - x2, dy = y1 - y2;
+            return Math.Sqrt(dx * dx + dy * dy);
+        }
+
+        private static double Side(Segment2D s, double x, double y)
+        {
+            return (s.X2 - s.X1) * (y - s.Y1) - (s.Y2 - s.Y1) * (x - s.X1);
         }
 
         /// <summary>文字框（墨迹口径）是否被平移后的图线穿过。</summary>
@@ -221,13 +291,19 @@ namespace SwDrawingToolsAddin
         public void AddAnnotationGeometry(DimItem owner, TextGeometry geometry)
         {
             if (owner == null || geometry == null) return;
+            foreach (Segment2D segment in AnnotationSegments(geometry))
+                SheetLines.Add(new SheetLine { Segment = segment, Owner = owner });
+        }
+
+        internal static IEnumerable<Segment2D> AnnotationSegments(TextGeometry geometry)
+        {
             foreach (Segment2D seg in geometry.Lines)
                 if (seg.Valid && seg.Length > .05)
-                    SheetLines.Add(new SheetLine { Segment = seg, Owner = owner });
+                    yield return seg;
             foreach (Arc2D arc in geometry.Arcs)
                 foreach (Segment2D seg in arc.Segments(16))
                     if (seg.Valid && seg.Length > .02)
-                        SheetLines.Add(new SheetLine { Segment = seg, Owner = owner });
+                        yield return seg;
         }
 
         public string Obstacle(double x, double y, double w, double h)

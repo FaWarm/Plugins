@@ -14,6 +14,18 @@ namespace SwDrawingToolsAddin.Smoke
     {
         public static int Main(string[] args)
         {
+            if (args.Length == 1 && args[0] == "--layout")
+            {
+                TestLayout();
+                TestAutoLayout();
+                TestMovedLinesAgainstText();
+                TestSeparatedDuplicates();
+                TestLayoutSpace();
+                TestTextGeometry();
+                TestAvoidanceAndPages();
+                Console.WriteLine("CoreSmoke layout OK");
+                return 0;
+            }
             string temp = Path.Combine(Path.GetTempPath(), "SwDrawingToolsSmoke-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(temp);
             try
@@ -52,6 +64,8 @@ namespace SwDrawingToolsAddin.Smoke
                 }
                 TestLayout();
                 TestAutoLayout();
+                TestMovedLinesAgainstText();
+                TestSeparatedDuplicates();
                 TestLayoutSpace();
                 TestMapping(temp);
                 TestProfileEditor(temp);
@@ -192,8 +206,16 @@ namespace SwDrawingToolsAddin.Smoke
             space = new LayoutSpace { Bounds = new double[] { -200, -200, 400, 400 }, BodyBounds = body };
             var tooFar = AutoDim(items, space, "F", 50, 100, 40, 60, true, 4);
             DimLayoutEngine.Plan(items, body, new LayoutOptions { AutoArrange = true, AutoMaxMoveMm = 5 }, space);
-            Check(!tooFar.Moved && space.AutoStats.LimitedCount == 1 && tooFar.Reason.Contains("超过上限") &&
-                  tooFar.Reason.Contains("待复核"), "超上限项处理不符：" + tooFar.Reason);
+            Check(tooFar.Moved && Close(tooFar.NewY, 95) && space.AutoStats.MovedCount == 1,
+                "过远尺寸应在上限内向轮廓收拢：" + tooFar.Reason);
+
+            items = new List<DimItem>();
+            space = new LayoutSpace { Bounds = new[] { 0.0, 0.0, 100.0, 110.0 }, BodyBounds = body };
+            var availableLayer = AutoDim(items, space, "available", 50, 100, 40, 60, true, 4);
+            space.Neighbors.Add(new[] { 45.0, 88.0, 55.0, 91.0 });
+            DimLayoutEngine.Plan(items, body, opts, space);
+            Check(availableLayer.Moved && Close(availableLayer.NewY, 94),
+                "首层有邻视图占用时应尝试纸面容许的下一层。");
 
             // 5) 目标位置受纸张留边限制：不得越出纸张，保留原位并提示。
             items = new List<DimItem>();
@@ -203,6 +225,14 @@ namespace SwDrawingToolsAddin.Smoke
             Check(!sheetBound.Moved && space.AutoStats.LimitedCount == 1 &&
                   sheetBound.Reason.Contains("图纸留边") && sheetBound.Reason.Contains("待复核"),
                 "纸张留边约束不符：" + sheetBound.Reason);
+
+            items = new List<DimItem>();
+            space = new LayoutSpace { Bounds = new double[] { -200, -200, 400, 400 }, BodyBounds = body };
+            var blocked = AutoDim(items, space, "blocked", 50, 90, 40, 60, true, 4);
+            space.SheetLines.Add(new SheetLine { Segment = new Segment2D { X1 = 50, Y1 = 88, X2 = 50, Y2 = 96 } });
+            DimLayoutEngine.Plan(items, body, new LayoutOptions { AutoArrange = true, FixLineConflicts = true }, space);
+            Check(space.AutoStats.LimitedCount == 1 && blocked.Moved && !blocked.Skipped &&
+                  blocked.Reason.Contains("文字压线"), "分层位置受阻时仍应尝试小范围压线整理：" + blocked.Reason);
 
             // 6) 视图内部尺寸、隐藏/锁定尺寸不参与自动分层。
             items = new List<DimItem>();
@@ -298,6 +328,123 @@ namespace SwDrawingToolsAddin.Smoke
             a.OldOffsetText = true;
             DimLayoutEngine.Plan(items, outline, opts, space);
             Check(!a.Moved && a.Skipped && a.NewY == 93, "Offset dimension was changed");
+        }
+
+        private static void TestMovedLinesAgainstText()
+        {
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+            var canPlace = typeof(DimLayoutEngine).GetMethod("CanPlace", flags);
+            var findConflicts = typeof(DimLayoutEngine).GetMethod("FindLineConflicts", flags);
+            foreach (double angle in new[] { 0.0, Math.PI / 2, Math.PI, -Math.PI / 2, Math.PI / 4 })
+            {
+                double ux = Math.Cos(angle), uy = Math.Sin(angle);
+                double dx = -10 * uy, dy = 10 * ux;
+                var items = new List<DimItem>();
+                var mover = Add(items, "mover", "25", 50, 50);
+                var target = Add(items, "target", "50", 50 + dx, 50 + dy);
+                mover.Geometry = new TextGeometry();
+                mover.TextRects = mover.Geometry.Texts;
+                mover.TextRects.Add(new TextRect(50 - 4 * uy, 50 + 4 * ux, angle, 4, 3, true));
+                mover.Geometry.Lines.Add(new Segment2D
+                {
+                    X1 = 50 - 10 * ux, Y1 = 50 - 10 * uy,
+                    X2 = 50 + 10 * ux, Y2 = 50 + 10 * uy
+                });
+                target.TextRects = new List<TextRect>
+                {
+                    new TextRect(90, 90, angle, 4, 3, true),
+                    new TextRect(target.OldX, target.OldY, angle, 4, 3, true)
+                };
+                var space = new LayoutSpace();
+                space.AddAnnotationGeometry(mover, mover.Geometry);
+                object[] candidate = { mover, dx, dy, items, space, 3.5, null };
+                Check(!(bool)canPlace.Invoke(null, candidate) && (string)candidate[6] == "其他标注文字",
+                    "移动尺寸线不能压住其他标注的第二段文字，角度=" + angle);
+                target.Hidden = true;
+                Check((bool)canPlace.Invoke(null, candidate), "隐藏文字不应阻止移动，角度=" + angle);
+                target.Hidden = false;
+                object[] scan = { target, space, 3.5, null, null, null };
+                Check(!(bool)findConflicts.Invoke(null, scan), "原位无压线，角度=" + angle);
+                mover.NewX += dx;
+                mover.NewY += dy;
+                Check((bool)findConflicts.Invoke(null, scan), "应扫描已移动的线段，角度=" + angle);
+                mover.Hidden = true;
+                Check(!(bool)findConflicts.Invoke(null, scan), "隐藏尺寸线不应参与扫描，角度=" + angle);
+            }
+
+            var arcItems = new List<DimItem>();
+            var arcOwner = Add(arcItems, "arc", "90°", 50, 50);
+            arcOwner.Geometry = new TextGeometry();
+            arcOwner.Geometry.Arcs.Add(new Arc2D { Cx = 50, Cy = 40, R = 10, Start = 1.2, End = 1.9 });
+            Add(arcItems, "target", "25", 50, 60);
+            object[] arcCandidate = { arcOwner, 0.0, 10.0, arcItems, new LayoutSpace(), 3.5, null };
+            Check(!(bool)canPlace.Invoke(null, arcCandidate) && (string)arcCandidate[6] == "其他标注文字",
+                "角度尺寸移动后的圆弧不能穿过其他文字。");
+        }
+
+        private static void TestSeparatedDuplicates()
+        {
+            var match = typeof(CheckRules).GetMethod("HasMatchingDimensionGeometry",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            var items = new List<DimItem>();
+            var a = AutoDim(items, null, "a", 44, 100, 40, 48, true, 4);
+            var b = AutoDim(items, null, "b", 44, 120, 40, 48, true, 4);
+            a.Text = b.Text = "8";
+            const System.Reflection.BindingFlags identityFlags =
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var identity = typeof(DimItem).GetField("MeasurementKey", identityFlags);
+            var signature = typeof(TextGeometry).GetField("DisplaySignature", identityFlags);
+            var confirmed = typeof(CheckRules).GetMethod("IsConfirmedDuplicate",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            signature.SetValue(a.Geometry, "8");
+            signature.SetValue(b.Geometry, "8");
+            identity.SetValue(a, "part|config|dimension");
+            identity.SetValue(b, "part|config|dimension");
+            Check((bool)confirmed.Invoke(null, new object[] { a, b }), "同模型引用与显示内容应确认重复。");
+            signature.SetValue(b.Geometry, "8 ±0.1");
+            Check(!(bool)confirmed.Invoke(null, new object[] { a, b }), "不同制造要求不能确认重复。");
+            signature.SetValue(b.Geometry, "8");
+            identity.SetValue(b, "part|other-config|dimension");
+            Check(!(bool)confirmed.Invoke(null, new object[] { a, b }), "不同模型配置不能确认重复。");
+            for (int i = 1; i <= 2; i++)
+            {
+                Segment2D line = b.Geometry.Lines[i];
+                line.Y1 = 80;
+                b.Geometry.Lines[i] = line;
+            }
+            Check((bool)match.Invoke(null, new object[] { a, b }), "两处尺寸 8 共用固定端点，应识别为疑似重复。");
+            Segment2D otherEnd = b.Geometry.Lines[2];
+            otherEnd.Y1 = 82;
+            b.Geometry.Lines[2] = otherEnd;
+            Check(!(bool)match.Invoke(null, new object[] { a, b }), "同为尺寸 8 但测量端点不同，不应识别为重复。");
+
+            a.Text = b.Text = "M5";
+            a.Geometry.Lines.Clear();
+            b.Geometry.Lines.Clear();
+            var hole = new Arc2D { Cx = 44, Cy = 80, R = 2.5, Start = 0, End = 1 };
+            a.Geometry.Arcs.Add(hole);
+            b.Geometry.Arcs.Add(hole);
+            Check((bool)match.Invoke(null, new object[] { a, b }), "同孔 M5 圆弧应识别为疑似重复。");
+            hole.Cy += 8;
+            b.Geometry.Arcs[0] = hole;
+            Check(!(bool)match.Invoke(null, new object[] { a, b }), "不同孔的 M5 应分别保留。");
+
+            a.Geometry.Arcs.Clear();
+            b.Geometry.Arcs.Clear();
+            a.Geometry.Lines.Add(new Segment2D { X1 = a.OldX, Y1 = a.OldY, X2 = 44, Y2 = 80 });
+            b.Geometry.Lines.Add(new Segment2D { X1 = b.OldX, Y1 = b.OldY, X2 = 44, Y2 = 80 });
+            Check((bool)match.Invoke(null, new object[] { a, b }), "指向同一点的 M5 引线应识别为疑似重复。");
+
+            items.Clear();
+            var m5 = Add(items, "thread", "M5", 50, 50);
+            m5.TextRects = new List<TextRect> { new TextRect(50, 50, 0, 3, 3, true) };
+            var space = new LayoutSpace();
+            space.SheetLines.Add(new SheetLine { Segment = new Segment2D { X1 = 20, Y1 = 50, X2 = 80, Y2 = 50 } });
+            space.SheetLines.Add(new SheetLine { Segment = new Segment2D { X1 = 50, Y1 = 20, X2 = 50, Y2 = 80 } });
+            DimLayoutEngine.Plan(items, new[] { 0.0, 0.0, 100.0, 100.0 },
+                new LayoutOptions { FixLineConflicts = true }, space);
+            Check(m5.Moved && Math.Abs(m5.NewX - m5.OldX) > .5 && Math.Abs(m5.NewY - m5.OldY) > .5,
+                "M5 遇到交叉图线时应尝试斜向换位。");
         }
 
         private static void TestLayout()

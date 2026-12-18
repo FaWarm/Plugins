@@ -144,9 +144,9 @@
                                             ToolTip="单个尺寸按国标分层允许移动的最大距离；超出时保留原位待复核。"/>
                                         <TextBox x:Name="AutoMoveLimitBox" Text="60" Grid.Row="4" Grid.Column="1" Margin="6,0,0,4"/>
                                     </Grid>
-                                    <CheckBox x:Name="AutoLayoutCheck" Content="按国标自动分层排布" Margin="0,0,0,4"
+                                    <CheckBox x:Name="AutoLayoutCheck" Content="按国标自动分层排布" IsChecked="True" Margin="0,0,0,4"
                                         ToolTip="GB/T 4458.4 4.2.2：平行尺寸线大尺寸在外、小尺寸在内；教材推荐平行尺寸线间距一致。只整理视图外部水平/竖直线性尺寸，半径/直径/角度/内部/引线保持原位；仅预览，不直接改图。"/>
-                                    <CheckBox x:Name="LineCheck" Content="同时整理疑似压线文字" ToolTip="按 SolidWorks 实际显示字形（文字框按显示文字收紧、扣除上下行距）与被穿过的标注图线（尺寸线/尺寸界线/引线）判断，请先复核分析结果。"/>
+                                    <CheckBox x:Name="LineCheck" Content="同时整理疑似压线文字" IsChecked="True" ToolTip="按 SolidWorks 实际显示字形（文字框按显示文字收紧、扣除上下行距）与被穿过的标注图线（尺寸线/尺寸界线/引线）判断，请先复核分析结果。"/>
                                     <CheckBox x:Name="NonLinearCheck" Content="同时整理半径/直径/角度" Margin="0,4,0,6"/>
                                     <WrapPanel Margin="0,0,0,6">
                                         <CheckBox x:Name="AvoidTablesCheck" Content="避让表区" ToolTip="避让原生表格和已识别的图框表格单元格。"/>
@@ -183,7 +183,7 @@
                                 <Button x:Name="ToggleAllButton" Content="全选 / 取消" Click="ToggleAll_Click"/>
                             </WrapPanel>
                             <WrapPanel Margin="0,0,0,4">
-                                <CheckBox x:Name="OnlyMoves" Content="仅显示建议移动项" Click="Filter_Click"/>
+                                <CheckBox x:Name="OnlyMoves" Content="仅显示建议移动和查重项" Click="Filter_Click"/>
                                 <TextBlock x:Name="ChoiceSummary" Margin="8,0,0,0" TextWrapping="Wrap"/>
                             </WrapPanel>
                             <DataGrid SelectionMode="Single" FrozenColumnCount="1" x:Name="DimGrid" Style="{StaticResource ResultGrid}" SelectionChanged="DimGrid_SelectionChanged" Height="275" AutoGenerateColumns="False" CanUserAddRows="False"
@@ -201,6 +201,7 @@
                                     </DataGridTemplateColumn>
                                     <DataGridCheckBoxColumn Header="锁定" Width="44" Binding="{Binding Locked, Mode=OneWay}"/>
                                     <DataGridTextColumn Header="状态" Binding="{Binding Reason}" Width="120"/>
+                                    <DataGridTextColumn Header="查重复核" Binding="{Binding DuplicateReview}" Width="145"/>
                                     <DataGridTextColumn Header="视图" Binding="{Binding ViewName}" Width="80"/>
                                     <DataGridTextColumn Header="尺寸" Binding="{Binding Name}" Width="100"/>
                                     <DataGridTextColumn Header="内容" Binding="{Binding Text}" Width="90"/>

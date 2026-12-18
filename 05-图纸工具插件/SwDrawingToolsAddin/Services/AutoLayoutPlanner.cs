@@ -13,6 +13,7 @@ namespace SwDrawingToolsAddin
         public int KeptCount;
         public int LimitedCount;
         public readonly List<string> Notes = new List<string>();
+        internal readonly HashSet<DimItem> Blocked = new HashSet<DimItem>();
 
         public void Add(AutoLayoutStats other)
         {
@@ -43,6 +44,9 @@ namespace SwDrawingToolsAddin
         public double Dx, Dy;
         public bool Accepted;
         public bool Settled;
+        public bool LimitedInwardMove;
+        public double InnerExtent;
+        public double OuterExtent;
     }
 
     /// <summary>
@@ -111,10 +115,27 @@ namespace SwDrawingToolsAddin
                 {
                     AutoDimPlan p = arr[i];
                     int layer = 0;
+                    double minimum = first;
                     for (int j = 0; j < i; j++)
-                        if (Overlaps(arr[j], p)) layer = Math.Max(layer, arr[j].Layer + 1);
+                        if (Overlaps(arr[j], p))
+                        {
+                            layer = Math.Max(layer, arr[j].Layer + 1);
+                            minimum = Math.Max(minimum, arr[j].TargetOff +
+                                Math.Max(spacing, arr[j].OuterExtent + p.InnerExtent + options.AvoidPadMm));
+                        }
                     p.Layer = layer;
-                    p.TargetOff = first + layer * spacing;
+                    p.TargetOff = Math.Max(first + layer * spacing, minimum);
+                    double capacity = Capacity(p, body, space);
+                    double last = Math.Min(capacity, p.Off + maxMove);
+                    if (p.TargetOff <= last)
+                    {
+                        for (double offset = p.TargetOff; offset <= last + 1e-9; offset += spacing)
+                        {
+                            if (!FitsArea(p, offset, space)) continue;
+                            p.TargetOff = offset;
+                            break;
+                        }
+                    }
                     p.Delta = p.TargetOff - p.Off;
                 }
             }
@@ -147,12 +168,22 @@ namespace SwDrawingToolsAddin
                 }
                 if (Math.Abs(p.Delta) > maxMove + 1e-9)
                 {
-                    item.Skipped = true;
-                    if (string.IsNullOrEmpty(item.Reason) || item.Reason == "保持原位置")
-                        item.Reason = "按国标分层需移动 " + F(Math.Abs(p.Delta)) + " mm，超过上限 " + F(maxMove) + " mm，保留原位待复核";
-                    p.Settled = true;
-                    stats.LimitedCount++;
-                    continue;
+                    // 轮廓外过远时先在位移限额内收拢，仍需通过后续联合避让。
+                    if (p.Delta < 0 && maxMove > OffsetToleranceMm)
+                    {
+                        p.Delta = -maxMove;
+                        p.TargetOff = p.Off + p.Delta;
+                        p.LimitedInwardMove = true;
+                    }
+                    else
+                    {
+                        item.Skipped = true;
+                        if (string.IsNullOrEmpty(item.Reason) || item.Reason == "保持原位置")
+                            item.Reason = "按国标分层需移动 " + F(Math.Abs(p.Delta)) + " mm，超过上限 " + F(maxMove) + " mm，保留原位待复核";
+                        p.Settled = true;
+                        stats.LimitedCount++;
+                        continue;
+                    }
                 }
                 p.Dx = p.Delta * p.Nx;
                 p.Dy = p.Delta * p.Ny;
@@ -180,11 +211,12 @@ namespace SwDrawingToolsAddin
                         qi.NewY = qi.OldY + (atTarget ? q.Dy : 0);
                     }
                     string obstacle;
-                    if (CanPlaceAuto(p, items, space, options, textH, out obstacle)) continue;
+                    if (DimLayoutEngine.CanPlace(p.Item, p.Dx, p.Dy, items, space, textH, out obstacle)) continue;
                     accepted.Remove(p);
                     p.Item.NewX = p.Item.OldX;
                     p.Item.NewY = p.Item.OldY;
                     p.Item.Skipped = true;
+                    stats.Blocked.Add(p.Item);
                     if (string.IsNullOrEmpty(p.Item.Reason) || p.Item.Reason == "保持原位置")
                         p.Item.Reason = "按国标分层目标位置受" + obstacle + "限制，保留原位待复核";
                     stats.LimitedCount++;
@@ -200,7 +232,8 @@ namespace SwDrawingToolsAddin
                     item.NewY = item.OldY + p.Dy;
                     item.Moved = true;
                     item.Skipped = false;
-                    item.Reason = "按国标自动分层，向" + (p.Delta > 0 ? "外" : "内") + "移动 " +
+                    item.Reason = (p.LimitedInwardMove ? "在移动上限内收拢，向" : "按国标自动分层，向") +
+                                  (p.Delta > 0 ? "外" : "内") + "移动 " +
                                   F(Math.Abs(p.Delta)) + " mm（距轮廓 " + F(p.TargetOff) + " mm）";
                     p.Accepted = true;
                     stats.MovedCount++;
@@ -216,6 +249,37 @@ namespace SwDrawingToolsAddin
             }
             space.AutoStats = stats;
             return stats;
+        }
+
+        private static double Capacity(AutoDimPlan plan, double[] body, LayoutSpace space)
+        {
+            if (space.Bounds == null) return double.PositiveInfinity;
+            double depth;
+            switch (plan.Side)
+            {
+                case "上": depth = space.Bounds[3] - body[3]; break;
+                case "下": depth = body[1] - space.Bounds[1]; break;
+                case "左": depth = body[0] - space.Bounds[0]; break;
+                default: depth = space.Bounds[2] - body[2]; break;
+            }
+            return depth - plan.OuterExtent;
+        }
+
+        private static bool FitsArea(AutoDimPlan plan, double offset, LayoutSpace space)
+        {
+            double dx = (offset - plan.Off) * plan.Nx, dy = (offset - plan.Off) * plan.Ny;
+            foreach (TextRect rect in plan.Item.TextRects ?? plan.Item.Geometry.Texts)
+            {
+                double[] box = new TextRect(rect.CenterX + dx, rect.CenterY + dy, rect.Angle,
+                    rect.Width, rect.Height, rect.Exact).Bounds();
+                if (space.Bounds != null && (box[0] < space.Bounds[0] || box[1] < space.Bounds[1] ||
+                    box[2] > space.Bounds[2] || box[3] > space.Bounds[3])) return false;
+                foreach (double[] neighbor in space.Neighbors)
+                    if (box[2] > neighbor[0] && box[3] > neighbor[1] &&
+                        box[0] < neighbor[2] && box[1] < neighbor[3]) return false;
+                if (AvoidanceRules.FirstHit(space.AvoidZones, box, space.AvoidPadMm) != null) return false;
+            }
+            return true;
         }
 
         private static double Sanitize(double value, double fallback, double min)
@@ -250,6 +314,25 @@ namespace SwDrawingToolsAddin
             if (Math.Abs(Math.Sin(residual)) > 0.035 || Math.Cos(residual) < 0.998) return null;
             bool horizontal = Math.Abs(q) % 2 < 0.5;
             double ax = item.OldX, ay = item.OldY;
+            double normal = horizontal ? ay : ax;
+            double along = horizontal ? ax : ay;
+            double nearest = Math.Max(AnchorTolMm, text.Height);
+            foreach (Segment2D segment in item.Geometry.Lines)
+            {
+                if (!segment.Valid || segment.Length < .2) continue;
+                double u1 = horizontal ? segment.X1 : segment.Y1;
+                double u2 = horizontal ? segment.X2 : segment.Y2;
+                double v1 = horizontal ? segment.Y1 : segment.X1;
+                double v2 = horizontal ? segment.Y2 : segment.X2;
+                if (Math.Abs(v2 - v1) > segment.Length * ParallelTol ||
+                    along < Math.Min(u1, u2) - AnchorTolMm || along > Math.Max(u1, u2) + AnchorTolMm) continue;
+                double baseline = (v1 + v2) / 2;
+                double distance = Math.Abs(baseline - normal);
+                if (distance >= nearest) continue;
+                nearest = distance;
+                if (horizontal) ay = baseline;
+                else ax = baseline;
+            }
 
             double minAlong = double.PositiveInfinity, maxAlong = double.NegativeInfinity;
             int dimLines = 0;
@@ -335,11 +418,24 @@ namespace SwDrawingToolsAddin
                 else return null;
             }
             if (!(off >= 0) || double.IsInfinity(off)) return null;
+            double inner = 0, outer = 0;
+            double lineNormal = ax * nx + ay * ny;
+            foreach (TextRect rect in item.TextRects ?? item.Geometry.Texts)
+            {
+                double[] b = rect.Bounds();
+                double low = nx >= 0 ? b[0] * nx : b[2] * nx;
+                low += ny >= 0 ? b[1] * ny : b[3] * ny;
+                double high = nx >= 0 ? b[2] * nx : b[0] * nx;
+                high += ny >= 0 ? b[3] * ny : b[1] * ny;
+                inner = Math.Max(inner, lineNormal - low);
+                outer = Math.Max(outer, high - lineNormal);
+            }
             return new AutoDimPlan
             {
                 Item = item, Side = side, Horizontal = horizontal,
                 Ux = horizontal ? 1 : 0, Uy = horizontal ? 0 : 1, Nx = nx, Ny = ny,
-                Off = off, Span = span, SpanMin = spanMin, SpanMax = spanMax, From = from, To = to
+                Off = off, Span = span, SpanMin = spanMin, SpanMax = spanMax, From = from, To = to,
+                InnerExtent = inner, OuterExtent = outer
             };
         }
 
@@ -363,40 +459,6 @@ namespace SwDrawingToolsAddin
             }
             result.Add(sum / n);
             return result;
-        }
-
-        /// <summary>除既有 CanPlace 约束外，再检查移动后的尺寸线/尺寸界线不穿过其他标注文字。</summary>
-        private static bool CanPlaceAuto(AutoDimPlan plan, List<DimItem> items, LayoutSpace space,
-            LayoutOptions options, double textH, out string obstacle)
-        {
-            DimItem item = plan.Item;
-            if (!DimLayoutEngine.CanPlace(item, plan.Dx, plan.Dy, items, space, textH, out obstacle))
-                return false;
-            if (item.Geometry != null)
-            {
-                foreach (Segment2D seg in item.Geometry.Lines)
-                {
-                    if (!seg.Valid || seg.Length < 0.05) continue;
-                    var line = new SheetLine { Segment = seg, Owner = item };
-                    Segment2D movedSeg = SheetLineRules.Displace(line, plan.Dx, plan.Dy);
-                    foreach (DimItem other in items)
-                    {
-                        if (other == null || ReferenceEquals(other, item) || other.Hidden) continue;
-                        double odx = other.NewX - other.OldX, ody = other.NewY - other.OldY;
-                        foreach (TextRect r in DimLayoutEngine.RectsOf(other, textH))
-                        {
-                            var rect = new TextRect(r.CenterX + odx, r.CenterY + ody, r.Angle, r.Width, r.Height, r.Exact);
-                            if (TextLineRules.Crosses(rect, movedSeg))
-                            {
-                                obstacle = "其他标注文字";
-                                return false;
-                            }
-                        }
-                    }
-                }
-            }
-            obstacle = "";
-            return true;
         }
     }
 }

@@ -19,6 +19,7 @@ namespace SwDrawingToolsAddin
                 if (data != null)
                 {
                     int textCount = data.GetTextCount();
+                    var labels = new List<string>();
                     for (int i = 0; i < textCount; i++)
                     {
                         double[] pos = data.GetTextPositionAtIndex(i) as double[];
@@ -32,8 +33,10 @@ namespace SwDrawingToolsAddin
                         TextRect rect = FromAnchor(pos[0] * 1000, pos[1] * 1000, angle, width, height, true);
                         string label = null;
                         try { label = data.GetTextAtIndex(i) as string; } catch (Exception) { }
+                        if (!string.IsNullOrWhiteSpace(label)) labels.Add(label.Trim());
                         geometry.Texts.Add(TextLineRules.TrimToInk(rect, label));
                     }
+                    if (labels.Count > 0) geometry.DisplaySignature = string.Join("\u001f", labels.ToArray());
 
                     int lineCount = data.GetLineCount();
                     for (int i = 0; i < lineCount; i++)

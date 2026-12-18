@@ -224,14 +224,24 @@ namespace SwDrawingToolsAddin
 
         public ExportResult Export(string profilePath, string outputFolder, bool saveApproved, string outputName)
         {
-            return ExportCore(profilePath, outputFolder, saveApproved, outputName);
+            return ExportCore(profilePath, outputFolder, saveApproved, outputName, null);
+        }
+
+        /// <summary>带进度回调的导出：回调在后台线程被调用，调用方需自行切回 UI 线程。</summary>
+        public ExportResult Export(string profilePath, string outputFolder, bool saveApproved,
+            string outputName, Action<string> progress)
+        {
+            return ExportCore(profilePath, outputFolder, saveApproved, outputName, progress);
         }
 
         /// <summary>
         /// P0-A：saveApproved=false 表示用户明确拒绝了保存；此时不得改动原图、偏好或全局字体映射。
         /// </summary>
-        private ExportResult ExportCore(string profilePath, string outputFolder, bool saveApproved, string outputName)
+        private ExportResult ExportCore(string profilePath, string outputFolder, bool saveApproved,
+            string outputName, Action<string> progress)
         {
+            var watch = Stopwatch.StartNew();
+            Action<string> step = delegate(string text) { if (progress != null) progress(text); };
             ToolConfig.EnsureDirectories();
             string error;
             ModelDoc2 doc = RequireDrawing(out error);
@@ -246,6 +256,8 @@ namespace SwDrawingToolsAddin
                 outputFolder = Path.GetDirectoryName(doc.GetPathName());
             Directory.CreateDirectory(outputFolder);
 
+            var result = new ExportResult();
+            step("准备映射与字体配置");
             object profile = DwgMappingBuilder.LoadProfile(profilePath);
             double scaleNumerator = 0;
             double scaleDenominator = 0;
@@ -264,7 +276,6 @@ namespace SwDrawingToolsAddin
                 BuildRuntimeMap(File.ReadAllText(mapPath, Encoding.Default)), Encoding.Default);
             DwgMappingBuilder.GenerateFontFragment(profile, fontPath);
 
-            var result = new ExportResult();
             result.MapPath = mapPath;
             result.FontFragmentPath = fontPath;
             // drawfontmap is only used by AutoCAD Standard font mode (0). In TrueType mode (1)
@@ -307,10 +318,15 @@ namespace SwDrawingToolsAddin
 
             // P1-1：只保留导出前这一次保存；副本方案已消除原先导出后的第二次 Save()。
             // P0-A：未获保存授权时已有前置检查；这里只在确认后写原图。
+            long prepMs = watch.ElapsedMilliseconds;
+            result.Stages.Add("准备映射=" + prepMs + "ms");
             if (saveApproved)
             {
+                step("保存原图");
+                long saveStart = watch.ElapsedMilliseconds;
                 DimLayoutService.SaveChecked(doc);
                 result.SavedBeforeExport = true;
+                result.Stages.Add("保存原图=" + (watch.ElapsedMilliseconds - saveStart) + "ms");
             }
             else if (doc.GetSaveFlag())
                 throw new InvalidOperationException("原图仍有未保存改动，已停止导出。");
@@ -327,6 +343,8 @@ namespace SwDrawingToolsAddin
             IList<DrawingLayerService.NotePosition> notePositions = null;
             try
             {
+                step("打开导出副本");
+                long openStart = watch.ElapsedMilliseconds;
                 File.Copy(sourcePath, tempDocPath, false);
                 int openErrors = 0;
                 int openWarnings = 0;
@@ -338,12 +356,44 @@ namespace SwDrawingToolsAddin
                     throw new InvalidOperationException("无法打开导出副本（errors=" +
                         openErrors.ToString(CultureInfo.InvariantCulture) + "）。");
 
-                // Assign annotations to GB/T 14665-2012 layers first; keep SW layers on export so the
-                // assignments are honored. Mapping file still contributes the reference layer table.
-                layerService = new DrawingLayerService(_sw);
-                int assigned = layerService.Apply(exportDoc, entityLayers);
-                notePositions = layerService.NotePositions;
-                result.Messages.Add("标注分层：" + assigned + " 个标注已分配到配置图层");
+                result.Stages.Add("打开副本=" + (watch.ElapsedMilliseconds - openStart) + "ms");
+                step("标注分层");
+                long layerStart = watch.ElapsedMilliseconds;
+                // 大量 IAnnotation.Layer 赋值会逐次触发图形刷新（实测 999 次约 53 秒）。
+                // 临时关闭图形更新；导出前恢复并重绘，避免慢速刷新但不改变图层结果。
+                IModelView modelView = null;
+                bool graphicsUpdate = true;
+                try
+                {
+                    modelView = exportDoc.ActiveView as IModelView;
+                    if (modelView != null)
+                    {
+                        graphicsUpdate = modelView.EnableGraphicsUpdate;
+                        modelView.EnableGraphicsUpdate = false;
+                    }
+                }
+                catch (Exception) { modelView = null; }
+                try
+                {
+                    // Assign annotations to GB/T 14665-2012 layers first; keep SW layers on export so the
+                    // assignments are honored. Mapping file still contributes the reference layer table.
+                    layerService = new DrawingLayerService(_sw);
+                    int assigned = layerService.Apply(exportDoc, entityLayers);
+                    notePositions = layerService.NotePositions;
+                    result.Messages.Add("标注分层：" + assigned + " 个标注已分配到配置图层");
+                }
+                finally
+                {
+                    if (modelView != null)
+                    {
+                        try { modelView.EnableGraphicsUpdate = graphicsUpdate; } catch (Exception) { }
+                        if (graphicsUpdate)
+                        {
+                            try { exportDoc.GraphicsRedraw2(); } catch (Exception) { }
+                        }
+                    }
+                }
+                result.Stages.Add("标注分层=" + (watch.ElapsedMilliseconds - layerStart) + "ms");
 
                 if (string.IsNullOrEmpty(options.OutputFont))
                 {
@@ -363,6 +413,8 @@ namespace SwDrawingToolsAddin
                 // 切换到纸面缩放模式，避免 DWG 比例与 SW 不一致。
                 ApplyMapPrefs(prefs, runtimeMapPath, true, options.FontMode, options.LineStyles, options.Version, options.UseMapping, false);
 
+                step("SolidWorks 转换 DWG（可能数十秒）");
+                long saveAsStart = watch.ElapsedMilliseconds;
                 int errors = 0;
                 int warnings = 0;
                 bool ok = exportDoc.SaveAs4(targetPath,
@@ -374,11 +426,14 @@ namespace SwDrawingToolsAddin
                         errors.ToString(CultureInfo.InvariantCulture) + ", warnings=" +
                         warnings.ToString(CultureInfo.InvariantCulture) + "）。");
 
+                result.Stages.Add("SW 转换DWG=" + (watch.ElapsedMilliseconds - saveAsStart) + "ms");
                 result.OutputPath = targetPath;
                 result.Messages.Add("DWG 已生成：" + targetPath);
             }
             finally
             {
+                step("清理临时副本并恢复设置");
+                long cleanupStart = watch.ElapsedMilliseconds;
                 // 副本上的标注改动随副本一起销毁，无需逐项还原（省去一轮 COM）。
                 RestorePrefs(prefs, result);
                 // SaveAs4 后副本文档路径已变成 DWG；两个路径都尝试关闭以覆盖失败分支。
@@ -391,14 +446,30 @@ namespace SwDrawingToolsAddin
                 try
                 {
                     int errors = 0;
-                    if (_sw.ActivateDoc3(sourcePath, false,
-                        (int)swOpenDocOptions_e.swOpenDocOptions_Silent, ref errors) == null || errors != 0)
-                        throw new InvalidOperationException("无法重新激活原图，错误码 " + errors);
+                    // 原图可能已经处于活动状态；此时 ActivateDoc3 会返回 null，但不应判为恢复失败。
+                    bool alreadyActive = false;
+                    try
+                    {
+                        ModelDoc2 active = _sw.ActiveDoc as ModelDoc2;
+                        alreadyActive = active != null && string.Equals(
+                            active.GetPathName(), sourcePath, StringComparison.OrdinalIgnoreCase);
+                    }
+                    catch (Exception) { }
+                    if (!alreadyActive)
+                    {
+                        if (_sw.ActivateDoc3(sourcePath, false,
+                            (int)swOpenDocOptions_e.swOpenDocOptions_Silent, ref errors) == null || errors != 0)
+                            throw new InvalidOperationException("无法重新激活原图，错误码 " + errors);
+                    }
                 }
                 catch (Exception ex) { result.RecoveryFailed = true; result.Messages.Add("导出清理或恢复失败：" + ex.Message); }
+                result.Stages.Add("清理恢复=" + (watch.ElapsedMilliseconds - cleanupStart) + "ms");
             }
+            step("DWG 样式后处理（AutoCAD/LibreDWG）");
+            long polishStart = watch.ElapsedMilliseconds;
             try { DwgPostProcessor.Run(targetPath, specJson, result, notePositions); }
             catch (Exception ex) { result.Messages.Add("样式处理失败：" + ex.Message); }
+            result.Stages.Add("样式后处理=" + (watch.ElapsedMilliseconds - polishStart) + "ms");
             // P0-B：核验失败不改 DWG、不删除产物，只标记状态并附证据路径。
             if (!result.PolishComplete)
             {
@@ -407,6 +478,8 @@ namespace SwDrawingToolsAddin
                 result.Messages.Add(result.VerificationDetail);
                 return result;
             }
+            step("导出核验");
+            long verifyStart = watch.ElapsedMilliseconds;
             try { new DwgVerificationService().Run(result.OutputPath, result, specJson); }
             catch (Exception ex)
             {
@@ -414,6 +487,9 @@ namespace SwDrawingToolsAddin
                 result.VerificationDetail = ex.Message;
                 result.Messages.Add("导出核验失败：" + ex.Message);
             }
+            result.Stages.Add("核验=" + (watch.ElapsedMilliseconds - verifyStart) + "ms");
+            result.Stages.Add("总计=" + watch.ElapsedMilliseconds + "ms");
+            step("导出完成");
             return result;
         }
 

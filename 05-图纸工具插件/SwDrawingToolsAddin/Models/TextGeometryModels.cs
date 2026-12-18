@@ -290,6 +290,7 @@ namespace SwDrawingToolsAddin
         public readonly List<Segment2D> Lines = new List<Segment2D>();
         public readonly List<Arc2D> Arcs = new List<Arc2D>();
         public bool HasActualData;
+        internal string DisplaySignature;
 
         public double[] Bounds()
         {

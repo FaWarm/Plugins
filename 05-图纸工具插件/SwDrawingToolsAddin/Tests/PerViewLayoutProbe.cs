@@ -9,16 +9,17 @@ using SolidWorks.Interop.swconst;
 namespace SwDrawingToolsAddin.Smoke
 {
     /// <summary>
-    /// 逐视图尺寸布局分析：每个视图单独选中、单独 Analyze，输出尺寸数/移动数/跳过数。
-    /// 只做分析；若个别视图真的发生移动，则 Apply 后立即 Undo 验证可恢复。
+    /// 逐视图应用尺寸布局，用应用后的显示几何检查文字冲突，然后撤销。
+    /// 在图纸副本上运行，探针不会保存图纸。
     /// </summary>
     public static class PerViewLayoutProbe
     {
+        [STAThread]
         public static int Main(string[] args)
         {
             if (args.Length < 1 || !File.Exists(args[0]))
             {
-                Console.Error.WriteLine("Usage: PerViewLayoutProbe.exe --drawing <SLDDRW>");
+                Console.Error.WriteLine("Usage: PerViewLayoutProbe.exe <SLDDRW>");
                 return 2;
             }
 
@@ -32,16 +33,18 @@ namespace SwDrawingToolsAddin.Smoke
 
                 int errors = 0;
                 int warnings = 0;
-                doc = sw.OpenDoc6(args[0], (int)swDocumentTypes_e.swDocDRAWING,
+                Console.WriteLine("OPEN " + Path.GetFullPath(args[0]));
+                doc = sw.OpenDoc6(Path.GetFullPath(args[0]), (int)swDocumentTypes_e.swDocDRAWING,
                     (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref errors, ref warnings);
                 if (doc == null)
                     throw new InvalidOperationException("OpenDoc6 failed: errors=" + errors + ", warnings=" + warnings);
+                Console.WriteLine("OPENED " + doc.GetTitle());
 
                 DrawingDoc drawing = doc as DrawingDoc;
                 if (drawing == null)
                     throw new InvalidOperationException("Active document is not a DrawingDoc.");
 
-                var names = new List<string>();
+                var views = new List<KeyValuePair<string, IView>>();
                 IView view = drawing.GetFirstView() as IView;
                 int viewIndex = 0;
                 while (view != null && viewIndex < 100)
@@ -49,6 +52,7 @@ namespace SwDrawingToolsAddin.Smoke
                     string name = "";
                     try { name = view.Name; }
                     catch (Exception) { }
+                    Console.WriteLine("READ " + viewIndex + " " + name);
                     object dimsObj = view.GetDisplayDimensions();
                     object[] dims = dimsObj as object[];
                     int count = dims == null ? 0 : dims.Length;
@@ -56,7 +60,7 @@ namespace SwDrawingToolsAddin.Smoke
                     try { visible = view.GetVisible(); } catch (Exception) { }
                     Console.WriteLine("VIEW " + viewIndex + " " + name + " displayDims=" + count + (visible ? "" : " (hidden, skipped)"));
                     if (visible && count > 0 && name.Length > 0)
-                        names.Add(name);
+                        views.Add(new KeyValuePair<string, IView>(name, view));
                     view = view.GetNextView() as IView;
                     viewIndex++;
                 }
@@ -75,26 +79,30 @@ namespace SwDrawingToolsAddin.Smoke
                 }
 
                 var layout = new DimLayoutService(sw);
+                var checker = new DrawingCheckService(sw);
+                var checkOptions = new CheckOptions { Bounds = false, Projection = true, Crossings = false, Spacing = false };
+                double width = 0, height = 0;
+                ((ISheet)drawing.GetCurrentSheet()).GetSize(ref width, ref height);
+                Console.WriteLine("SHEET " + F(width * 1000) + " x " + F(height * 1000) +
+                    " mm; margin=" + F(options.MarginMm) + "; maxMove=" + F(options.MaxMoveMm));
                 int totalDims = 0;
                 int totalMoved = 0;
                 int totalSkipped = 0;
 
                 Console.WriteLine("--- PER VIEW ANALYSIS ---");
+                var before = TextIssues(checker.Scan(checkOptions));
+                foreach (var issue in before)
+                    Console.WriteLine("  BASELINE " + issue);
+                int checkedViews = 0;
                 string filter = System.Environment.GetEnvironmentVariable("SW_VIEW_FILTER");
-                for (int i = 0; i < names.Count; i++)
+                for (int i = 0; i < views.Count; i++)
                 {
-                    if (!string.IsNullOrEmpty(filter) && !names[i].Contains(filter)) continue;
-                    doc.ClearSelection2(true);
-                    bool selected = doc.Extension.SelectByID2(names[i], "DRAWINGVIEW", 0, 0, 0,
-                        false, 0, null, 0);
-                    if (!selected)
-                    {
-                        Console.WriteLine("VIEW " + names[i] + " SELECT_FAILED");
-                        continue;
-                    }
+                    string name = views[i].Key;
+                    if (!string.IsNullOrEmpty(filter) && !name.Contains(filter)) continue;
 
-                    LayoutReport report = layout.Analyze(options);
-                    Console.WriteLine("VIEW " + i + " " + names[i] +
+                    Console.WriteLine("ANALYZE " + name);
+                    LayoutReport report = layout.Analyze(options, new[] { views[i].Value });
+                    Console.WriteLine("VIEW " + i + " " + name +
                         " dims=" + report.DimensionCount +
                         " moved=" + report.MovedCount +
                         " skipped=" + report.SkippedCount +
@@ -122,17 +130,35 @@ namespace SwDrawingToolsAddin.Smoke
                         }
                     }
 
-                    if (report.MovedCount > 0)
+                    int applied = 0;
+                    try
                     {
-                        int applied = layout.Apply(report);
-                        int undone = layout.Undo(report);
-                        Console.WriteLine("  APPLY_UNDO applied=" + applied + " undone=" + undone);
-                        if (applied != undone)
-                            throw new InvalidOperationException("Apply/Undo mismatch on view " + names[i]);
+                        if (report.MovedCount > 0) applied = layout.Apply(report);
+                        var after = before;
+                        if (report.UndoItems.Count > 0)
+                        {
+                            doc.GraphicsRedraw2();
+                            after = TextIssues(checker.Scan(checkOptions));
+                        }
+                        Console.WriteLine("  TEXT before=" + before.Count + " after=" + after.Count + " applied=" + applied);
+                        foreach (var issue in after)
+                            if (!before.Contains(issue) || issue.StartsWith(name + " | ", StringComparison.Ordinal))
+                                Console.WriteLine((before.Contains(issue) ? "  REMAINING " : "  NEW ") + issue);
                     }
+                    finally
+                    {
+                        if (report.UndoItems.Count > 0)
+                        {
+                            int undone = layout.Undo(report);
+                            if (applied != undone || report.UndoItems.Count != 0)
+                                throw new InvalidOperationException("Apply/Undo mismatch on view " + name);
+                            doc.GraphicsRedraw2();
+                        }
+                    }
+                    checkedViews++;
                 }
 
-                Console.WriteLine("TOTAL views=" + names.Count + " dims=" + totalDims +
+                Console.WriteLine("TOTAL views=" + checkedViews + " dims=" + totalDims +
                     " moved=" + totalMoved + " skipped=" + totalSkipped);
                 return 0;
             }
@@ -149,6 +175,15 @@ namespace SwDrawingToolsAddin.Smoke
                     catch (Exception) { }
                 }
             }
+        }
+
+        private static HashSet<string> TextIssues(CheckReport report)
+        {
+            var issues = new HashSet<string>(StringComparer.Ordinal);
+            foreach (CheckIssue issue in report.Issues)
+                if (issue.Id == "D01" || issue.Id == "D05")
+                    issues.Add(issue.ViewName + " | " + issue.Id + " | " + issue.ObjectName + " | " + issue.Detail);
+            return issues;
         }
 
         private static string F(double value)

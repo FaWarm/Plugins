@@ -99,6 +99,9 @@
     <Compile Include="Views\DwgMappingWindow.xaml.cs">
       <DependentUpon>DwgMappingWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\ExportProgressWindow.xaml.cs">
+      <DependentUpon>ExportProgressWindow.xaml</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Page Include="Views\Theme.xaml">
@@ -110,6 +113,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\DwgMappingWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ExportProgressWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

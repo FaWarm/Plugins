@@ -225,6 +225,40 @@ namespace SwDrawingToolsAddin
                             item.Included = false;
                         }
                 DimLayoutEngine.Plan(items, outline, options, space);
+                var identityRead = new HashSet<DimItem>();
+                for (int i = 0; i < items.Count; i++)
+                    for (int j = i + 1; j < items.Count; j++)
+                    {
+                        DimItem a = items[i], b = items[j];
+                        if (a.Hidden || b.Hidden || string.IsNullOrWhiteSpace(a.Text) || a.Text != b.Text) continue;
+                        if (identityRead.Add(a)) DrawingDimensionReader.ReadMeasurementIdentity(a, doc, view);
+                        if (identityRead.Add(b)) DrawingDimensionReader.ReadMeasurementIdentity(b, doc, view);
+                        bool confirmed = CheckRules.IsConfirmedDuplicate(a, b);
+                        if (!confirmed && !CheckRules.IsSuspectedDuplicate(a, b)) continue;
+                        if (confirmed)
+                        {
+                            double aGap = DistanceOutside(a, body), bGap = DistanceOutside(b, body);
+                            bool keepA = a.Locked != b.Locked ? a.Locked :
+                                a.OldOffsetText != b.OldOffsetText ? a.OldOffsetText : aGap <= bGap;
+                            (keepA ? a : b).DuplicateReview = "确认重复 " + a.Text + "，建议保留本条";
+                            (keepA ? b : a).DuplicateReview = "确认重复 " + a.Text + "，建议复核移除本条";
+                        }
+                        else
+                        {
+                            if (!a.NeedsReview) a.DuplicateReview = "疑似重复 " + a.Text + "，请核对测量对象";
+                            if (!b.NeedsReview) b.DuplicateReview = "疑似重复 " + b.Text + "，请核对测量对象";
+                        }
+                        a.Included = false;
+                        b.Included = false;
+                        a.AddConflictAnnotation(b.Annotation);
+                        b.AddConflictAnnotation(a.Annotation);
+                        if (a.Geometry != null && b.Geometry != null)
+                        {
+                            double[] box = SheetLineRules.FocusBoxOfRects(a.Geometry.Texts, b.Geometry.Texts, 2);
+                            a.MergeConflictBox(box);
+                            b.MergeConflictBox(box);
+                        }
+                    }
                 if (space.AutoStats != null)
                 {
                     report.AutoCandidateCount += space.AutoStats.CandidateCount;
@@ -243,6 +277,13 @@ namespace SwDrawingToolsAddin
             report.SkippedCount = CountSkipped(report.Items);
             _lastReport = report;
             return report;
+        }
+
+        private static double DistanceOutside(DimItem item, double[] body)
+        {
+            double x = Math.Max(0, Math.Max(body[0] - item.OldX, item.OldX - body[2]));
+            double y = Math.Max(0, Math.Max(body[1] - item.OldY, item.OldY - body[3]));
+            return x * x + y * y;
         }
 
         internal static void ReadProjection(IView view, LayoutSpace space)
