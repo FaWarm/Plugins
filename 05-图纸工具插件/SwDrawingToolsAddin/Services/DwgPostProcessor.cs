@@ -25,6 +25,18 @@ namespace SwDrawingToolsAddin
                 result.Messages.Add("已按配置关闭样式后处理。");
                 return;
             }
+            if (AcadSharpEnabled())
+            {
+                var sharp = AcadSharpDwgProcessor.Process(targetPath, specJson);
+                if (sharp.Ok)
+                {
+                    result.PolishComplete = true;
+                    result.Messages.Add("样式后处理（ACadSharp 进程内）：" + sharp.Message);
+                    result.Messages.Add("统计：" + sharp.Stats);
+                    return;
+                }
+                result.Messages.Add("ACadSharp 后处理失败，回退 Python：" + sharp.Message);
+            }
             if (!File.Exists(script))
             {
                 result.Messages.Add("缺少样式脚本：" + script);
@@ -227,6 +239,22 @@ namespace SwDrawingToolsAddin
             psi.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
             psi.EnvironmentVariables["PYTHONUTF8"] = "1";
             return psi;
+        }
+
+        /// <summary>
+        /// 去 Python 化开关：默认启用 ACadSharp 进程内后处理；
+        /// config/depythonize.json 中 {"acadsharp": false} 可临时回退 Python。
+        /// </summary>
+        internal static bool AcadSharpEnabled()
+        {
+            try
+            {
+                string path = Path.Combine(ToolConfig.ConfigDir, "depythonize.json");
+                if (!File.Exists(path)) return true;
+                object cfg = ToolsJson.ParseAny(ToolConfig.ReadText(path));
+                return ToolsJson.Str(cfg, "acadsharp", "true") != "false";
+            }
+            catch (Exception) { return true; }
         }
     }
 }

@@ -25,7 +25,7 @@ if (-not (Test-Path (Join-Path $payload "SwDrawingToolsAddin.dll"))) {
 $locked = @()
 function Copy-Payload($from, $to) {
   New-Item -ItemType Directory -Force -Path $to | Out-Null
-  # 递归复制：内嵌 python(Lib/DLLs/libredwg 等多层)必须整树带入，不能用 -File 只取顶层。
+  # 递归复制：字体、配置等多层目录必须整树带入，不能用 -File 只取顶层。
   foreach ($item in Get-ChildItem -LiteralPath $from) {
     $dst = Join-Path $to $item.Name
     try {
@@ -41,7 +41,7 @@ function Copy-Payload($from, $to) {
 Write-Host "[1/5] Install payload to $InstallDir"
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 Copy-Payload (Join-Path $payload "") $InstallDir
-foreach ($sub in @("tools", "config", "icons", "fonts", "python")) {
+foreach ($sub in @("config", "icons", "fonts")) {
   $src = Join-Path $payload $sub
   if (Test-Path $src) { Copy-Payload $src (Join-Path $InstallDir $sub) }
 }

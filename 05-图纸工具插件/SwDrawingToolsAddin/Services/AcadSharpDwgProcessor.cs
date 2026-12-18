@@ -1,0 +1,403 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using ACadSharp;
+using ACadSharp.Entities;
+using ACadSharp.IO;
+using ACadSharp.Objects;
+using ACadSharp.Tables;
+using ACadSharp.Types.Units;
+
+namespace SwDrawingToolsAddin
+{
+    /// <summary>
+    /// 去 Python 化 DWG 后处理：用 ACadSharp 在进程内完成原 polish_dwg.py 的核心修复。
+    /// 保留原 spec.json 契约，输出仍为 AC1032 DWG。
+    /// </summary>
+    public static class AcadSharpDwgProcessor
+    {
+        public sealed class Result
+        {
+            public bool Ok;
+            public string Message;
+            public string Stats;
+        }
+
+        private static readonly Dictionary<double, LineWeightType> WeightByMm =
+            new Dictionary<double, LineWeightType>
+            {
+                {0.00, LineWeightType.W0}, {0.05, LineWeightType.W5}, {0.09, LineWeightType.W9},
+                {0.13, LineWeightType.W13}, {0.15, LineWeightType.W15}, {0.18, LineWeightType.W18},
+                {0.20, LineWeightType.W20}, {0.25, LineWeightType.W25}, {0.30, LineWeightType.W30},
+                {0.35, LineWeightType.W35}, {0.40, LineWeightType.W40}, {0.50, LineWeightType.W50},
+                {0.53, LineWeightType.W53}, {0.60, LineWeightType.W60}, {0.70, LineWeightType.W70},
+                {0.80, LineWeightType.W80}, {0.90, LineWeightType.W90}, {1.00, LineWeightType.W100},
+                {1.06, LineWeightType.W106}, {1.20, LineWeightType.W120}, {1.40, LineWeightType.W140},
+                {1.58, LineWeightType.W158}, {2.00, LineWeightType.W200}, {2.11, LineWeightType.W211}
+            };
+
+        private static Dictionary<string, object> AsDict(object value)
+        {
+            return value as Dictionary<string, object> ?? new Dictionary<string, object>();
+        }
+
+        private static string Str(object value, string key, string fallback)
+        {
+            return ToolsJson.Str(value, key, fallback);
+        }
+
+        private static int Int(object value, string key, int fallback)
+        {
+            return ToolsJson.Int(value, key, fallback);
+        }
+
+        private static double Num(object value, string key, double fallback)
+        {
+            return ToolsJson.Num(value, key, fallback);
+        }
+
+        private static bool Bool(object value, string key, bool fallback)
+        {
+            string s = Str(value, key, null);
+            if (string.IsNullOrEmpty(s)) return fallback;
+            if (string.Equals(s, "true", StringComparison.OrdinalIgnoreCase)) return true;
+            if (string.Equals(s, "false", StringComparison.OrdinalIgnoreCase)) return false;
+            return fallback;
+        }
+
+        private static Color IndexColor(int index)
+        {
+            int v = index < 0 ? 0 : (index > 255 ? 7 : index);
+            return new Color((short)v);
+        }
+
+        private static LineWeightType WeightFromMm(double mm)
+        {
+            if (mm <= 0) return LineWeightType.Default;
+            double best = 0.25;
+            foreach (KeyValuePair<double, LineWeightType> kv in WeightByMm)
+                if (Math.Abs(kv.Key - mm) < Math.Abs(best - mm)) best = kv.Key;
+            LineWeightType result;
+            return WeightByMm.TryGetValue(best, out result) ? result : LineWeightType.W25;
+        }
+
+        internal static double WeightToMm(LineWeightType weight)
+        {
+            foreach (KeyValuePair<double, LineWeightType> kv in WeightByMm)
+                if (kv.Value == weight) return kv.Key;
+            if (weight == LineWeightType.ByLayer || weight == LineWeightType.ByBlock ||
+                weight == LineWeightType.Default || weight == LineWeightType.ByDIPs)
+                return -1;
+            return 0;
+        }
+
+        private static LineWeightType WeightFromCode(int code)
+        {
+            if (code == -3) return LineWeightType.ByLayer;
+            if (code == -2) return LineWeightType.ByBlock;
+            if (code == -1) return LineWeightType.Default;
+            if (code <= 0) return LineWeightType.Default;
+            return WeightFromMm(code / 100.0);
+        }
+
+        private static ZeroHandling ZeroFromInt(int value)
+        {
+            if (value >= 0 && value <= 15) return (ZeroHandling)value;
+            return ZeroHandling.SuppressDecimalTrailingZeroes;
+        }
+
+        private static void ApplyLayerSpec(CadDocument doc, object spec, StringBuilder stats)
+        {
+            object layersNode;
+            if (!AsDict(spec).TryGetValue("layers", out layersNode)) return;
+            Dictionary<string, object> layers = AsDict(layersNode);
+            int changed = 0;
+            foreach (KeyValuePair<string, object> kv in layers)
+            {
+                Layer layer = null;
+                try { layer = doc.Layers[kv.Key]; }
+                catch (Exception) { continue; }
+                if (layer == null) continue;
+                int color = Int(kv.Value, "color", -1);
+                if (color >= 0 && color <= 255) layer.Color = IndexColor(color);
+                string linetype = Str(kv.Value, "linetype", null);
+                if (!string.IsNullOrEmpty(linetype))
+                {
+                    try { layer.LineType = doc.LineTypes[linetype]; }
+                    catch (Exception) { }
+                }
+                double lw = Num(kv.Value, "lineweight", -1);
+                if (lw >= 0) layer.LineWeight = WeightFromMm(lw);
+                changed++;
+            }
+            stats.Append("layers=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        private static void ApplyEntities(CadDocument doc, object spec, StringBuilder stats)
+        {
+            object root = AsDict(spec);
+            bool regroup = Bool(root, "regroup_layer0_geometry", true);
+            bool byLayer = Bool(root, "entity_lineweight_bylayer", true);
+            int regrouped = 0;
+            int normalized = 0;
+            foreach (Entity entity in doc.Entities)
+            {
+                if (byLayer)
+                {
+                    entity.LineWeight = LineWeightType.ByLayer;
+                    entity.Color = Color.ByLayer;
+                    normalized++;
+                }
+                if (!regroup || entity.Layer == null ||
+                    !string.Equals(entity.Layer.Name, "0", StringComparison.Ordinal))
+                    continue;
+                string target = null;
+                if (entity is TextEntity || entity is MText) target = "11";
+                else if (entity is Leader || entity is MultiLeader) target = "09";
+                else target = "01";
+                if (target == null) continue;
+                try
+                {
+                    entity.Layer = doc.Layers[target];
+                    regrouped++;
+                }
+                catch (Exception) { }
+            }
+            stats.Append("entities=").Append(normalized.ToString(CultureInfo.InvariantCulture))
+                  .Append(";regroup=").Append(regrouped.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        private static void ApplyTextStyles(CadDocument doc, object spec, StringBuilder stats)
+        {
+            object textNode;
+            if (!AsDict(spec).TryGetValue("text", out textNode)) return;
+            string font = Str(textNode, "font_file", "hyswlongfangsong.ttf");
+            string shx = Str(textNode, "shx_font", "gbenor.shx");
+            string big = Str(textNode, "shx_bigfont", "gbcbig.shx");
+            bool ttf = string.Equals(Str(textNode, "font_kind", "ttf"), "ttf", StringComparison.OrdinalIgnoreCase);
+            string prefix = Str(textNode, "style_prefix", "SLDTEXTSTYLE");
+            int changed = 0;
+            foreach (TextStyle style in doc.TextStyles)
+            {
+                bool targeted = string.IsNullOrEmpty(prefix) ||
+                    style.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+                    (!ttf && style.Filename.EndsWith(".shx", StringComparison.OrdinalIgnoreCase));
+                if (!targeted) continue;
+                if (ttf)
+                {
+                    style.Filename = font;
+                    style.BigFontFilename = "";
+                }
+                else
+                {
+                    style.Filename = shx;
+                    style.BigFontFilename = big;
+                }
+                changed++;
+            }
+            stats.Append("textstyles=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        private static void ApplyDimSpec(CadDocument doc, object spec, object dimNode, DimensionStyle style, double scale, StringBuilder stats)
+        {
+            if (style == null || dimNode == null) return;
+            int decimals = Int(dimNode, "decimals", style.DecimalPlaces);
+            style.DecimalPlaces = (short)decimals;
+            style.ZeroHandling = ZeroFromInt(Int(dimNode, "zero_suppress", (int)style.ZeroHandling));
+            double height = Num(dimNode, "text_height", -1);
+            if (height > 0) style.TextHeight = height;
+            char sep = Str(dimNode, "decimal_separator", ".")[0];
+            style.DecimalSeparator = sep;
+            int linearUnit = Int(dimNode, "linear_unit", -1);
+            if (linearUnit >= 0) style.LinearUnitFormat = (LinearUnitFormat)linearUnit;
+            string mode = Str(dimNode, "color_mode", "bylayer");
+            if (string.Equals(mode, "bylayer", StringComparison.OrdinalIgnoreCase))
+            {
+                style.DimensionLineColor = Color.ByLayer;
+                style.ExtensionLineColor = Color.ByLayer;
+                style.TextColor = Color.ByLayer;
+            }
+            else
+            {
+                int textColor = Int(dimNode, "text_color", 2);
+                style.TextColor = IndexColor(textColor);
+            }
+            if (scale > 0) style.ScaleFactor = scale;
+            stats.Append("dimstyle=").Append(style.Name).Append(";");
+        }
+
+        private static void ApplyTemplateDimStyles(CadDocument doc, object spec, double scale, StringBuilder stats)
+        {
+            object templateNode;
+            if (!AsDict(spec).TryGetValue("template_styles", out templateNode)) return;
+            object[] defs = ToolsJson.Array(templateNode, "dim_styles");
+            int changed = 0;
+            foreach (object def in defs)
+            {
+                string name = Str(def, "name", null);
+                if (string.IsNullOrEmpty(name)) continue;
+                DimensionStyle style = null;
+                try { style = doc.DimensionStyles[name]; }
+                catch (Exception) { continue; }
+                if (style == null) continue;
+                style.PostFix = Str(def, "dimpost", style.PostFix);
+                style.AlternateDimensioningSuffix = Str(def, "dimapost", style.AlternateDimensioningSuffix);
+                int d = Int(def, "dimdec", -1);
+                if (d >= 0) style.DecimalPlaces = (short)d;
+                int z = Int(def, "dimzin", -1);
+                if (z >= 0) style.ZeroHandling = ZeroFromInt(z);
+                double h = Num(def, "dimtxt", -1);
+                if (h > 0) style.TextHeight = h;
+                double sf = Num(def, "dimscale", -1);
+                if (sf > 0 && scale <= 0) style.ScaleFactor = sf;
+                int crd = Int(def, "dimclrd", -1);
+                int cre = Int(def, "dimclre", -1);
+                int crt = Int(def, "dimclrt", -1);
+                if (crd >= 0) style.DimensionLineColor = IndexColor(crd);
+                if (cre >= 0) style.ExtensionLineColor = IndexColor(cre);
+                if (crt >= 0) style.TextColor = IndexColor(crt);
+                int lwd = Int(def, "dimlwd", -1);
+                int lwe = Int(def, "dimlwe", -1);
+                if (lwd >= -3) style.DimensionLineWeight = WeightFromCode(lwd);
+                if (lwe >= -3) style.ExtensionLineWeight = WeightFromCode(lwe);
+                string ts = Str(def, "dimtxsty", null);
+                if (!string.IsNullOrEmpty(ts))
+                {
+                    try { style.Style = doc.TextStyles[ts]; }
+                    catch (Exception) { }
+                }
+                changed++;
+            }
+            stats.Append("templatedims=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        private static void ApplyTableStyles(CadDocument doc, object spec, StringBuilder stats)
+        {
+            object templateNode;
+            if (!AsDict(spec).TryGetValue("template_styles", out templateNode)) return;
+            object[] defs = ToolsJson.Array(templateNode, "table_styles");
+            int changed = 0;
+            foreach (object def in defs)
+            {
+                string name = Str(def, "name", null);
+                if (string.IsNullOrEmpty(name)) continue;
+                TableStyle style = null;
+                foreach (TableStyle item in doc.TableStyles)
+                {
+                    if (string.Equals(item.Name, name, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(item.Description, name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        style = item;
+                        break;
+                    }
+                }
+                if (style == null)
+                {
+                    foreach (TableStyle item in doc.TableStyles) { style = item; break; }
+                }
+                if (style == null) continue;
+                style.Description = name;
+                int direction = Int(def, "direction", 0);
+                style.FlowDirection = (TableFlowDirectionType)direction;
+                object[] margins = ToolsJson.Array(def, "margins");
+                if (margins.Length > 0) style.HorizontalCellMargin = ToolsJson.Num(margins[0], "value", 1.5);
+                if (margins.Length > 1) style.VerticalCellMargin = ToolsJson.Num(margins[1], "value", 1.5);
+                changed++;
+            }
+            stats.Append("tablestyles=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        public static Result Process(string targetPath, string specJson)
+        {
+            Result result = new Result();
+            result.Stats = "";
+            if (string.IsNullOrEmpty(targetPath) || !File.Exists(targetPath))
+            {
+                result.Message = "DWG 不存在：" + targetPath;
+                return result;
+            }
+            object specObject = ToolsJson.ParseAny(specJson);
+            Dictionary<string, object> spec = AsDict(specObject);
+            if (Bool(spec, "enabled", true) == false)
+            {
+                result.Ok = true;
+                result.Message = "已按配置关闭样式后处理。";
+                result.Stats = "disabled";
+                return result;
+            }
+
+            StringBuilder stats = new StringBuilder();
+            try
+            {
+                CadDocument doc;
+                int readNotes = 0;
+                using (DwgReader reader = new DwgReader(targetPath))
+                {
+                    reader.OnNotification += delegate(object sender, NotificationEventArgs e)
+                    {
+                        if (readNotes++ < 8) stats.Append("read:").Append(e.ToString()).Append(";");
+                    };
+                    doc = reader.Read();
+                }
+
+                double scale = 0;
+                object scaleNode;
+                if (spec.TryGetValue("drawing_scale", out scaleNode))
+                    scale = Num(scaleNode, "factor", 0);
+
+                ApplyLayerSpec(doc, spec, stats);
+                ApplyEntities(doc, spec, stats);
+                ApplyTextStyles(doc, spec, stats);
+
+                object dimNode;
+                if (spec.TryGetValue("dim", out dimNode))
+                {
+                    string prefix = Str(dimNode, "style_prefix", "SLDDIMSTYLE");
+                    foreach (DimensionStyle style in doc.DimensionStyles)
+                    {
+                        if (string.IsNullOrEmpty(prefix) ||
+                            style.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                            ApplyDimSpec(doc, spec, dimNode, style, scale, stats);
+                    }
+                }
+                ApplyTemplateDimStyles(doc, spec, scale, stats);
+                ApplyTableStyles(doc, spec, stats);
+
+                string dir = Path.GetDirectoryName(targetPath);
+                string staged = Path.Combine(dir, Path.GetFileName(targetPath) + "." +
+                    Guid.NewGuid().ToString("N") + ".acadsharp.tmp");
+                int writeNotes = 0;
+                using (DwgWriter writer = new DwgWriter(staged, doc))
+                {
+                    writer.OnNotification += delegate(object sender, NotificationEventArgs e)
+                    {
+                        if (writeNotes++ < 8) stats.Append("write:").Append(e.ToString()).Append(";");
+                    };
+                    writer.Write();
+                }
+                if (!File.Exists(staged) || new FileInfo(staged).Length == 0)
+                {
+                    result.Message = "ACadSharp 未生成有效 DWG。";
+                    return result;
+                }
+                string backup = targetPath + "." + Guid.NewGuid().ToString("N") + ".bak";
+                File.Copy(targetPath, backup, true);
+                File.Copy(staged, targetPath, true);
+                try { File.Delete(staged); }
+                catch (Exception) { }
+                result.Ok = true;
+                result.Message = "ACadSharp 进程内后处理完成；备份：" + backup;
+                result.Stats = stats.ToString();
+                return result;
+            }
+            catch (Exception exc)
+            {
+                result.Message = exc.GetType().Name + ": " + exc.Message;
+                result.Stats = stats.ToString();
+                return result;
+            }
+        }
+    }
+}

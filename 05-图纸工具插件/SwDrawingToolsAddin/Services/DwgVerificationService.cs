@@ -45,6 +45,17 @@ namespace SwDrawingToolsAddin
 
         public void Run(string dwgPath, ExportResult result, string specJson = null)
         {
+            if (DwgPostProcessor.AcadSharpEnabled() &&
+                string.Equals(_script, DefaultScript(), StringComparison.OrdinalIgnoreCase))
+            {
+                var sharp = AcadSharpDwgVerifier.Verify(dwgPath, specJson);
+                result.VerificationStatus = sharp.Ok ? "Passed" : "Failed";
+                result.VerificationDetail = sharp.Detail;
+                result.VerificationEvidence = sharp.EvidencePath;
+                result.Messages.Add("导出核验（ACadSharp）：" + result.VerificationStatus +
+                    "；证据：" + sharp.EvidencePath + "；" + sharp.Detail);
+                return;
+            }
             if (!File.Exists(_script))
             {
                 Fail(result, "缺少核验脚本：" + _script);

@@ -28,7 +28,7 @@ class PaneLive
     {
         try
         {
-            var sw=(ISldWorks)Marshal.GetActiveObject("SldWorks.Application");
+            var sw=(ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
             var doc=sw.ActiveDoc as ModelDoc2;
             if(doc==null || !string.Equals(doc.GetPathName(),Path.GetFullPath(args[0]),StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("Active document is not the UI test copy.");

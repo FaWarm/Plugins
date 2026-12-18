@@ -81,7 +81,9 @@
     <Compile Include="Services\FontProvisionService.cs" />
     <Compile Include="Services\DrawingFontService.cs" />
     <Compile Include="Services\DwgExportService.cs" />
+    <Compile Include="Services\AcadSharpDwgProcessor.cs" />
     <Compile Include="Services\DwgPostProcessor.cs" />
+    <Compile Include="Services\AcadSharpDwgVerifier.cs" />
     <Compile Include="Services\DwgVerificationService.cs" />
     <Compile Include="Services\DrawingRegionService.cs" />
     <Compile Include="Services\TemplateCells.cs" />
@@ -120,6 +122,24 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="ACadSharp">
+      <HintPath>lib\acadsharp\ACadSharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>lib\acadsharp\System.Memory.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Buffers">
+      <HintPath>lib\acadsharp\System.Buffers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>lib\acadsharp\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
