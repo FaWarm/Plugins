@@ -7,9 +7,12 @@
     <SolidColorBrush x:Key="Text1" Color="#0F172A"/>
     <SolidColorBrush x:Key="Text2" Color="#475569"/>
     <SolidColorBrush x:Key="Primary" Color="#2563EB"/>
+    <SolidColorBrush x:Key="PrimaryHover" Color="#1D4ED8"/>
+    <SolidColorBrush x:Key="PrimarySoft" Color="#EFF6FF"/>
     <SolidColorBrush x:Key="Success" Color="#15803D"/>
     <SolidColorBrush x:Key="Warning" Color="#B45309"/>
     <SolidColorBrush x:Key="Danger" Color="#DC2626"/>
+    <SolidColorBrush x:Key="Text3" Color="#64748B"/>
     <FontFamily x:Key="UiFont">Microsoft YaHei UI</FontFamily>
 
     <Style TargetType="TextBlock">
@@ -38,5 +41,59 @@
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="BorderBrush" Value="{StaticResource Primary}"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource PrimaryHover}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource PrimaryHover}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value=".5"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- 交互效率：紧凑次按钮，降低窄面板里的按钮高度，保留可读标签。 -->
+    <Style x:Key="CompactButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Padding" Value="8,3,8,3"/>
+        <Setter Property="MinHeight" Value="26"/>
+        <Setter Property="Margin" Value="0,0,5,4"/>
+    </Style>
+
+    <!-- 信息层级：分区小标题（12/600），用于替代裸 TextBlock 标题。 -->
+    <Style x:Key="GroupTitle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text1}"/>
+        <Setter Property="Margin" Value="0,4,0,5"/>
+    </Style>
+
+    <!-- 状态徽标：语义色浅底 + 深色文字，不靠颜色单独表意（配合状态文字）。 -->
+    <Style x:Key="StatusBadge" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Background" Value="{StaticResource PrimarySoft}"/>
+        <Setter Property="Foreground" Value="{StaticResource Primary}"/>
+        <Setter Property="Padding" Value="6,2"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- 结果表格：统一行高/交替行底色，提升窄面板下的可读性。 -->
+    <Style x:Key="ResultTable" TargetType="DataGrid">
+        <Setter Property="RowHeight" Value="24"/>
+        <Setter Property="AlternatingRowBackground" Value="#F8FAFC"/>
+        <Setter Property="AlternationCount" Value="2"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BorderSoft}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}"/>
+        <Setter Property="Background" Value="{StaticResource Surface}"/>
+        <Setter Property="RowBackground" Value="{StaticResource Surface}"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Style.Triggers>
+            <Trigger Property="HasItems" Value="False">
+                <Setter Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 </ResourceDictionary>

@@ -1,9 +1,9 @@
 {
   "name": "SwDrawingToolsAddin offline installer with fonts",
   "version": "2026-12-18",
-  "built_at": "2026-12-18T20:03:36+08:00",
-  "dll_version_stamp": "20261218-2003",
-  "dll_sha256": "51bc4b2b390b4f5ca53e8b5b8a317ace9c648a114a7747f542aab14bc48ee7ef",
+  "built_at": "2026-12-18T22:39:18+08:00",
+  "dll_version_stamp": "20261218-2239",
+  "dll_sha256": "0d15e87e82947527dfc1a7484d04d131775eafb8f1ed64e78af63284611c10a2",
   "files": {
     "install.bat": {
       "sha256": "013c2a699ddc3a227395633ecc58bb0531b1ce5cc4b83a3d56612e9515cff521",
@@ -50,8 +50,8 @@
       "bytes": 43224
     },
     "files/payload/SwDrawingToolsAddin.dll": {
-      "sha256": "51bc4b2b390b4f5ca53e8b5b8a317ace9c648a114a7747f542aab14bc48ee7ef",
-      "bytes": 338432
+      "sha256": "0d15e87e82947527dfc1a7484d04d131775eafb8f1ed64e78af63284611c10a2",
+      "bytes": 341504
     },
     "files/payload/System.Buffers.dll": {
       "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",

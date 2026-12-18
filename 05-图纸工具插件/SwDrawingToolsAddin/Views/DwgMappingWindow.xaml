@@ -23,8 +23,11 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="映射项可直接调整（含图层线宽）；每次修改会立即保存并生成活动文件，下一次导出即使用新值。"
-                   Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="DWG 映射与样式" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Text1}"/>
+            <TextBlock Text="映射项可直接调整（含图层线宽）。修改后点“立即应用”，下一次导出即使用新值。"
+                       Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+        </StackPanel>
 
         <StackPanel Grid.Row="1" Margin="0,0,0,8">
             <TextBlock Text="活动样式配置" Foreground="{StaticResource Text2}"/>
@@ -73,9 +76,13 @@
             <TextBlock x:Name="MapApplyStatus" Grid.Column="0" Text="尚未调整。" Foreground="{StaticResource Text2}"
                        TextWrapping="Wrap" VerticalAlignment="Center"/>
             <StackPanel Grid.Column="1" Orientation="Horizontal">
-                <Button x:Name="ApplyMapButton" Content="立即应用" Click="ApplyMap_Click"/>
-                <Button x:Name="ReloadMapButton" Content="重新载入" Click="ReloadMap_Click"/>
-                <Button x:Name="ResetMapButton" Content="恢复国标默认" Click="ResetMap_Click"/>
+                <!-- 主操作“立即应用”前置并强化；重载/恢复为低频危险操作，次按钮样式。 -->
+                <Button x:Name="ApplyMapButton" Content="立即应用" Style="{StaticResource PrimaryButton}"
+                        Click="ApplyMap_Click" ToolTip="保存当前全部映射改动并生成下一次导出使用的活动文件。"/>
+                <Button x:Name="ReloadMapButton" Content="重新载入" Style="{StaticResource CompactButton}"
+                        Click="ReloadMap_Click" ToolTip="放弃未保存改动，从磁盘重新载入配置。"/>
+                <Button x:Name="ResetMapButton" Content="恢复国标默认" Style="{StaticResource CompactButton}"
+                        Click="ResetMap_Click" ToolTip="把全部映射项恢复为国标默认值（需再次点“立即应用”生效）。"/>
             </StackPanel>
         </Grid>
 

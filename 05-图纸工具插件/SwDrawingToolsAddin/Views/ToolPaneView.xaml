@@ -101,12 +101,14 @@
                     <StackPanel DockPanel.Dock="Top" Margin="8,8,8,0">
                         <TextBlock Text="选中工程图视图，分析后勾选并应用调整。" Style="{StaticResource Summary}"/>
                         <WrapPanel Style="{StaticResource Actions}" Margin="0,4,0,6">
-                            <Button x:Name="AnalyzeButton" Content="分析选中视图" Style="{StaticResource MainAction}" Click="Analyze_Click"/>
-                            <Button x:Name="AutoLayoutButton" Content="自动布局（国标）" Click="AutoLayout_Click"
+                            <Button x:Name="AnalyzeButton" Content="分析选中视图" Style="{StaticResource MainAction}" Click="Analyze_Click"
+                                ToolTip="分析当前选中视图的尺寸与压线情况；结果在下方表格预览，勾选后再应用。"/>
+                            <Button x:Name="AutoLayoutButton" Content="自动布局（国标）" Style="{StaticResource CompactButton}" Click="AutoLayout_Click"
                                 ToolTip="按 GB/T 4458.4 与制图教材规则，对选中视图的外部线性尺寸分层排布（小尺寸在内、大尺寸在外，平行尺寸线等距）；先分析预览，再勾选应用。"/>
-                            <Button x:Name="ApplyButton" Content="应用勾选" IsEnabled="False" Click="Apply_Click"/>
-                            <Button x:Name="UndoButton" Content="撤销" IsEnabled="False" Click="Undo_Click"/>
-                            <Button x:Name="SaveButton" Content="保存图纸" Click="Save_Click"/>
+                            <Button x:Name="ApplyButton" Content="应用勾选" Style="{StaticResource CompactButton}" IsEnabled="False" Click="Apply_Click"
+                                ToolTip="把表格中勾选的调整写回工程图；可随时撤销。"/>
+                            <Button x:Name="UndoButton" Content="撤销" Style="{StaticResource CompactButton}" IsEnabled="False" Click="Undo_Click"/>
+                            <Button x:Name="SaveButton" Content="保存图纸" Style="{StaticResource CompactButton}" Click="Save_Click"/>
                         </WrapPanel>
 
                     </StackPanel>
@@ -178,18 +180,18 @@
 
                             <TextBlock Text="分析结果" FontWeight="SemiBold" Margin="0,2,0,5"/>
                             <WrapPanel Margin="0,0,0,4">
-                                <Button x:Name="LocateDimButton" Content="定位尺寸" IsEnabled="False" Click="LocateDim_Click"/>
-                                <Button x:Name="LockButton" Content="锁定 / 解锁" Click="Lock_Click" ToolTip="同一图纸页重复分析时保留锁定。分析其他图纸页或重启插件后清除。"/>
-                                <Button x:Name="ToggleAllButton" Content="全选 / 取消" Click="ToggleAll_Click"/>
+                                <Button x:Name="LocateDimButton" Content="定位尺寸" Style="{StaticResource CompactButton}" IsEnabled="False" Click="LocateDim_Click"/>
+                                <Button x:Name="LockButton" Content="锁定 / 解锁" Style="{StaticResource CompactButton}" Click="Lock_Click" ToolTip="同一图纸页重复分析时保留锁定。分析其他图纸页或重启插件后清除。"/>
+                                <Button x:Name="ToggleAllButton" Content="全选 / 取消" Style="{StaticResource CompactButton}" Click="ToggleAll_Click"/>
                             </WrapPanel>
                             <WrapPanel Margin="0,0,0,4">
                                 <CheckBox x:Name="OnlyMoves" Content="仅显示建议移动和查重项" Click="Filter_Click"/>
                                 <TextBlock x:Name="ChoiceSummary" Margin="8,0,0,0" TextWrapping="Wrap"/>
                             </WrapPanel>
-                            <DataGrid SelectionMode="Single" FrozenColumnCount="1" x:Name="DimGrid" Style="{StaticResource ResultGrid}" SelectionChanged="DimGrid_SelectionChanged" Height="275" AutoGenerateColumns="False" CanUserAddRows="False"
-                                IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
-                                Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}">
+                            <DataGrid SelectionMode="Single" FrozenColumnCount="2" x:Name="DimGrid" Style="{StaticResource ResultTable}" SelectionChanged="DimGrid_SelectionChanged" Height="275" AutoGenerateColumns="False" CanUserAddRows="False"
+                                IsReadOnly="True">
                                 <DataGrid.Columns>
+                                    <!-- 高频列前置：应用/尺寸/内容/状态；坐标与查重复核靠右，窄面板下横向滚动即可。 -->
                                     <DataGridTemplateColumn Header="应用" Width="44">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -199,17 +201,17 @@
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    <DataGridCheckBoxColumn Header="锁定" Width="44" Binding="{Binding Locked, Mode=OneWay}"/>
-                                    <DataGridTextColumn Header="状态" Binding="{Binding Reason}" Width="120"/>
-                                    <DataGridTextColumn Header="查重复核" Binding="{Binding DuplicateReview}" Width="145"/>
-                                    <DataGridTextColumn Header="视图" Binding="{Binding ViewName}" Width="80"/>
                                     <DataGridTextColumn Header="尺寸" Binding="{Binding Name}" Width="100"/>
-                                    <DataGridTextColumn Header="内容" Binding="{Binding Text}" Width="90"/>
+                                    <DataGridTextColumn Header="内容" Binding="{Binding Text}" Width="100"/>
+                                    <DataGridTextColumn Header="状态" Binding="{Binding Reason}" Width="130"/>
+                                    <DataGridTextColumn Header="视图" Binding="{Binding ViewName}" Width="80"/>
+                                    <DataGridCheckBoxColumn Header="锁定" Width="44" Binding="{Binding Locked, Mode=OneWay}"/>
                                     <DataGridTextColumn Header="方位" Binding="{Binding Side}" Width="40"/>
-                                    <DataGridTextColumn Header="原 X" Binding="{Binding OldX, StringFormat=0.0}" Width="55"/>
-                                    <DataGridTextColumn Header="原 Y" Binding="{Binding OldY, StringFormat=0.0}" Width="55"/>
-                                    <DataGridTextColumn Header="新 X" Binding="{Binding NewX, StringFormat=0.0}" Width="55"/>
-                                    <DataGridTextColumn Header="新 Y" Binding="{Binding NewY, StringFormat=0.0}" Width="55"/>
+                                    <DataGridTextColumn Header="原 X" Binding="{Binding OldX, StringFormat=0.0}" Width="50"/>
+                                    <DataGridTextColumn Header="原 Y" Binding="{Binding OldY, StringFormat=0.0}" Width="50"/>
+                                    <DataGridTextColumn Header="新 X" Binding="{Binding NewX, StringFormat=0.0}" Width="50"/>
+                                    <DataGridTextColumn Header="新 Y" Binding="{Binding NewY, StringFormat=0.0}" Width="50"/>
+                                    <DataGridTextColumn Header="查重复核" Binding="{Binding DuplicateReview}" Width="145"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                             <TextBlock Text="没有可显示的尺寸。请先分析视图，或查看筛选条件。">
@@ -264,7 +266,7 @@
                                 <StackPanel Margin="6">
                                     <WrapPanel Style="{StaticResource Actions}" Margin="0,10,0,6">
                                         <Button x:Name="ExportButton" Content="导出当前图纸" Style="{StaticResource MainAction}" Click="Export_Click"/>
-                                        <Button x:Name="BuildMapButton" Content="生成映射文件" Click="BuildMap_Click"/>
+                                        <Button x:Name="BuildMapButton" Content="生成映射文件" Style="{StaticResource CompactButton}" Click="BuildMap_Click"/>
                                     </WrapPanel>
                                     <TextBlock Text="执行结果" FontWeight="SemiBold" Margin="0,4,0,4"/>
                                     <TextBox x:Name="ResultBox" AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="True" Height="160" Text="尚未导出。" VerticalScrollBarVisibility="Auto"/>
@@ -279,11 +281,11 @@
                                     <TextBox x:Name="BatchFilesBox" AcceptsReturn="True" TextWrapping="NoWrap"
                                         Height="70" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="0,6,0,4"/>
                                     <WrapPanel Margin="0,0,0,6">
-                                        <Button x:Name="BatchAddButton" Content="添加文件…" Click="BatchAdd_Click"/>
-                                        <Button x:Name="BatchClearButton" Content="清空" Margin="6,0,0,0" Click="BatchClear_Click"/>
+                                        <Button x:Name="BatchAddButton" Content="添加文件…" Style="{StaticResource CompactButton}" Click="BatchAdd_Click"/>
+                                        <Button x:Name="BatchClearButton" Content="清空" Style="{StaticResource CompactButton}" Click="BatchClear_Click"/>
                                         <Button x:Name="BatchStartButton" Content="开始批量导出" Style="{StaticResource MainAction}"
-                                            Margin="6,0,0,0" Click="BatchStart_Click"/>
-                                        <Button x:Name="BatchCancelButton" Content="取消队列" Margin="6,0,0,0"
+                                            Click="BatchStart_Click"/>
+                                        <Button x:Name="BatchCancelButton" Content="取消队列" Style="{StaticResource CompactButton}"
                                             IsEnabled="False" Click="BatchCancel_Click"/>
                                     </WrapPanel>
                                     <WrapPanel Margin="0,0,0,6">
@@ -295,17 +297,17 @@
                                     </WrapPanel>
                                     <TextBlock x:Name="BatchSummaryText" Text="尚未批处理。" Foreground="{StaticResource Text2}"
                                         TextWrapping="Wrap" Margin="0,0,0,6"/>
-                                    <DataGrid x:Name="BatchGrid" Style="{StaticResource ResultGrid}" Height="175" FrozenColumnCount="1" AutoGenerateColumns="False" CanUserAddRows="False"
-                                        IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
-                                        Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}">
+                                    <DataGrid x:Name="BatchGrid" Style="{StaticResource ResultTable}" Height="175" FrozenColumnCount="2" AutoGenerateColumns="False" CanUserAddRows="False"
+                                        IsReadOnly="True">
                                         <DataGrid.Columns>
+                                            <!-- 状态/核验/图纸前置：批量场景先看结果与哪张图，明细列靠右。 -->
                                             <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="64"/>
-                                            <DataGridTextColumn Header="图纸" Binding="{Binding SourcePath}" Width="180"/>
-                                            <DataGridTextColumn Header="尝试" Binding="{Binding Attempts}" Width="36"/>
-                                            <DataGridTextColumn Header="输出" Binding="{Binding OutputPath}" Width="180"/>
                                             <DataGridTextColumn Header="核验" Binding="{Binding VerificationStatus}" Width="58"/>
+                                            <DataGridTextColumn Header="图纸" Binding="{Binding SourcePath}" Width="180"/>
                                             <DataGridTextColumn Header="耗时 ms" Binding="{Binding TotalMs}" Width="56"/>
+                                            <DataGridTextColumn Header="尝试" Binding="{Binding Attempts}" Width="36"/>
                                             <DataGridTextColumn Header="说明" Binding="{Binding Summary}" Width="220"/>
+                                            <DataGridTextColumn Header="输出" Binding="{Binding OutputPath}" Width="180"/>
                                         </DataGrid.Columns>
                                     </DataGrid>
                                     <TextBlock Text="开始批量导出后，此处显示逐张结果。">
@@ -335,9 +337,10 @@
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Margin="8,8,8,0">
                         <WrapPanel Style="{StaticResource Actions}" Margin="0,8,0,6">
-                            <Button x:Name="CheckButton" Content="检查当前页" Style="{StaticResource MainAction}" Click="Check_Click"/>
-                            <Button x:Name="LocateIssueButton" Content="定位问题" IsEnabled="False" Click="LocateIssue_Click"/>
-                            <Button x:Name="SaveCheckReportButton" Content="导出报告" IsEnabled="False" Click="SaveCheckReport_Click"/>
+                            <Button x:Name="CheckButton" Content="检查当前页" Style="{StaticResource MainAction}" Click="Check_Click"
+                                ToolTip="按勾选规则检查当前图纸页；结果可在下方选中后定位到尺寸。"/>
+                            <Button x:Name="LocateIssueButton" Content="定位问题" Style="{StaticResource CompactButton}" IsEnabled="False" Click="LocateIssue_Click"/>
+                            <Button x:Name="SaveCheckReportButton" Content="导出报告" Style="{StaticResource CompactButton}" IsEnabled="False" Click="SaveCheckReport_Click"/>
                         </WrapPanel>
                     </StackPanel>
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -358,16 +361,16 @@
                                 </StackPanel>
                             </Expander>
                             <TextBlock x:Name="CheckSummaryText" Text="尚未检查。" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                            <DataGrid x:Name="CheckGrid" Style="{StaticResource ResultGrid}" Height="220" AutoGenerateColumns="False" CanUserAddRows="False"
-                                IsReadOnly="True" SelectionMode="Single" SelectionChanged="CheckGrid_SelectionChanged" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
-                                Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}">
+                            <DataGrid x:Name="CheckGrid" Style="{StaticResource ResultTable}" Height="220" AutoGenerateColumns="False" CanUserAddRows="False"
+                                IsReadOnly="True" SelectionMode="Single" SelectionChanged="CheckGrid_SelectionChanged">
                                 <DataGrid.Columns>
+                                    <!-- 级别/检查项/说明前置：先看到问题严重度与描述，定位信息靠右。 -->
                                     <DataGridTextColumn Header="级别" Binding="{Binding Level}" Width="45"/>
                                     <DataGridTextColumn Header="检查项" Binding="{Binding Title}" Width="130"/>
+                                    <DataGridTextColumn Header="说明" Binding="{Binding Detail}" Width="220"/>
                                     <DataGridTextColumn Header="视图" Binding="{Binding ViewName}" Width="100"/>
                                     <DataGridTextColumn Header="对象" Binding="{Binding ObjectName}" Width="110"/>
                                     <DataGridTextColumn Header="编号" Binding="{Binding Id}" Width="45"/>
-                                    <DataGridTextColumn Header="说明" Binding="{Binding Detail}" Width="220"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                             <TextBlock Text="此处显示检查问题。检查后可选中一项定位。">
@@ -391,23 +394,22 @@
                                 <StackPanel Margin="6,0,6,4">
                                     <WrapPanel Style="{StaticResource Actions}">
                                         <Button x:Name="RegionScanButton" Content="识别视图范围" Style="{StaticResource MainAction}" Click="RegionScan_Click"/>
-                                        <Button x:Name="RegionLocateButton" Content="定位视图" IsEnabled="False" Click="RegionLocate_Click"/>
-                                        <Button x:Name="RegionAuxButton" Content="标记/取消辅助" IsEnabled="False" Click="RegionAux_Click"/>
-                                        <Button x:Name="RegionCollapseButton" Content="收起辅助明细" IsEnabled="False" Click="RegionCollapse_Click"/>
-                                        <Button x:Name="RegionAllButton" Content="恢复全选" IsEnabled="False" Click="RegionAll_Click"/>
-                                        <Button x:Name="RegionReportButton" Content="导出范围报告" IsEnabled="False" Click="RegionReport_Click"/>
+                                        <Button x:Name="RegionLocateButton" Content="定位视图" Style="{StaticResource CompactButton}" IsEnabled="False" Click="RegionLocate_Click"/>
+                                        <Button x:Name="RegionAuxButton" Content="标记/取消辅助" Style="{StaticResource CompactButton}" IsEnabled="False" Click="RegionAux_Click"/>
+                                        <Button x:Name="RegionCollapseButton" Content="收起辅助明细" Style="{StaticResource CompactButton}" IsEnabled="False" Click="RegionCollapse_Click"/>
+                                        <Button x:Name="RegionAllButton" Content="恢复全选" Style="{StaticResource CompactButton}" IsEnabled="False" Click="RegionAll_Click"/>
+                                        <Button x:Name="RegionReportButton" Content="导出范围报告" Style="{StaticResource CompactButton}" IsEnabled="False" Click="RegionReport_Click"/>
                                     </WrapPanel>
                                     <TextBlock x:Name="RegionSummaryText" Text="尚未识别。" Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                                    <DataGrid x:Name="RegionGrid" Style="{StaticResource ResultGrid}" Height="190" AutoGenerateColumns="False" CanUserAddRows="False"
-                                        IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
-                                        Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}"
-                                        SelectionChanged="RegionGrid_SelectionChanged">
+                                    <DataGrid x:Name="RegionGrid" Style="{StaticResource ResultTable}" Height="190" AutoGenerateColumns="False" CanUserAddRows="False"
+                                        IsReadOnly="True" SelectionChanged="RegionGrid_SelectionChanged">
                                         <DataGrid.Columns>
+                                            <!-- 视图/分类/越界前置：先看到每个视图的判定与问题数，依据明细靠右。 -->
                                             <DataGridTextColumn Header="视图" Binding="{Binding Name}" Width="130"/>
                                             <DataGridTextColumn Header="分类" Binding="{Binding Classification}" Width="60"/>
+                                            <DataGridTextColumn Header="越界" Binding="{Binding OutsideCount}" Width="45"/>
                                             <DataGridTextColumn Header="类型" Binding="{Binding ViewTypeName}" Width="55"/>
                                             <DataGridTextColumn Header="尺寸" Binding="{Binding DimensionCount}" Width="45"/>
-                                            <DataGridTextColumn Header="越界" Binding="{Binding OutsideCount}" Width="45"/>
                                             <DataGridTextColumn Header="参与检查" Binding="{Binding IncludeInCheck}" Width="60"/>
                                             <DataGridTextColumn Header="辅助" Binding="{Binding IsAuxiliary}" Width="40"/>
                                             <DataGridTextColumn Header="依据" Binding="{Binding Basis}" Width="260"/>

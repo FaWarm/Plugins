@@ -4,57 +4,80 @@
         Title="DWG 导出进度" Width="520" SizeToContent="Height"
         WindowStartupLocation="Manual" ResizeMode="NoResize"
         Background="#F1F5F9" FontFamily="Microsoft YaHei">
-    <StackPanel Margin="20,18,20,18">
-        <TextBlock x:Name="HeaderText" Text="正在导出 DWG" FontSize="16" FontWeight="Bold"
-                   Foreground="#0F172A" Margin="0,0,0,4"/>
-        <TextBlock x:Name="HintText"
-                   Text="SolidWorks / AutoCAD 转换期间可能短暂忙碌，请稍候，勿关闭软件。"
-                   TextWrapping="Wrap" Foreground="#475569" FontSize="12" Margin="0,0,0,12"/>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <DockPanel Margin="20,18,20,18" LastChildFill="True">
+        <!-- 结果操作区钉在底部：完成后立即可见，符合“完成即打开”的高频路径。 -->
+        <Border DockPanel.Dock="Bottom" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0"
+                Margin="0,12,0,0" Padding="0,12,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PathText" Grid.Column="0" TextWrapping="Wrap" Foreground="#334155" FontSize="12"
+                           Visibility="Collapsed" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="OpenFileButton" Content="打开导出文件" Width="110" Height="30"
+                            IsEnabled="False" Click="OpenFile_Click" Margin="0,0,8,0" Cursor="Hand"
+                            Background="#2563EB" Foreground="White" BorderThickness="0"
+                            ToolTip="用系统默认程序打开刚导出的 DWG。"/>
+                    <Button x:Name="OpenFolderButton" Content="打开文件夹" Width="100" Height="30"
+                            IsEnabled="False" Click="OpenFolder_Click" Margin="0,0,8,0" Cursor="Hand"
+                            Background="#EFF6FF" Foreground="#2563EB" BorderBrush="#2563EB" BorderThickness="1"
+                            ToolTip="在资源管理器中定位导出文件。"/>
+                    <Button x:Name="CloseButton" Content="关闭" Width="72" Height="30"
+                            IsEnabled="False" Click="Close_Click" Cursor="Hand"
+                            Background="#E2E8F0" Foreground="#0F172A" BorderThickness="0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
 
-        <Grid Margin="0,0,0,4">
-            <ProgressBar x:Name="Bar" Height="16" Minimum="0" Maximum="8" Value="0"
-                         IsIndeterminate="False" Foreground="#2563EB" Background="#E2E8F0"/>
-        </Grid>
-        <Grid Margin="0,4,0,6">
-            <TextBlock x:Name="ProgressText" Text="步骤 0 / 8" Foreground="#475569" FontSize="12"
-                       HorizontalAlignment="Left"/>
-            <TextBlock x:Name="ElapsedText" Text="已用 0.0 秒" Foreground="#475569" FontSize="12"
-                       HorizontalAlignment="Right"/>
-        </Grid>
+        <StackPanel>
+            <TextBlock x:Name="HeaderText" Text="正在导出 DWG" FontSize="16" FontWeight="Bold"
+                       Foreground="#0F172A" Margin="0,0,0,4"/>
+            <TextBlock x:Name="HintText"
+                       Text="SolidWorks / AutoCAD 转换期间可能短暂忙碌，请稍候，勿关闭软件。"
+                       TextWrapping="Wrap" Foreground="#475569" FontSize="12" Margin="0,0,0,12"/>
 
-        <ItemsControl x:Name="StepList" Margin="0,2,0,4">
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="0,4,0,5">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{Binding DisplayName}" FontSize="12" Foreground="#334155"
-                                       VerticalAlignment="Center"/>
-                            <TextBlock Grid.Column="1" Text="{Binding StatusText}"
-                                       Foreground="{Binding StatusBrush}" FontSize="12"
-                                       FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0,0,0"/>
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
+            <Grid Margin="0,0,0,4">
+                <ProgressBar x:Name="Bar" Height="16" Minimum="0" Maximum="8" Value="0"
+                             IsIndeterminate="False" Foreground="#2563EB" Background="#E2E8F0"/>
+            </Grid>
+            <Grid Margin="0,4,0,6">
+                <TextBlock x:Name="ProgressText" Text="步骤 0 / 8" Foreground="#475569" FontSize="12"
+                           HorizontalAlignment="Left"/>
+                <TextBlock x:Name="ElapsedText" Text="已用 0.0 秒" Foreground="#475569" FontSize="12"
+                           HorizontalAlignment="Right"/>
+            </Grid>
 
-        <TextBlock x:Name="PathText" TextWrapping="Wrap" Foreground="#334155" FontSize="12"
-                   Visibility="Collapsed" Margin="0,8,0,0"/>
-
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button x:Name="OpenFileButton" Content="打开导出文件" Width="110" Height="28"
-                    IsEnabled="False" Click="OpenFile_Click" Margin="0,0,8,0"
-                    Background="#2563EB" Foreground="White" BorderThickness="0" Cursor="Hand"/>
-            <Button x:Name="OpenFolderButton" Content="打开文件夹" Width="100" Height="28"
-                    IsEnabled="False" Click="OpenFolder_Click" Margin="0,0,8,0"
-                    Background="#2563EB" Foreground="White" BorderThickness="0" Cursor="Hand"/>
-            <Button x:Name="CloseButton" Content="关闭" Width="72" Height="28"
-                    IsEnabled="False" Click="Close_Click"
-                    Background="#E2E8F0" Foreground="#0F172A" BorderThickness="0" Cursor="Hand"/>
+            <!-- 步骤状态：浅色行底 + 右侧语义色状态字样，进行中/完成/失败一眼可辨。 -->
+            <ItemsControl x:Name="StepList" Margin="0,2,0,4">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="4,4,4,5">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding DisplayName}" FontSize="12" Foreground="#334155"
+                                           VerticalAlignment="Center"/>
+                                <Border Grid.Column="1" Background="#F8FAFC" CornerRadius="3" Padding="6,1"
+                                        VerticalAlignment="Center" Margin="12,0,0,0">
+                                    <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}"
+                                               FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </StackPanel>
-    </StackPanel>
+    </DockPanel>
 </Window>
