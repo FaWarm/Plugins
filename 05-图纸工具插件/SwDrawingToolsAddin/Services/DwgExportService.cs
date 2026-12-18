@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
@@ -44,6 +45,14 @@ namespace SwDrawingToolsAddin
                 return null;
             }
             return doc;
+        }
+
+        /// <summary>只释放本插件创建的临时 RCW；宿主传入的 ISldWorks 及 ActiveDoc 不在此释放。</summary>
+        internal static void ReleaseCom(object com)
+        {
+            if (com == null) return;
+            try { Marshal.ReleaseComObject(com); }
+            catch (Exception) { }
         }
 
         private static string UniquePath(string folder, string baseName)
@@ -190,6 +199,7 @@ namespace SwDrawingToolsAddin
                 {
                     result.RecoveryFailed = true;
                     result.Messages.Add("恢复设置失败 " + name + "：" + ex.Message);
+                    ToolConfig.LogError("恢复设置失败 " + name, ex);
                 }
             };
             restore("Mapping", () => _sw.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swDxfMapping, p.Mapping));
@@ -341,6 +351,10 @@ namespace SwDrawingToolsAddin
             DrawingLayerService layerService = null;
             DrawingFontService fontService = null;
             IList<DrawingLayerService.NotePosition> notePositions = null;
+            // 本方法自己 OpenDoc6 打开的临时副本 RCW，必须在 CloseDoc 之后显式释放；
+            // _sw 是宿主传入引用，绝不能由插件释放。
+            ModelDoc2 exportDoc = null;
+            IModelView modelView = null;
             try
             {
                 step("打开导出副本");
@@ -348,7 +362,7 @@ namespace SwDrawingToolsAddin
                 File.Copy(sourcePath, tempDocPath, false);
                 int openErrors = 0;
                 int openWarnings = 0;
-                ModelDoc2 exportDoc = _sw.OpenDoc6(tempDocPath,
+                exportDoc = _sw.OpenDoc6(tempDocPath,
                     (int)swDocumentTypes_e.swDocDRAWING,
                     (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
                     "", ref openErrors, ref openWarnings);
@@ -361,7 +375,6 @@ namespace SwDrawingToolsAddin
                 long layerStart = watch.ElapsedMilliseconds;
                 // 大量 IAnnotation.Layer 赋值会逐次触发图形刷新（实测 999 次约 53 秒）。
                 // 临时关闭图形更新；导出前恢复并重绘，避免慢速刷新但不改变图层结果。
-                IModelView modelView = null;
                 bool graphicsUpdate = true;
                 try
                 {
@@ -463,12 +476,19 @@ namespace SwDrawingToolsAddin
                     }
                 }
                 catch (Exception ex) { result.RecoveryFailed = true; result.Messages.Add("导出清理或恢复失败：" + ex.Message); }
+                // 自己创建的临时 COM 对象在 CloseDoc 之后释放；宿主 _sw 不释放。
+                ReleaseCom(modelView);
+                ReleaseCom(exportDoc);
                 result.Stages.Add("清理恢复=" + (watch.ElapsedMilliseconds - cleanupStart) + "ms");
             }
             step("DWG 样式后处理（AutoCAD/LibreDWG）");
             long polishStart = watch.ElapsedMilliseconds;
             try { DwgPostProcessor.Run(targetPath, specJson, result, notePositions); }
-            catch (Exception ex) { result.Messages.Add("样式处理失败：" + ex.Message); }
+            catch (Exception ex)
+            {
+                result.Messages.Add("样式处理失败：" + ex.Message);
+                ToolConfig.LogError("DWG 样式后处理失败：" + targetPath, ex);
+            }
             result.Stages.Add("样式后处理=" + (watch.ElapsedMilliseconds - polishStart) + "ms");
             // P0-B：核验失败不改 DWG、不删除产物，只标记状态并附证据路径。
             if (!result.PolishComplete)
@@ -486,6 +506,7 @@ namespace SwDrawingToolsAddin
                 result.VerificationStatus = "Failed";
                 result.VerificationDetail = ex.Message;
                 result.Messages.Add("导出核验失败：" + ex.Message);
+                ToolConfig.LogError("DWG 导出核验失败：" + result.OutputPath, ex);
             }
             result.Stages.Add("核验=" + (watch.ElapsedMilliseconds - verifyStart) + "ms");
             result.Stages.Add("总计=" + watch.ElapsedMilliseconds + "ms");

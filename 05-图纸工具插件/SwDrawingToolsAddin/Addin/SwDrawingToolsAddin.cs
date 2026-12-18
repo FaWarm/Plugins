@@ -34,21 +34,8 @@ namespace SwDrawingToolsAddin
 
         private static void Log(string message)
         {
-            try
-            {
-                ToolConfig.EnsureDirectories();
-                string path = Path.Combine(ToolConfig.WorkspaceDir, "addin.log");
-                // 日志轮转：超过 512KB 时归档为 addin-<timestamp>.log，避免无限增长。
-                var info = new FileInfo(path);
-                if (info.Exists && info.Length > 512L * 1024L)
-                {
-                    string archive = Path.Combine(ToolConfig.WorkspaceDir,
-                        "addin-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".log");
-                    File.Move(path, archive);
-                }
-                File.AppendAllText(path, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + message + System.Environment.NewLine);
-            }
-            catch (Exception) { }
+            // 统一走 ToolConfig.Log：进程内锁保护并发写、带级别、轮转失败降级覆盖写。
+            ToolConfig.Log("INFO", message);
         }
 
         private static string IconPath(string file)
@@ -110,7 +97,7 @@ namespace SwDrawingToolsAddin
             }
             catch (Exception exc)
             {
-                Log("ConnectToSW failed: " + exc.ToString());
+                ToolConfig.LogError("ConnectToSW failed", exc);
                 throw;
             }
         }
@@ -182,7 +169,7 @@ namespace SwDrawingToolsAddin
             }
             catch (Exception exc)
             {
-                Log("ShowToolsPane failed: " + exc.ToString());
+                ToolConfig.LogError("ShowToolsPane failed", exc);
                 if (_sw != null)
                     _sw.SendMsgToUser2("图纸工具面板打开失败：" + exc.Message,
                         (int)swMessageBoxIcon_e.swMbStop, (int)swMessageBoxBtn_e.swMbOk);

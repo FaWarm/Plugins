@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -39,8 +38,8 @@ namespace SwDrawingToolsAddin
                 Items = items
             };
             var watch = Stopwatch.StartNew();
-            HashSet<string> initiallyOpen;
-            bool canTrackOpenDocuments = TrySnapshotOpenPaths(out initiallyOpen);
+            // 只恢复原先活动文档；不主动还原“原本打开的全部文档集合”——批量中途用户可能
+            // 自行打开/关闭文档，强行关闭会破坏用户状态。此前的 initiallyOpen 快照从未被使用。
             string originalActive = ActivePath();
 
             Directory.CreateDirectory(string.IsNullOrEmpty(outputFolder) ? "." : outputFolder);
@@ -151,6 +150,8 @@ namespace SwDrawingToolsAddin
                         item.Error = ex.Message;
                         item.Summary = "失败：" + ex.Message;
                         item.Retryable = true;
+                        // 逐图失败隔离：UI 只显示简版，完整堆栈写入 addin.log 便于排障。
+                        ToolConfig.LogError("批量导出失败：" + item.SourcePath, ex);
                     }
                     item.ExportMs = exportWatch.ElapsedMilliseconds;
 
@@ -203,6 +204,7 @@ namespace SwDrawingToolsAddin
             catch (Exception ex)
             {
                 report.MessagesForRestore = ex.Message;
+                ToolConfig.LogError("批量恢复活动文档失败：" + originalActive, ex);
             }
 
             watch.Stop();
@@ -274,6 +276,8 @@ namespace SwDrawingToolsAddin
                 if (!string.IsNullOrEmpty(workPath) && File.Exists(workPath)) File.Delete(workPath);
             }
             catch (Exception ex) { item.Messages.Add("工作副本删除失败：" + ex.Message); }
+            // 工作副本是本服务 OpenDoc6 创建的临时 RCW，关闭+删除后释放；宿主 _sw 不释放。
+            DwgExportService.ReleaseCom(doc);
         }
 
         private string ActivePath()
@@ -284,30 +288,6 @@ namespace SwDrawingToolsAddin
                 return doc == null ? "" : doc.GetPathName();
             }
             catch (Exception) { return ""; }
-        }
-
-        private bool TrySnapshotOpenPaths(out HashSet<string> result)
-        {
-            result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            MethodInfo method = FindMethod(_sw, "GetDocuments", 0);
-            if (method == null) return false;
-            object value = null;
-            try { value = method.Invoke(_sw, new object[0]); }
-            catch (Exception) { return false; }
-            IEnumerable docs = value as IEnumerable;
-            if (docs == null) return false;
-            foreach (object entry in docs)
-            {
-                ModelDoc2 doc = entry as ModelDoc2;
-                if (doc == null) continue;
-                try
-                {
-                    string path = doc.GetPathName();
-                    if (!string.IsNullOrEmpty(path)) result.Add(Path.GetFullPath(path));
-                }
-                catch (Exception) { }
-            }
-            return true;
         }
 
         private static MethodInfo FindMethod(object target, string name, int parameterCount)

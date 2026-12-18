@@ -90,6 +90,46 @@ namespace SwDrawingToolsAddin
             return new Color((short)v);
         }
 
+        // 备份轮转：只保留最近 N 份，避免每次后处理都在输出目录累积 .bak。
+        private const int MaxBackups = 5;
+
+        /// <summary>
+        /// 把原 DWG 备份到 workspace/backup（不是用户输出目录），并按修改时间轮转，
+        /// 只保留最近 MaxBackups 份。返回备份路径；失败时抛异常以阻止后续覆盖原文件。
+        /// </summary>
+        private static string BackupWithRotation(string targetPath)
+        {
+            ToolConfig.EnsureDirectories();
+            string dir = Path.Combine(ToolConfig.WorkspaceDir, "backup");
+            Directory.CreateDirectory(dir);
+            string prefix = Path.GetFileName(targetPath) + ".";
+            string backup = Path.Combine(dir, prefix + Guid.NewGuid().ToString("N") + ".bak");
+            File.Copy(targetPath, backup, false);
+
+            try
+            {
+                var files = new List<FileInfo>();
+                foreach (string file in Directory.GetFiles(dir, "*.bak"))
+                {
+                    if (!Path.GetFileName(file).StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    files.Add(new FileInfo(file));
+                }
+                files.Sort(delegate(FileInfo a, FileInfo b)
+                {
+                    int byTime = a.LastWriteTimeUtc.CompareTo(b.LastWriteTimeUtc);
+                    return byTime != 0 ? byTime : string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
+                });
+                for (int i = 0; i < files.Count - MaxBackups; i++)
+                {
+                    try { files[i].Delete(); }
+                    catch (Exception) { }
+                }
+            }
+            catch (Exception) { }
+            return backup;
+        }
+
         private static LineWeightType WeightFromMm(double mm)
         {
             if (mm <= 0) return LineWeightType.Default;
@@ -346,6 +386,7 @@ namespace SwDrawingToolsAddin
             }
 
             StringBuilder stats = new StringBuilder();
+            string staged = null;
             try
             {
                 CadDocument doc;
@@ -383,7 +424,7 @@ namespace SwDrawingToolsAddin
                 ApplyTableStyles(doc, spec, stats);
 
                 string dir = Path.GetDirectoryName(targetPath);
-                string staged = Path.Combine(dir, Path.GetFileName(targetPath) + "." +
+                staged = Path.Combine(dir, Path.GetFileName(targetPath) + "." +
                     Guid.NewGuid().ToString("N") + ".acadsharp.tmp");
                 int writeNotes = 0;
                 using (DwgWriter writer = new DwgWriter(staged, doc))
@@ -399,11 +440,9 @@ namespace SwDrawingToolsAddin
                     result.Message = "ACadSharp 未生成有效 DWG。";
                     return result;
                 }
-                string backup = targetPath + "." + Guid.NewGuid().ToString("N") + ".bak";
-                File.Copy(targetPath, backup, true);
+                // 备份到 workspace/backup 并轮转；先备份成功再覆盖，保证失败可回退。
+                string backup = BackupWithRotation(targetPath);
                 File.Copy(staged, targetPath, true);
-                try { File.Delete(staged); }
-                catch (Exception) { }
                 result.Ok = true;
                 result.Message = "ACadSharp 进程内后处理完成；备份：" + backup;
                 result.Stats = stats.ToString();
@@ -413,7 +452,17 @@ namespace SwDrawingToolsAddin
             {
                 result.Message = exc.GetType().Name + ": " + exc.Message;
                 result.Stats = stats.ToString();
+                ToolConfig.LogError("ACadSharp 后处理失败：" + targetPath, exc);
                 return result;
+            }
+            finally
+            {
+                // staged 中间文件无论成功/失败/返回都无条件清理。
+                if (staged != null)
+                {
+                    try { if (File.Exists(staged)) File.Delete(staged); }
+                    catch (Exception) { }
+                }
             }
         }
     }

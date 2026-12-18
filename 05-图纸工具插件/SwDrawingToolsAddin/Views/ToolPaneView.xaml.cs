@@ -547,7 +547,8 @@ namespace SwDrawingToolsAddin
                     }
                     catch (Exception exc)
                     {
-                        error = exc.Message;
+                        error = exc.Message; // UI 简版；完整堆栈写入 addin.log。
+                        ToolConfig.LogError("DWG 导出后台线程失败", exc);
                     }
                     Dispatcher.BeginInvoke(new Action(() =>
                     {
@@ -1068,7 +1069,8 @@ namespace SwDrawingToolsAddin
                 }
                 catch (Exception exc)
                 {
-                    error = exc.Message;
+                    error = exc.Message; // UI 简版；完整堆栈写入 addin.log。
+                    ToolConfig.LogError("批量导出后台线程失败", exc);
                 }
                 Dispatcher.BeginInvoke(new Action(() => BatchRunFinished(report, reportPath, error)));
             });
