@@ -44,10 +44,30 @@ internal static class StyleDumpDiag
             string txtStyle = "?";
             try { txtStyle = ds.Style == null ? "null" : ds.Style.Name + "/" + (ds.Style.Filename ?? ""); } catch { }
             Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
-                "  [{0}] txtsty={1} dimtxt={2} dimscale={3} dec={4} clrd={5} clre={6} clrt={7} post='{8}'",
+                "  [{0}] txtsty={1} dimtxt={2} dimscale={3} dec={4} clrd={5} clre={6} clrt={7} post='{8}' dsep={9} zinh={10} lfac={11}",
                 ds.Name, txtStyle, ds.TextHeight, ds.ScaleFactor, ds.DecimalPlaces,
                 ds.DimensionLineColor.Index, ds.ExtensionLineColor.Index, ds.TextColor.Index,
-                ds.PostFix ?? ""));
+                ds.PostFix ?? "", (int)ds.DecimalSeparator, (int)ds.ZeroHandling, ds.LinearScaleFactor));
+        }
+        Console.WriteLine("=== DIMENSION ENTITIES (first 40 with decimals) ===");
+        int dimShown = 0;
+        foreach (BlockRecord br in doc.BlockRecords)
+        {
+            foreach (Entity e in br.Entities)
+            {
+                Dimension dim = e as Dimension;
+                if (dim == null) continue;
+                if (br.Name != "*Model_Space" && br.Name != "*Paper_Space") continue;
+                double m = 0; try { m = dim.Measurement; } catch { }
+                string txt = ""; try { txt = dim.Text ?? ""; } catch { }
+                if (Math.Abs(m - Math.Round(m)) < 1e-9 && string.IsNullOrEmpty(txt)) continue;
+                Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
+                    "  DIM block={0} style={1} layer={2} type={3} meas={4} override='{5}'",
+                    br.Name, dim.Style == null ? "?" : dim.Style.Name, e.Layer == null ? "?" : e.Layer.Name,
+                    dim.GetType().Name, m, txt));
+                if (++dimShown >= 40) break;
+            }
+            if (dimShown >= 40) break;
         }
         Console.WriteLine("=== LAYERS (" + doc.Layers.Count + ") ===");
         foreach (Layer l in doc.Layers)

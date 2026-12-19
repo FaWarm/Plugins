@@ -958,6 +958,28 @@ namespace SwDrawingToolsAddin
                   .Append(";font_xdata_cleared=").Append(xdataCleared.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
+        // 配置 decimal_separator 既可能是 ASCII 码（46='.' / 44=','，与 Python 版一致），
+        // 也可能是单字符（"." / ","）；不能直接取字符串首字符，否则 46 会被当成 '4'。
+        private static char DecimalSeparatorFromConfig(object dimNode, char fallback)
+        {
+            if (dimNode == null) return fallback;
+            string raw = Str(dimNode, "decimal_separator", null);
+            if (string.IsNullOrEmpty(raw)) return fallback;
+            bool allDigits = true;
+            for (int i = 0; i < raw.Length; i++)
+            {
+                if (raw[i] < '0' || raw[i] > '9') { allDigits = false; break; }
+            }
+            if (allDigits)
+            {
+                int code;
+                if (int.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out code) && code >= 32 && code <= 126)
+                    return (char)code;
+                return fallback;
+            }
+            return raw[0];
+        }
+
         private static void ApplyDimSpec(CadDocument doc, object spec, object dimNode, DimensionStyle style, double scale, StringBuilder stats)
         {
             if (style == null || dimNode == null) return;
@@ -966,8 +988,7 @@ namespace SwDrawingToolsAddin
             style.ZeroHandling = ZeroFromInt(Int(dimNode, "zero_suppress", (int)style.ZeroHandling));
             double height = Num(dimNode, "text_height", -1);
             if (height > 0) style.TextHeight = height;
-            char sep = Str(dimNode, "decimal_separator", ".")[0];
-            style.DecimalSeparator = sep;
+            style.DecimalSeparator = DecimalSeparatorFromConfig(dimNode, '.');
             int linearUnit = Int(dimNode, "linear_unit", -1);
             if (linearUnit >= 0) style.LinearUnitFormat = (LinearUnitFormat)linearUnit;
             string mode = Str(dimNode, "color_mode", "bylayer");
@@ -1357,7 +1378,7 @@ namespace SwDrawingToolsAddin
             if (paperLetter <= 0) paperLetter = 3.5;
             bool fixedColor = dimNode == null || string.Equals(Str(dimNode, "color_mode", "fixed"), "fixed", StringComparison.OrdinalIgnoreCase);
             int textColor = dimNode != null ? Int(dimNode, "text_color", 2) : 2;
-            string dsepCfg = dimNode != null ? Str(dimNode, "decimal_separator", null) : null;
+            char dsepCfg = DecimalSeparatorFromConfig(dimNode, '\0');
             EnsureTemplateArrowBlocks(doc, templateNode, stats);
             int changed = 0, created = 0;
             foreach (object def in defs)
@@ -1379,7 +1400,7 @@ namespace SwDrawingToolsAddin
                         style.ScaleFactor = scale;
                         style.TextHeight = paperLetter;
                     }
-                    if (!string.IsNullOrEmpty(dsepCfg)) style.DecimalSeparator = dsepCfg[0];
+                    if (dsepCfg != '\0') style.DecimalSeparator = dsepCfg;
                     style.DimensionLineColor = Color.ByLayer;
                     style.ExtensionLineColor = Color.ByLayer;
                     style.TextColor = fixedColor ? IndexColor(textColor) : Color.ByLayer;
@@ -1475,8 +1496,7 @@ namespace SwDrawingToolsAddin
                 h.DimensionDecimalPlaces = (short)Int(dimNode, "decimals", 2);
                 h.DimensionZeroHandling = ZeroFromInt(Int(dimNode, "zero_suppress", 10));
                 h.DimensionLinearUnitFormat = (LinearUnitFormat)Int(dimNode, "linear_unit", 2);
-                string dsep = Str(dimNode, "decimal_separator", ".");
-                if (!string.IsNullOrEmpty(dsep)) h.DimensionDecimalSeparator = dsep[0];
+                h.DimensionDecimalSeparator = DecimalSeparatorFromConfig(dimNode, '.');
                 bool fixedColor = string.Equals(Str(dimNode, "color_mode", "bylayer"), "fixed", StringComparison.OrdinalIgnoreCase);
                 Color byLayer = Color.ByLayer;
                 h.DimensionLineColor = byLayer;

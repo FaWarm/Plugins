@@ -30,7 +30,8 @@ internal static class FrameDiag
             Console.WriteLine("HEADER STYLES DIMSTYLE=" + (doc.Header.CurrentDimensionStyleName ?? "") +
                 " TEXTSTYLE=" + (doc.Header.CurrentTextStyleName ?? "") +
                 " DIMTXT=" + doc.Header.DimensionTextHeight.ToString("0.###", Inv) +
-                " DIMTXSTY=" + (doc.Header.DimensionTextStyleName ?? ""));
+                " DIMTXSTY=" + (doc.Header.DimensionTextStyleName ?? "") +
+                " DIMDSEP=" + ((int)doc.Header.DimensionDecimalSeparator).ToString(CultureInfo.InvariantCulture));
         }
         catch (Exception) { }
         Console.WriteLine("LAYERS=" + doc.Layers.Count + " ENTITIES=" + doc.Entities.Count);

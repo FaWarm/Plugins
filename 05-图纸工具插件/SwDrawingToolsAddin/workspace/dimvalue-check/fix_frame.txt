@@ -1,0 +1,1063 @@
+FILE=C:\Users\yujia\Desktop\SW-Tpl-Test\CJ03000218滑座-标注值修复测试.dwg
+HEADER DIMSCALE=5 LTSCALE=5
+HEADER STYLES DIMSTYLE=线性标注 TEXTSTYLE=STANDARD DIMTXT=3.5 DIMTXSTY=SLDTEXTSTYLE0 DIMDSEP=46
+LAYERS=16 ENTITIES=3098
+LAYER name=0 lw=W25 color=7 lt=Continuous
+LAYER name=01粗实线层 lw=W50 color=7 lt=Continuous
+LAYER name=02细实线层 lw=W30 color=3 lt=Continuous
+LAYER name=03粗虚线层 lw=W50 color=7 lt=HIDDEN
+LAYER name=04细虚线层 lw=W30 color=2 lt=HIDDEN
+LAYER name=05中心线层 lw=W30 color=1 lt=CENTER
+LAYER name=06粗点画线层 lw=W30 color=246 lt=CENTER
+LAYER name=07细双点画线层 lw=W30 color=211 lt=PHANTOM
+LAYER name=08标注层 lw=W30 color=3 lt=Continuous
+LAYER name=09参考引线层 lw=W30 color=3 lt=Continuous
+LAYER name=10剖面线层 lw=W30 color=3 lt=Continuous
+LAYER name=11文本层 lw=W30 color=2 lt=Continuous
+LAYER name=12文本粗线层 lw=W25 color=1 lt=Continuous
+LAYER name=内框层 lw=W100 color=7 lt=Continuous
+LAYER name=外框层 lw=W50 color=3 lt=Continuous
+LAYER name=图框层 lw=Default color=7 lt=Continuous
+TEXTSTYLE name=STANDARD font=hyswlongfangsong.ttf bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE0 font=HYSWLONGFANGSONG.TTF bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE1 font=HYSWLONGFANGSONG.TTF bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE2 font=HYSWLONGFANGSONG.TTF bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE3 font=SIMFANG.TTF bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE4 font=HYSWLONGFANGSONG.TTF bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE5 font=SIMSUN.TTC bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE6 font=仿宋_GB2312 bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE7 font=仿宋_GB2312 bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE8 font=长仿宋体 bigfont= width=1 oblique=0 height=0
+TEXTSTYLE name=楷体 font=simkai.ttf bigfont= width=0.7 oblique=0 height=0
+TEXTSTYLE name=宋体 font= bigfont= width=0.7 oblique=0 height=0
+TEXTSTYLE name=仿宋 font=hyswlongfangsong.ttf bigfont= width=0.7 oblique=0 height=0
+TEXTSTYLE name=黑体 font=simhei.ttf bigfont= width=0.7 oblique=0 height=0
+TEXTSTYLE name=西文 font=gbenor.shx bigfont=gbcbig.shx width=0.7 oblique=0 height=0
+TEXTSTYLE name=TemplText font=hyswlongfangsong.ttf bigfont= width=0.7 oblique=0 height=0
+TEXTSTYLE name=标题栏文字 font= bigfont= width=0.7 oblique=0 height=0
+TEXTSTYLE name=DXFS font=gbenor.shx bigfont=gbcbig.shx width=0.7 oblique=0 height=0
+TEXTSTYLE name=00A-SCALE font=gbenor.shx bigfont=gbcbig.shx width=0.8 oblique=0 height=0
+TEXTSTYLE name=GB font=gbenor.shx bigfont=GBCBIG.SHX width=1 oblique=0 height=0
+TEXTSTYLE name=SLDTEXTSTYLE9 font=TXT bigfont=bigfont width=0.65 oblique=0 height=0
+--- ENT#1 type=Line lw=ByLayer color=256
+  EndPoint=(5895,75)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4995,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#2 type=Line lw=ByLayer color=256
+  EndPoint=(5895,175)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5895,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#3 type=Line lw=ByLayer color=256
+  EndPoint=(5695,175)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5695,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#4 type=Line lw=ByLayer color=256
+  EndPoint=(5495,175)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5495,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#5 type=Line lw=ByLayer color=256
+  EndPoint=(4995,175)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5895,175)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#6 type=Line lw=ByLayer color=256
+  EndPoint=(4995,150)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5495,150)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#7 type=Line lw=ByLayer color=256
+  EndPoint=(4995,125)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5895,125)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#8 type=Line lw=ByLayer color=256
+  EndPoint=(4995,100)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5495,100)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#9 type=Line lw=ByLayer color=256
+  EndPoint=(5070,75)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5070,175)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#10 type=Line lw=ByLayer color=256
+  EndPoint=(5165,75)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5165,175)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#11 type=Line lw=ByLayer color=256
+  EndPoint=(5245,75)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5245,175)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#12 type=Line lw=ByLayer color=256
+  EndPoint=(5335,75)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5335,175)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#13 type=Line lw=ByLayer color=256
+  EndPoint=(5415,75)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5415,175)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#14 type=Line lw=ByLayer color=256
+  EndPoint=(4995,75)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4995,175)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#15 type=Line lw=ByLayer color=256
+  EndPoint=(5895,250)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5895,175)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#16 type=Line lw=ByLayer color=256
+  EndPoint=(4995,250)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5895,250)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#17 type=Line lw=ByLayer color=256
+  EndPoint=(4995,225)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5895,225)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#18 type=Line lw=ByLayer color=256
+  EndPoint=(5100,175)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5100,250)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#19 type=Line lw=ByLayer color=256
+  EndPoint=(5620,175)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5620,250)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#20 type=Line lw=ByLayer color=256
+  EndPoint=(5695,175)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5695,250)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#21 type=Line lw=ByLayer color=256
+  EndPoint=(5795,175)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5795,250)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#22 type=Line lw=ByLayer color=256
+  EndPoint=(4995,200)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5895,200)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#23 type=Line lw=ByLayer color=256
+  EndPoint=(4995,250)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4995,175)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#24 type=Line lw=ByLayer color=256
+  EndPoint=(4995,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5895,50)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#25 type=Line lw=ByLayer color=256
+  EndPoint=(4995,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4995,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#26 type=Line lw=ByLayer color=256
+  EndPoint=(5073.95,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5073.95,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#27 type=Line lw=ByLayer color=256
+  EndPoint=(5153.95,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5153.95,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#28 type=Line lw=ByLayer color=256
+  EndPoint=(5153.95,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5153.95,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#29 type=Line lw=ByLayer color=256
+  EndPoint=(5233.055,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5233.055,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#30 type=Line lw=ByLayer color=256
+  EndPoint=(5313.055,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5313.055,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#31 type=Line lw=ByLayer color=256
+  EndPoint=(5395.098,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5395.098,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#32 type=Line lw=ByLayer color=256
+  EndPoint=(5545.098,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5545.098,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#33 type=Line lw=ByLayer color=256
+  EndPoint=(5597.16,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5597.16,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#34 type=Line lw=ByLayer color=256
+  EndPoint=(5647.16,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5647.16,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#35 type=Line lw=ByLayer color=256
+  EndPoint=(5695.003,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5695.003,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#36 type=Line lw=ByLayer color=256
+  EndPoint=(5745.003,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5744.928,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#37 type=Line lw=ByLayer color=256
+  EndPoint=(5820.002,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5820.002,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#38 type=Line lw=ByLayer color=256
+  EndPoint=(5895.002,50)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(5895.002,75)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#39 type=Line lw=ByLayer color=256
+  EndPoint=(449.998,4095)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(149.998,4095)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#40 type=Line lw=ByLayer color=256
+  EndPoint=(449.998,4155)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(449.998,4095)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#41 type=Line lw=ByLayer color=256
+  EndPoint=(25,4155)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,2972.261)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#42 type=Line lw=ByLayer color=256
+  EndPoint=(65,4155)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(65,3059.761)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#43 type=Line lw=ByLayer color=256
+  EndPoint=(104.998,4155)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(104.998,2972.261)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#44 type=Line lw=ByLayer color=256
+  EndPoint=(149.998,4155)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(149.998,2972.261)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#45 type=Line lw=ByLayer color=256
+  EndPoint=(149.998,2972.261)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,2972.261)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#46 type=Line lw=ByLayer color=256
+  EndPoint=(149.998,3059.761)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,3059.761)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#47 type=Line lw=ByLayer color=256
+  EndPoint=(149.998,3172.261)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,3172.261)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#48 type=Line lw=ByLayer color=256
+  EndPoint=(149.998,3299.761)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,3299.761)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#49 type=Line lw=ByLayer color=256
+  EndPoint=(149.998,3424.761)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,3424.761)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#50 type=Line lw=ByLayer color=256
+  EndPoint=(104.998,3544.761)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,3544.761)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#51 type=Line lw=ByLayer color=256
+  EndPoint=(104.998,3664.761)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,3664.761)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#52 type=Line lw=ByLayer color=256
+  EndPoint=(149.998,3810)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,3810)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#53 type=Line lw=ByLayer color=256
+  EndPoint=(104.998,3937.5)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,3937.5)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#54 type=Line lw=ByLayer color=256
+  EndPoint=(149.998,4155)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(25,4155)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#55 type=Line lw=ByLayer color=256
+  EndPoint=(2139.513,1916.001)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(2134.961,1911.666)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#56 type=Line lw=ByLayer color=256
+  EndPoint=(2138.064,1912.622)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(2138.064,1918.907)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#57 type=Line lw=ByLayer color=256
+  EndPoint=(2888.064,1912.622)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(2888.064,1918.907)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#58 type=Line lw=ByLayer color=256
+  EndPoint=(2886.616,1916.001)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(2891.168,1911.666)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#59 type=Line lw=ByLayer color=256
+  EndPoint=(4176.967,1549.779)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4176.967,1754.779)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#60 type=Line lw=ByLayer color=256
+  EndPoint=(4335.519,2190.205)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4340.07,2185.87)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#61 type=Line lw=ByLayer color=256
+  EndPoint=(4336.967,2186.826)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4336.967,2193.112)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#62 type=Line lw=ByLayer color=256
+  EndPoint=(4511.967,2332.779)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4511.967,2340.327)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#63 type=Line lw=ByLayer color=256
+  EndPoint=(4513.268,2336.297)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4496.967,2317.279)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#64 type=Line lw=ByLayer color=256
+  EndPoint=(3411.967,2332.779)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3411.967,2340.327)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#65 type=Line lw=ByLayer color=256
+  EndPoint=(3410.665,2336.297)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3415.578,2330.566)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#66 type=Line lw=ByLayer color=256
+  EndPoint=(4451.967,2266.779)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4451.967,2086.544)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#67 type=Line lw=ByLayer color=256
+  EndPoint=(4450.665,2263.26)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4466.967,2282.279)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#68 type=Line lw=ByLayer color=256
+  EndPoint=(3411.967,2332.779)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3411.967,2340.327)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#69 type=Line lw=ByLayer color=256
+  EndPoint=(3410.665,2336.297)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3415.578,2330.566)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#70 type=Line lw=ByLayer color=256
+  EndPoint=(3471.967,2266.779)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3471.967,2086.544)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#71 type=Line lw=ByLayer color=256
+  EndPoint=(3473.268,2263.26)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3468.356,2268.992)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#72 type=Line lw=ByLayer color=256
+  EndPoint=(3471.967,2266.779)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3471.967,2086.544)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#73 type=Line lw=ByLayer color=256
+  EndPoint=(3473.268,2263.26)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3468.356,2268.992)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#74 type=Line lw=ByLayer color=256
+  EndPoint=(3588.415,2190.205)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3583.863,2185.87)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#75 type=Line lw=ByLayer color=256
+  EndPoint=(3586.967,2186.826)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3586.967,2193.112)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#76 type=Line lw=ByLayer color=256
+  EndPoint=(4511.967,2332.779)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4511.967,2340.327)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#77 type=Line lw=ByLayer color=256
+  EndPoint=(4513.268,2336.297)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4496.967,2317.279)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#78 type=Line lw=ByLayer color=256
+  EndPoint=(4451.967,2266.779)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4451.967,2086.544)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#79 type=Line lw=ByLayer color=256
+  EndPoint=(4450.665,2263.26)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4466.967,2282.279)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#80 type=Line lw=ByLayer color=256
+  EndPoint=(3586.967,2186.826)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3586.967,2193.112)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#81 type=Line lw=ByLayer color=256
+  EndPoint=(3588.415,2190.205)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(3583.863,2185.87)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#82 type=Line lw=ByLayer color=256
+  EndPoint=(4336.967,2186.826)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4336.967,2193.112)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#83 type=Line lw=ByLayer color=256
+  EndPoint=(4335.519,2190.205)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(4340.07,2185.87)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#84 type=Line lw=ByLayer color=256
+  EndPoint=(721.022,1057.495)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(666.057,1057.495)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+--- ENT#85 type=Line lw=ByLayer color=256
+  EndPoint=(744.787,1017.495)
+  Normal=(0,0)
+  ObjectName=LINE
+  ObjectType=LINE
+  StartPoint=(715.441,1017.495)
+  SubclassMarker=AcDbLine
+  Thickness=0
+  LineTypeScale=1
+  PlotStyle=ByLayer
+  ProxyGeometries=[]
+  Reactors=[]
+FRAME_COUNT=85
+FRAME_BBOX=0,0,5895.002,4155

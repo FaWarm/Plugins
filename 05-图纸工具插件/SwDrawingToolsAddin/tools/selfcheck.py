@@ -339,40 +339,57 @@ def main():
     want_default_dim = (dim.get("default_dim_style") or "线性标注").strip()
     want_default_text = (dim.get("default_text_style") or "Standard").strip()
     want_h = float(dim.get("text_height") or 3.5)
+    # decimal_separator 配置可能是 ASCII 码（46='.'）也可能是单字符；缺失 '.' 会导致 53.47 显示成 53.47→"53472" 之类的错值。
+    raw_sep = dim.get("decimal_separator", 46)
+    if isinstance(raw_sep, bool):
+        want_dsep = 46
+    elif isinstance(raw_sep, (int, float)):
+        want_dsep = int(raw_sep)
+    else:
+        rs = str(raw_sep).strip()
+        want_dsep = int(rs) if rs.isdigit() else (ord(rs[0]) if rs else 46)
     default_dim_rows = []
+    bad_dsep_styles = []
     style_names = []
     for line in dim_diag.splitlines():
-        mm = re.match(r"STYLE name=(\S+)\s+.*?textStyle=(\S+)\s+textHeight=([-\d.]+)", line)
+        mm = re.match(r"STYLE name=(\S+)\s+.*?textStyle=(\S+)\s+textHeight=([-\d.]+)(?:\s+dsep=(\d+))?", line)
         if mm:
             style_names.append(mm.group(1))
             if mm.group(1).startswith("SLDDIMSTYLE") or mm.group(1) in ("ISO-25", "Standard") or mm.group(1) == want_default_dim:
                 default_dim_rows.append((mm.group(1), mm.group(2)))
+                if mm.group(4) is not None and int(mm.group(4)) != want_dsep:
+                    bad_dsep_styles.append("%s=%d" % (mm.group(1), int(mm.group(4))))
     bad_styles = ["%s->%s" % (n, ts) for n, ts in default_dim_rows
                   if ts.lower() != expected_ts.lower()]
     std_font = style_table.get("STANDARD", {}).get("font", "").lower()
     # 默认/当前样式与之前 Python 版一致：header 当前标注样式=配置 default_dim_style（默认 线性标注，
     # 且样式必须存在于样式表），当前文字样式=配置 default_text_style（默认 Standard），DIMTXT=配置字高。
-    hm_styles = re.search(r"HEADER STYLES DIMSTYLE=(\S+)\s+TEXTSTYLE=(\S+)\s+DIMTXT=([\d.]+)\s+DIMTXSTY=(\S+)", full)
+    hm_styles = re.search(r"HEADER STYLES DIMSTYLE=(\S+)\s+TEXTSTYLE=(\S+)\s+DIMTXT=([\d.]+)\s+DIMTXSTY=(\S+)(?:\s+DIMDSEP=(\d+))?", full)
     h_dim = hm_styles.group(1) if hm_styles else ""
     h_text = hm_styles.group(2) if hm_styles else ""
     h_dimtxt = float(hm_styles.group(3)) if hm_styles else 0.0
     h_dimtxsty = hm_styles.group(4) if hm_styles else ""
+    h_dsep = int(hm_styles.group(5)) if hm_styles and hm_styles.group(5) else 0
     default_ok = (h_dim.lower() == want_default_dim.lower()
                   and h_dim in style_names
                   and h_text.lower() == want_default_text.lower()
                   and abs(h_dimtxt - want_h) <= 0.01
-                  and h_dimtxsty.lower() == expected_ts.lower())
+                  and h_dimtxsty.lower() == expected_ts.lower()
+                  and h_dsep == want_dsep and not bad_dsep_styles)
     f3_ok = (bool(expected_font) and bool(default_dim_rows) and not bad_styles
              and bool(std_font) and std_font == expected_font and default_ok)
-    f3_detail = "目标=%s(%s) 样式=%d STANDARD=%s 当前标注=%s 当前文字=%s DIMTXT=%s DIMTXSTY=%s" % (
+    f3_detail = "目标=%s(%s) 样式=%d STANDARD=%s 当前标注=%s 当前文字=%s DIMTXT=%s DIMTXSTY=%s DIMDSEP=%s(%s)" % (
         expected_ts, expected_font or "?", len(default_dim_rows), std_font or "?",
-        h_dim or "?", h_text or "?", h_dimtxt, h_dimtxsty or "?")
+        h_dim or "?", h_text or "?", h_dimtxt, h_dimtxsty or "?", h_dsep, chr(want_dsep) if 32 <= want_dsep <= 126 else "?")
     if bad_styles:
         f3_detail += " 未对齐=" + ",".join(bad_styles[:5])
     elif std_font and expected_font and std_font != expected_font:
         f3_detail += " STANDARD字体≠目标"
+    elif bad_dsep_styles:
+        f3_detail += " 小数分隔符异常=" + ",".join(bad_dsep_styles[:5])
     elif not default_ok:
-        f3_detail += " 期望当前标注=%s 当前文字=%s" % (want_default_dim, want_default_text)
+        f3_detail += " 期望当前标注=%s 当前文字=%s DIMDSEP=%d(%s)" % (
+            want_default_dim, want_default_text, want_dsep, chr(want_dsep) if 32 <= want_dsep <= 126 else "?")
     check("F3 默认标注/文字样式与导出一致", f3_ok, f3_detail)
 
     # ---- G 数值 / 去重（用 smoke 重新跑新样本，读 stats）----
