@@ -17,7 +17,7 @@
 [PASS] E2 图层文本字体/字高/宽度/倾斜生效  — 各层留空继承全局/源样式（无图层级覆盖）
 [PASS] F1 小数位/去尾0  — decimals=2 zero=10
 [PASS] F2 DWG DIMSCALE/LTSCALE>0  — DIMSCALE=5.0 LTSCALE=5.0
-[PASS] F3 默认标注/文字样式与导出一致  — 目标=SLDTEXTSTYLE0(hyswlongfangsong.ttf) 样式=37 STANDARD=hyswlongfangsong.ttf
+[PASS] F3 默认标注/文字样式与导出一致  — 目标=SLDTEXTSTYLE0(hyswlongfangsong.ttf) 样式=38 STANDARD=hyswlongfangsong.ttf 当前标注=线性标注 当前文字=STANDARD DIMTXT=3.5 DIMTXSTY=SLDTEXTSTYLE0
 [PASS] G1 数值去尾0 有处理或无需处理  — dimtext=0
 [PASS] G2 无重复标注实体  — dup_removed=0
 [PASS] G3 图层文本色后处理已执行  — layer_text_color=104

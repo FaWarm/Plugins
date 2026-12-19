@@ -1307,8 +1307,8 @@ namespace SwDrawingToolsAddin
                 { "text_color", 2 }, { "text_height", 3.5 }, { "fit_text_height", false },
                 { "decimal_separator", 46 }, { "linear_unit", 2 },
                 { "style_prefix", "SLDDIMSTYLE" }, { "text_style", "SLDTEXTSTYLE0" },
-                { "normalize_defaults", true }, { "default_dim_style", "auto" },
-                { "default_text_style", "auto" }, { "normalize_dim_styles", "Standard,ISO-25" },
+                { "normalize_defaults", true }, { "default_dim_style", "线性标注" },
+                { "default_text_style", "Standard" }, { "normalize_dim_styles", "Standard,ISO-25" },
                 { "sync_standard_text_style", true }
             };
             object textNode;

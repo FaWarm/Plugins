@@ -199,7 +199,12 @@
     "decimal_separator": 46,
     "linear_unit": 2,
     "style_prefix": "SLDDIMSTYLE",
-    "text_style": "SLDTEXTSTYLE0"
+    "text_style": "SLDTEXTSTYLE0",
+    "default_dim_style": "线性标注",
+    "default_text_style": "Standard",
+    "normalize_dim_styles": "Standard,ISO-25",
+    "normalize_defaults": true,
+    "sync_standard_text_style": true
   },
   "drawing_scale": {
     "numerator": 1,

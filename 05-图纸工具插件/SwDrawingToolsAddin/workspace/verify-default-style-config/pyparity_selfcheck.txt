@@ -1,0 +1,27 @@
+[PASS] A1 spec 图层数=15  — 实际 15
+[PASS] A2 每图层 text_color 合法(0-256)  — 全部合法
+[PASS] A3 dim 字段齐全  — color_mode=fixed text_color=2
+[PASS] A4 text 字段齐全  — font_kind=ttf
+[PASS] A5 每图层文本样式字段齐全合法  — text_font/text_bigfont/text_height/text_width/text_oblique 全部合法
+[PASS] B0 诊断工具可读 DWG  — 图层 16 实体 3098
+[PASS] B1 外框层 4 线  — 实际 4
+[PASS] B2 内框层 4 线  — 实际 4
+[PASS] C1 01粗实线层 W50  — W50
+[PASS] C2 内框层 W100  — W100
+[PASS] C3 外框层 W50  — W50
+[PASS] C4 实体线宽 ByLayer  — ByLayer 实体 4
+[PASS] D1 标注块文字显式黄  — 全黄 8/8
+[PASS] D2 dimclrt=配置色  — 35/35
+[PASS] D3 11文本层文字=text_color(2)  — 分布 {2: 104}
+[PASS] E1 文字字体配置非空  — font=hyswlongfangsong.ttf shx=gbenor.shx
+[PASS] E2 图层文本字体/字高/宽度/倾斜生效  — 各层留空继承全局/源样式（无图层级覆盖）
+[PASS] F1 小数位/去尾0  — decimals=2 zero=10
+[PASS] F2 DWG DIMSCALE/LTSCALE>0  — DIMSCALE=5.0 LTSCALE=5.0
+[PASS] F3 默认标注/文字样式与导出一致  — 目标=SLDTEXTSTYLE0(hyswlongfangsong.ttf) 样式=38 STANDARD=hyswlongfangsong.ttf 当前标注=线性标注 当前文字=STANDARD DIMTXT=3.5 DIMTXSTY=SLDTEXTSTYLE0
+[PASS] G1 数值去尾0 有处理或无需处理  — dimtext=0
+[PASS] G2 无重复标注实体  — dup_removed=0
+[PASS] G3 图层文本色后处理已执行  — layer_text_color=104
+[PASS] G5 图层文本样式后处理已执行  — layer_text_style=0 styled=0 height=0 dimstyle=0
+[PASS] G4 导出后核验 PASS  — VERIFY_OK=True
+
+===== 自检汇总：25/25 PASS =====

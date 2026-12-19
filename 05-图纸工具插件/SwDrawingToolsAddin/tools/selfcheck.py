@@ -336,22 +336,43 @@ def main():
     # 必须与配置的 dim.text_style / 全局字体一致，避免仍停留在旧 ISO-25/SHX 或未指向配置文字样式。
     expected_ts = (dim.get("text_style") or "SLDTEXTSTYLE0").strip()
     expected_font = style_table.get(expected_ts, {}).get("font", "").lower()
+    want_default_dim = (dim.get("default_dim_style") or "线性标注").strip()
+    want_default_text = (dim.get("default_text_style") or "Standard").strip()
+    want_h = float(dim.get("text_height") or 3.5)
     default_dim_rows = []
+    style_names = []
     for line in dim_diag.splitlines():
         mm = re.match(r"STYLE name=(\S+)\s+.*?textStyle=(\S+)\s+textHeight=([-\d.]+)", line)
-        if mm and (mm.group(1).startswith("SLDDIMSTYLE") or mm.group(1) in ("ISO-25", "Standard")):
-            default_dim_rows.append((mm.group(1), mm.group(2)))
+        if mm:
+            style_names.append(mm.group(1))
+            if mm.group(1).startswith("SLDDIMSTYLE") or mm.group(1) in ("ISO-25", "Standard") or mm.group(1) == want_default_dim:
+                default_dim_rows.append((mm.group(1), mm.group(2)))
     bad_styles = ["%s->%s" % (n, ts) for n, ts in default_dim_rows
                   if ts.lower() != expected_ts.lower()]
     std_font = style_table.get("STANDARD", {}).get("font", "").lower()
+    # 默认/当前样式与之前 Python 版一致：header 当前标注样式=配置 default_dim_style（默认 线性标注，
+    # 且样式必须存在于样式表），当前文字样式=配置 default_text_style（默认 Standard），DIMTXT=配置字高。
+    hm_styles = re.search(r"HEADER STYLES DIMSTYLE=(\S+)\s+TEXTSTYLE=(\S+)\s+DIMTXT=([\d.]+)\s+DIMTXSTY=(\S+)", full)
+    h_dim = hm_styles.group(1) if hm_styles else ""
+    h_text = hm_styles.group(2) if hm_styles else ""
+    h_dimtxt = float(hm_styles.group(3)) if hm_styles else 0.0
+    h_dimtxsty = hm_styles.group(4) if hm_styles else ""
+    default_ok = (h_dim.lower() == want_default_dim.lower()
+                  and h_dim in style_names
+                  and h_text.lower() == want_default_text.lower()
+                  and abs(h_dimtxt - want_h) <= 0.01
+                  and h_dimtxsty.lower() == expected_ts.lower())
     f3_ok = (bool(expected_font) and bool(default_dim_rows) and not bad_styles
-             and bool(std_font) and std_font == expected_font)
-    f3_detail = "目标=%s(%s) 样式=%d STANDARD=%s" % (
-        expected_ts, expected_font or "?", len(default_dim_rows), std_font or "?")
+             and bool(std_font) and std_font == expected_font and default_ok)
+    f3_detail = "目标=%s(%s) 样式=%d STANDARD=%s 当前标注=%s 当前文字=%s DIMTXT=%s DIMTXSTY=%s" % (
+        expected_ts, expected_font or "?", len(default_dim_rows), std_font or "?",
+        h_dim or "?", h_text or "?", h_dimtxt, h_dimtxsty or "?")
     if bad_styles:
         f3_detail += " 未对齐=" + ",".join(bad_styles[:5])
     elif std_font and expected_font and std_font != expected_font:
         f3_detail += " STANDARD字体≠目标"
+    elif not default_ok:
+        f3_detail += " 期望当前标注=%s 当前文字=%s" % (want_default_dim, want_default_text)
     check("F3 默认标注/文字样式与导出一致", f3_ok, f3_detail)
 
     # ---- G 数值 / 去重（用 smoke 重新跑新样本，读 stats）----

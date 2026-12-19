@@ -25,7 +25,7 @@
 
         <StackPanel Grid.Row="0" Margin="0,0,0,8">
             <TextBlock Text="DWG 映射与样式" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Text1}"/>
-            <TextBlock Text="映射项可直接调整（含图层线宽、文本颜色、文本字体/大字体/字高/宽度/倾斜）。文本颜色=256 随层时文字取线色；设为 ACI 则该图层所有文字（含人工标注）导出为该色。字体/字高/宽度/倾斜留空表示继承全局/源样式；字高为纸面 mm（导出按图纸比例放大），标注层同步标注样式字高。修改后点“立即应用”，下一次导出即使用新值。“文字/标注样式”页可编辑人工标注默认样式：标注文字样式 text_style、默认标注样式 default_dim_style（auto=主导 SLDDIMSTYLE* 或指定样式名）、默认文字样式 default_text_style、归一化标注样式名单 normalize_dim_styles、STANDARD 字体同步开关。"
+            <TextBlock Text="映射项可直接调整（含图层线宽、文本颜色、文本字体/大字体/字高/宽度/倾斜）。文本颜色=256 随层时文字取线色；设为 ACI 则该图层所有文字（含人工标注）导出为该色。字体/字高/宽度/倾斜留空表示继承全局/源样式；字高为纸面 mm（导出按图纸比例放大），标注层同步标注样式字高。修改后点“立即应用”，下一次导出即使用新值。“文字/标注样式”页可编辑人工标注默认样式：标注文字样式 text_style、默认标注样式 default_dim_style（默认线性标注，auto=主导 SLDDIMSTYLE* 或指定样式名）、默认文字样式 default_text_style（默认 Standard）、归一化标注样式名单 normalize_dim_styles、STANDARD 字体同步开关。"
                        Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,2,0,0"/>
         </StackPanel>
 
@@ -276,11 +276,11 @@
                                           ToolTip="标注样式统一引用的文字样式名（dim.text_style），默认 SLDTEXTSTYLE0。"/>
 
                                 <TextBlock Text="默认标注样式" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"
-                                           ToolTip="人工新建标注继承的当前标注样式名（default_dim_style）；auto=自动取导出实体使用最多的 SLDDIMSTYLE*，也可填具体样式名如 SLDDIMSTYLE3、Standard。"/>
+                                           ToolTip="人工新建标注继承的当前标注样式名（default_dim_style）；默认 线性标注（模板默认样式，与之前 Python 版一致）；auto=自动取导出实体使用最多的 SLDDIMSTYLE*，也可填具体样式名如 SLDDIMSTYLE3、Standard。"/>
                                 <TextBox x:Name="DefaultDimStyleBox" Grid.Row="3" Grid.Column="1" Margin="0,0,8,4"
                                          TextChanged="PostText_DefaultStyle_Changed"/>
                                 <TextBlock Text="默认文字样式" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center"
-                                           ToolTip="人工新建文字/标注继承的当前文字样式名（default_text_style）；auto=STANDARD（已同步字体）。"/>
+                                           ToolTip="人工新建文字/标注继承的当前文字样式名（default_text_style）；默认 Standard（已同步字体，与之前 Python 版一致）；auto=STANDARD。"/>
                                 <TextBox x:Name="DefaultTextStyleBox" Grid.Row="3" Grid.Column="3" Margin="0,0,0,4"
                                          TextChanged="PostText_DefaultStyle_Changed"/>
 

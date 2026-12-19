@@ -27,6 +27,10 @@ internal static class FrameDiag
         {
             Console.WriteLine("HEADER DIMSCALE=" + doc.Header.DimensionScaleFactor.ToString("0.######", Inv) +
                 " LTSCALE=" + doc.Header.LineTypeScale.ToString("0.######", Inv));
+            Console.WriteLine("HEADER STYLES DIMSTYLE=" + (doc.Header.CurrentDimensionStyleName ?? "") +
+                " TEXTSTYLE=" + (doc.Header.CurrentTextStyleName ?? "") +
+                " DIMTXT=" + doc.Header.DimensionTextHeight.ToString("0.###", Inv) +
+                " DIMTXSTY=" + (doc.Header.DimensionTextStyleName ?? ""));
         }
         catch (Exception) { }
         Console.WriteLine("LAYERS=" + doc.Layers.Count + " ENTITIES=" + doc.Entities.Count);

@@ -1,5 +1,5 @@
-FILE=C:\Users\yujia\Desktop\SW-Tpl-Test\CJ03000218滑座-默认样式配置测试.dwg
-ENTITIES=3098 BLOCKS=611
+FILE=C:\Users\yujia\Desktop\SW-Tpl-Test\CJ03000218滑座-Python默认样式测试.dwg
+ENTITIES=3098 BLOCKS=612
 E|1|Line|内框层|5895,50,5895,4155|s=5895,50 e=5895,4155|lw=ByLayer|color=256
 E|2|Line|内框层|149.998,50,149.998,4155|s=149.998,4155 e=149.998,50|lw=ByLayer|color=256
 E|3|Line|外框层|0,4205,5945,4205|s=0,4205 e=5945,4205|lw=ByLayer|color=256

@@ -127,8 +127,8 @@ namespace SwDrawingToolsAddin.Smoke
                 mapping.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
                 Check(FindWindow<TextBlock>(mapping, "MapApplyStatus").Text != "尚未调整。",
                     "弹窗载入事件应读取配置并更新状态。");
-                Check(FindWindow<TextBox>(mapping, "DefaultDimStyleBox").Text == "auto" &&
-                      FindWindow<TextBox>(mapping, "DefaultTextStyleBox").Text == "auto" &&
+                Check(FindWindow<TextBox>(mapping, "DefaultDimStyleBox").Text == "线性标注" &&
+                      FindWindow<TextBox>(mapping, "DefaultTextStyleBox").Text == "Standard" &&
                       FindWindow<TextBox>(mapping, "NormalizeDimStylesBox").Text == "Standard,ISO-25" &&
                       FindWindow<ComboBox>(mapping, "DimTextStyleCombo").Text == "SLDTEXTSTYLE0" &&
                       FindWindow<CheckBox>(mapping, "NormalizeDefaultsCheck").IsChecked == true &&

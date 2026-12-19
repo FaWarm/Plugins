@@ -1042,8 +1042,22 @@ namespace SwDrawingToolsAddin
             }
             string dimPrefix = hasDim ? Str(dimNode, "style_prefix", "SLDDIMSTYLE") : "SLDDIMSTYLE";
             string targetTsName = hasDim ? Str(dimNode, "text_style", null) : null;
-            string cfgDim = hasDim ? ((Str(dimNode, "default_dim_style", "auto") ?? "auto").Trim()) : "auto";
-            string cfgText = hasDim ? ((Str(dimNode, "default_text_style", "auto") ?? "auto").Trim()) : "auto";
+            object templateNode = null;
+            string templateDefault = null, templateDefaultText = null;
+            if (spec.TryGetValue("template_styles", out templateNode))
+            {
+                templateDefault = Str(templateNode, "default_dim_style", null);
+                templateDefaultText = Str(templateNode, "default_text_style", null);
+            }
+            // 未配置时回退到模板默认样式（线性标注 / Standard），与之前 Python 版一致；显式 auto 仍为自动。
+            string cfgDimRaw = hasDim ? Str(dimNode, "default_dim_style", null) : null;
+            string cfgDim = string.IsNullOrEmpty(cfgDimRaw)
+                ? (string.IsNullOrEmpty(templateDefault) ? "auto" : templateDefault.Trim())
+                : cfgDimRaw.Trim();
+            string cfgTextRaw = hasDim ? Str(dimNode, "default_text_style", null) : null;
+            string cfgText = string.IsNullOrEmpty(cfgTextRaw)
+                ? (string.IsNullOrEmpty(templateDefaultText) ? "Standard" : templateDefaultText.Trim())
+                : cfgTextRaw.Trim();
             string cfgNormNames = hasDim ? (Str(dimNode, "normalize_dim_styles", "Standard,ISO-25") ?? "") : "Standard,ISO-25";
             bool syncStd = !hasDim || Bool(dimNode, "sync_standard_text_style", true);
             TextStyle targetText = FindTextStyle(doc, targetTsName);
@@ -1052,10 +1066,6 @@ namespace SwDrawingToolsAddin
             if (targetText == null) targetText = FindTextStyle(doc, "Standard");
 
             var names = new List<string>();
-            string templateDefault = null;
-            object templateNode;
-            if (spec.TryGetValue("template_styles", out templateNode))
-                templateDefault = Str(templateNode, "default_dim_style", null);
             if (h != null && !string.IsNullOrEmpty(h.CurrentDimensionStyleName)) names.Add(h.CurrentDimensionStyleName);
             if (!string.IsNullOrEmpty(templateDefault)) names.Add(templateDefault);
             if (!string.IsNullOrEmpty(cfgNormNames))
@@ -1157,49 +1167,228 @@ namespace SwDrawingToolsAddin
                  .Append(";cfg_sync_std=").Append(syncStd ? "true" : "false").Append(";");
         }
 
+        private static bool HasKey(object def, string key)
+        {
+            return AsDict(def).ContainsKey(key);
+        }
+
+        private static BlockRecord FindBlockRecord(CadDocument doc, string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            foreach (BlockRecord br in doc.BlockRecords)
+                if (string.Equals(br.Name, name, StringComparison.OrdinalIgnoreCase)) return br;
+            return null;
+        }
+
+        private static Color BlockColor(int idx)
+        {
+            if (idx == 256) return Color.ByLayer;
+            if (idx == 0) return Color.ByBlock;
+            return IndexColor(idx);
+        }
+
+        private static LineWeightType DimWeightFromCode(int code)
+        {
+            if (code == -1) return LineWeightType.ByLayer;
+            if (code == -2) return LineWeightType.ByBlock;
+            if (code == -3) return LineWeightType.Default;
+            if (code <= 0) return LineWeightType.ByLayer;
+            return WeightFromMm(code / 100.0);
+        }
+
+        // 模板自定义箭头块（_Open30/_Oblique 等）缺失时按模板几何补建，避免标注样式引用不存在块。
+        private static void EnsureTemplateArrowBlocks(CadDocument doc, object templateNode, StringBuilder stats)
+        {
+            object[] defs = ToolsJson.Array(templateNode, "arrow_blocks");
+            int created = 0;
+            foreach (object def in defs)
+            {
+                string name = Str(def, "name", null);
+                if (string.IsNullOrEmpty(name) || FindBlockRecord(doc, name) != null) continue;
+                try
+                {
+                    var rec = new BlockRecord(name);
+                    doc.BlockRecords.Add(rec);
+                    double bx = 0, by = 0, bz = 0;
+                    object[] baseArr = HasKey(def, "base") ? AsDict(def)["base"] as object[] : null;
+                    if (baseArr != null && baseArr.Length >= 2)
+                    {
+                        bx = Convert.ToDouble(baseArr[0], CultureInfo.InvariantCulture);
+                        by = Convert.ToDouble(baseArr[1], CultureInfo.InvariantCulture);
+                        if (baseArr.Length > 2) bz = Convert.ToDouble(baseArr[2], CultureInfo.InvariantCulture);
+                    }
+                    try
+                    {
+                        ACadSharp.Blocks.Block block = rec.BlockEntity;
+                        if (block != null) block.BasePoint = new CSMath.XYZ(bx, by, bz);
+                    }
+                    catch (Exception) { }
+                    Layer layer0 = null;
+                    try { layer0 = doc.Layers["0"]; } catch (Exception) { }
+                    foreach (object ent in ToolsJson.Array(def, "entities"))
+                    {
+                        if (!string.Equals(Str(ent, "type", ""), "LINE", StringComparison.OrdinalIgnoreCase)) continue;
+                        object[] s = HasKey(ent, "start") ? AsDict(ent)["start"] as object[] : null;
+                        object[] e = HasKey(ent, "end") ? AsDict(ent)["end"] as object[] : null;
+                        if (s == null || e == null || s.Length < 2 || e.Length < 2) continue;
+                        var line = new Line();
+                        line.StartPoint = new CSMath.XYZ(
+                            Convert.ToDouble(s[0], CultureInfo.InvariantCulture),
+                            Convert.ToDouble(s[1], CultureInfo.InvariantCulture),
+                            s.Length > 2 ? Convert.ToDouble(s[2], CultureInfo.InvariantCulture) : 0.0);
+                        line.EndPoint = new CSMath.XYZ(
+                            Convert.ToDouble(e[0], CultureInfo.InvariantCulture),
+                            Convert.ToDouble(e[1], CultureInfo.InvariantCulture),
+                            e.Length > 2 ? Convert.ToDouble(e[2], CultureInfo.InvariantCulture) : 0.0);
+                        if (layer0 != null) line.Layer = layer0;
+                        try { line.Color = BlockColor(Int(ent, "color", 256)); } catch (Exception) { }
+                        rec.Entities.Add(line);
+                    }
+                    created++;
+                }
+                catch (Exception exc) { ToolConfig.LogError("创建模板箭头块失败：" + name, exc); }
+            }
+            stats.Append("arrow_blocks=").Append(created.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        private static void SetDimBlock(CadDocument doc, object def, DimensionStyle style, string key, int slot)
+        {
+            if (!HasKey(def, key)) return;
+            string name = Str(def, key, "");
+            BlockRecord br = string.IsNullOrEmpty(name) ? null : FindBlockRecord(doc, name);
+            try
+            {
+                if (slot == 0) style.ArrowBlock = br;
+                else if (slot == 1) style.DimArrow1 = br;
+                else if (slot == 2) style.DimArrow2 = br;
+                else style.LeaderArrow = br;
+            }
+            catch (Exception) { }
+        }
+
+        // 按模板标注样式（DXF 键）写全 ACadSharp DimensionStyle 属性（复刻 Python 版通用属性复制）。
+        private static void ApplyTemplateDimFields(CadDocument doc, object def, DimensionStyle style)
+        {
+            double dv;
+            int iv;
+            string sv;
+            dv = Num(def, "dimasz", double.NaN); if (!double.IsNaN(dv)) style.ArrowSize = dv;
+            dv = Num(def, "dimcen", double.NaN); if (!double.IsNaN(dv)) style.CenterMarkSize = dv;
+            iv = Int(def, "dimdec", int.MinValue); if (iv != int.MinValue) style.DecimalPlaces = (short)iv;
+            sv = Str(def, "dimdsep", null); if (!string.IsNullOrEmpty(sv)) style.DecimalSeparator = sv[0];
+            dv = Num(def, "dimdle", double.NaN); if (!double.IsNaN(dv)) style.DimensionLineExtension = dv;
+            dv = Num(def, "dimgap", double.NaN); if (!double.IsNaN(dv)) style.DimensionLineGap = dv;
+            dv = Num(def, "dimdli", double.NaN); if (!double.IsNaN(dv)) style.DimensionLineIncrement = dv;
+            dv = Num(def, "dimexe", double.NaN); if (!double.IsNaN(dv)) style.ExtensionLineExtension = dv;
+            dv = Num(def, "dimexo", double.NaN); if (!double.IsNaN(dv)) style.ExtensionLineOffset = dv;
+            dv = Num(def, "dimlfac", double.NaN); if (!double.IsNaN(dv)) style.LinearScaleFactor = dv;
+            dv = Num(def, "dimrnd", double.NaN); if (!double.IsNaN(dv)) style.Rounding = dv;
+            dv = Num(def, "dimtp", double.NaN); if (!double.IsNaN(dv)) style.PlusTolerance = dv;
+            dv = Num(def, "dimtm", double.NaN); if (!double.IsNaN(dv)) style.MinusTolerance = dv;
+            dv = Num(def, "dimtvp", double.NaN); if (!double.IsNaN(dv)) style.TextVerticalPosition = dv;
+            dv = Num(def, "dimtsz", double.NaN); if (!double.IsNaN(dv)) style.TickSize = dv;
+            dv = Num(def, "dimtfac", double.NaN); if (!double.IsNaN(dv)) style.ToleranceScaleFactor = dv;
+            dv = Num(def, "dimaltf", double.NaN); if (!double.IsNaN(dv)) style.AlternateUnitScaleFactor = dv;
+            dv = Num(def, "dimaltrnd", double.NaN); if (!double.IsNaN(dv)) style.AlternateUnitRounding = dv;
+            dv = Num(def, "dimfxl", double.NaN); if (!double.IsNaN(dv)) style.FixedExtensionLineLength = dv;
+            dv = Num(def, "dimjogang", double.NaN); if (!double.IsNaN(dv)) style.JoggedRadiusDimensionTransverseSegmentAngle = dv * Math.PI / 180.0;
+            iv = Int(def, "dimadec", int.MinValue); if (iv != int.MinValue) style.AngularDecimalPlaces = (short)iv;
+            iv = Int(def, "dimtdec", int.MinValue); if (iv != int.MinValue) style.ToleranceDecimalPlaces = (short)iv;
+            iv = Int(def, "dimaltd", int.MinValue); if (iv != int.MinValue) style.AlternateUnitDecimalPlaces = (short)iv;
+            iv = Int(def, "dimalttd", int.MinValue); if (iv != int.MinValue) style.AlternateUnitToleranceDecimalPlaces = (short)iv;
+            if (HasKey(def, "dimtol")) style.GenerateTolerances = Int(def, "dimtol", 0) != 0;
+            if (HasKey(def, "dimlim")) style.LimitsGeneration = Int(def, "dimlim", 0) != 0;
+            if (HasKey(def, "dimsah")) style.SeparateArrowBlocks = Int(def, "dimsah", 0) != 0;
+            if (HasKey(def, "dimtih")) style.TextInsideHorizontal = Int(def, "dimtih", 0) != 0;
+            if (HasKey(def, "dimtoh")) style.TextOutsideHorizontal = Int(def, "dimtoh", 0) != 0;
+            if (HasKey(def, "dimtix")) style.TextInsideExtensions = Int(def, "dimtix", 0) != 0;
+            if (HasKey(def, "dimsd1")) style.SuppressFirstDimensionLine = Int(def, "dimsd1", 0) != 0;
+            if (HasKey(def, "dimsd2")) style.SuppressSecondDimensionLine = Int(def, "dimsd2", 0) != 0;
+            if (HasKey(def, "dimse1")) style.SuppressFirstExtensionLine = Int(def, "dimse1", 0) != 0;
+            if (HasKey(def, "dimse2")) style.SuppressSecondExtensionLine = Int(def, "dimse2", 0) != 0;
+            if (HasKey(def, "dimsoxd")) style.SuppressOutsideExtensions = Int(def, "dimsoxd", 0) != 0;
+            if (HasKey(def, "dimfxlon")) style.IsExtensionLineLengthFixed = Int(def, "dimfxlon", 0) != 0;
+            if (HasKey(def, "dimupt")) style.CursorUpdate = Int(def, "dimupt", 0) != 0;
+            if (HasKey(def, "dimalt")) style.AlternateUnitDimensioning = Int(def, "dimalt", 0) != 0;
+            if (HasKey(def, "dimlunit")) style.LinearUnitFormat = (LinearUnitFormat)Int(def, "dimlunit", 2);
+            if (HasKey(def, "dimzin")) style.ZeroHandling = ZeroFromInt(Int(def, "dimzin", 8));
+            if (HasKey(def, "dimazin")) style.AngularZeroHandling = (AngularZeroHandling)Int(def, "dimazin", 0);
+            if (HasKey(def, "dimtzin")) style.ToleranceZeroHandling = ZeroFromInt(Int(def, "dimtzin", 0));
+            if (HasKey(def, "dimaltz")) style.AlternateUnitZeroHandling = ZeroFromInt(Int(def, "dimaltz", 0));
+            if (HasKey(def, "dimalttz")) style.AlternateUnitToleranceZeroHandling = ZeroFromInt(Int(def, "dimalttz", 0));
+            if (HasKey(def, "dimaltu")) style.AlternateUnitFormat = (LinearUnitFormat)Int(def, "dimaltu", 2);
+            if (HasKey(def, "dimaunit")) style.AngularUnit = (AngularUnitFormat)Int(def, "dimaunit", 0);
+            if (HasKey(def, "dimfrac")) style.FractionFormat = (FractionFormat)Int(def, "dimfrac", 0);
+            if (HasKey(def, "dimatfit")) style.DimensionTextArrowFit = (TextArrowFitType)Int(def, "dimatfit", 3);
+            if (HasKey(def, "dimtad")) style.TextVerticalAlignment = (DimensionTextVerticalAlignment)Int(def, "dimtad", 1);
+            if (HasKey(def, "dimjust")) style.TextHorizontalAlignment = (DimensionTextHorizontalAlignment)Int(def, "dimjust", 0);
+            if (HasKey(def, "dimtmove")) style.TextMovement = (TextMovement)Int(def, "dimtmove", 0);
+            if (HasKey(def, "dimtolj")) style.ToleranceAlignment = (ToleranceAlignment)Int(def, "dimtolj", 0);
+            if (HasKey(def, "dimarcsym")) style.ArcLengthSymbolPosition = (ArcLengthSymbolPosition)Int(def, "dimarcsym", 0);
+            if (HasKey(def, "dimtfill")) style.TextBackgroundFillMode = (DimensionTextBackgroundFillMode)Int(def, "dimtfill", 0);
+            if (HasKey(def, "dimtfillclr")) style.TextBackgroundColor = BlockColor(Int(def, "dimtfillclr", 0));
+            if (HasKey(def, "dimlwd")) style.DimensionLineWeight = DimWeightFromCode(Int(def, "dimlwd", -1));
+            if (HasKey(def, "dimlwe")) style.ExtensionLineWeight = DimWeightFromCode(Int(def, "dimlwe", -1));
+            sv = Str(def, "dimpost", null); if (sv != null) style.PostFix = sv;
+            sv = Str(def, "dimapost", null); if (sv != null) style.AlternateDimensioningSuffix = sv;
+            sv = Str(def, "dimtxsty", null);
+            if (!string.IsNullOrEmpty(sv))
+            {
+                TextStyle ts = FindTextStyle(doc, sv);
+                if (ts != null) style.Style = ts;
+            }
+            SetDimBlock(doc, def, style, "dimblk", 0);
+            SetDimBlock(doc, def, style, "dimblk1", 1);
+            SetDimBlock(doc, def, style, "dimblk2", 2);
+            SetDimBlock(doc, def, style, "dimldrblk", 3);
+        }
+
+        // 模板标注样式写入（复刻 polish_dwg.py apply_template_styles 3) 步）：
+        // 同名样式更新、缺失样式补建（线性标注/直径标注等），并统一套用图纸比例/纸面字高/颜色规则。
         private static void ApplyTemplateDimStyles(CadDocument doc, object spec, double scale, StringBuilder stats)
         {
             object templateNode;
             if (!AsDict(spec).TryGetValue("template_styles", out templateNode)) return;
             object[] defs = ToolsJson.Array(templateNode, "dim_styles");
-            int changed = 0;
+            object dimNode = null;
+            AsDict(spec).TryGetValue("dim", out dimNode);
+            bool syncScale = Bool(templateNode, "sync_dimscale_to_sheet", true);
+            double paperLetter = dimNode != null ? Num(dimNode, "text_height", 3.5) : 3.5;
+            if (paperLetter <= 0) paperLetter = 3.5;
+            bool fixedColor = dimNode == null || string.Equals(Str(dimNode, "color_mode", "fixed"), "fixed", StringComparison.OrdinalIgnoreCase);
+            int textColor = dimNode != null ? Int(dimNode, "text_color", 2) : 2;
+            string dsepCfg = dimNode != null ? Str(dimNode, "decimal_separator", null) : null;
+            EnsureTemplateArrowBlocks(doc, templateNode, stats);
+            int changed = 0, created = 0;
             foreach (object def in defs)
             {
                 string name = Str(def, "name", null);
                 if (string.IsNullOrEmpty(name)) continue;
-                DimensionStyle style = null;
-                try { style = doc.DimensionStyles[name]; }
-                catch (Exception) { continue; }
-                if (style == null) continue;
-                style.PostFix = Str(def, "dimpost", style.PostFix);
-                style.AlternateDimensioningSuffix = Str(def, "dimapost", style.AlternateDimensioningSuffix);
-                int d = Int(def, "dimdec", -1);
-                if (d >= 0) style.DecimalPlaces = (short)d;
-                int z = Int(def, "dimzin", -1);
-                if (z >= 0) style.ZeroHandling = ZeroFromInt(z);
-                double h = Num(def, "dimtxt", -1);
-                if (h > 0) style.TextHeight = h;
-                double sf = Num(def, "dimscale", -1);
-                if (sf > 0 && scale <= 0) style.ScaleFactor = sf;
-                int crd = Int(def, "dimclrd", -1);
-                int cre = Int(def, "dimclre", -1);
-                int crt = Int(def, "dimclrt", -1);
-                if (crd >= 0) style.DimensionLineColor = IndexColor(crd);
-                if (cre >= 0) style.ExtensionLineColor = IndexColor(cre);
-                if (crt >= 0) style.TextColor = IndexColor(crt);
-                int lwd = Int(def, "dimlwd", -1);
-                int lwe = Int(def, "dimlwe", -1);
-                if (lwd >= -3) style.DimensionLineWeight = WeightFromCode(lwd);
-                if (lwe >= -3) style.ExtensionLineWeight = WeightFromCode(lwe);
-                string ts = Str(def, "dimtxsty", null);
-                if (!string.IsNullOrEmpty(ts))
+                DimensionStyle style = FindDimStyle(doc, name);
+                try
                 {
-                    try { style.Style = doc.TextStyles[ts]; }
-                    catch (Exception) { }
+                    if (style == null)
+                    {
+                        style = new DimensionStyle(name);
+                        doc.DimensionStyles.Add(style);
+                        created++;
+                    }
+                    ApplyTemplateDimFields(doc, def, style);
+                    if (syncScale && scale > 0)
+                    {
+                        style.ScaleFactor = scale;
+                        style.TextHeight = paperLetter;
+                    }
+                    if (!string.IsNullOrEmpty(dsepCfg)) style.DecimalSeparator = dsepCfg[0];
+                    style.DimensionLineColor = Color.ByLayer;
+                    style.ExtensionLineColor = Color.ByLayer;
+                    style.TextColor = fixedColor ? IndexColor(textColor) : Color.ByLayer;
+                    changed++;
                 }
-                changed++;
+                catch (Exception exc) { ToolConfig.LogError("写模板标注样式失败：" + name, exc); }
             }
-            stats.Append("templatedims=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+            stats.Append("templatedims=").Append(changed.ToString(CultureInfo.InvariantCulture))
+                 .Append(";templatedims_created=").Append(created.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
         // 重复实体清理（复刻 polish_dwg.py dedupe_annotation_entities）：
@@ -1300,12 +1489,14 @@ namespace SwDrawingToolsAddin
                 ToolConfig.LogError("写 DIMSCALE/LTSCALE header 变量失败:", exc);
             }
             // 当前标注/文字样式指向模板默认样式。
+            string templateDefaultDim = null;
             try
             {
                 object templateNode;
                 if (AsDict(spec).TryGetValue("template_styles", out templateNode))
                 {
                     string dimStyle = Str(templateNode, "default_dim_style", null);
+                    templateDefaultDim = dimStyle;
                     if (!string.IsNullOrEmpty(dimStyle))
                         foreach (DimensionStyle ds in doc.DimensionStyles)
                             if (string.Equals(ds.Name, dimStyle, StringComparison.OrdinalIgnoreCase))
@@ -1318,39 +1509,214 @@ namespace SwDrawingToolsAddin
                 }
             }
             catch (Exception) { }
+            // 全部标注样式的文字样式统一到配置 dim.text_style（复刻 Python 版 dim_txsty_aligned）。
+            try
+            {
+                string wantTxStyle = Str(dimNode, "text_style", null);
+                TextStyle targetTx = FindTextStyle(doc, wantTxStyle);
+                if (targetTx != null)
+                {
+                    int aligned = 0;
+                    foreach (DimensionStyle ds in doc.DimensionStyles)
+                    {
+                        try
+                        {
+                            if (!ReferenceEquals(ds.Style, targetTx)) { ds.Style = targetTx; aligned++; }
+                        }
+                        catch (Exception) { }
+                    }
+                    stats.Append("dim_txsty_aligned=").Append(aligned.ToString(CultureInfo.InvariantCulture)).Append(";");
+                }
+            }
+            catch (Exception) { }
+            // 当前标注变量 $DIM* 逐个对齐到模板默认标注样式最终值（复刻 Python 版 sync_current_dim_vars）。
+            SyncCurrentDimVars(doc, spec, templateDefaultDim, stats);
             stats.Append("dimscale_vars=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
+        // 复刻 polish_dwg.py sync_current_dim_vars：把当前标注样式（模板默认“线性标注”）的最终参数
+        // 反射同步到 header $DIM* 变量，保证 AutoCAD 手工新建标注与模板样式/已有标注一致。
+        private static void SyncCurrentDimVars(CadDocument doc, object spec, string defaultDimName, StringBuilder stats)
+        {
+            ACadSharp.Header.CadHeader h = doc.Header;
+            if (h == null) return;
+            string activeName = defaultDimName;
+            if (string.IsNullOrEmpty(activeName) && !string.IsNullOrEmpty(h.CurrentDimensionStyleName))
+                activeName = h.CurrentDimensionStyleName;
+            DimensionStyle target = FindDimStyle(doc, activeName);
+            if (target == null)
+            {
+                stats.Append("dim_vars_synced=0;dim_vars_style=;");
+                return;
+            }
+            try { h.CurrentDimensionStyleName = target.Name; } catch (Exception) { }
+            if (target.Style != null)
+            {
+                try { h.DimensionTextStyleName = target.Style.Name; } catch (Exception) { }
+            }
+            var hProps = new Dictionary<string, PropertyInfo>(StringComparer.OrdinalIgnoreCase);
+            foreach (PropertyInfo hp in typeof(ACadSharp.Header.CadHeader).GetProperties(BindingFlags.Public | BindingFlags.Instance))
+                if (hp.CanWrite && hp.GetIndexParameters().Length == 0) hProps[hp.Name] = hp;
+            int synced = 0;
+            foreach (PropertyInfo sp in typeof(DimensionStyle).GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
+                if (!sp.CanRead || !sp.CanWrite || sp.GetIndexParameters().Length > 0) continue;
+                string n = sp.Name;
+                if (n == "Name" || n == "Handle" || n == "Owner" || n == "Document" || n == "ExtendedData" ||
+                    n == "XDictionary" || n == "Reactors" || n == "Flags" || n == "ObjectName" || n == "Style") continue;
+                try
+                {
+                    object value = sp.GetValue(target, null);
+                    if (n == "ArrowBlock" || n == "DimArrow1" || n == "DimArrow2" || n == "LeaderArrow")
+                    {
+                        string hn = n == "ArrowBlock" ? "DimensionBlockName" : n == "DimArrow1" ? "DimensionBlockNameFirst" :
+                                    n == "DimArrow2" ? "DimensionBlockNameSecond" : "ArrowBlockName";
+                        PropertyInfo bp;
+                        if (!hProps.TryGetValue(hn, out bp)) continue;
+                        bp.SetValue(h, value == null ? "" : (((BlockRecord)value).Name ?? ""), null);
+                        synced++;
+                        continue;
+                    }
+                    PropertyInfo hp;
+                    if (!hProps.TryGetValue("Dimension" + n, out hp) && !hProps.TryGetValue(n, out hp)) continue;
+                    if (value != null && !hp.PropertyType.IsInstanceOfType(value)) continue;
+                    if (value == null && hp.PropertyType.IsValueType) continue;
+                    hp.SetValue(h, value, null);
+                    synced++;
+                }
+                catch (Exception) { }
+            }
+            stats.Append("dim_vars_synced=").Append(synced.ToString(CultureInfo.InvariantCulture))
+                 .Append(";dim_vars_style=").Append(target.Name).Append(";");
+        }
+
+        // 复刻 polish_dwg.py sync_dimstyles_to_sheet_scale：把 SW 原生 SLDDIMSTYLE* 的外观字段
+        // 统一到模板默认标注样式（线性标注），保留各样式测量语义字段（比例/公差/前后缀等），
+        // 避免 dimscale 二次放大导致箭头/间隙等与手工默认标注不一致。
+        private static void SyncDimStylesToSheetScale(CadDocument doc, object spec, object dimNode, double scale, StringBuilder stats)
+        {
+            object templateNode = null;
+            AsDict(spec).TryGetValue("template_styles", out templateNode);
+            string activeName = templateNode != null ? Str(templateNode, "default_dim_style", null) : null;
+            if (string.IsNullOrEmpty(activeName)) activeName = "线性标注";
+            DimensionStyle target = FindDimStyle(doc, activeName);
+            string prefix = dimNode != null ? Str(dimNode, "style_prefix", "SLDDIMSTYLE") : "SLDDIMSTYLE";
+            if (target == null)
+            {
+                stats.Append("dimstyle_normalized=0;dimstyle_normalize_style=;");
+                return;
+            }
+            var skip = new HashSet<string>(StringComparer.Ordinal)
+            {
+                "Name", "Handle", "Owner", "Document", "ExtendedData", "XDictionary", "Reactors", "Flags",
+                "ObjectName", "ScaleFactor",
+                "LinearScaleFactor", "GenerateTolerances", "LimitsGeneration", "PlusTolerance", "MinusTolerance",
+                "ToleranceDecimalPlaces", "ToleranceAlignment", "AlternateUnitDimensioning", "AlternateUnitScaleFactor",
+                "AlternateUnitDecimalPlaces", "AlternateUnitFormat", "AlternateUnitRounding", "AlternateUnitZeroHandling",
+                "AlternateUnitToleranceZeroHandling", "AlternateUnitToleranceDecimalPlaces", "PostFix",
+                "AlternateDimensioningSuffix", "AngularUnit", "ArcLengthSymbolPosition"
+            };
+            var copies = new List<KeyValuePair<PropertyInfo, object>>();
+            foreach (PropertyInfo sp in typeof(DimensionStyle).GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
+                if (!sp.CanRead || !sp.CanWrite || sp.GetIndexParameters().Length > 0) continue;
+                if (skip.Contains(sp.Name)) continue;
+                try { copies.Add(new KeyValuePair<PropertyInfo, object>(sp, sp.GetValue(target, null))); }
+                catch (Exception) { }
+            }
+            int normalized = 0;
+            foreach (DimensionStyle ds in doc.DimensionStyles)
+            {
+                if (ReferenceEquals(ds, target)) continue;
+                if (string.IsNullOrEmpty(prefix) || !ds.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
+                if (ds.Name.EndsWith("_LDR", StringComparison.OrdinalIgnoreCase)) continue;
+                try
+                {
+                    foreach (var kv in copies)
+                    {
+                        try
+                        {
+                            if (kv.Value != null && !kv.Key.PropertyType.IsInstanceOfType(kv.Value)) continue;
+                            if (kv.Value == null && kv.Key.PropertyType.IsValueType) continue;
+                            kv.Key.SetValue(ds, kv.Value, null);
+                        }
+                        catch (Exception) { }
+                    }
+                    ds.ScaleFactor = scale > 0 ? scale : target.ScaleFactor;
+                    normalized++;
+                }
+                catch (Exception) { }
+            }
+            stats.Append("dimstyle_normalized=").Append(normalized.ToString(CultureInfo.InvariantCulture))
+                 .Append(";dimstyle_normalize_style=").Append(target.Name).Append(";");
+        }
+
         // 模板文字样式写入（复刻 polish_dwg.py apply_template_styles 2) 步）：
-        // 同名（大小写不敏感）更新，不重建，避免已有实体引用断裂。
+        // 同名（大小写不敏感）更新，缺失样式补建；TrueType 模式下 Standard/仿宋/TemplText 强制为配置字体。
         private static void ApplyTemplateTextStyles(CadDocument doc, object spec, StringBuilder stats)
         {
             object templateNode;
             if (!AsDict(spec).TryGetValue("template_styles", out templateNode)) return;
             object[] defs = ToolsJson.Array(templateNode, "text_styles");
-            int changed = 0;
+            int changed = 0, created = 0;
             foreach (object def in defs)
             {
                 string name = Str(def, "name", null);
                 if (string.IsNullOrEmpty(name)) continue;
-                TextStyle style = null;
-                foreach (TextStyle item in doc.TextStyles)
-                    if (string.Equals(item.Name, name, StringComparison.OrdinalIgnoreCase))
-                    { style = item; break; }
-                if (style == null) continue;
-                double h = Num(def, "height", -1);
-                if (h >= 0) style.Height = h;
-                double w = Num(def, "width", -1);
-                if (w > 0) style.Width = w;
-                double obl = Num(def, "oblique", -1);
-                if (obl >= 0) style.ObliqueAngle = obl;
-                string fontFile = Str(def, "font", null);
-                if (!string.IsNullOrEmpty(fontFile)) style.Filename = fontFile;
-                string bigFont = Str(def, "bigfont", null);
-                if (bigFont != null) style.BigFontFilename = bigFont;
-                changed++;
+                TextStyle style = FindTextStyle(doc, name);
+                try
+                {
+                    if (style == null)
+                    {
+                        style = new TextStyle(name);
+                        doc.TextStyles.Add(style);
+                        created++;
+                    }
+                    double h = Num(def, "height", -1);
+                    if (h >= 0) style.Height = h;
+                    double w = Num(def, "width", -1);
+                    if (w > 0) style.Width = w;
+                    double obl = Num(def, "oblique", -1);
+                    if (obl >= 0) style.ObliqueAngle = obl;
+                    string fontFile = Str(def, "font", null);
+                    if (fontFile != null) style.Filename = fontFile;
+                    string bigFont = Str(def, "bigfont", null);
+                    if (bigFont != null) style.BigFontFilename = bigFont;
+                    changed++;
+                }
+                catch (Exception exc) { ToolConfig.LogError("写模板文字样式失败：" + name, exc); }
             }
-            stats.Append("template_textstyles=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+            int forced = 0;
+            try
+            {
+                object textNode = null;
+                AsDict(spec).TryGetValue("text", out textNode);
+                string fontKind = textNode != null ? Str(textNode, "font_kind", "ttf") : "ttf";
+                string fontFile = textNode != null ? Str(textNode, "font_file", "") : "";
+                if (string.Equals(fontKind, "ttf", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(fontFile))
+                {
+                    foreach (string nm in new string[] { "Standard", "仿宋", "TemplText" })
+                    {
+                        TextStyle st = FindTextStyle(doc, nm);
+                        if (st == null) continue;
+                        try
+                        {
+                            if (!string.Equals(st.Filename ?? "", fontFile, StringComparison.OrdinalIgnoreCase) ||
+                                !string.IsNullOrEmpty(st.BigFontFilename))
+                            {
+                                st.Filename = fontFile;
+                                st.BigFontFilename = "";
+                                forced++;
+                            }
+                        }
+                        catch (Exception) { }
+                    }
+                }
+            }
+            catch (Exception) { }
+            stats.Append("template_textstyles=").Append(changed.ToString(CultureInfo.InvariantCulture))
+                 .Append(";template_textstyles_created=").Append(created.ToString(CultureInfo.InvariantCulture))
+                 .Append(";template_text_forced=").Append(forced.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
         private static void ApplyTableStyles(CadDocument doc, object spec, StringBuilder stats)
@@ -1448,9 +1814,12 @@ namespace SwDrawingToolsAddin
                             ApplyDimSpec(doc, spec, dimNode, style, scale, stats);
                     }
                 }
-                ApplyTemplateDimStyles(doc, spec, scale, stats);
+                // 模板样式写入顺序对齐 Python 版：先文字样式（供标注样式引用 dimtxsty/箭头块），再标注样式。
                 ApplyTemplateTextStyles(doc, spec, stats);
+                ApplyTemplateDimStyles(doc, spec, scale, stats);
                 ApplyDrawingScaleVars(doc, spec, dimNode, scale, stats);
+                // 统一 SW 原生 SLDDIMSTYLE* 外观到模板默认标注样式（线性标注），保留语义字段。
+                SyncDimStylesToSheetScale(doc, spec, dimNode, scale, stats);
                 ApplyDefaultAnnotationStyles(doc, spec, scale, stats);
                 // 按图层字体/字高/宽度/倾斜覆盖（在全局文字样式/模板标注样式/比例变量之后，图层配置优先）。
                 ApplyLayerTextStyles(doc, spec, scale, stats);

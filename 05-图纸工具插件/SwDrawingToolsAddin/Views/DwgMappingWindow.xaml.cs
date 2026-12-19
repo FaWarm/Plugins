@@ -133,8 +133,8 @@ namespace SwDrawingToolsAddin
                 }
                 DimTextStyleCombo.ItemsSource = dimTextStyleNames;
                 DimTextStyleCombo.Text = DwgProfileService.GetPostValue(_profile, "dim", "text_style", "SLDTEXTSTYLE0");
-                DefaultDimStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_dim_style", "auto");
-                DefaultTextStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_text_style", "auto");
+                DefaultDimStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_dim_style", "线性标注");
+                DefaultTextStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_text_style", "Standard");
                 NormalizeDimStylesBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "normalize_dim_styles", "Standard,ISO-25");
                 NormalizeDefaultsCheck.IsChecked = ParseBool(
                     DwgProfileService.GetPostValue(_profile, "dim", "normalize_defaults", "true"), true);
@@ -215,10 +215,10 @@ namespace SwDrawingToolsAddin
             if (dimTextStyle.Length == 0) dimTextStyle = "SLDTEXTSTYLE0";
             DwgProfileService.SetPostValue(_profile, "dim", "text_style", dimTextStyle);
             string defaultDimStyle = (DefaultDimStyleBox.Text ?? "").Trim();
-            if (defaultDimStyle.Length == 0) defaultDimStyle = "auto";
+            if (defaultDimStyle.Length == 0) defaultDimStyle = "线性标注";
             DwgProfileService.SetPostValue(_profile, "dim", "default_dim_style", defaultDimStyle);
             string defaultTextStyle = (DefaultTextStyleBox.Text ?? "").Trim();
-            if (defaultTextStyle.Length == 0) defaultTextStyle = "auto";
+            if (defaultTextStyle.Length == 0) defaultTextStyle = "Standard";
             DwgProfileService.SetPostValue(_profile, "dim", "default_text_style", defaultTextStyle);
             string normalizeDimStyles = (NormalizeDimStylesBox.Text ?? "").Trim();
             DwgProfileService.SetPostValue(_profile, "dim", "normalize_dim_styles", normalizeDimStyles);
