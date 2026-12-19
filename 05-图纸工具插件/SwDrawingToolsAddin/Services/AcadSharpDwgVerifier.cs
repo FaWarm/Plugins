@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using ACadSharp;
+using ACadSharp.Entities;
 using ACadSharp.IO;
 using ACadSharp.Tables;
 
@@ -47,6 +48,23 @@ namespace SwDrawingToolsAddin
                 int layers = doc.Layers.Count;
                 int dimstyles = doc.DimensionStyles.Count;
                 List<string> errors = new List<string>();
+
+                // 实体线宽分布诊断：区分 ByLayer(-3)/ByBlock(-2)/Default(-1)/显式值，
+                // 用于定位“图层线宽正确但实体显示默认粗细”的回归。
+                Dictionary<string, int> entityLw = new Dictionary<string, int>();
+                foreach (Entity e in doc.Entities)
+                {
+                    string key = e.LineWeight.ToString();
+                    int n;
+                    entityLw.TryGetValue(key, out n);
+                    entityLw[key] = n + 1;
+                }
+                string entityLwText = "";
+                foreach (KeyValuePair<string, int> kv in entityLw)
+                {
+                    if (entityLwText.Length > 0) entityLwText += ",";
+                    entityLwText += kv.Key + "=" + kv.Value;
+                }
 
                 object specObject = ToolsJson.ParseAny(specJson);
                 Dictionary<string, object> spec = specObject as Dictionary<string, object> ?? new Dictionary<string, object>();
@@ -98,12 +116,14 @@ namespace SwDrawingToolsAddin
                 result.Ok = true;
                 result.Detail = "VERIFY_OK entities=" + entities.ToString(CultureInfo.InvariantCulture) +
                     " layers=" + layers.ToString(CultureInfo.InvariantCulture) +
-                    " dimstyles=" + dimstyles.ToString(CultureInfo.InvariantCulture);
+                    " dimstyles=" + dimstyles.ToString(CultureInfo.InvariantCulture) +
+                    " entitylw=" + entityLwText;
                 evidence.AppendLine(",");
                 evidence.AppendLine("  \"status\": \"passed\",");
                 evidence.AppendLine("  \"entities\": " + entities.ToString(CultureInfo.InvariantCulture) + ",");
                 evidence.AppendLine("  \"layers\": " + layers.ToString(CultureInfo.InvariantCulture) + ",");
-                evidence.AppendLine("  \"dimstyles\": " + dimstyles.ToString(CultureInfo.InvariantCulture));
+                evidence.AppendLine("  \"dimstyles\": " + dimstyles.ToString(CultureInfo.InvariantCulture) + ",");
+                evidence.AppendLine("  \"entity_lineweights\": " + Quote(entityLwText));
                 evidence.AppendLine("}");
                 WriteEvidence(result, evidence.ToString());
                 return result;

@@ -192,6 +192,57 @@ namespace SwDrawingToolsAddin
             stats.Append("layers=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
+        // GB/T 14665-2012 标准层名（与 polish_dwg.py 常量一致）。
+        private const string LayerCoarse = "01粗实线层";
+        private const string LayerFine = "02细实线层";
+        private const string LayerHidden = "04细虚线层";
+        private const string LayerCenter = "05中心线层";
+        private const string LayerDim = "08标注层";
+        private const string LayerLeader = "09参考引线层";
+        private const string LayerHatch = "10剖面线层";
+        private const string LayerText = "11文本层";
+
+        // 遗留非标层 -> 标准层（与 polish_dwg.py LEGACY_LAYER_MAP 一致）。
+        private static readonly Dictionary<string, string> LegacyLayers =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                {"粗实线层", LayerCoarse}, {"细实线层", LayerFine},
+                {"中心线层", LayerCenter}, {"虚线层", LayerHidden},
+                {"03虚线层", LayerHidden}, {"剖面线层", LayerHatch},
+                {"文本层", LayerText}, {"标注层", LayerDim},
+                {"双点划线层", "07细双点画线层"}
+            };
+
+        // 线型 -> 标准层（隐藏线/中心线随实体线型归层）。
+        private static readonly Dictionary<string, string> LineTypeLayers =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                {"DASHED", LayerHidden}, {"HIDDEN", LayerHidden},
+                {"CENTER", LayerCenter}, {"CENTER2", LayerCenter}, {"CENTERX2", LayerCenter}
+            };
+
+        // 保证图层存在；缺失时按标准层默认颜色/线型补建（与 polish_dwg.py ensure_layer 一致）。
+        private static Layer EnsureLayer(CadDocument doc, string name)
+        {
+            Layer layer;
+            if (doc.Layers.TryGetValue(name, out layer) && layer != null) return layer;
+            layer = new Layer(name);
+            LineType lt;
+            if (doc.LineTypes.TryGetValue("Continuous", out lt) && lt != null) layer.LineType = lt;
+            doc.Layers.Add(layer);
+            return layer;
+        }
+
+        private static string LayerName(Entity entity)
+        {
+            return entity.Layer == null ? "" : (entity.Layer.Name ?? "");
+        }
+
+        private static string LineTypeName(Entity entity)
+        {
+            return entity.LineType == null ? "" : (entity.LineType.Name ?? "");
+        }
+
         private static void ApplyEntities(CadDocument doc, object spec, StringBuilder stats)
         {
             object root = AsDict(spec);
@@ -199,6 +250,18 @@ namespace SwDrawingToolsAddin
             bool byLayer = Bool(root, "entity_lineweight_bylayer", true);
             int regrouped = 0;
             int normalized = 0;
+            int legacyMoved = 0;
+
+            // 先补建目标标准层，保证归层目标一定存在（旧版用短名 "11"/"09"/"01" 会抛异常被吞）。
+            EnsureLayer(doc, LayerCoarse);
+            EnsureLayer(doc, LayerFine);
+            EnsureLayer(doc, LayerHidden);
+            EnsureLayer(doc, LayerCenter);
+            EnsureLayer(doc, LayerDim);
+            EnsureLayer(doc, LayerLeader);
+            EnsureLayer(doc, LayerHatch);
+            EnsureLayer(doc, LayerText);
+
             foreach (Entity entity in doc.Entities)
             {
                 if (byLayer)
@@ -207,23 +270,112 @@ namespace SwDrawingToolsAddin
                     entity.Color = Color.ByLayer;
                     normalized++;
                 }
-                if (!regroup || entity.Layer == null ||
-                    !string.Equals(entity.Layer.Name, "0", StringComparison.Ordinal))
-                    continue;
-                string target = null;
-                if (entity is TextEntity || entity is MText) target = "11";
-                else if (entity is Leader || entity is MultiLeader) target = "09";
-                else target = "01";
-                if (target == null) continue;
-                try
+
+                string current = LayerName(entity);
+
+                // 遗留层实体并入标准层（图框层保持不动，用于图幅识别）。
+                string legacyTarget;
+                if (LegacyLayers.TryGetValue(current, out legacyTarget) &&
+                    !string.Equals(current, legacyTarget, StringComparison.OrdinalIgnoreCase))
                 {
+                    entity.Layer = EnsureLayer(doc, legacyTarget);
+                    legacyMoved++;
+                    current = legacyTarget;
+                }
+
+                if (!regroup) continue;
+
+                // 引线：所有 LEADER/MULTILEADER 归 09参考引线层。
+                if (entity is Leader || entity is MultiLeader)
+                {
+                    if (!string.Equals(current, LayerLeader, StringComparison.OrdinalIgnoreCase))
+                    {
+                        entity.Layer = doc.Layers[LayerLeader];
+                        regrouped++;
+                    }
+                    continue;
+                }
+
+                // 剖面线层上的文字归 11文本层。
+                if ((entity is TextEntity || entity is MText) &&
+                    string.Equals(current, LayerHatch, StringComparison.OrdinalIgnoreCase))
+                {
+                    entity.Layer = doc.Layers[LayerText];
+                    regrouped++;
+                    continue;
+                }
+
+                // 尺寸标注/公差归 08标注层（否则随 0 层白色而非黄色标注层）。
+                if (entity is Dimension || entity is Tolerance)
+                {
+                    if (!string.Equals(current, LayerDim, StringComparison.OrdinalIgnoreCase))
+                    {
+                        entity.Layer = doc.Layers[LayerDim];
+                        regrouped++;
+                    }
+                    continue;
+                }
+
+                if (!string.Equals(current, "0", StringComparison.Ordinal)) continue;
+
+                // INSERT 块：按块名前缀归 10剖面线层 / 09参考引线层，其余归粗实线层。
+                Insert insert = entity as Insert;
+                if (insert != null)
+                {
+                    string blockName = insert.Block == null ? "" : (insert.Block.Name ?? "");
+                    string upper = blockName.ToUpperInvariant();
+                    string target;
+                    if (upper.StartsWith("SW_HATCH", StringComparison.Ordinal)) target = LayerHatch;
+                    else if (upper.StartsWith("SW_PROJECTIONARROW", StringComparison.Ordinal) ||
+                             upper.StartsWith("SW_BROKENVIEW", StringComparison.Ordinal) ||
+                             upper.StartsWith("SW_BROKEN_VIEW", StringComparison.Ordinal)) target = LayerLeader;
+                    else target = LayerCoarse;
                     entity.Layer = doc.Layers[target];
                     regrouped++;
+                    continue;
                 }
-                catch (Exception) { }
+
+                // 0 层文字/多行文字归 11文本层。
+                if (entity is TextEntity || entity is MText)
+                {
+                    entity.Layer = doc.Layers[LayerText];
+                    regrouped++;
+                    continue;
+                }
+
+                // 几何实体：按线型归 04细虚线层/05中心线层，其余归 01粗实线层。
+                bool geometry = entity is Line || entity is LwPolyline || entity is IPolyline ||
+                                entity is Circle || entity is Arc || entity is Spline ||
+                                entity is Ellipse || entity is Point || entity is Solid;
+                if (!geometry) continue;
+                string byLineType;
+                string targetLayer = LineTypeLayers.TryGetValue(LineTypeName(entity), out byLineType)
+                    ? byLineType : LayerCoarse;
+                entity.Layer = doc.Layers[targetLayer];
+                regrouped++;
             }
+
+            // 合并遗留层后删除空层记录（与 polish_dwg.py merge_legacy_layers 一致）。
+            int purged = 0;
+            foreach (string oldName in LegacyLayers.Keys)
+            {
+                Layer oldLayer;
+                if (!doc.Layers.TryGetValue(oldName, out oldLayer) || oldLayer == null) continue;
+                bool stillUsed = false;
+                foreach (Entity e in doc.Entities)
+                    if (string.Equals(LayerName(e), oldName, StringComparison.OrdinalIgnoreCase))
+                    { stillUsed = true; break; }
+                if (!stillUsed)
+                {
+                    try { doc.Layers.Remove(oldName); purged++; }
+                    catch (Exception) { }
+                }
+            }
+
             stats.Append("entities=").Append(normalized.ToString(CultureInfo.InvariantCulture))
-                  .Append(";regroup=").Append(regrouped.ToString(CultureInfo.InvariantCulture)).Append(";");
+                  .Append(";regroup=").Append(regrouped.ToString(CultureInfo.InvariantCulture))
+                  .Append(";legacy=").Append(legacyMoved.ToString(CultureInfo.InvariantCulture))
+                  .Append(";purged=").Append(purged.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
         private static void ApplyTextStyles(CadDocument doc, object spec, StringBuilder stats)
