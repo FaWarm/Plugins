@@ -44,7 +44,7 @@ $refs = @(
   (Join-Path $swRedist "SolidWorks.Interop.swpublished.dll")
 ) | ForEach-Object { "/r:$_" }
 
-foreach ($name in @("CoreSmoke", "PaneSmoke", "PaneLive", "LiveSmoke", "AcadSharpSmoke", "FrameDiag", "_OpenKeep", "LayoutProbe", "PerViewLayoutProbe", "RegionProbe", "TemplateProbe", "RegionScanProbe", "TextProbe", "CheckProbe", "PageProbe", "PageScopeProbe", "MultiSheetProbe", "BatchProbe", "SwApiProbe", "QuickOpenProbe", "CrossFrame", "TableProbe", "EvidenceProbe")) {
+foreach ($name in @("CoreSmoke", "PaneSmoke", "PaneLive", "LiveSmoke", "AcadSharpSmoke", "FrameDiag", "DimColorDiag", "BlockApiProbe", "_OpenKeep", "LayoutProbe", "PerViewLayoutProbe", "RegionProbe", "TemplateProbe", "RegionScanProbe", "TextProbe", "CheckProbe", "PageProbe", "PageScopeProbe", "MultiSheetProbe", "BatchProbe", "SwApiProbe", "QuickOpenProbe", "CrossFrame", "TableProbe", "EvidenceProbe")) {
   $exe = Join-Path $outDir ($name + ".exe")
   $args = @("/nologo", "/target:exe", "/codepage:65001", "/platform:x64", "/out:$exe") +
           $refs + (Join-Path $PSScriptRoot ("Tests\" + $name + ".cs"))

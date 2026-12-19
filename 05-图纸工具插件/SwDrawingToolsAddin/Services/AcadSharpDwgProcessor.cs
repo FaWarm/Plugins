@@ -485,6 +485,37 @@ namespace SwDrawingToolsAddin
                   .Append(";purged=").Append(purged.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
+        // 标注文字固定黄（复刻 polish_dwg.py apply_annotation_text_color）：
+        // DIMENSION 关联的 anonymous block（_D*）内文字不参与 doc.Entities 的 ByLayer 规范化，
+        // AutoCAD 渲染标注文字用 block 内实体颜色而非 DIMSTYLE.dimclrt，因此必须在此显式设色。
+        // 线/箭头仍随 08标注层（绿），仅文字固定色，与国标"线绿、文字黄"一致。
+        private static void ApplyAnnotationTextColor(CadDocument doc, object spec, StringBuilder stats)
+        {
+            object dimNode;
+            if (!AsDict(spec).TryGetValue("dim", out dimNode)) return;
+            string mode = Str(dimNode, "color_mode", "bylayer");
+            if (string.Equals(mode, "bylayer", StringComparison.OrdinalIgnoreCase)) return;
+            int textColor = Int(dimNode, "text_color", 2);
+            Color fixedColor = IndexColor(textColor);
+
+            int changed = 0;
+            // 遍历所有块记录：模型空间 + 图纸空间 + DIMENSION 的 anonymous block（_D*）。
+            foreach (BlockRecord br in doc.BlockRecords)
+            {
+                foreach (Entity e in br.Entities)
+                {
+                    if (!(e is TextEntity) && !(e is MText)) continue;
+                    string ln = LayerName(e);
+                    if (!string.Equals(ln, LayerDim, StringComparison.OrdinalIgnoreCase) &&
+                        !string.Equals(ln, LayerLeader, StringComparison.OrdinalIgnoreCase)) continue;
+                    if (e.Color.Index == textColor) continue;
+                    try { e.Color = fixedColor; changed++; }
+                    catch (Exception) { }
+                }
+            }
+            stats.Append("annotation_text_color=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
         private static void ApplyTextStyles(CadDocument doc, object spec, StringBuilder stats)
         {
             object textNode;
@@ -682,6 +713,7 @@ namespace SwDrawingToolsAddin
                     }
                 }
                 ApplyTemplateDimStyles(doc, spec, scale, stats);
+                ApplyAnnotationTextColor(doc, spec, stats);
                 ApplyTableStyles(doc, spec, stats);
 
                 string dir = Path.GetDirectoryName(targetPath);
