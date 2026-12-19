@@ -89,6 +89,7 @@ namespace SwDrawingToolsAddin
             if (sw == null)
                 throw new ArgumentNullException("sw");
             _sw = sw;
+            ProjectionSession.RememberSw(sw);
         }
 
         public LayoutReport LastReport { get { return _lastReport; } }
@@ -128,6 +129,13 @@ namespace SwDrawingToolsAddin
         }
 
         public LayoutReport Analyze(LayoutOptions options, ICollection<IView> viewsOverride = null)
+        {
+            // 投影线从临时副本读取（ProjectionSession），分析全程复用同一份副本，结束即关闭删除。
+            using (ProjectionSession.Enter(_sw, _sw.ActiveDoc as ModelDoc2))
+                return AnalyzeCore(options, viewsOverride);
+        }
+
+        private LayoutReport AnalyzeCore(LayoutOptions options, ICollection<IView> viewsOverride)
         {
             if (options == null)
                 throw new ArgumentNullException("options");
@@ -290,10 +298,12 @@ namespace SwDrawingToolsAddin
         {
             try
             {
-                object data;
-                view.GetPolylines7((short)swCrossHatchFilter_e.swCrossHatchExclude, out data);
-                double[] polylines = data as double[];
-                if (polylines == null) return;
+                // 关键：不能对用户正在编辑的活动图纸直接调用 IView.GetPolylines7。
+                // 实测 SW 2022 调用后保存图纸会丢失视图几何缓存（局部视图轮廓等），
+                // 改由 ProjectionSession 在临时副本上读取；副本读取失败时按“未读取到投影线”降级。
+                double[] polylines;
+                if (!ProjectionSession.TryReadPolylines(view, out polylines) || polylines == null)
+                    return;
                 // GetPolylines7 返回视图本地轴向的模型坐标（米）；GetXform 给视图在图纸上的中心(x,y)与比例。
                 double[] xf = ToDoubles(view.GetXform());
                 if (xf != null && xf.Length >= 3 && xf[2] > 0)

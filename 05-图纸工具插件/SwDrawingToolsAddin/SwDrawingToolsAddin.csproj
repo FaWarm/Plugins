@@ -73,6 +73,7 @@
     <Compile Include="Services\DimLayoutEngine.cs" />
     <Compile Include="Services\AutoLayoutPlanner.cs" />
     <Compile Include="Services\DrawingDimensionReader.cs" />
+    <Compile Include="Services\ProjectionSession.cs" />
     <Compile Include="Services\DimLayoutService.cs" />
     <Compile Include="Services\HiddenDimensionCleaner.cs" />
     <Compile Include="Services\DwgMappingBuilder.cs" />

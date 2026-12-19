@@ -19,6 +19,7 @@ namespace SwDrawingToolsAddin
             if (sw == null) throw new ArgumentNullException("sw");
             _sw = sw;
             _layout = layout;
+            ProjectionSession.RememberSw(sw);
         }
 
         private ModelDoc2 RequireDrawing(out DrawingDoc dd)
@@ -104,6 +105,12 @@ namespace SwDrawingToolsAddin
         public List<LayoutReport> Analyze(PageScopeSpec spec, LayoutOptions options)
         {
             if (spec == null) throw new ArgumentNullException("spec");
+            using (ProjectionSession.Enter(_sw, _sw.ActiveDoc as ModelDoc2))
+                return AnalyzeCore(spec, options);
+        }
+
+        private List<LayoutReport> AnalyzeCore(PageScopeSpec spec, LayoutOptions options)
+        {
             DrawingDoc dd;
             ModelDoc2 doc = RequireDrawing(out dd);
             string active = DimLayoutService.CurrentSheet(doc);

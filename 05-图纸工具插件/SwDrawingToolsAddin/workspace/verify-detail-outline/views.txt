@@ -1,0 +1,18 @@
+SHEET 图纸1 1189x841mm
+  VIEW name=工程图视图11 type=7 scale=0.2 useSheet=0 visible=True outline(mm)=375.793,559.864,629.433,849.159
+  VIEW name=工程图视图12 type=4 scale=0.2 useSheet=0 visible=True outline(mm)=1250.115,559.864,1461.755,849.159
+  VIEW name=工程图视图13 type=4 scale=0.2 useSheet=0 visible=True outline(mm)=375.793,302.295,629.433,513.935
+  VIEW name=剖面视图 A-A type=2 scale=0.2 useSheet=0 visible=True outline(mm)=82.5,559.864,294.14,791.504
+  VIEW name=工程图视图16 type=5 scale=0.2 useSheet=1 visible=True outline(mm)=67.107,300.464,320.747,512.104
+  VIEW name=工程图视图17 type=5 scale=0.2 useSheet=0 visible=True outline(mm)=665.573,276.136,919.213,565.43
+  VIEW name=剖面视图 B-B type=2 scale=0.2 useSheet=0 visible=True outline(mm)=70.791,16.679,324.431,228.319
+  VIEW name=局部视图 I (1 : 2) type=3 scale=0.5 useSheet=0 visible=True outline(mm)=929.491,560.324,1172.959,738.271
+  VIEW name=局部视图 II (1 : 2) type=3 scale=0.5 useSheet=0 visible=True outline(mm)=928.447,295.091,1168.913,471.422
+  VIEW name=工程图视图22 type=4 scale=0.1 useSheet=0 visible=True outline(mm)=847.72,46.862,1022.074,266.111
+  VIEW name=工程图视图23 type=4 scale=0.1 useSheet=0 visible=True outline(mm)=1005.51,51.073,1179.865,270.322
+  VIEW name=剖面视图 C-C type=2 scale=0.2 useSheet=0 visible=False outline(mm)=-694.972,180.766,-441.332,412.406
+  VIEW name=工程图视图26 type=4 scale=0.2 useSheet=0 visible=True outline(mm)=686.218,559.864,897.858,849.159
+  VIEW name=剖面视图 H-H type=2 scale=0.333 useSheet=0 visible=True outline(mm)=366.415,56.93,425.055,180.001
+  VIEW name=工程图视图28 type=5 scale=0.2 useSheet=0 visible=True outline(mm)=1439.054,559.864,1692.694,849.159
+  VIEW name=工程图视图29 type=4 scale=0.133 useSheet=0 visible=True outline(mm)=510.678,19.219,731.937,300.338
+DONE

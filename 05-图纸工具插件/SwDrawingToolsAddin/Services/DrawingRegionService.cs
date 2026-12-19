@@ -20,9 +20,16 @@ namespace SwDrawingToolsAddin
         {
             if (sw == null) throw new ArgumentNullException("sw");
             _sw = sw;
+            ProjectionSession.RememberSw(sw);
         }
 
         public RegionReport Scan(RegionOptions options)
+        {
+            using (ProjectionSession.Enter(_sw, _sw.ActiveDoc as ModelDoc2))
+                return ScanCore(options);
+        }
+
+        private RegionReport ScanCore(RegionOptions options)
         {
             if (options == null) options = new RegionOptions();
             ModelDoc2 doc = _sw.ActiveDoc as ModelDoc2;

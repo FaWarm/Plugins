@@ -19,6 +19,7 @@ namespace SwDrawingToolsAddin
         {
             if (sw == null) throw new ArgumentNullException("sw");
             _sw = sw;
+            ProjectionSession.RememberSw(sw);
         }
 
         private ModelDoc2 RequireDrawing(out string error)
@@ -160,6 +161,12 @@ namespace SwDrawingToolsAddin
         public CheckReport Scan(CheckOptions options)
         {
             if (options == null) throw new ArgumentNullException("options");
+            using (ProjectionSession.Enter(_sw, _sw.ActiveDoc as ModelDoc2))
+                return ScanCore(options);
+        }
+
+        private CheckReport ScanCore(CheckOptions options)
+        {
             string error;
             ModelDoc2 doc = RequireDrawing(out error);
             if (doc == null) throw new InvalidOperationException(error);
