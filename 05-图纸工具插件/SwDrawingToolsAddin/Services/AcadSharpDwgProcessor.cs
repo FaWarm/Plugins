@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 using ACadSharp;
 using ACadSharp.Entities;
 using ACadSharp.IO;
@@ -485,6 +486,131 @@ namespace SwDrawingToolsAddin
                   .Append(";purged=").Append(purged.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
+        // 图框层 bbox（归层前计算，复刻 polish_dwg.py frame_bounds）：仅取图框层图线端点。
+        // 返回 null 表示无图框层几何，跳过清理。
+        private static double[] FrameBounds(CadDocument doc)
+        {
+            double minX = double.MaxValue, minY = double.MaxValue, maxX = double.MinValue, maxY = double.MinValue;
+            bool found = false;
+            foreach (Entity e in doc.Entities)
+            {
+                if (!string.Equals(LayerName(e), LayerFrame, StringComparison.OrdinalIgnoreCase)) continue;
+                CSMath.BoundingBox box;
+                try { box = e.GetBoundingBox(); } catch (Exception) { continue; }
+                found = true;
+                minX = Math.Min(minX, box.Min.X); minY = Math.Min(minY, box.Min.Y);
+                maxX = Math.Max(maxX, box.Max.X); maxY = Math.Max(maxY, box.Max.Y);
+            }
+            return found ? new double[] { minX, minY, maxX, maxY } : null;
+        }
+
+        // 删除完全落在图框外的实体（复刻 polish_dwg.py remove_off_sheet_entities）：
+        // 与图框仍有交叠的实体保留；只处理模型空间顶层实体。
+        private static void RemoveOffSheetEntities(CadDocument doc, object spec, double[] bounds, StringBuilder stats)
+        {
+            if (!Bool(spec, "remove_off_sheet_entities", true) || bounds == null) return;
+            double tol = 0.5;
+            var doomed = new List<Entity>();
+            foreach (Entity e in doc.Entities)
+            {
+                CSMath.BoundingBox box;
+                try { box = e.GetBoundingBox(); } catch (Exception) { continue; }
+                if (box.Max.X < bounds[0] - tol || box.Min.X > bounds[2] + tol ||
+                    box.Max.Y < bounds[1] - tol || box.Min.Y > bounds[3] + tol)
+                    doomed.Add(e);
+            }
+            foreach (Entity e in doomed)
+            {
+                try { doc.Entities.Remove(e); } catch (Exception) { }
+            }
+            stats.Append("off_sheet_removed=").Append(doomed.Count.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        // 数值去尾 0（复刻 polish_dwg.py normalize_number_text/fix_dimension_text）：
+        // "187,50"→"187.5"、"170.00"→"170"；只处理单行纯数值 MTEXT，跳过格式码/多行/中文。
+        private static readonly Regex NumTextRe = new Regex(@"^(\d+)[.,](\d+)$", RegexOptions.Compiled);
+        private static readonly Regex IntTextRe = new Regex(@"^\d+$", RegexOptions.Compiled);
+        private static string NormalizeNumberText(string text)
+        {
+            if (text == null) return null;
+            string s = text.Trim();
+            Match m = NumTextRe.Match(s);
+            if (!m.Success) return IntTextRe.IsMatch(s) ? s : text;
+            string whole = m.Groups[1].Value;
+            string frac = m.Groups[2].Value.TrimEnd('0');
+            return frac.Length == 0 ? whole : whole + "." + frac;
+        }
+
+        private static void NormalizeDimensionText(CadDocument doc, StringBuilder stats)
+        {
+            int changed = 0;
+            foreach (BlockRecord br in doc.BlockRecords)
+            {
+                foreach (Entity e in br.Entities)
+                {
+                    MText mt = e as MText;
+                    if (mt == null) continue;
+                    string raw = mt.Value;
+                    if (string.IsNullOrEmpty(raw) || raw.IndexOf('\\') >= 0 || raw.IndexOf('\n') >= 0) continue;
+                    if (!NumTextRe.IsMatch(raw.Trim()) && !IntTextRe.IsMatch(raw.Trim())) continue;
+                    string normalized = NormalizeNumberText(raw);
+                    if (string.Equals(normalized, raw, StringComparison.Ordinal)) continue;
+                    mt.Value = normalized;
+                    changed++;
+                }
+            }
+            stats.Append("dimtext=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        // 实体线型与所在层一致时改 ByLayer（复刻 polish_dwg.py 0.5 步）。
+        private static void NormalizeEntityLineType(CadDocument doc, object spec, StringBuilder stats)
+        {
+            if (!Bool(spec, "entity_linetype_bylayer", true)) return;
+            int changed = 0;
+            LineType byLayer = null;
+            try { byLayer = doc.LineTypes["ByLayer"]; } catch (Exception) { }
+            foreach (BlockRecord br in doc.BlockRecords)
+            {
+                foreach (Entity e in br.Entities)
+                {
+                    if (e.LineType == null) continue;
+                    string lt = (e.LineType.Name ?? "").ToUpperInvariant();
+                    if (lt == "BYLAYER" || lt == "BYBLOCK") continue;
+                    Layer layer = e.Layer;
+                    if (layer == null || layer.LineType == null) continue;
+                    string layerLt = (layer.LineType.Name ?? "CONTINUOUS").ToUpperInvariant();
+                    if (!string.Equals(lt, layerLt, StringComparison.Ordinal)) continue;
+                    if (byLayer == null) continue;
+                    try { e.LineType = byLayer; changed++; }
+                    catch (Exception) { }
+                }
+            }
+            stats.Append("linetype_bylayer=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        // 剖面线 INSERT 改 ByLayer（复刻 polish_dwg.py fix_hatch_colors）：
+        // 块内几何保留 ByBlock，只把 INSERT 颜色改 ByLayer 让其继承 10剖面线层颜色。
+        private static void FixHatchInsertColor(CadDocument doc, object spec, StringBuilder stats)
+        {
+            if (!Bool(spec, "hatch_color_bylayer", true)) return;
+            Color byLayer = Color.ByLayer;
+            int changed = 0;
+            foreach (BlockRecord br in doc.BlockRecords)
+            {
+                foreach (Entity e in br.Entities)
+                {
+                    Insert insert = e as Insert;
+                    if (insert == null || insert.Block == null) continue;
+                    string blockName = (insert.Block.Name ?? "").ToUpperInvariant();
+                    if (!blockName.StartsWith("SW_HATCH", StringComparison.Ordinal)) continue;
+                    if (insert.Color.Index == 256) continue;
+                    insert.Color = byLayer;
+                    changed++;
+                }
+            }
+            stats.Append("hatch_color=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
         // 标注文字固定黄（复刻 polish_dwg.py apply_annotation_text_color）：
         // DIMENSION 关联的 anonymous block（_D*）内文字不参与 doc.Entities 的 ByLayer 规范化，
         // AutoCAD 渲染标注文字用 block 内实体颜色而非 DIMSTYLE.dimclrt，因此必须在此显式设色。
@@ -524,27 +650,55 @@ namespace SwDrawingToolsAddin
             string shx = Str(textNode, "shx_font", "gbenor.shx");
             string big = Str(textNode, "shx_bigfont", "gbcbig.shx");
             bool ttf = string.Equals(Str(textNode, "font_kind", "ttf"), "ttf", StringComparison.OrdinalIgnoreCase);
+            bool preferSource = Bool(textNode, "prefer_source_font", true);
             string prefix = Str(textNode, "style_prefix", "SLDTEXTSTYLE");
-            int changed = 0;
+            int changed = 0, preserved = 0, fallback = 0, xdataCleared = 0;
             foreach (TextStyle style in doc.TextStyles)
             {
                 bool targeted = string.IsNullOrEmpty(prefix) ||
                     style.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(style.Name, "STANDARD", StringComparison.OrdinalIgnoreCase) ||
                     (!ttf && style.Filename.EndsWith(".shx", StringComparison.OrdinalIgnoreCase));
                 if (!targeted) continue;
-                if (ttf)
+                if (ttf && preferSource)
+                {
+                    // source-first：源字体名非空则保留（复刻 polish_dwg.py 1) 步），否则回退配置字体。
+                    string source = (style.Filename ?? "").Trim();
+                    if (source.Length == 0)
+                    {
+                        style.Filename = font;
+                        fallback++;
+                    }
+                    else preserved++;
+                    style.BigFontFilename = "";
+                }
+                else if (ttf)
                 {
                     style.Filename = font;
                     style.BigFontFilename = "";
+                    fallback++;
                 }
                 else
                 {
                     style.Filename = shx;
                     style.BigFontFilename = big;
                 }
+                // 清 SW 在样式 XDATA 缓存的旧字体中文名，避免 AutoCAD 另存时字体被清空。
+                try
+                {
+                    if (style.ExtendedData.ContainsKeyName("ACAD"))
+                    {
+                        style.ExtendedData.Clear();
+                        xdataCleared++;
+                    }
+                }
+                catch (Exception) { }
                 changed++;
             }
-            stats.Append("textstyles=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+            stats.Append("textstyles=").Append(changed.ToString(CultureInfo.InvariantCulture))
+                  .Append(";font_preserved=").Append(preserved.ToString(CultureInfo.InvariantCulture))
+                  .Append(";font_fallback=").Append(fallback.ToString(CultureInfo.InvariantCulture))
+                  .Append(";font_xdata_cleared=").Append(xdataCleared.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
         private static void ApplyDimSpec(CadDocument doc, object spec, object dimNode, DimensionStyle style, double scale, StringBuilder stats)
@@ -618,6 +772,157 @@ namespace SwDrawingToolsAddin
                 changed++;
             }
             stats.Append("templatedims=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        // 重复实体清理（复刻 polish_dwg.py dedupe_annotation_entities）：
+        // 只清理标注/引线层上的完全重复副本（SW 包装块拆分残留），其它层允许重叠图线。
+        private static string EntitySignature(Entity e)
+        {
+            string layer = LayerName(e);
+            string col = e.Color.Index.ToString(CultureInfo.InvariantCulture);
+            string lt = LineTypeName(e);
+            object p;
+            Line line = e as Line;
+            if (line != null)
+                return "LINE|" + layer + "|" + col + "|" + lt + "|" + Pt(line.StartPoint) + "|" + Pt(line.EndPoint);
+            Circle circle = e as Circle;
+            if (circle != null)
+                return "CIRCLE|" + layer + "|" + col + "|" + lt + "|" + Pt(circle.Center) + "|" + R(circle.Radius);
+            Arc arc = e as Arc;
+            if (arc != null)
+                return "ARC|" + layer + "|" + col + "|" + lt + "|" + Pt(arc.Center) + "|" + R(arc.Radius) + "|" + R(arc.StartAngle) + "|" + R(arc.EndAngle);
+            MText mt = e as MText;
+            if (mt != null)
+                return "MTEXT|" + layer + "|" + col + "|" + lt + "|" + (mt.Value ?? "") + "|" + Pt(mt.InsertPoint) + "|" + R(mt.Height);
+            TextEntity te = e as TextEntity;
+            if (te != null)
+            {
+                p = Prop(te, "InsertPoint");
+                string ptStr = p == null ? "?" : PtFromObject(p);
+                return "TEXT|" + layer + "|" + col + "|" + lt + "|" + (te.Value ?? "") + "|" + ptStr + "|" + R(te.Height);
+            }
+            return null;
+        }
+        private static string Pt(CSMath.XYZ p)
+        {
+            if (p == null) return "?";
+            return p.X.ToString("0.00", CultureInfo.InvariantCulture) + "," + p.Y.ToString("0.00", CultureInfo.InvariantCulture);
+        }
+        private static string PtFromObject(object p)
+        {
+            if (p == null) return "?";
+            object x = Prop(p, "X"), y = Prop(p, "Y");
+            if (x == null || y == null) return "?";
+            double dx, dy;
+            try { dx = Convert.ToDouble(x, CultureInfo.InvariantCulture); dy = Convert.ToDouble(y, CultureInfo.InvariantCulture); }
+            catch (Exception) { return "?"; }
+            return dx.ToString("0.00", CultureInfo.InvariantCulture) + "," + dy.ToString("0.00", CultureInfo.InvariantCulture);
+        }
+        private static string R(double v) { return v.ToString("0.00", CultureInfo.InvariantCulture); }
+
+        private static void DedupeAnnotationEntities(CadDocument doc, object spec, StringBuilder stats)
+        {
+            if (!Bool(spec, "dedupe_annotation_entities", true)) return;
+            var seen = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            var doomed = new List<Entity>();
+            foreach (Entity e in doc.Entities)
+            {
+                string layer = LayerName(e);
+                if (!string.Equals(layer, LayerDim, StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(layer, LayerLeader, StringComparison.OrdinalIgnoreCase)) continue;
+                string sig = EntitySignature(e);
+                if (sig == null) continue;
+                if (!seen.Add(sig)) doomed.Add(e);
+            }
+            foreach (Entity e in doomed) { try { doc.Entities.Remove(e); } catch (Exception) { } }
+            stats.Append("dup_removed=").Append(doomed.Count.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        // 图纸比例与当前标注变量（复刻 polish_dwg.py apply_drawing_scale_vars）：
+        // 写 header，保证 AutoCAD 手工标注字高/比例与 SW 一致；DIMTXT 是纸面字高，DIMSCALE 会再乘一次。
+        private static void ApplyDrawingScaleVars(CadDocument doc, object spec, object dimNode, double scale, StringBuilder stats)
+        {
+            if (scale <= 0 || dimNode == null) return;
+            ACadSharp.Header.CadHeader h = doc.Header;
+            if (h == null) return;
+            int changed = 0;
+            try
+            {
+                double paperLetter = Num(dimNode, "text_height", 3.5);
+                h.DimensionScaleFactor = scale;
+                h.LineTypeScale = scale;
+                h.CurrentEntityLinetypeScale = 1.0;
+                h.DimensionTextHeight = paperLetter;
+                h.TextHeightDefault = paperLetter * scale;
+                h.DimensionArrowSize = 3.0;
+                h.DimensionDecimalPlaces = (short)Int(dimNode, "decimals", 2);
+                h.DimensionZeroHandling = ZeroFromInt(Int(dimNode, "zero_suppress", 10));
+                h.DimensionLinearUnitFormat = (LinearUnitFormat)Int(dimNode, "linear_unit", 2);
+                string dsep = Str(dimNode, "decimal_separator", ".");
+                if (!string.IsNullOrEmpty(dsep)) h.DimensionDecimalSeparator = dsep[0];
+                bool fixedColor = string.Equals(Str(dimNode, "color_mode", "bylayer"), "fixed", StringComparison.OrdinalIgnoreCase);
+                Color byLayer = Color.ByLayer;
+                h.DimensionLineColor = byLayer;
+                h.DimensionExtensionLineColor = byLayer;
+                h.DimensionTextColor = fixedColor ? IndexColor(Int(dimNode, "text_color", 2)) : byLayer;
+                changed++;
+            }
+            catch (Exception exc)
+            {
+                ToolConfig.LogError("写 DIMSCALE/LTSCALE header 变量失败:", exc);
+            }
+            // 当前标注/文字样式指向模板默认样式。
+            try
+            {
+                object templateNode;
+                if (AsDict(spec).TryGetValue("template_styles", out templateNode))
+                {
+                    string dimStyle = Str(templateNode, "default_dim_style", null);
+                    if (!string.IsNullOrEmpty(dimStyle))
+                        foreach (DimensionStyle ds in doc.DimensionStyles)
+                            if (string.Equals(ds.Name, dimStyle, StringComparison.OrdinalIgnoreCase))
+                            { h.CurrentDimensionStyleName = ds.Name; changed++; break; }
+                    string textStyle = Str(templateNode, "default_text_style", null);
+                    if (!string.IsNullOrEmpty(textStyle))
+                        foreach (TextStyle ts in doc.TextStyles)
+                            if (string.Equals(ts.Name, textStyle, StringComparison.OrdinalIgnoreCase))
+                            { h.CurrentTextStyleName = ts.Name; changed++; break; }
+                }
+            }
+            catch (Exception) { }
+            stats.Append("dimscale_vars=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
+        // 模板文字样式写入（复刻 polish_dwg.py apply_template_styles 2) 步）：
+        // 同名（大小写不敏感）更新，不重建，避免已有实体引用断裂。
+        private static void ApplyTemplateTextStyles(CadDocument doc, object spec, StringBuilder stats)
+        {
+            object templateNode;
+            if (!AsDict(spec).TryGetValue("template_styles", out templateNode)) return;
+            object[] defs = ToolsJson.Array(templateNode, "text_styles");
+            int changed = 0;
+            foreach (object def in defs)
+            {
+                string name = Str(def, "name", null);
+                if (string.IsNullOrEmpty(name)) continue;
+                TextStyle style = null;
+                foreach (TextStyle item in doc.TextStyles)
+                    if (string.Equals(item.Name, name, StringComparison.OrdinalIgnoreCase))
+                    { style = item; break; }
+                if (style == null) continue;
+                double h = Num(def, "height", -1);
+                if (h >= 0) style.Height = h;
+                double w = Num(def, "width", -1);
+                if (w > 0) style.Width = w;
+                double obl = Num(def, "oblique", -1);
+                if (obl >= 0) style.ObliqueAngle = obl;
+                string fontFile = Str(def, "font", null);
+                if (!string.IsNullOrEmpty(fontFile)) style.Filename = fontFile;
+                string bigFont = Str(def, "bigfont", null);
+                if (bigFont != null) style.BigFontFilename = bigFont;
+                changed++;
+            }
+            stats.Append("template_textstyles=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
         private static void ApplyTableStyles(CadDocument doc, object spec, StringBuilder stats)
@@ -695,10 +1000,13 @@ namespace SwDrawingToolsAddin
                 if (spec.TryGetValue("drawing_scale", out scaleNode))
                     scale = Num(scaleNode, "factor", 0);
 
+                // 图框 bbox 须在归层前算（图框线随后移入内/外框层）。
+                double[] frameBbox = FrameBounds(doc);
                 // 图框归层先行：让内框层/外框层在 ApplyLayerSpec 前即存在，随后按配置写入线宽/颜色。
                 RegroupFrameLines(doc, spec, stats);
                 ApplyLayerSpec(doc, spec, stats);
                 ApplyEntities(doc, spec, stats);
+                RemoveOffSheetEntities(doc, spec, frameBbox, stats);
                 ApplyTextStyles(doc, spec, stats);
 
                 object dimNode;
@@ -713,7 +1021,13 @@ namespace SwDrawingToolsAddin
                     }
                 }
                 ApplyTemplateDimStyles(doc, spec, scale, stats);
+                ApplyTemplateTextStyles(doc, spec, stats);
+                ApplyDrawingScaleVars(doc, spec, dimNode, scale, stats);
                 ApplyAnnotationTextColor(doc, spec, stats);
+                NormalizeDimensionText(doc, stats);
+                NormalizeEntityLineType(doc, spec, stats);
+                FixHatchInsertColor(doc, spec, stats);
+                DedupeAnnotationEntities(doc, spec, stats);
                 ApplyTableStyles(doc, spec, stats);
 
                 string dir = Path.GetDirectoryName(targetPath);

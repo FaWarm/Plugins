@@ -44,12 +44,12 @@ $refs = @(
   (Join-Path $swRedist "SolidWorks.Interop.swpublished.dll")
 ) | ForEach-Object { "/r:$_" }
 
-foreach ($name in @("CoreSmoke", "PaneSmoke", "PaneLive", "LiveSmoke", "AcadSharpSmoke", "FrameDiag", "DimColorDiag", "BlockApiProbe", "_OpenKeep", "LayoutProbe", "PerViewLayoutProbe", "RegionProbe", "TemplateProbe", "RegionScanProbe", "TextProbe", "CheckProbe", "PageProbe", "PageScopeProbe", "MultiSheetProbe", "BatchProbe", "SwApiProbe", "QuickOpenProbe", "CrossFrame", "TableProbe", "EvidenceProbe")) {
+foreach ($name in @("CoreSmoke", "PaneSmoke", "PaneLive", "LiveSmoke", "AcadSharpSmoke", "FrameDiag", "DimColorDiag", "BlockApiProbe", "CadApiProbe", "BlockStatDiag", "_OpenKeep", "LayoutProbe", "PerViewLayoutProbe", "RegionProbe", "TemplateProbe", "RegionScanProbe", "TextProbe", "CheckProbe", "PageProbe", "PageScopeProbe", "MultiSheetProbe", "BatchProbe", "SwApiProbe", "QuickOpenProbe", "CrossFrame", "TableProbe", "EvidenceProbe")) {
   $exe = Join-Path $outDir ($name + ".exe")
   $args = @("/nologo", "/target:exe", "/codepage:65001", "/platform:x64", "/out:$exe") +
           $refs + (Join-Path $PSScriptRoot ("Tests\" + $name + ".cs"))
-  & $csc $args
-  if ($LASTEXITCODE -ne 0) { throw "$name csc failed: $LASTEXITCODE" }
+  $compilerOut = & $csc $args 2>&1
+  if ($LASTEXITCODE -ne 0) { $compilerOut | Select-Object -First 12; throw "$name csc failed: $LASTEXITCODE" }
 }
 
 foreach ($name in @("SolidWorks.Interop.sldworks.dll", "SolidWorks.Interop.swconst.dll", "SolidWorks.Interop.swpublished.dll")) {
