@@ -5,14 +5,15 @@
     python tools/selfcheck.py <导出的DWG> <spec.json> [bin目录]
 
 检查项（逐项 PASS/FAIL，末尾汇总）：
-  A 配置完整性   spec 必需键、15 图层 text_color、标注/文字样式字段
+  A 配置完整性   spec 必需键、15 图层 text_color/text_font/text_bigfont/text_height/text_width/text_oblique、标注/文字样式字段
   B 归层/图框    外框层/内框层各 4 线、图框层残留、0 层几何归位
   C 线宽         01粗实线层 W50、内框层 W100、外框层 W50、实体 ByLayer
   D 文本颜色     08标注层/09引线层/11文本层文字按各自 text_color；
                  其余层 256=随层；DIMENSION 块内文字显式色
-  E 字体         文字样式 source-first 或配置字体、无 XDATA 旧字体缓存
+  E 字体         文字样式 source-first 或配置字体、无 XDATA 旧字体缓存；
+                 图层级字体/大字体/字高/宽度/倾斜覆盖（标注层同步 DIMSTYLE）
   F 标注样式     dimclrt=配置色、小数位、去尾 0、DIMSCALE/LTSCALE
-  G 数值/去重    尺寸文字无多余尾 0、无重复标注实体
+  G 数值/去重    尺寸文字无多余尾 0、无重复标注实体、图层文本样式后处理已执行
   H 图框外清理   无图框外残留实体（实体数低于原始样本）
 
 依赖：bin/FrameDiag.exe、bin/DimColorDiag.exe、bin/AcadSharpSmoke.exe（诊断工具随源码构建）。
@@ -110,6 +111,28 @@ def main():
           ("font_kind", "font_file", "shx_font", "shx_bigfont")),
           "font_kind=%s" % txt.get("font_kind"))
 
+    def layer_style_valid(v):
+        if not isinstance(v, dict):
+            return False
+        for k in ("text_font", "text_bigfont", "text_height", "text_width", "text_oblique"):
+            if k not in v:
+                return False
+        if not isinstance(v.get("text_font"), str) or not isinstance(v.get("text_bigfont"), str):
+            return False
+        th, tw, to = v.get("text_height"), v.get("text_width"), v.get("text_oblique")
+        if not isinstance(th, (int, float)) or not (th == 0 or 0 < th <= 500):
+            return False
+        if not isinstance(tw, (int, float)) or not (tw == 0 or 0.1 <= tw <= 10):
+            return False
+        if not isinstance(to, (int, float)) or not (to == -999 or -85 <= to <= 85):
+            return False
+        return True
+
+    bad_style = [n for n, v in layers.items() if not layer_style_valid(v)]
+    check("A5 每图层文本样式字段齐全合法", not bad_style,
+          ("异常层: " + ",".join(bad_style)) if bad_style else
+          "text_font/text_bigfont/text_height/text_width/text_oblique 全部合法")
+
     # ---- FrameDiag 全量输出（含图层表 + 全部实体）----
     full = run("FrameDiag.exe", dwg, "外框层")
     m = re.search(r"LAYERS=(\d+)\s+ENTITIES=(\d+)", full)
@@ -201,6 +224,102 @@ def main():
     check("E1 文字字体配置非空", bool(txt.get("font_file")) or bool(txt.get("shx_font")),
           "font=%s shx=%s" % (txt.get("font_file"), txt.get("shx_font")))
 
+    # E2 图层级字体/字高/宽度/倾斜（配置了覆盖的图层才校验；留空=继承全局/源样式）。
+    # TEXTSTYLE 行由 FrameDiag 输出 style -> font/bigfont/width/oblique；对每个被覆盖图层读取该层文字实体。
+    style_table = {}
+    for line in full.splitlines():
+        mm = re.match(r"TEXTSTYLE name=(.+?) font=(\S*) bigfont=(\S*) width=([-\d.]+) oblique=([-\d.]+) height=([-\d.]+)", line)
+        if mm:
+            style_table[mm.group(1)] = {
+                "font": mm.group(2).lower(), "bigfont": mm.group(3).lower(),
+                "width": float(mm.group(4)), "oblique": float(mm.group(5))
+            }
+    hm_e2 = re.search(r"HEADER DIMSCALE=([\d.]+)\s+LTSCALE=([\d.]+)", full)
+    factor_e2 = float(hm_e2.group(1)) if hm_e2 else 1.0
+    if factor_e2 <= 0:
+        factor_e2 = 1.0
+    overridden = []
+    for n, v in layers.items():
+        if not isinstance(v, dict):
+            continue
+        if (v.get("text_font") or v.get("text_bigfont") or (v.get("text_height") or 0) > 0
+                or (v.get("text_width") or 0) > 0 or v.get("text_oblique", -999) != -999):
+            overridden.append(n)
+    style_problems = []
+    checked_entities = 0
+    for n in overridden:
+        v = layers[n]
+        want_font = (v.get("text_font") or "").strip().lower()
+        want_big = (v.get("text_bigfont") or "").strip().lower()
+        want_h = float(v.get("text_height") or 0)
+        want_w = float(v.get("text_width") or 0)
+        want_o = float(v.get("text_oblique", -999))
+        lout = run("FrameDiag.exe", dwg, n)
+        current = None
+        heights = []
+        refs = []
+        for line in lout.splitlines():
+            if line.strip().startswith("--- ENT"):
+                mm = re.search(r"type=(\w+)", line)
+                current = mm.group(1) if mm else None
+                if current in ("MText", "Text"):
+                    continue
+            mm = re.search(r"STYLE_REF=(\S+)", line)
+            if mm and current in ("MText", "Text"):
+                refs.append(mm.group(1))
+            mm = re.search(r"^\s+Height=([-\d.]+)", line)
+            if mm and current in ("MText", "Text"):
+                heights.append(float(mm.group(1)))
+        if refs or heights:
+            checked_entities += len(refs)
+            for ref in refs:
+                st = style_table.get(ref)
+                if st is None:
+                    style_problems.append("%s 文字样式不存在:%s" % (n, ref))
+                    continue
+                if want_font and st["font"] != want_font:
+                    style_problems.append("%s 字体=%s 期望=%s" % (n, st["font"] or "(空)", want_font))
+                if want_big and st["bigfont"] != want_big:
+                    style_problems.append("%s 大字体=%s 期望=%s" % (n, st["bigfont"] or "(空)", want_big))
+                if want_w > 0 and abs(st["width"] - want_w) > 0.01:
+                    style_problems.append("%s 宽度=%.3f 期望=%.3f" % (n, st["width"], want_w))
+                if want_o != -999 and abs(st["oblique"] - want_o) > 0.01:
+                    style_problems.append("%s 倾斜=%.3f 期望=%.3f" % (n, st["oblique"], want_o))
+            if want_h > 0:
+                expect_h = want_h * factor_e2
+                for h in heights:
+                    if abs(h - expect_h) > 0.05:
+                        style_problems.append("%s 字高=%.3f 期望=%.3f" % (n, h, expect_h))
+                        break
+        # 标注层：DIMSTYLE textStyle/textHeight 同步（dimtxt 为纸面 mm，不再乘比例）
+        if n == "08标注层" and ("text_font" in v or want_h > 0):
+            dim_lines = [l for l in dim_diag.splitlines()
+                         if l.startswith("STYLE name=SLDDIMSTYLE")]
+            if not dim_lines:
+                style_problems.append("08标注层 未找到 SLDDIMSTYLE 样式")
+            for l in dim_lines:
+                ms = re.search(r"textStyle=(\S+)\s+textHeight=([-\d.]+)", l)
+                if not ms:
+                    style_problems.append("08标注层 标注样式缺少文字样式/字高输出")
+                    break
+                if want_font:
+                    st = style_table.get(ms.group(1))
+                    if st is None or st["font"] != want_font:
+                        style_problems.append("08标注层 标注样式文字字体=%s 期望=%s" %
+                                              (st["font"] if st else "?", want_font))
+                        break
+                if want_h > 0 and abs(float(ms.group(2)) - want_h) > 0.01:
+                    style_problems.append("08标注层 标注样式字高=%s 期望=%.2f" % (ms.group(2), want_h))
+                    break
+    if overridden:
+        detail = "覆盖层 %s，校验文字实体 %d" % (",".join(overridden), checked_entities)
+        if not checked_entities and not style_problems:
+            detail += "（均无直接文字实体，检查标注/样式）"
+    else:
+        detail = "各层留空继承全局/源样式（无图层级覆盖）"
+    check("E2 图层文本字体/字高/宽度/倾斜生效", not style_problems,
+          ("；".join(style_problems[:4])) if style_problems else detail)
+
     # ---- F 标注样式 / 比例 ----
     check("F1 小数位/去尾0", dim.get("decimals") in (0, 1, 2, 3)
           and dim.get("zero_suppress") in (0, 8, 10),
@@ -232,6 +351,10 @@ def main():
               "dup_removed=%d" % stat("dup_removed"))
         check("G3 图层文本色后处理已执行", stat("layer_text_color") >= 0,
               "layer_text_color=%d" % stat("layer_text_color"))
+        check("G5 图层文本样式后处理已执行", stat("layer_text_style") >= 0,
+              "layer_text_style=%d styled=%d height=%d dimstyle=%d" % (
+                  stat("layer_text_style"), stat("layer_text_styled_entities"),
+                  stat("layer_text_height_entities"), stat("layer_dimstyle_text")))
         mverify = re.search(r"VERIFY_OK=(\w+)", smoke)
         check("G4 导出后核验 PASS", bool(mverify and mverify.group(1) == "True"),
               "VERIFY_OK=" + (mverify.group(1) if mverify else "?"))

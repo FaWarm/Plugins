@@ -679,6 +679,210 @@ namespace SwDrawingToolsAddin
             stats.Append("layer_text_color=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
+        // 按图层配置文本样式（复刻 UI「图层/颜色/线型」→ 文本字体/大字体/字高/宽度/倾斜列）。
+        // 每个配置了样式的图层生成独立 TextStyle（SLDLAYER_TEXT_n），该层所有 TEXT/MTEXT（含人工标注、
+        // DIMENSION 关联 anonymous block 内文字）切换为该样式并按配置改字高；标注层额外同步 DIMSTYLE 的
+        // 文字样式/字高（dimtxt 为纸面 mm，DIMSCALE 再放大；实体字高按图纸比例放大）。
+        // 未配置的图层不建样式、不改实体，保持原排版。
+        private const string LayerTextStylePrefix = "SLDLAYER_TEXT_";
+        private const double LayerObliqueInherit = -999;
+
+        private static TextStyle FindTextStyle(CadDocument doc, string name)
+        {
+            foreach (TextStyle item in doc.TextStyles)
+                if (string.Equals(item.Name, name, StringComparison.OrdinalIgnoreCase)) return item;
+            return null;
+        }
+
+        private static string NextLayerTextStyleName(CadDocument doc, int seq)
+        {
+            int n = seq;
+            while (FindTextStyle(doc, LayerTextStylePrefix + n.ToString(CultureInfo.InvariantCulture)) != null) n++;
+            return LayerTextStylePrefix + n.ToString(CultureInfo.InvariantCulture);
+        }
+
+        private static void ApplyLayerTextStyles(CadDocument doc, object spec, double scale, StringBuilder stats)
+        {
+            object layersNode;
+            if (!AsDict(spec).TryGetValue("layers", out layersNode)) return;
+            Dictionary<string, object> layers = AsDict(layersNode);
+            if (layers.Count == 0) return;
+
+            double factor = scale > 0 ? scale : 1.0;
+            int styleCount = 0, styleEntities = 0, heightEntities = 0, dimStylesChanged = 0;
+
+            int seq = 0;
+            foreach (KeyValuePair<string, object> kv in layers)
+            {
+                string layerName = kv.Key;
+                object cfg = kv.Value;
+                string font = (Str(cfg, "text_font", "") ?? "").Trim();
+                string bigFont = (Str(cfg, "text_bigfont", "") ?? "").Trim();
+                double height = Num(cfg, "text_height", 0);
+                if (height < 0 || height > 500) height = 0;
+                double width = Num(cfg, "text_width", 0);
+                if (width < 0.1 || width > 10) width = 0;
+                double oblique = Num(cfg, "text_oblique", LayerObliqueInherit);
+                if (oblique < -85 || oblique > 85) oblique = LayerObliqueInherit;
+
+                bool hasFont = font.Length > 0 || bigFont.Length > 0;
+                bool hasHeight = height > 0;
+                bool hasShape = width > 0 || oblique > LayerObliqueInherit;
+                if (!hasFont && !hasHeight && !hasShape) continue;
+
+                // 以同层第一个文字实体的样式为基样式（保留其字体/宽度/倾斜/大字体等未覆盖项）。
+                TextStyle baseStyle = null;
+                bool hasLayerText = false;
+                foreach (BlockRecord br in doc.BlockRecords)
+                {
+                    foreach (Entity e in br.Entities)
+                    {
+                        if (!(e is TextEntity) && !(e is MText)) continue;
+                        if (!string.Equals(LayerName(e), layerName, StringComparison.OrdinalIgnoreCase)) continue;
+                        hasLayerText = true;
+                        if (baseStyle == null)
+                        {
+                            MText mtBase = e as MText;
+                            baseStyle = mtBase != null ? mtBase.Style : ((TextEntity)e).Style;
+                        }
+                        if (baseStyle != null) break;
+                    }
+                    if (baseStyle != null) break;
+                }
+                if (!hasLayerText) continue; // 该层没有文字实体，无需建样式/改字高
+
+                TextStyle layerStyle = null;
+                seq++;
+                if (hasFont || hasShape)
+                {
+                    string styleName = NextLayerTextStyleName(doc, seq);
+                    try
+                    {
+                        var created = new TextStyle(styleName);
+                        if (baseStyle != null)
+                        {
+                            created.Filename = baseStyle.Filename ?? "";
+                            created.BigFontFilename = baseStyle.BigFontFilename ?? "";
+                            created.Width = baseStyle.Width > 0 ? baseStyle.Width : 1.0;
+                            created.ObliqueAngle = baseStyle.ObliqueAngle;
+                        }
+                        else
+                        {
+                            created.Filename = "hyswlongfangsong.ttf";
+                            created.Width = 1.0;
+                            created.ObliqueAngle = 0.0;
+                        }
+                        // 样式本身不固定字高，字高由图层配置逐实体/DIMSTYLE 控制。
+                        created.Height = 0.0;
+                        created.LastHeight = 2.5;
+                        if (font.Length > 0) created.Filename = font;
+                        if (bigFont.Length > 0)
+                            created.BigFontFilename = bigFont;
+                        else if (font.Length > 0 &&
+                                 !font.EndsWith(".shx", StringComparison.OrdinalIgnoreCase))
+                            created.BigFontFilename = ""; // 改用 TTF 时不保留 SHX 大字体
+                        if (width > 0) created.Width = width;
+                        if (oblique > LayerObliqueInherit) created.ObliqueAngle = oblique;
+                        doc.TextStyles.Add(created);
+                        layerStyle = created;
+                        styleCount++;
+                    }
+                    catch (Exception exc)
+                    {
+                        ToolConfig.LogError("创建图层文字样式失败：" + layerName, exc);
+                        layerStyle = null;
+                    }
+                }
+
+                foreach (BlockRecord br in doc.BlockRecords)
+                {
+                    foreach (Entity e in br.Entities)
+                    {
+                        if (!(e is TextEntity) && !(e is MText)) continue;
+                        if (!string.Equals(LayerName(e), layerName, StringComparison.OrdinalIgnoreCase)) continue;
+                        try
+                        {
+                            if (layerStyle != null)
+                            {
+                                MText mt = e as MText;
+                                if (mt != null)
+                                {
+                                    if (!ReferenceEquals(mt.Style, layerStyle)) { mt.Style = layerStyle; styleEntities++; }
+                                }
+                                else
+                                {
+                                    TextEntity te = (TextEntity)e;
+                                    if (!ReferenceEquals(te.Style, layerStyle)) { te.Style = layerStyle; styleEntities++; }
+                                }
+                            }
+                            if (hasHeight)
+                            {
+                                double target = height * factor;
+                                MText mt2 = e as MText;
+                                if (mt2 != null)
+                                {
+                                    if (Math.Abs(mt2.Height - target) > 1e-6) { mt2.Height = target; heightEntities++; }
+                                }
+                                else
+                                {
+                                    TextEntity te2 = (TextEntity)e;
+                                    if (Math.Abs(te2.Height - target) > 1e-6) { te2.Height = target; heightEntities++; }
+                                }
+                            }
+                        }
+                        catch (Exception) { }
+                    }
+                }
+
+                // 标注层的字体/字高同步到全部标注样式（dimtxt 为纸面高度，DIMSCALE 自动放大），
+                // 保证人工在 AutoCAD 新建标注（当前标注样式）与导出标注同字体同字号；
+                // 非标注层上的尺寸仅更新其实际引用的标注样式。
+                if (hasFont || hasHeight)
+                {
+                    var dimStyles = new HashSet<DimensionStyle>();
+                    if (string.Equals(layerName, LayerDim, StringComparison.OrdinalIgnoreCase))
+                    {
+                        foreach (DimensionStyle ds in doc.DimensionStyles) dimStyles.Add(ds);
+                    }
+                    else
+                    {
+                        foreach (Entity e in doc.Entities)
+                        {
+                            Dimension dim = e as Dimension;
+                            if (dim == null || dim.Style == null) continue;
+                            if (!string.Equals(LayerName(e), layerName, StringComparison.OrdinalIgnoreCase)) continue;
+                            dimStyles.Add(dim.Style);
+                        }
+                    }
+                    foreach (DimensionStyle ds in dimStyles)
+                    {
+                        try
+                        {
+                            bool changed = false;
+                            if (layerStyle != null)
+                            {
+                                ds.Style = layerStyle;
+                                changed = true;
+                            }
+                            if (hasHeight && Math.Abs(ds.TextHeight - height) > 1e-6)
+                            {
+                                ds.TextHeight = height;
+                                changed = true;
+                            }
+                            if (changed) dimStylesChanged++;
+                        }
+                        catch (Exception) { }
+                    }
+                }
+            }
+
+            stats.Append("layer_text_style=").Append(styleCount.ToString(CultureInfo.InvariantCulture))
+                 .Append(";layer_text_styled_entities=").Append(styleEntities.ToString(CultureInfo.InvariantCulture))
+                 .Append(";layer_text_height_entities=").Append(heightEntities.ToString(CultureInfo.InvariantCulture))
+                 .Append(";layer_dimstyle_text=").Append(dimStylesChanged.ToString(CultureInfo.InvariantCulture))
+                 .Append(";");
+        }
+
         private static void ApplyTextStyles(CadDocument doc, object spec, StringBuilder stats)
         {
             object textNode;
@@ -1060,6 +1264,8 @@ namespace SwDrawingToolsAddin
                 ApplyTemplateDimStyles(doc, spec, scale, stats);
                 ApplyTemplateTextStyles(doc, spec, stats);
                 ApplyDrawingScaleVars(doc, spec, dimNode, scale, stats);
+                // 按图层字体/字高/宽度/倾斜覆盖（在全局文字样式/模板标注样式/比例变量之后，图层配置优先）。
+                ApplyLayerTextStyles(doc, spec, scale, stats);
                 ApplyAnnotationTextColor(doc, spec, stats);
                 ApplyLayerTextColors(doc, spec, stats);
                 NormalizeDimensionText(doc, stats);

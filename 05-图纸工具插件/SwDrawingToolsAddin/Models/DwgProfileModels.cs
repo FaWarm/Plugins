@@ -58,12 +58,18 @@ namespace SwDrawingToolsAddin
         }
     }
 
-    /// <summary>映射编辑器中的图层行。图层名只读，颜色/文本颜色/线型/线宽可改。
-    /// TextColorId=256 表示随层 ByLayer；其他为 ACI 显式色，用于该图层上 TEXT/MTEXT 的导出颜色。</summary>
+    /// <summary>映射编辑器中的图层行。图层名只读，颜色/文本颜色/文本字体/字高/宽度/倾斜/线型/线宽可改。
+    /// TextColorId=256 表示随层 ByLayer；其他为 ACI 显式色，用于该图层上 TEXT/MTEXT 的导出颜色。
+    /// 文本字体/大字体/字高/宽度/倾斜留空（字高/宽度=0、倾斜=-1）表示继承全局/源样式，不覆盖原排版。</summary>
     public sealed class LayerMapRow : INotifyPropertyChanged
     {
         private int _colorId;
         private int _textColorId;
+        private string _textFont;
+        private string _textBigFont;
+        private string _textHeightText;
+        private string _textWidthText;
+        private string _textObliqueText;
         private string _linetype;
         private double _lineWeightMm;
         private string _description;
@@ -89,6 +95,71 @@ namespace SwDrawingToolsAddin
                 if (_textColorId == value) return;
                 _textColorId = value;
                 Notify("TextColorId");
+            }
+        }
+
+        /// <summary>该图层文字字体文件（如 simfang.ttf / gbenor.shx）；空=继承全局/源样式。</summary>
+        public string TextFont
+        {
+            get { return _textFont; }
+            set
+            {
+                value = value ?? "";
+                if (string.Equals(_textFont, value, StringComparison.Ordinal)) return;
+                _textFont = value;
+                Notify("TextFont");
+            }
+        }
+
+        /// <summary>SHX 大字体（如 gbcbig.shx）；空=继承/沿用原大字体。</summary>
+        public string TextBigFont
+        {
+            get { return _textBigFont; }
+            set
+            {
+                value = value ?? "";
+                if (string.Equals(_textBigFont, value, StringComparison.Ordinal)) return;
+                _textBigFont = value;
+                Notify("TextBigFont");
+            }
+        }
+
+        /// <summary>该图层文字高度（纸面 mm，导出按图纸比例放大）；空或 0=继承原字高。</summary>
+        public string TextHeightText
+        {
+            get { return _textHeightText; }
+            set
+            {
+                value = value ?? "";
+                if (string.Equals(_textHeightText, value, StringComparison.Ordinal)) return;
+                _textHeightText = value;
+                Notify("TextHeightText");
+            }
+        }
+
+        /// <summary>宽度因子；空或 0=继承原样式。</summary>
+        public string TextWidthText
+        {
+            get { return _textWidthText; }
+            set
+            {
+                value = value ?? "";
+                if (string.Equals(_textWidthText, value, StringComparison.Ordinal)) return;
+                _textWidthText = value;
+                Notify("TextWidthText");
+            }
+        }
+
+        /// <summary>倾斜角（度）；空=继承原样式（0 为显式正体）。</summary>
+        public string TextObliqueText
+        {
+            get { return _textObliqueText; }
+            set
+            {
+                value = value ?? "";
+                if (string.Equals(_textObliqueText, value, StringComparison.Ordinal)) return;
+                _textObliqueText = value;
+                Notify("TextObliqueText");
             }
         }
 

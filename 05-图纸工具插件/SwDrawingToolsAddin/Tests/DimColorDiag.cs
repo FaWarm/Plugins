@@ -22,7 +22,9 @@ internal static class DimColorDiag
         Console.WriteLine("=== DIMSTYLES (textColor) ===");
         foreach (DimensionStyle s in doc.DimensionStyles)
             Console.WriteLine("STYLE name=" + s.Name + " textColor=" + s.TextColor.Index +
-                " dimLineColor=" + s.DimensionLineColor.Index + " extLineColor=" + s.ExtensionLineColor.Index);
+                " dimLineColor=" + s.DimensionLineColor.Index + " extLineColor=" + s.ExtensionLineColor.Index +
+                " textStyle=" + (s.Style == null ? "?" : s.Style.Name) +
+                " textHeight=" + s.TextHeight.ToString("0.###", Inv));
 
         Console.WriteLine("=== DIMENSION ENTITIES ===");
         int n = 0, withBlock = 0;

@@ -570,6 +570,25 @@ namespace SwDrawingToolsAddin.Smoke
             center.ColorId = 5;
             center.LineWeightMm = 0.35;
 
+            // 图层文本样式字段：字体/大字体/字高/宽度/倾斜应可读写并校验范围。
+            LayerMapRow textLayer = FindRow(layers, r => r.Name == "11文本层");
+            Check(textLayer != null, "配置中缺少 11文本层。");
+            textLayer.TextFont = "simfang.ttf";
+            textLayer.TextBigFont = "gbcbig.shx";
+            textLayer.TextHeightText = "4";
+            textLayer.TextWidthText = "0.9";
+            textLayer.TextObliqueText = "0";
+            Check(string.IsNullOrEmpty(DwgProfileService.Validate(fonts, layers)),
+                "合法图层文本样式不应报校验错误。");
+            textLayer.TextWidthText = "0.05";
+            Check(!string.IsNullOrEmpty(DwgProfileService.Validate(fonts, layers)),
+                "图层宽度因子超范围（0.05）应报校验错误。");
+            textLayer.TextHeightText = "600";
+            textLayer.TextWidthText = "0.9";
+            Check(!string.IsNullOrEmpty(DwgProfileService.Validate(fonts, layers)),
+                "图层字高超范围（600mm）应报校验错误。");
+            textLayer.TextHeightText = "4";
+
             FontMapRow hz = FindRow(fonts, r => r.CadFont == "hztxt");
             Check(hz != null, "配置中缺少 hztxt 字体映射。");
             hz.WindowsFont = "SmokeFont";
@@ -620,6 +639,12 @@ namespace SwDrawingToolsAddin.Smoke
                   "活动样式后处理配置缺少国标图层颜色/线型/线宽和内/外框层；实际：" + activePolish);
             Check(activePolish.Contains("\"text_color\": 2"),
                   "标注文本颜色未设为黄色（ACI 2）；实际：" + activePolish);
+            Check(activePolish.Contains("\"text_font\": \"simfang.ttf\"") &&
+                  activePolish.Contains("\"text_bigfont\": \"gbcbig.shx\"") &&
+                  activePolish.Contains("\"text_height\": 4") &&
+                  activePolish.Contains("\"text_width\": 0.9") &&
+                  activePolish.Contains("\"text_oblique\": 0"),
+                  "活动样式后处理配置缺少图层文本字体/字高/宽度/倾斜；实际：" + activePolish);
             // 回归：text/dim 对象键必须有引号，否则 Python json.load 失败、后处理整条链路被跳过。
             var parsedPolish = ToolsJson.ParseAny(activePolish) as Dictionary<string, object>;
             Check(parsedPolish != null && parsedPolish.ContainsKey("text") && parsedPolish.ContainsKey("dim"),
@@ -638,6 +663,12 @@ namespace SwDrawingToolsAddin.Smoke
             Check(activeJson.Contains("SmokeFont"), "活动配置未保存新字体。");
             Check(activeJson.Contains("\"output_font\": \"SimSun\""), "活动配置未保存输出字体。");
             Check(activeJson.Contains("\"lineweight\": 0.35"), "活动配置未保存新线宽。");
+            Check(activeJson.Contains("\"text_font\": \"simfang.ttf\"") &&
+                  activeJson.Contains("\"text_bigfont\": \"gbcbig.shx\"") &&
+                  activeJson.Contains("\"text_height\": 4") &&
+                  activeJson.Contains("\"text_width\": 0.9") &&
+                  activeJson.Contains("\"text_oblique\": 0"),
+                  "活动配置未保存图层文本字体/字高/宽度/倾斜。");
             string activeLineWeights = File.ReadAllText(applied.LineWeightsPath, Encoding.UTF8);
             Check(activeLineWeights.Contains("\"05中心线层\": 0.35"), "活动线宽文件未使用新线宽。");
 

@@ -95,6 +95,12 @@ namespace SwDrawingToolsAddin.Smoke
                 Check(FindWindow<Button>(mapping, "CloseButton") != null, "弹窗缺少关闭按钮。");
                 Check(FindWindow<DataGrid>(mapping, "LayerGrid") != null, "弹窗缺少图层映射列表。");
                 Check(FindWindow<DataGridComboBoxColumn>(mapping, "LayerLineWeightColumn") != null, "弹窗缺少图层线宽选择列。");
+                Check(FindWindow<DataGridComboBoxColumn>(mapping, "LayerTextColorColumn") != null, "弹窗缺少图层文本颜色列。");
+                Check(FindWindow<DataGridTextColumn>(mapping, "LayerTextFontColumn") != null, "弹窗缺少图层文本字体列。");
+                Check(FindWindow<DataGridTextColumn>(mapping, "LayerTextBigFontColumn") != null, "弹窗缺少图层大字体列。");
+                Check(FindWindow<DataGridTextColumn>(mapping, "LayerTextHeightColumn") != null, "弹窗缺少图层文本字高列。");
+                Check(FindWindow<DataGridTextColumn>(mapping, "LayerTextWidthColumn") != null, "弹窗缺少图层文本宽度因子列。");
+                Check(FindWindow<DataGridTextColumn>(mapping, "LayerTextObliqueColumn") != null, "弹窗缺少图层文本倾斜角列。");
                 Check(FindWindow<DataGrid>(mapping, "FontGrid") != null, "弹窗缺少字体映射列表。");
                 Check(FindWindow<DataGrid>(mapping, "EntityGrid") != null, "弹窗缺少实体图层映射列表。");
                 Check(FindWindow<CheckBox>(mapping, "PostEnabledCheck") != null, "弹窗缺少样式后处理开关。");

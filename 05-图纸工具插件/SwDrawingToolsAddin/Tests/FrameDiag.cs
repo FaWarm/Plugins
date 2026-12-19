@@ -32,6 +32,13 @@ internal static class FrameDiag
         Console.WriteLine("LAYERS=" + doc.Layers.Count + " ENTITIES=" + doc.Entities.Count);
         foreach (Layer l in doc.Layers)
             Console.WriteLine("LAYER name=" + l.Name + " lw=" + l.LineWeight + " color=" + l.Color.Index + " lt=" + (l.LineType == null ? "?" : l.LineType.Name));
+        // 文字样式表：自检/回归核验按图层字体、大字体、宽度、倾斜是否生效。
+        foreach (TextStyle st in doc.TextStyles)
+            Console.WriteLine("TEXTSTYLE name=" + st.Name + " font=" + (st.Filename ?? "") +
+                " bigfont=" + (st.BigFontFilename ?? "") +
+                " width=" + st.Width.ToString("0.###", Inv) +
+                " oblique=" + st.ObliqueAngle.ToString("0.###", Inv) +
+                " height=" + st.Height.ToString("0.###", Inv));
 
         int n = 0;
         double minX = double.MaxValue, minY = double.MaxValue, maxX = double.MinValue, maxY = double.MinValue;
@@ -41,6 +48,13 @@ internal static class FrameDiag
             if (!string.Equals(ln, layerFilter, StringComparison.OrdinalIgnoreCase)) continue;
             n++;
             Console.WriteLine("--- ENT#" + n + " type=" + e.GetType().Name + " lw=" + e.LineWeight + " color=" + e.Color.Index);
+            // 文字实体额外输出所引用样式名（字体由 TEXTSTYLE 行解释），供自检核验按层字体。
+            TextEntity teRef = e as TextEntity;
+            MText mtRef = e as MText;
+            if (teRef != null)
+                Console.WriteLine("  STYLE_REF=" + (teRef.Style == null ? "?" : teRef.Style.Name));
+            else if (mtRef != null)
+                Console.WriteLine("  STYLE_REF=" + (mtRef.Style == null ? "?" : mtRef.Style.Name));
             DumpProps(e, ref minX, ref minY, ref maxX, ref maxY);
         }
         Console.WriteLine("FRAME_COUNT=" + n);

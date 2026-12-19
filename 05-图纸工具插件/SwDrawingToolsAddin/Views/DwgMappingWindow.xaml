@@ -2,8 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:SwDrawingToolsAddin"
-        Title="DWG 映射设置" Height="720" Width="980"
-        MinHeight="560" MinWidth="780"
+        Title="DWG 映射设置" Height="720" Width="1320"
+        MinHeight="560" MinWidth="1080"
         WindowStartupLocation="CenterScreen"
         Loaded="Window_Loaded">
     <Window.Resources>
@@ -25,7 +25,7 @@
 
         <StackPanel Grid.Row="0" Margin="0,0,0,8">
             <TextBlock Text="DWG 映射与样式" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Text1}"/>
-            <TextBlock Text="映射项可直接调整（含图层线宽、文本颜色）。文本颜色=256 随层时文字取线色；设为 ACI 则该图层所有文字（含人工标注）导出为该色。修改后点“立即应用”，下一次导出即使用新值。"
+            <TextBlock Text="映射项可直接调整（含图层线宽、文本颜色、文本字体/大字体/字高/宽度/倾斜）。文本颜色=256 随层时文字取线色；设为 ACI 则该图层所有文字（含人工标注）导出为该色。字体/字高/宽度/倾斜留空表示继承全局/源样式；字高为纸面 mm（导出按图纸比例放大），标注层同步标注样式字高。修改后点“立即应用”，下一次导出即使用新值。"
                        Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,2,0,0"/>
         </StackPanel>
 
@@ -92,14 +92,19 @@
                           CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                           Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="图层名" Binding="{Binding Name}" Width="130" IsReadOnly="True"/>
-                        <DataGridComboBoxColumn x:Name="LayerColorColumn" Header="线色 ACI" Width="110"
+                        <DataGridTextColumn Header="图层名" Binding="{Binding Name}" Width="105" IsReadOnly="True"/>
+                        <DataGridComboBoxColumn x:Name="LayerColorColumn" Header="线色 ACI" Width="85"
                                                 SelectedValueBinding="{Binding ColorId}" SelectedValuePath="Id" DisplayMemberPath="Label"/>
-                        <DataGridComboBoxColumn x:Name="LayerTextColorColumn" Header="文本颜色" Width="150"
+                        <DataGridComboBoxColumn x:Name="LayerTextColorColumn" Header="文本颜色" Width="120"
                                                 SelectedValueBinding="{Binding TextColorId}" SelectedValuePath="Id" DisplayMemberPath="Label"/>
-                        <DataGridComboBoxColumn x:Name="LayerLinetypeColumn" Header="线型" Width="110"
+                        <DataGridTextColumn x:Name="LayerTextFontColumn" Header="文本字体（空=继承）" Binding="{Binding TextFont}" Width="150"/>
+                        <DataGridTextColumn x:Name="LayerTextBigFontColumn" Header="大字体（空=继承）" Binding="{Binding TextBigFont}" Width="115"/>
+                        <DataGridTextColumn x:Name="LayerTextHeightColumn" Header="字高 mm" Binding="{Binding TextHeightText}" Width="65"/>
+                        <DataGridTextColumn x:Name="LayerTextWidthColumn" Header="宽度因子" Binding="{Binding TextWidthText}" Width="65"/>
+                        <DataGridTextColumn x:Name="LayerTextObliqueColumn" Header="倾斜°" Binding="{Binding TextObliqueText}" Width="55"/>
+                        <DataGridComboBoxColumn x:Name="LayerLinetypeColumn" Header="线型" Width="90"
                                                 SelectedItemBinding="{Binding Linetype, UpdateSourceTrigger=PropertyChanged}"/>
-                        <DataGridComboBoxColumn x:Name="LayerLineWeightColumn" Header="线宽 mm" Width="130"
+                        <DataGridComboBoxColumn x:Name="LayerLineWeightColumn" Header="线宽 mm" Width="100"
                                                 SelectedValueBinding="{Binding LineWeightMm}" SelectedValuePath="Mm" DisplayMemberPath="Label"/>
                         <DataGridTextColumn Header="说明" Binding="{Binding Description}" Width="*"/>
                     </DataGrid.Columns>

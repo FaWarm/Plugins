@@ -561,6 +561,18 @@ namespace SwDrawingToolsAddin
                     textColor = DefaultTextColorForLayer(name);
                 if (textColor < 0 || textColor > 256) textColor = 256;
                 EnsureTextColor(textColor);
+                // 每图层文本样式：字体/大字体/字高/宽度/倾斜；缺省=继承（不覆盖原排版）。
+                string textFont = (ToolsJson.Str(raw, "text_font", "") ?? "").Trim();
+                string textBigFont = (ToolsJson.Str(raw, "text_bigfont", "") ?? "").Trim();
+                double textHeight = ToolsJson.Num(raw, "text_height", 0);
+                string textHeightText = (textHeight > 0 && textHeight <= 500)
+                    ? FormatNumber(textHeight) : "";
+                double textWidth = ToolsJson.Num(raw, "text_width", 0);
+                string textWidthText = (textWidth >= 0.1 && textWidth <= 10)
+                    ? FormatNumber(textWidth) : "";
+                double textOblique = ToolsJson.Num(raw, "text_oblique", -999);
+                string textObliqueText = (textOblique >= -85 && textOblique <= 85)
+                    ? FormatNumber(textOblique) : "";
                 string description = ToolsJson.Str(raw, "description", "");
                 double lineWeight = ToolsJson.Num(raw, "lineweight", -1);
                 if (lineWeight < 0 || lineWeight > 10)
@@ -571,6 +583,11 @@ namespace SwDrawingToolsAddin
                     Name = name,
                     ColorId = color,
                     TextColorId = textColor,
+                    TextFont = textFont,
+                    TextBigFont = textBigFont,
+                    TextHeightText = textHeightText,
+                    TextWidthText = textWidthText,
+                    TextObliqueText = textObliqueText,
                     Linetype = ToolsJson.Str(raw, "linetype", "Continuous"),
                     LineWeightMm = lineWeight,
                     Description = description
@@ -958,8 +975,57 @@ namespace SwDrawingToolsAddin
             {
                 if (row.LineWeightMm < 0 || row.LineWeightMm > 10)
                     return "图层线宽必须在 0 到 10 mm 之间（图层：" + row.Name + "）。";
+                double ignored;
+                if (!string.IsNullOrWhiteSpace(row.TextHeightText) &&
+                    (!double.TryParse(row.TextHeightText.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out ignored) ||
+                     ignored <= 0 || ignored > 500))
+                    return "图层文本字高必须是大于 0 且不超过 500 的毫米数，留空表示继承（图层：" + row.Name + "）。";
+                if (!string.IsNullOrWhiteSpace(row.TextWidthText) &&
+                    (!double.TryParse(row.TextWidthText.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out ignored) ||
+                     ignored < 0.1 || ignored > 10))
+                    return "图层文本宽度因子必须在 0.1 到 10 之间，留空表示继承（图层：" + row.Name + "）。";
+                if (!string.IsNullOrWhiteSpace(row.TextObliqueText) &&
+                    (!double.TryParse(row.TextObliqueText.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out ignored) ||
+                     ignored < -85 || ignored > 85))
+                    return "图层文本倾斜角必须在 -85 到 85 度之间，留空表示继承（图层：" + row.Name + "）。";
+                string fontError = ValidateFontName(row.TextFont, "文本字体", row.Name);
+                if (!string.IsNullOrEmpty(fontError)) return fontError;
+                fontError = ValidateFontName(row.TextBigFont, "大字体", row.Name);
+                if (!string.IsNullOrEmpty(fontError)) return fontError;
             }
             return null;
+        }
+
+        private static string ValidateFontName(string font, string fieldLabel, string layerName)
+        {
+            if (string.IsNullOrWhiteSpace(font)) return null;
+            string trimmed = font.Trim();
+            if (trimmed.Length > 120)
+                return "图层" + fieldLabel + "名称过长（图层：" + layerName + "）。";
+            foreach (char c in Path.GetInvalidFileNameChars())
+            {
+                if (trimmed.IndexOf(c) >= 0)
+                    return "图层" + fieldLabel + "不能包含路径或非法字符（图层：" + layerName + "）。";
+            }
+            return null;
+        }
+
+        private static double ParseLayerNumber(string text, double min, double max, double fallback)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return fallback;
+            double value;
+            if (!double.TryParse(text.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out value))
+                return fallback;
+            if (value < min || value > max) return fallback;
+            return value;
+        }
+
+        // text_oblique 的 -999 为「继承」哨兵（合法倾斜角为 -85..85，含显式 0 正体）。
+        internal const double ObliqueInheritSentinel = -999;
+
+        private static string TrimFont(string value)
+        {
+            return (value ?? "").Trim();
         }
 
         public static void Write(object profile,
@@ -979,11 +1045,19 @@ namespace SwDrawingToolsAddin
                     LayerMapRow row = layers[i];
                     int textColor = row.TextColorId;
                     if (textColor < 0 || textColor > 256) textColor = 256;
+                    double textHeight = ParseLayerNumber(row.TextHeightText, 0.01, 500, 0);
+                    double textWidth = ParseLayerNumber(row.TextWidthText, 0.1, 10, 0);
+                    double textOblique = ParseLayerNumber(row.TextObliqueText, -85, 85, ObliqueInheritSentinel);
                     layerArray[i] = new Dictionary<string, object>
                     {
                         { "name", row.Name },
                         { "color", row.ColorId },
                         { "text_color", textColor },
+                        { "text_font", TrimFont(row.TextFont) },
+                        { "text_bigfont", TrimFont(row.TextBigFont) },
+                        { "text_height", textHeight },
+                        { "text_width", textWidth },
+                        { "text_oblique", textOblique },
                         { "linetype", string.IsNullOrEmpty(row.Linetype) ? "Continuous" : row.Linetype },
                         { "lineweight", row.LineWeightMm },
                         { "description", row.Description ?? "" }
@@ -1270,11 +1344,22 @@ namespace SwDrawingToolsAddin
                 string linetype = ToolsJson.Str(raw, "linetype", "Continuous");
                 if (string.IsNullOrEmpty(linetype)) linetype = "Continuous";
                 double mm = ToolsJson.Num(raw, "lineweight", 0.25);
+                double textHeight = ParseLayerNumber(ToolsJson.Str(raw, "text_height", ""), 0.01, 500, 0);
+                double textWidth = ParseLayerNumber(ToolsJson.Str(raw, "text_width", ""), 0.1, 10, 0);
+                double textOblique = ParseLayerNumber(ToolsJson.Str(raw, "text_oblique", ""), -85, 85,
+                    ObliqueInheritSentinel);
                 if (!first) sb.AppendLine(",");
                 sb.Append("    ");
                 WriteJsonString(sb, name);
                 sb.Append(": {\"color\": ").Append(color.ToString(CultureInfo.InvariantCulture))
                   .Append(", \"text_color\": ").Append(textColor.ToString(CultureInfo.InvariantCulture))
+                  .Append(", \"text_font\": ");
+                WriteJsonString(sb, TrimFont(ToolsJson.Str(raw, "text_font", "")));
+                sb.Append(", \"text_bigfont\": ");
+                WriteJsonString(sb, TrimFont(ToolsJson.Str(raw, "text_bigfont", "")));
+                sb.Append(", \"text_height\": ").Append(textHeight.ToString("0.##", CultureInfo.InvariantCulture))
+                  .Append(", \"text_width\": ").Append(textWidth.ToString("0.##", CultureInfo.InvariantCulture))
+                  .Append(", \"text_oblique\": ").Append(textOblique.ToString("0.##", CultureInfo.InvariantCulture))
                   .Append(", \"linetype\": ");
                 WriteJsonString(sb, linetype);
                 sb.Append(", \"lineweight\": ").Append(mm.ToString("0.##", CultureInfo.InvariantCulture))
