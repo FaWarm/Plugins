@@ -1,0 +1,8 @@
+Attached AutoCAD 24.0s (LMS Tech)
+Traceback (most recent call last):
+  File "D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\verify-manual-style\cad_defaults_check.py", line 8, in <module>
+    doc = app.Documents.Open(path, True)
+  File "C:\Users\yujia\AppData\Local\Temp\gen_py\3.15\AA9A2205-75AA-43AD-9138-1767F1BB5E0Cx0x1x0\IAcadDocuments.py", line 53, in Open
+    ret = self._oleobj_.InvokeTypes(1610743813, LCID, 1, (9, 0), ((8, 1), (12, 17), (12, 17)),Name
+    	, ReadOnly, Password)
+pywintypes.com_error: (-2147418111, '被呼叫方拒绝接收呼叫。', None, None)

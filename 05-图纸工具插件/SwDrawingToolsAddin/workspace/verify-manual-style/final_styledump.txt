@@ -1,0 +1,1020 @@
+=== HEADER ===
+  ArrowBlockName = 
+  AssociatedDimensions = True
+  CurrentDimensionStyle = DIMSTYLE:SLDDIMSTYLE3
+  CurrentDimensionStyleName = SLDDIMSTYLE3
+  CurrentTextStyle = STYLE:STANDARD
+  CurrentTextStyleName = STANDARD
+  DimensionAlternateDimensioningSuffix = 
+  DimensionAlternateUnitDecimalPlaces = 3
+  DimensionAlternateUnitDimensioning = False
+  DimensionAlternateUnitFormat = Decimal
+  DimensionAlternateUnitRounding = 0
+  DimensionAlternateUnitScaleFactor = 0.0393700787401575
+  DimensionAlternateUnitToleranceDecimalPlaces = 3
+  DimensionAlternateUnitToleranceZeroHandling = SuppressZeroFeetAndInches
+  DimensionAlternateUnitZeroHandling = SuppressZeroFeetAndInches
+  DimensionAltMzf = 100
+  DimensionAltMzs = 
+  DimensionAngularDimensionDecimalPlaces = 2
+  DimensionAngularUnit = DecimalDegrees
+  DimensionAngularZeroHandling = DisplayAll
+  DimensionArcLengthSymbolPosition = BeforeDimensionText
+  DimensionArrowSize = 3
+  DimensionAssociativity = CreateAssociativeDimensions
+  DimensionBlockName = 
+  DimensionBlockNameFirst = null
+  DimensionBlockNameSecond = null
+  DimensionCenterMarkSize = 2.5
+  DimensionCursorUpdate = False
+  DimensionDecimalPlaces = 2
+  DimensionDecimalSeparator = 4
+  DimensionDimensionTextArrowFit = BestFit
+  DimensionExtensionLineColor = ByLayer
+  DimensionExtensionLineExtension = 10
+  DimensionExtensionLineOffset = 0
+  DimensionFit = 0
+  DimensionFixedExtensionLineLength = 1
+  DimensionFractionFormat = Horizontal
+  DimensionGenerateTolerances = False
+  DimensionIsExtensionLineLengthFixed = False
+  DimensionJoggedRadiusDimensionTransverseSegmentAngle = 0.785398163397448
+  DimensionLimitsGeneration = False
+  DimensionLinearScaleFactor = 1
+  DimensionLinearUnitFormat = Decimal
+  DimensionLineColor = ByLayer
+  DimensionLineExtension = 0
+  DimensionLineGap = 7.62
+  DimensionLineIncrement = 3.75
+  DimensionLineType = ByBlock
+  DimensionLineWeight = ByBlock
+  DimensionMinusTolerance = 0
+  DimensionMzf = 100
+  DimensionMzs = 
+  DimensionPlusTolerance = 0
+  DimensionPostFix = 
+  DimensionRounding = 0
+  DimensionScaleFactor = 5
+  DimensionSeparateArrowBlocks = False
+  DimensionstyleOverrides = DIMSTYLE:override
+  DimensionSuppressFirstDimensionLine = False
+  DimensionSuppressFirstExtensionLine = False
+  DimensionSuppressOutsideExtensions = False
+  DimensionSuppressSecondDimensionLine = False
+  DimensionSuppressSecondExtensionLine = False
+  DimensionTex1 = ByBlock
+  DimensionTex2 = ByBlock
+  DimensionTextBackgroundColor = ByBlock
+  DimensionTextBackgroundFillMode = NoBackground
+  DimensionTextColor = Indexed Color:2
+  DimensionTextDirection = LeftToRight
+  DimensionTextHeight = 3.5
+  DimensionTextHorizontalAlignment = Centered
+  DimensionTextInsideExtensions = False
+  DimensionTextInsideHorizontal = True
+  DimensionTextMovement = MoveLineWithText
+  DimensionTextOutsideExtensions = True
+  DimensionTextOutsideHorizontal = True
+  DimensionTextStyle = STYLE:STANDARD
+  DimensionTextStyleName = STANDARD
+  DimensionTextVerticalAlignment = Above
+  DimensionTextVerticalPosition = 0
+  DimensionTickSize = 0
+  DimensionToleranceAlignment = Bottom
+  DimensionToleranceDecimalPlaces = 2
+  DimensionToleranceScaleFactor = 1
+  DimensionToleranceZeroHandling = SuppressZeroFeetAndInches
+  DimensionUnit = 2
+  DimensionZeroHandling = 10
+  TextHeightDefault = 17.5
+  UpdateDimensionsWhileDragging = True
+=== TEXT STYLES (10) ===
+  [STANDARD] file='HYSWLONGFANGSONG.TTF' big='' h=0 last=17.5 w=1 obl=0 flags=None
+  [SLDTEXTSTYLE0] file='HYSWLONGFANGSONG.TTF' big='' h=0 last=17.5 w=1 obl=0 flags=None
+  [SLDTEXTSTYLE1] file='HYSWLONGFANGSONG.TTF' big='' h=0 last=17.5 w=1 obl=0 flags=None
+  [SLDTEXTSTYLE2] file='HYSWLONGFANGSONG.TTF' big='' h=0 last=17.5 w=1 obl=0 flags=None
+  [SLDTEXTSTYLE3] file='SIMFANG.TTF' big='' h=0 last=17.5 w=1 obl=0 flags=None
+  [SLDTEXTSTYLE4] file='HYSWLONGFANGSONG.TTF' big='' h=0 last=17.5 w=1 obl=0 flags=None
+  [SLDTEXTSTYLE5] file='SIMSUN.TTC' big='' h=0 last=17.5 w=1 obl=0 flags=None
+  [SLDTEXTSTYLE6] file='仿宋_GB2312' big='' h=0 last=17.5 w=1 obl=0 flags=None
+  [SLDTEXTSTYLE7] file='仿宋_GB2312' big='' h=0 last=17.5 w=1 obl=0 flags=None
+  [SLDTEXTSTYLE8] file='长仿宋体' big='' h=0 last=17.5 w=1 obl=0 flags=None
+=== DIM STYLES (37) ===
+  [ISO-25] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE0] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE1] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE2] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE3] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE4] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE5] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post='<>'
+  [SLDDIMSTYLE6] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE7] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE8] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post='<>'
+  [SLDDIMSTYLE9] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE10] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE11] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE12] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE13] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE14] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE15] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE16] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE17] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE18] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE19] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE20] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE21] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE22] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE23] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE24] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE25] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE26] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE27] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE28] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE29] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE30] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE31] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE32] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE33] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [SLDDIMSTYLE34] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+  [Standard] txtsty=SLDTEXTSTYLE0/HYSWLONGFANGSONG.TTF dimtxt=3.5 dimscale=5 dec=2 clrd=0 clre=0 clrt=2 post=''
+=== LAYERS (16) ===
+  [0] color=7 lt=Continuous lw=W25 plot=True
+  [01粗实线层] color=7 lt=Continuous lw=W50 plot=True
+  [02细实线层] color=3 lt=Continuous lw=W30 plot=True
+  [03粗虚线层] color=7 lt=HIDDEN lw=W50 plot=True
+  [04细虚线层] color=2 lt=HIDDEN lw=W30 plot=True
+  [05中心线层] color=1 lt=CENTER lw=W30 plot=True
+  [06粗点画线层] color=246 lt=CENTER lw=W30 plot=True
+  [07细双点画线层] color=211 lt=PHANTOM lw=W30 plot=True
+  [08标注层] color=3 lt=Continuous lw=W30 plot=True
+  [09参考引线层] color=3 lt=Continuous lw=W30 plot=True
+  [10剖面线层] color=3 lt=Continuous lw=W30 plot=True
+  [11文本层] color=2 lt=Continuous lw=W30 plot=True
+  [12文本粗线层] color=1 lt=Continuous lw=W25 plot=True
+  [内框层] color=7 lt=Continuous lw=W100 plot=True
+  [外框层] color=3 lt=Continuous lw=W50 plot=True
+  [图框层] color=7 lt=Continuous lw=Default plot=True
+=== TEXT/MTEXT STYLE USAGE ===
+  TEXT block=SW_NOTE_0 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=23.8125 txt='本图仅用于技术交流与询价，可支撑供方评估技术可行性、'
+  TEXT block=SW_NOTE_0 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=23.8125 txt='核算报价、测算备料及交付周期，非产品最终定稿图纸；'
+  TEXT block=SW_NOTE_0 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=23.8125 txt='待双方协商达成一致后，另行提供正式定稿设计图纸，'
+  TEXT block=SW_NOTE_0 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=23.8125 txt='核心技术方案不变。'
+  TEXT block=_D type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='256'
+  TEXT block=_D_1 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='100'
+  TEXT block=_D_2 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='200'
+  TEXT block=_D_3 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='5'
+  TEXT block=_D_4 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='745'
+  TEXT block=_D_5 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='2×8-M5 - 6H 深10'
+  TEXT block=_D_5 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='两侧对称'
+  TEXT block=_D_6 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='848'
+  TEXT block=_D_7 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='215'
+  TEXT block=_D_8 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='225'
+  TEXT block=_D_9 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='240'
+  TEXT block=_D_10 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='4 - M3 - 6H 深6'
+  TEXT block=_D_11 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='2 - M5 - 6H深10'
+  TEXT block=_D_12 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='245'
+  TEXT block=_D_13 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='215'
+  TEXT block=_D_14 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='120'
+  TEXT block=_D_15 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='51.75'
+  TEXT block=_D_16 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='7×84='
+  TEXT block=_D_16 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='588'
+  TEXT block=_D_17 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='84'
+  TEXT block=_D_18 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_19 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=_D_20 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=_D_21 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='180'
+  TEXT block=_D_22 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='5'
+  TEXT block=_D_23 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='115'
+  TEXT block=_D_24 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='100'
+  TEXT block=_D_25 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='980'
+  TEXT block=_D_26 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='2 x 21- M8 - 6H深 16'
+  TEXT block=_D_26 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='两侧对称'
+  TEXT block=_D_27 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='30'
+  TEXT block=_D_28 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_29 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='9×60（='
+  TEXT block=_D_29 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='540'
+  TEXT block=_D_29 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_30 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_31 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='10×60（='
+  TEXT block=_D_31 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='600'
+  TEXT block=_D_31 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_32 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_33 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='698'
+  TEXT block=_D_34 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='20-M8-6H深16'
+  TEXT block=_D_35 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_36 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='9×60（='
+  TEXT block=_D_36 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='540'
+  TEXT block=_D_36 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_37 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_38 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='78'
+  TEXT block=_D_39 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='28'
+  TEXT block=_D_40 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='50'
+  TEXT block=_D_41 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='12×50（='
+  TEXT block=_D_41 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='600'
+  TEXT block=_D_41 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_42 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='680'
+  TEXT block=_D_43 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='670'
+  TEXT block=_D_44 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='13 -  M6 - 6H 深 12'
+  TEXT block=_D_45 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='798'
+  TEXT block=_D_46 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='30'
+  TEXT block=_D_47 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='30'
+  TEXT block=_D_48 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='2-锥销孔'
+  TEXT block=_D_48 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='%%c'
+  TEXT block=_D_48 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='8深 16'
+  TEXT block=_D_48 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='配作'
+  TEXT block=_D_49 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='190'
+  TEXT block=_D_50 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='40'
+  TEXT block=_D_51 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='35'
+  TEXT block=_D_52 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='10'
+  TEXT block=_D_53 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=_D_54 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='190'
+  TEXT block=_D_55 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='190'
+  TEXT block=_D_56 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2×4-'
+  TEXT block=_D_56 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='%%c'
+  TEXT block=_D_56 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='15'
+  TEXT block=_D_57 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='512'
+  TEXT block=_D_58 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2-'
+  TEXT block=_D_58 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='%%c'
+  TEXT block=_D_58 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=_D_59 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='165'
+  TEXT block=_D_60 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='235'
+  TEXT block=_D_61 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='512'
+  TEXT block=_D_62 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='90'
+  TEXT block=_D_63 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='150'
+  TEXT block=_D_64 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='50'
+  TEXT block=_D_65 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='30'
+  TEXT block=_D_66 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='30'
+  TEXT block=_D_67 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='9×60（='
+  TEXT block=_D_67 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='540'
+  TEXT block=_D_67 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_68 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_69 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='15'
+  TEXT block=_D_70 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='10'
+  TEXT block=SW_SFSYMBOL_1 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.1'
+  TEXT block=SW_SFSYMBOL_2 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.1'
+  TEXT block=SW_SFSYMBOL_3 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='3.2'
+  TEXT block=SW_SFSYMBOL_4 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.4'
+  TEXT block=SW_DATUMTAG_0 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='A'
+  TEXT block=SW_DATUMTAG_1 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='B'
+  TEXT block=SW_PROJECTIONARROW_0 type=MTEXT layer=0 style=SLDTEXTSTYLE4 h=25 txt='K'
+  TEXT block=SW_PROJECTIONARROW_0 type=MTEXT layer=0 style=SLDTEXTSTYLE4 h=25 txt='K'
+  TEXT block=_D_71 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='990'
+  TEXT block=_D_72 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='680'
+  TEXT block=_D_73 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='375'
+  TEXT block=_D_74 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='122'
+  TEXT block=_D_75 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_76 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='890'
+  TEXT block=_D_77 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='568'
+  TEXT block=_D_78 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='255'
+  TEXT block=_D_79 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='51.75'
+  TEXT block=_D_80 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='7×84（='
+  TEXT block=_D_80 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='588'
+  TEXT block=_D_80 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_81 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='84'
+  TEXT block=SW_PROJECTIONARROW_1 type=MTEXT layer=0 style=SLDTEXTSTYLE4 h=25 txt='P'
+  TEXT block=SW_PROJECTIONARROW_1 type=MTEXT layer=0 style=SLDTEXTSTYLE4 h=25 txt='P'
+  TEXT block=_D_82 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='570'
+  TEXT block=_D_83 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='570'
+  TEXT block=_D_84 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='980'
+  TEXT block=_D_85 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='1100'
+  TEXT block=_D_86 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='750'
+  TEXT block=_D_87 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='430'
+  TEXT block=_D_88 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='400'
+  TEXT block=_D_89 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='135°'
+  TEXT block=_D_90 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='135°'
+  TEXT block=_D_91 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2-'
+  TEXT block=_D_91 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='%%c'
+  TEXT block=_D_91 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='80'
+  TEXT block=_D_91 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='深400'
+  TEXT block=_D_92 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='760'
+  TEXT block=_D_93 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='265'
+  TEXT block=_D_94 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='100'
+  TEXT block=_D_95 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='245'
+  TEXT block=_D_96 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='147'
+  TEXT block=_D_97 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='215'
+  TEXT block=_D_98 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2-'
+  TEXT block=_D_98 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='120'
+  TEXT block=_D_99 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='798'
+  TEXT block=_D_100 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='200'
+  TEXT block=_D_101 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='68'
+  TEXT block=_D_102 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2-'
+  TEXT block=_D_102 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='%%c'
+  TEXT block=_D_102 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_102 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='贯穿'
+  TEXT block=_D_103 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='95'
+  TEXT block=_D_104 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='29'
+  TEXT block=_D_105 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='50'
+  TEXT block=_D_106 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='50'
+  TEXT block=_D_107 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='644'
+  TEXT block=_D_108 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='2x 4- M10 - 6H 深20'
+  TEXT block=_D_108 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='两侧对称'
+  TEXT block=_D_109 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_110 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='50'
+  TEXT block=_D_111 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='150'
+  TEXT block=_D_112 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='890'
+  TEXT block=_D_113 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='322'
+  TEXT block=_D_114 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='65'
+  TEXT block=_D_115 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='5'
+  TEXT block=_D_116 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='37.5'
+  TEXT block=_D_117 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='106.75'
+  TEXT block=_D_118 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='23.375'
+  TEXT block=SW_SFSYMBOL_5 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='6.3'
+  TEXT block=SW_SFSYMBOL_6 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='6.3'
+  TEXT block=SW_SFSYMBOL_7 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='6.3'
+  TEXT block=SW_SFSYMBOL_8 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='6.3'
+  TEXT block=_D_119 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='145'
+  TEXT block=_D_120 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='847'
+  TEXT block=_D_121 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='890'
+  TEXT block=_D_122 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='137'
+  TEXT block=_D_123 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='135'
+  TEXT block=_D_124 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='160'
+  TEXT block=_D_125 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='100'
+  TEXT block=_D_126 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='85'
+  TEXT block=_D_127 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='5'
+  TEXT block=_D_128 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='100'
+  TEXT block=_D_129 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='100'
+  TEXT block=_D_130 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='250'
+  TEXT block=_D_131 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='840'
+  TEXT block=_D_132 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2'
+  TEXT block=_D_133 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='95'
+  TEXT block=_D_134 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='245'
+  TEXT block=_D_135 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='265'
+  TEXT block=_D_136 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='140'
+  TEXT block=_D_137 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='40'
+  TEXT block=_D_138 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='80°'
+  TEXT block=_D_139 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='%%c'
+  TEXT block=_D_139 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_140 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2'
+  TEXT block=SW_SFSYMBOL_9 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='6.3'
+  TEXT block=_D_141 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='2-  M8 - 6H 深16'
+  TEXT block=_D_141 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='两侧对称'
+  TEXT block=_D_142 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='40'
+  TEXT block=_D_143 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='40'
+  TEXT block=_D_144 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_145 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='2 x20-  M10 - 6H 深 20'
+  TEXT block=_D_145 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='两侧对称'
+  TEXT block=_D_146 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_147 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='32.5'
+  TEXT block=_D_148 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='40'
+  TEXT block=_D_149 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='80'
+  TEXT block=_D_150 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='9×80（='
+  TEXT block=_D_150 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='720'
+  TEXT block=_D_150 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_151 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='80'
+  TEXT block=_D_152 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='9×80（='
+  TEXT block=_D_152 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='720'
+  TEXT block=_D_152 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_153 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='796'
+  TEXT block=_D_154 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='40'
+  TEXT block=_D_155 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='40'
+  TEXT block=_D_156 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='20-M10 - 6H 深 20'
+  TEXT block=_D_157 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='112'
+  TEXT block=_D_158 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='52'
+  TEXT block=_D_159 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='56'
+  TEXT block=_D_160 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='200'
+  TEXT block=_D_161 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='84'
+  TEXT block=_D_162 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='9×84（='
+  TEXT block=_D_162 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='756'
+  TEXT block=_D_162 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_163 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='825'
+  TEXT block=_D_164 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='120'
+  TEXT block=_D_165 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='70'
+  TEXT block=_D_166 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='120'
+  TEXT block=_D_167 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='266'
+  TEXT block=_D_168 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='266'
+  TEXT block=_D_169 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='70'
+  TEXT block=_D_170 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='980'
+  TEXT block=_D_171 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_172 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_173 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='1'
+  TEXT block=_D_174 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='135°'
+  TEXT block=_D_175 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='135°'
+  TEXT block=_D_176 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='50'
+  TEXT block=_D_177 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='599'
+  TEXT block=_D_178 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='299.5'
+  TEXT block=_D_179 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='240'
+  TEXT block=_D_180 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2-'
+  TEXT block=_D_180 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='%%c'
+  TEXT block=_D_180 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='80'
+  TEXT block=_D_180 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='深770'
+  TEXT block=_D_181 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='100'
+  TEXT block=_D_182 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='10'
+  TEXT block=_D_183 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='265'
+  TEXT block=_D_184 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='35'
+  TEXT block=_D_185 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='65'
+  TEXT block=_D_186 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='45'
+  TEXT block=_D_187 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='65'
+  TEXT block=_D_188 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2-'
+  TEXT block=_D_188 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='%%c'
+  TEXT block=_D_188 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=_D_189 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='100'
+  TEXT block=_D_190 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='10'
+  TEXT block=_D_191 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='5'
+  TEXT block=_D_192 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='330'
+  TEXT block=_D_193 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_194 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='260'
+  TEXT block=_D_195 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='800'
+  TEXT block=_D_196 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='100'
+  TEXT block=_D_197 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='330'
+  TEXT block=_D_198 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='165'
+  TEXT block=_D_199 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='1'
+  TEXT block=_D_200 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='5'
+  TEXT block=_D_201 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='5'
+  TEXT block=SW_SFSYMBOL_10 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='3.2'
+  TEXT block=SW_SFSYMBOL_11 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='3.2'
+  TEXT block=SW_SFSYMBOL_12 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='6.3'
+  TEXT block=_D_202 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='40'
+  TEXT block=_D_203 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='400'
+  TEXT block=_D_204 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='310'
+  TEXT block=_D_205 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='430'
+  TEXT block=_D_206 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='330'
+  TEXT block=_D_207 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='200'
+  TEXT block=_D_208 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='330'
+  TEXT block=SW_GTOL_0 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.001'
+  TEXT block=SW_GTOL_0 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='D'
+  TEXT block=SW_GTOL_0 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.001'
+  TEXT block=SW_GTOL_0 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.0005'
+  TEXT block=SW_SFSYMBOL_13 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.1'
+  TEXT block=SW_SFSYMBOL_14 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.1'
+  TEXT block=SW_SFSYMBOL_15 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.1'
+  TEXT block=SW_SFSYMBOL_16 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.1'
+  TEXT block=SW_SFSYMBOL_17 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.8'
+  TEXT block=SW_SFSYMBOL_18 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.8'
+  TEXT block=SW_SFSYMBOL_19 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.8'
+  TEXT block=SW_SFSYMBOL_20 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.8'
+  TEXT block=SW_SFSYMBOL_21 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.8'
+  TEXT block=SW_DATUMTAG_2 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='C'
+  TEXT block=SW_DATUMTAG_3 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='D'
+  TEXT block=_D_209 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='91'
+  TEXT block=_D_210 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='22'
+  TEXT block=_D_211 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2'
+  TEXT block=_D_212 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='75'
+  TEXT block=_D_213 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='50'
+  TEXT block=_D_213 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt=' '
+  TEXT block=_D_213 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=11.55 txt='+'
+  TEXT block=_D_213 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=11.55 txt='+'
+  TEXT block=_D_213 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=11.55 txt='0.3'
+  TEXT block=_D_213 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=11.55 txt='0.2'
+  TEXT block=_D_214 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2'
+  TEXT block=_D_215 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='6'
+  TEXT block=_D_216 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=_D_217 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='3'
+  TEXT block=_D_218 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='78'
+  TEXT block=_D_219 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='3'
+  TEXT block=_D_220 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='5.5'
+  TEXT block=_D_221 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=_D_222 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='15'
+  TEXT block=_D_223 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='37.5'
+  TEXT block=_D_224 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='39'
+  TEXT block=_D_225 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='30'
+  TEXT block=_D_226 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='15'
+  TEXT block=_D_227 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='5'
+  TEXT block=_D_228 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='65'
+  TEXT block=SW_NOTE_0_1 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='I'
+  TEXT block=SW_NOTE_0_1 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='1 : 2'
+  TEXT block=SW_NOTE_0_2 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=23.8125 txt='天然大理石'
+  TEXT block=SW_SFSYMBOL_22 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.1'
+  TEXT block=SW_SFSYMBOL_23 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.8'
+  TEXT block=_D_229 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='91'
+  TEXT block=_D_230 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='30'
+  TEXT block=_D_231 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='1'
+  TEXT block=_D_232 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2'
+  TEXT block=_D_233 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=_D_234 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='6'
+  TEXT block=_D_235 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='3'
+  TEXT block=_D_236 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_237 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='22'
+  TEXT block=_D_238 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2'
+  TEXT block=_D_239 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='65'
+  TEXT block=_D_240 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='50'
+  TEXT block=_D_240 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt=' '
+  TEXT block=_D_240 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=11.55 txt='+'
+  TEXT block=_D_240 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=11.55 txt='+'
+  TEXT block=_D_240 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=11.55 txt='0.3'
+  TEXT block=_D_240 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=11.55 txt='0.2'
+  TEXT block=_D_241 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='55'
+  TEXT block=_D_242 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='10'
+  TEXT block=_D_243 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=_D_244 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='75'
+  TEXT block=SW_NOTE_0_3 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='II'
+  TEXT block=SW_NOTE_0_3 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='1 : 2'
+  TEXT block=SW_NOTE_0_4 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=23.8125 txt='天然大理石'
+  TEXT block=SW_SFSYMBOL_24 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.1'
+  TEXT block=SW_SFSYMBOL_25 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.1'
+  TEXT block=SW_SFSYMBOL_26 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='0.8'
+  TEXT block=_D_245 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='2 x8-  M6 - 6H 深 12'
+  TEXT block=_D_245 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='两侧对称'
+  TEXT block=_D_246 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='51.75'
+  TEXT block=_D_247 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='84'
+  TEXT block=_D_248 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='7×84（='
+  TEXT block=_D_248 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='588'
+  TEXT block=_D_248 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_249 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='375'
+  TEXT block=_D_250 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='890'
+  TEXT block=_D_251 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='680'
+  TEXT block=_D_252 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='568'
+  TEXT block=_D_253 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='122'
+  TEXT block=_D_254 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='255'
+  TEXT block=_D_255 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_256 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='50'
+  TEXT block=_D_257 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='747'
+  TEXT block=_D_258 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='7'
+  TEXT block=SW_PROJECTIONARROW_2 type=MTEXT layer=0 style=SLDTEXTSTYLE4 h=25 txt='P'
+  TEXT block=SW_PROJECTIONARROW_2 type=MTEXT layer=0 style=SLDTEXTSTYLE4 h=25 txt='P'
+  TEXT block=_D_259 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='2'
+  TEXT block=_D_260 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='30'
+  TEXT block=_D_261 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='30'
+  TEXT block=_D_262 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='15'
+  TEXT block=_D_263 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='25'
+  TEXT block=_D_264 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='640'
+  TEXT block=_D_265 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='10'
+  TEXT block=_D_266 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='10×60（='
+  TEXT block=_D_266 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='600'
+  TEXT block=_D_266 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE0 h=17.5 txt='）'
+  TEXT block=_D_267 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='60'
+  TEXT block=_D_268 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='10'
+  TEXT block=_D_269 type=MTEXT layer=08标注层 style=SLDTEXTSTYLE4 h=17.5 txt='20'
+  TEXT block=SW_NOTE_0_5 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='H-H'
+  TEXT block=SW_NOTE_0_5 type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='1 : 3'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='长向'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=23.8125 txt='其余'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='线性尺寸未'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='注公差值'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='角度尺寸的未注公差按GB/T1184的H级规定'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='形位公差未注值按GB/T1184的H级规定'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='孔定位误差±0.1'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='倒角1×45°'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='-公差'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE2 h=17.5 txt='+0'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='轴：'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE2 h=17.5 txt='-0'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='+公差'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='孔：'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE2 h=17.5 txt='±1'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE2 h=17.5 txt='±0.5'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE2 h=17.5 txt='±0.3'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE2 h=17.5 txt='±0.2'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE2 h=17.5 txt='±0.15'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE2 h=17.5 txt='±0.1'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE2 h=17.5 txt='±0.05'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='公差值 mm'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='＞1000～2000'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='＞400～1000'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='＞120～400'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='＞30～120'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='＞6～30'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='0.5～6'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='尺寸分段mm'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE1 h=17.5 txt='＞2000'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE3 h=15 txt='1'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=22.5 txt='上海上机科技有限公司'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='产品设计'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='校  对'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='审  核'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=17.5 txt='kg'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='零件性质'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='毛坯类别'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='下料尺寸'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='版本号'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='图幅'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='设 计 '
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='更 改 单 号'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='主  要  更  改  内  容'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='更改台份'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='更 改 者'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='校 对 者'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='产品工艺'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='标准化检查'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='批  准'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='重  量'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='比  例'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='材  料'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='数  量'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='共      页'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE5 h=17.5 txt='A0'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=23.8125 txt='CJ03000218'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='薛怀曦'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=23.8125 txt=' PJ0101010004'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=23.8125 txt='滑座'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE6 h=15 txt='1'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='矿物质铸件'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE3 h=15 txt='1:5'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='刘开娣'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='张艳春'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='陆晓辉'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='刘开娣'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='张艳春'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='薛怀曦'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=17.5 txt='1157.848'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE6 h=15 txt='1'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE7 h=15 txt='第    页'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE8 h=17.5 txt='“图样代号”'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='两侧对称'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='A'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='A'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='B'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='B'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='A-A'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=25 txt='K向'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='C'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='C'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=25 txt='P向'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='B-B'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='H'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='H'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='I'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=25 txt='II'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=23.8125 txt='技术要求：'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='1.采用矿物质铸件制作；'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='2.所有螺孔及螺钉安装孔须预埋，预埋件必须可靠；'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='3.滑座预埋冷却水管与油管，参照管路图；'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='4.定位销预埋件铸铁制作；'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='5.B-B剖视图中电机安装面对基准C与D的平行度允差可降低至0.005mm；'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='6.基准A与基准B等高允差≤0.0015mm；基准C与基准D等高允差≤0.0015mm；'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='7.尺寸'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE4 h=17.5 txt='330'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='根据静压导轨块尺寸制作，要求比导轨块高0.03；'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='8.图中未注圆角R10～15；'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='9.外购件:整套生产，并保证加工精度；'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=17.5 txt='10.此图为技术交流使用，非最终版图纸，待双方确认完成后，释放最终版本。'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=23.8125 txt='轴测图'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=23.8125 txt='轴测图'
+  TEXT block=*Model_Space type=MTEXT layer=11文本层 style=SLDTEXTSTYLE0 h=23.8125 txt='管路图'
+--- style counts ---
+  block=SW_NOTE_0|style=SLDTEXTSTYLE1 = 4
+  block=_D|style=SLDTEXTSTYLE4 = 1
+  block=_D_1|style=SLDTEXTSTYLE4 = 1
+  block=_D_2|style=SLDTEXTSTYLE4 = 1
+  block=_D_3|style=SLDTEXTSTYLE4 = 1
+  block=_D_4|style=SLDTEXTSTYLE4 = 1
+  block=_D_5|style=SLDTEXTSTYLE0 = 2
+  block=_D_6|style=SLDTEXTSTYLE4 = 1
+  block=_D_7|style=SLDTEXTSTYLE4 = 1
+  block=_D_8|style=SLDTEXTSTYLE4 = 1
+  block=_D_9|style=SLDTEXTSTYLE4 = 1
+  block=_D_10|style=SLDTEXTSTYLE0 = 1
+  block=_D_11|style=SLDTEXTSTYLE0 = 1
+  block=_D_12|style=SLDTEXTSTYLE4 = 1
+  block=_D_13|style=SLDTEXTSTYLE4 = 1
+  block=_D_14|style=SLDTEXTSTYLE4 = 1
+  block=_D_15|style=SLDTEXTSTYLE4 = 1
+  block=_D_16|style=SLDTEXTSTYLE4 = 2
+  block=_D_17|style=SLDTEXTSTYLE4 = 1
+  block=_D_18|style=SLDTEXTSTYLE4 = 1
+  block=_D_19|style=SLDTEXTSTYLE4 = 1
+  block=_D_20|style=SLDTEXTSTYLE4 = 1
+  block=_D_21|style=SLDTEXTSTYLE4 = 1
+  block=_D_22|style=SLDTEXTSTYLE4 = 1
+  block=_D_23|style=SLDTEXTSTYLE4 = 1
+  block=_D_24|style=SLDTEXTSTYLE4 = 1
+  block=_D_25|style=SLDTEXTSTYLE4 = 1
+  block=_D_26|style=SLDTEXTSTYLE0 = 2
+  block=_D_27|style=SLDTEXTSTYLE4 = 1
+  block=_D_28|style=SLDTEXTSTYLE4 = 1
+  block=_D_29|style=SLDTEXTSTYLE0 = 2
+  block=_D_29|style=SLDTEXTSTYLE4 = 1
+  block=_D_30|style=SLDTEXTSTYLE4 = 1
+  block=_D_31|style=SLDTEXTSTYLE0 = 2
+  block=_D_31|style=SLDTEXTSTYLE4 = 1
+  block=_D_32|style=SLDTEXTSTYLE4 = 1
+  block=_D_33|style=SLDTEXTSTYLE4 = 1
+  block=_D_34|style=SLDTEXTSTYLE0 = 1
+  block=_D_35|style=SLDTEXTSTYLE4 = 1
+  block=_D_36|style=SLDTEXTSTYLE0 = 2
+  block=_D_36|style=SLDTEXTSTYLE4 = 1
+  block=_D_37|style=SLDTEXTSTYLE4 = 1
+  block=_D_38|style=SLDTEXTSTYLE4 = 1
+  block=_D_39|style=SLDTEXTSTYLE4 = 1
+  block=_D_40|style=SLDTEXTSTYLE4 = 1
+  block=_D_41|style=SLDTEXTSTYLE0 = 2
+  block=_D_41|style=SLDTEXTSTYLE4 = 1
+  block=_D_42|style=SLDTEXTSTYLE4 = 1
+  block=_D_43|style=SLDTEXTSTYLE4 = 1
+  block=_D_44|style=SLDTEXTSTYLE0 = 1
+  block=_D_45|style=SLDTEXTSTYLE4 = 1
+  block=_D_46|style=SLDTEXTSTYLE4 = 1
+  block=_D_47|style=SLDTEXTSTYLE4 = 1
+  block=_D_48|style=SLDTEXTSTYLE0 = 3
+  block=_D_48|style=SLDTEXTSTYLE4 = 1
+  block=_D_49|style=SLDTEXTSTYLE4 = 1
+  block=_D_50|style=SLDTEXTSTYLE4 = 1
+  block=_D_51|style=SLDTEXTSTYLE4 = 1
+  block=_D_52|style=SLDTEXTSTYLE4 = 1
+  block=_D_53|style=SLDTEXTSTYLE4 = 1
+  block=_D_54|style=SLDTEXTSTYLE4 = 1
+  block=_D_55|style=SLDTEXTSTYLE4 = 1
+  block=_D_56|style=SLDTEXTSTYLE4 = 3
+  block=_D_57|style=SLDTEXTSTYLE4 = 1
+  block=_D_58|style=SLDTEXTSTYLE4 = 3
+  block=_D_59|style=SLDTEXTSTYLE4 = 1
+  block=_D_60|style=SLDTEXTSTYLE4 = 1
+  block=_D_61|style=SLDTEXTSTYLE4 = 1
+  block=_D_62|style=SLDTEXTSTYLE4 = 1
+  block=_D_63|style=SLDTEXTSTYLE4 = 1
+  block=_D_64|style=SLDTEXTSTYLE4 = 1
+  block=_D_65|style=SLDTEXTSTYLE4 = 1
+  block=_D_66|style=SLDTEXTSTYLE4 = 1
+  block=_D_67|style=SLDTEXTSTYLE0 = 2
+  block=_D_67|style=SLDTEXTSTYLE4 = 1
+  block=_D_68|style=SLDTEXTSTYLE4 = 1
+  block=_D_69|style=SLDTEXTSTYLE4 = 1
+  block=_D_70|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_1|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_2|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_3|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_4|style=SLDTEXTSTYLE4 = 1
+  block=SW_DATUMTAG_0|style=SLDTEXTSTYLE4 = 1
+  block=SW_DATUMTAG_1|style=SLDTEXTSTYLE4 = 1
+  block=SW_PROJECTIONARROW_0|style=SLDTEXTSTYLE4 = 2
+  block=_D_71|style=SLDTEXTSTYLE4 = 1
+  block=_D_72|style=SLDTEXTSTYLE4 = 1
+  block=_D_73|style=SLDTEXTSTYLE4 = 1
+  block=_D_74|style=SLDTEXTSTYLE4 = 1
+  block=_D_75|style=SLDTEXTSTYLE4 = 1
+  block=_D_76|style=SLDTEXTSTYLE4 = 1
+  block=_D_77|style=SLDTEXTSTYLE4 = 1
+  block=_D_78|style=SLDTEXTSTYLE4 = 1
+  block=_D_79|style=SLDTEXTSTYLE4 = 1
+  block=_D_80|style=SLDTEXTSTYLE0 = 2
+  block=_D_80|style=SLDTEXTSTYLE4 = 1
+  block=_D_81|style=SLDTEXTSTYLE4 = 1
+  block=SW_PROJECTIONARROW_1|style=SLDTEXTSTYLE4 = 2
+  block=_D_82|style=SLDTEXTSTYLE4 = 1
+  block=_D_83|style=SLDTEXTSTYLE4 = 1
+  block=_D_84|style=SLDTEXTSTYLE4 = 1
+  block=_D_85|style=SLDTEXTSTYLE4 = 1
+  block=_D_86|style=SLDTEXTSTYLE4 = 1
+  block=_D_87|style=SLDTEXTSTYLE4 = 1
+  block=_D_88|style=SLDTEXTSTYLE4 = 1
+  block=_D_89|style=SLDTEXTSTYLE4 = 1
+  block=_D_90|style=SLDTEXTSTYLE4 = 1
+  block=_D_91|style=SLDTEXTSTYLE4 = 3
+  block=_D_91|style=SLDTEXTSTYLE0 = 1
+  block=_D_92|style=SLDTEXTSTYLE4 = 1
+  block=_D_93|style=SLDTEXTSTYLE4 = 1
+  block=_D_94|style=SLDTEXTSTYLE4 = 1
+  block=_D_95|style=SLDTEXTSTYLE4 = 1
+  block=_D_96|style=SLDTEXTSTYLE4 = 1
+  block=_D_97|style=SLDTEXTSTYLE4 = 1
+  block=_D_98|style=SLDTEXTSTYLE4 = 2
+  block=_D_99|style=SLDTEXTSTYLE4 = 1
+  block=_D_100|style=SLDTEXTSTYLE4 = 1
+  block=_D_101|style=SLDTEXTSTYLE4 = 1
+  block=_D_102|style=SLDTEXTSTYLE4 = 3
+  block=_D_102|style=SLDTEXTSTYLE0 = 1
+  block=_D_103|style=SLDTEXTSTYLE4 = 1
+  block=_D_104|style=SLDTEXTSTYLE4 = 1
+  block=_D_105|style=SLDTEXTSTYLE4 = 1
+  block=_D_106|style=SLDTEXTSTYLE4 = 1
+  block=_D_107|style=SLDTEXTSTYLE4 = 1
+  block=_D_108|style=SLDTEXTSTYLE0 = 2
+  block=_D_109|style=SLDTEXTSTYLE4 = 1
+  block=_D_110|style=SLDTEXTSTYLE4 = 1
+  block=_D_111|style=SLDTEXTSTYLE4 = 1
+  block=_D_112|style=SLDTEXTSTYLE4 = 1
+  block=_D_113|style=SLDTEXTSTYLE4 = 1
+  block=_D_114|style=SLDTEXTSTYLE4 = 1
+  block=_D_115|style=SLDTEXTSTYLE4 = 1
+  block=_D_116|style=SLDTEXTSTYLE4 = 1
+  block=_D_117|style=SLDTEXTSTYLE4 = 1
+  block=_D_118|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_5|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_6|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_7|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_8|style=SLDTEXTSTYLE4 = 1
+  block=_D_119|style=SLDTEXTSTYLE4 = 1
+  block=_D_120|style=SLDTEXTSTYLE4 = 1
+  block=_D_121|style=SLDTEXTSTYLE4 = 1
+  block=_D_122|style=SLDTEXTSTYLE4 = 1
+  block=_D_123|style=SLDTEXTSTYLE4 = 1
+  block=_D_124|style=SLDTEXTSTYLE4 = 1
+  block=_D_125|style=SLDTEXTSTYLE4 = 1
+  block=_D_126|style=SLDTEXTSTYLE4 = 1
+  block=_D_127|style=SLDTEXTSTYLE4 = 1
+  block=_D_128|style=SLDTEXTSTYLE4 = 1
+  block=_D_129|style=SLDTEXTSTYLE4 = 1
+  block=_D_130|style=SLDTEXTSTYLE4 = 1
+  block=_D_131|style=SLDTEXTSTYLE4 = 1
+  block=_D_132|style=SLDTEXTSTYLE4 = 1
+  block=_D_133|style=SLDTEXTSTYLE4 = 1
+  block=_D_134|style=SLDTEXTSTYLE4 = 1
+  block=_D_135|style=SLDTEXTSTYLE4 = 1
+  block=_D_136|style=SLDTEXTSTYLE4 = 1
+  block=_D_137|style=SLDTEXTSTYLE4 = 1
+  block=_D_138|style=SLDTEXTSTYLE4 = 1
+  block=_D_139|style=SLDTEXTSTYLE4 = 2
+  block=_D_140|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_9|style=SLDTEXTSTYLE4 = 1
+  block=_D_141|style=SLDTEXTSTYLE0 = 2
+  block=_D_142|style=SLDTEXTSTYLE4 = 1
+  block=_D_143|style=SLDTEXTSTYLE4 = 1
+  block=_D_144|style=SLDTEXTSTYLE4 = 1
+  block=_D_145|style=SLDTEXTSTYLE0 = 2
+  block=_D_146|style=SLDTEXTSTYLE4 = 1
+  block=_D_147|style=SLDTEXTSTYLE4 = 1
+  block=_D_148|style=SLDTEXTSTYLE4 = 1
+  block=_D_149|style=SLDTEXTSTYLE4 = 1
+  block=_D_150|style=SLDTEXTSTYLE0 = 2
+  block=_D_150|style=SLDTEXTSTYLE4 = 1
+  block=_D_151|style=SLDTEXTSTYLE4 = 1
+  block=_D_152|style=SLDTEXTSTYLE0 = 2
+  block=_D_152|style=SLDTEXTSTYLE4 = 1
+  block=_D_153|style=SLDTEXTSTYLE4 = 1
+  block=_D_154|style=SLDTEXTSTYLE4 = 1
+  block=_D_155|style=SLDTEXTSTYLE4 = 1
+  block=_D_156|style=SLDTEXTSTYLE0 = 1
+  block=_D_157|style=SLDTEXTSTYLE4 = 1
+  block=_D_158|style=SLDTEXTSTYLE4 = 1
+  block=_D_159|style=SLDTEXTSTYLE4 = 1
+  block=_D_160|style=SLDTEXTSTYLE4 = 1
+  block=_D_161|style=SLDTEXTSTYLE4 = 1
+  block=_D_162|style=SLDTEXTSTYLE0 = 2
+  block=_D_162|style=SLDTEXTSTYLE4 = 1
+  block=_D_163|style=SLDTEXTSTYLE4 = 1
+  block=_D_164|style=SLDTEXTSTYLE4 = 1
+  block=_D_165|style=SLDTEXTSTYLE4 = 1
+  block=_D_166|style=SLDTEXTSTYLE4 = 1
+  block=_D_167|style=SLDTEXTSTYLE4 = 1
+  block=_D_168|style=SLDTEXTSTYLE4 = 1
+  block=_D_169|style=SLDTEXTSTYLE4 = 1
+  block=_D_170|style=SLDTEXTSTYLE4 = 1
+  block=_D_171|style=SLDTEXTSTYLE4 = 1
+  block=_D_172|style=SLDTEXTSTYLE4 = 1
+  block=_D_173|style=SLDTEXTSTYLE4 = 1
+  block=_D_174|style=SLDTEXTSTYLE4 = 1
+  block=_D_175|style=SLDTEXTSTYLE4 = 1
+  block=_D_176|style=SLDTEXTSTYLE4 = 1
+  block=_D_177|style=SLDTEXTSTYLE4 = 1
+  block=_D_178|style=SLDTEXTSTYLE4 = 1
+  block=_D_179|style=SLDTEXTSTYLE4 = 1
+  block=_D_180|style=SLDTEXTSTYLE4 = 3
+  block=_D_180|style=SLDTEXTSTYLE0 = 1
+  block=_D_181|style=SLDTEXTSTYLE4 = 1
+  block=_D_182|style=SLDTEXTSTYLE4 = 1
+  block=_D_183|style=SLDTEXTSTYLE4 = 1
+  block=_D_184|style=SLDTEXTSTYLE4 = 1
+  block=_D_185|style=SLDTEXTSTYLE4 = 1
+  block=_D_186|style=SLDTEXTSTYLE4 = 1
+  block=_D_187|style=SLDTEXTSTYLE4 = 1
+  block=_D_188|style=SLDTEXTSTYLE4 = 3
+  block=_D_189|style=SLDTEXTSTYLE4 = 1
+  block=_D_190|style=SLDTEXTSTYLE4 = 1
+  block=_D_191|style=SLDTEXTSTYLE4 = 1
+  block=_D_192|style=SLDTEXTSTYLE4 = 1
+  block=_D_193|style=SLDTEXTSTYLE4 = 1
+  block=_D_194|style=SLDTEXTSTYLE4 = 1
+  block=_D_195|style=SLDTEXTSTYLE4 = 1
+  block=_D_196|style=SLDTEXTSTYLE4 = 1
+  block=_D_197|style=SLDTEXTSTYLE4 = 1
+  block=_D_198|style=SLDTEXTSTYLE4 = 1
+  block=_D_199|style=SLDTEXTSTYLE4 = 1
+  block=_D_200|style=SLDTEXTSTYLE4 = 1
+  block=_D_201|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_10|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_11|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_12|style=SLDTEXTSTYLE4 = 1
+  block=_D_202|style=SLDTEXTSTYLE4 = 1
+  block=_D_203|style=SLDTEXTSTYLE4 = 1
+  block=_D_204|style=SLDTEXTSTYLE4 = 1
+  block=_D_205|style=SLDTEXTSTYLE4 = 1
+  block=_D_206|style=SLDTEXTSTYLE4 = 1
+  block=_D_207|style=SLDTEXTSTYLE4 = 1
+  block=_D_208|style=SLDTEXTSTYLE4 = 1
+  block=SW_GTOL_0|style=SLDTEXTSTYLE4 = 4
+  block=SW_SFSYMBOL_13|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_14|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_15|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_16|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_17|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_18|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_19|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_20|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_21|style=SLDTEXTSTYLE4 = 1
+  block=SW_DATUMTAG_2|style=SLDTEXTSTYLE4 = 1
+  block=SW_DATUMTAG_3|style=SLDTEXTSTYLE4 = 1
+  block=_D_209|style=SLDTEXTSTYLE4 = 1
+  block=_D_210|style=SLDTEXTSTYLE4 = 1
+  block=_D_211|style=SLDTEXTSTYLE4 = 1
+  block=_D_212|style=SLDTEXTSTYLE4 = 1
+  block=_D_213|style=SLDTEXTSTYLE4 = 6
+  block=_D_214|style=SLDTEXTSTYLE4 = 1
+  block=_D_215|style=SLDTEXTSTYLE4 = 1
+  block=_D_216|style=SLDTEXTSTYLE4 = 1
+  block=_D_217|style=SLDTEXTSTYLE4 = 1
+  block=_D_218|style=SLDTEXTSTYLE4 = 1
+  block=_D_219|style=SLDTEXTSTYLE4 = 1
+  block=_D_220|style=SLDTEXTSTYLE4 = 1
+  block=_D_221|style=SLDTEXTSTYLE4 = 1
+  block=_D_222|style=SLDTEXTSTYLE4 = 1
+  block=_D_223|style=SLDTEXTSTYLE4 = 1
+  block=_D_224|style=SLDTEXTSTYLE4 = 1
+  block=_D_225|style=SLDTEXTSTYLE4 = 1
+  block=_D_226|style=SLDTEXTSTYLE4 = 1
+  block=_D_227|style=SLDTEXTSTYLE4 = 1
+  block=_D_228|style=SLDTEXTSTYLE4 = 1
+  block=SW_NOTE_0_1|style=SLDTEXTSTYLE4 = 2
+  block=SW_NOTE_0_2|style=SLDTEXTSTYLE0 = 1
+  block=SW_SFSYMBOL_22|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_23|style=SLDTEXTSTYLE4 = 1
+  block=_D_229|style=SLDTEXTSTYLE4 = 1
+  block=_D_230|style=SLDTEXTSTYLE4 = 1
+  block=_D_231|style=SLDTEXTSTYLE4 = 1
+  block=_D_232|style=SLDTEXTSTYLE4 = 1
+  block=_D_233|style=SLDTEXTSTYLE4 = 1
+  block=_D_234|style=SLDTEXTSTYLE4 = 1
+  block=_D_235|style=SLDTEXTSTYLE4 = 1
+  block=_D_236|style=SLDTEXTSTYLE4 = 1
+  block=_D_237|style=SLDTEXTSTYLE4 = 1
+  block=_D_238|style=SLDTEXTSTYLE4 = 1
+  block=_D_239|style=SLDTEXTSTYLE4 = 1
+  block=_D_240|style=SLDTEXTSTYLE4 = 6
+  block=_D_241|style=SLDTEXTSTYLE4 = 1
+  block=_D_242|style=SLDTEXTSTYLE4 = 1
+  block=_D_243|style=SLDTEXTSTYLE4 = 1
+  block=_D_244|style=SLDTEXTSTYLE4 = 1
+  block=SW_NOTE_0_3|style=SLDTEXTSTYLE4 = 2
+  block=SW_NOTE_0_4|style=SLDTEXTSTYLE0 = 1
+  block=SW_SFSYMBOL_24|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_25|style=SLDTEXTSTYLE4 = 1
+  block=SW_SFSYMBOL_26|style=SLDTEXTSTYLE4 = 1
+  block=_D_245|style=SLDTEXTSTYLE0 = 2
+  block=_D_246|style=SLDTEXTSTYLE4 = 1
+  block=_D_247|style=SLDTEXTSTYLE4 = 1
+  block=_D_248|style=SLDTEXTSTYLE0 = 2
+  block=_D_248|style=SLDTEXTSTYLE4 = 1
+  block=_D_249|style=SLDTEXTSTYLE4 = 1
+  block=_D_250|style=SLDTEXTSTYLE4 = 1
+  block=_D_251|style=SLDTEXTSTYLE4 = 1
+  block=_D_252|style=SLDTEXTSTYLE4 = 1
+  block=_D_253|style=SLDTEXTSTYLE4 = 1
+  block=_D_254|style=SLDTEXTSTYLE4 = 1
+  block=_D_255|style=SLDTEXTSTYLE4 = 1
+  block=_D_256|style=SLDTEXTSTYLE4 = 1
+  block=_D_257|style=SLDTEXTSTYLE4 = 1
+  block=_D_258|style=SLDTEXTSTYLE4 = 1
+  block=SW_PROJECTIONARROW_2|style=SLDTEXTSTYLE4 = 2
+  block=_D_259|style=SLDTEXTSTYLE4 = 1
+  block=_D_260|style=SLDTEXTSTYLE4 = 1
+  block=_D_261|style=SLDTEXTSTYLE4 = 1
+  block=_D_262|style=SLDTEXTSTYLE4 = 1
+  block=_D_263|style=SLDTEXTSTYLE4 = 1
+  block=_D_264|style=SLDTEXTSTYLE4 = 1
+  block=_D_265|style=SLDTEXTSTYLE4 = 1
+  block=_D_266|style=SLDTEXTSTYLE0 = 2
+  block=_D_266|style=SLDTEXTSTYLE4 = 1
+  block=_D_267|style=SLDTEXTSTYLE4 = 1
+  block=_D_268|style=SLDTEXTSTYLE4 = 1
+  block=_D_269|style=SLDTEXTSTYLE4 = 1
+  block=SW_NOTE_0_5|style=SLDTEXTSTYLE4 = 2
+  block=*Model_Space|style=SLDTEXTSTYLE0 = 52
+  block=*Model_Space|style=SLDTEXTSTYLE1 = 19
+  block=*Model_Space|style=SLDTEXTSTYLE2 = 9
+  block=*Model_Space|style=SLDTEXTSTYLE3 = 2
+  block=*Model_Space|style=SLDTEXTSTYLE4 = 17
+  block=*Model_Space|style=SLDTEXTSTYLE5 = 1
+  block=*Model_Space|style=SLDTEXTSTYLE6 = 2
+  block=*Model_Space|style=SLDTEXTSTYLE7 = 1
+  block=*Model_Space|style=SLDTEXTSTYLE8 = 1
+  LAYER 11文本层|SLDTEXTSTYLE1 = 23
+  LAYER 08标注层|SLDTEXTSTYLE4 = 318
+  LAYER 08标注层|SLDTEXTSTYLE0 = 45
+  LAYER 0|SLDTEXTSTYLE4 = 6
+  LAYER 11文本层|SLDTEXTSTYLE4 = 23
+  LAYER 11文本层|SLDTEXTSTYLE0 = 54
+  LAYER 11文本层|SLDTEXTSTYLE2 = 9
+  LAYER 11文本层|SLDTEXTSTYLE3 = 2
+  LAYER 11文本层|SLDTEXTSTYLE5 = 1
+  LAYER 11文本层|SLDTEXTSTYLE6 = 2
+  LAYER 11文本层|SLDTEXTSTYLE7 = 1
+  LAYER 11文本层|SLDTEXTSTYLE8 = 1
+  DIM 08标注层|SLDDIMSTYLE2 = 2
+  DIM 08标注层|SLDDIMSTYLE3 = 130
+  DIM 08标注层|SLDDIMSTYLE4 = 37
+  DIM 08标注层|SLDDIMSTYLE5 = 11
+  DIM 08标注层|SLDDIMSTYLE6 = 5
+  DIM 08标注层|SLDDIMSTYLE7 = 2
+  DIM 08标注层|SLDDIMSTYLE8 = 1
+  DIM 08标注层|SLDDIMSTYLE9 = 2
+  DIM 08标注层|SLDDIMSTYLE10 = 1
+  DIM 08标注层|SLDDIMSTYLE11 = 1
+  DIM 08标注层|SLDDIMSTYLE12 = 1
+  DIM 08标注层|SLDDIMSTYLE13 = 6
+  DIM 08标注层|SLDDIMSTYLE14 = 5
+  DIM 08标注层|SLDDIMSTYLE15 = 2
+  DIM 08标注层|SLDDIMSTYLE16 = 2
+  DIM 08标注层|SLDDIMSTYLE17 = 1
+  DIM 08标注层|SLDDIMSTYLE18 = 1
+  DIM 08标注层|SLDDIMSTYLE19 = 1
+  DIM 08标注层|SLDDIMSTYLE20 = 1
+  DIM 08标注层|SLDDIMSTYLE22 = 11
+  DIM 08标注层|SLDDIMSTYLE23 = 12
+  DIM 08标注层|SLDDIMSTYLE24 = 1
+  DIM 08标注层|SLDDIMSTYLE25 = 2
+  DIM 08标注层|SLDDIMSTYLE26 = 4
+  DIM 08标注层|SLDDIMSTYLE27 = 2
+  DIM 08标注层|SLDDIMSTYLE28 = 1
+  DIM 08标注层|SLDDIMSTYLE29 = 1
+  DIM 08标注层|SLDDIMSTYLE31 = 1
+  DIM 08标注层|SLDDIMSTYLE32 = 1
+  DIM 08标注层|SLDDIMSTYLE33 = 7
+  DIM 08标注层|SLDDIMSTYLE34 = 4

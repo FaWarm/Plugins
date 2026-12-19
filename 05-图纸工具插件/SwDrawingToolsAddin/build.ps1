@@ -44,7 +44,7 @@ $refs = @(
   (Join-Path $swRedist "SolidWorks.Interop.swpublished.dll")
 ) | ForEach-Object { "/r:$_" }
 
-foreach ($name in @("CoreSmoke", "PaneSmoke", "PaneLive", "LiveSmoke", "AcadSharpSmoke", "FrameDiag", "DimColorDiag", "BlockApiProbe", "CadApiProbe", "BlockStatDiag", "_OpenKeep", "LayoutProbe", "PerViewLayoutProbe", "RegionProbe", "TemplateProbe", "RegionScanProbe", "TextProbe", "CheckProbe", "PageProbe", "PageScopeProbe", "MultiSheetProbe", "BatchProbe", "SwApiProbe", "QuickOpenProbe", "CrossFrame", "TableProbe", "EvidenceProbe", "EntityListDiag", "ViewInfoProbe", "BlockDumpDiag", "RawExportProbe", "DocCtl", "FlowBisect", "ApiProbe", "SvcProbe")) {
+foreach ($name in @("CoreSmoke", "PaneSmoke", "PaneLive", "LiveSmoke", "AcadSharpSmoke", "FrameDiag", "DimColorDiag", "BlockApiProbe", "CadApiProbe", "BlockStatDiag", "_OpenKeep", "LayoutProbe", "PerViewLayoutProbe", "RegionProbe", "TemplateProbe", "RegionScanProbe", "TextProbe", "CheckProbe", "PageProbe", "PageScopeProbe", "MultiSheetProbe", "BatchProbe", "SwApiProbe", "QuickOpenProbe", "CrossFrame", "TableProbe", "EvidenceProbe", "EntityListDiag", "ViewInfoProbe", "BlockDumpDiag", "RawExportProbe", "DocCtl", "FlowBisect", "ApiProbe", "SvcProbe", "StyleDumpDiag", "PolishSpecDiag")) {
   $exe = Join-Path $outDir ($name + ".exe")
   $args = @("/nologo", "/target:exe", "/codepage:65001", "/platform:x64", "/out:$exe") +
           $refs + (Join-Path $PSScriptRoot ("Tests\" + $name + ".cs"))

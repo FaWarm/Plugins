@@ -12,7 +12,8 @@
                  其余层 256=随层；DIMENSION 块内文字显式色
   E 字体         文字样式 source-first 或配置字体、无 XDATA 旧字体缓存；
                  图层级字体/大字体/字高/宽度/倾斜覆盖（标注层同步 DIMSTYLE）
-  F 标注样式     dimclrt=配置色、小数位、去尾 0、DIMSCALE/LTSCALE
+  F 标注样式     dimclrt=配置色、小数位、去尾 0、DIMSCALE/LTSCALE、
+                 默认/当前标注样式与 STANDARD 文字样式同导出一致（人工标注继承）
   G 数值/去重    尺寸文字无多余尾 0、无重复标注实体、图层文本样式后处理已执行
   H 图框外清理   无图框外残留实体（实体数低于原始样本）
 
@@ -331,6 +332,27 @@ def main():
     ltscale = float(hm.group(2)) if hm else 0.0
     check("F2 DWG DIMSCALE/LTSCALE>0", dimscale > 0 and ltscale > 0,
           "DIMSCALE=%s LTSCALE=%s" % (dimscale, ltscale))
+    # F3 默认/当前样式与导出一致：人工在 CAD 中新建标注/文字时继承的 DIMSTYLE 与 STANDARD 文字样式，
+    # 必须与配置的 dim.text_style / 全局字体一致，避免仍停留在旧 ISO-25/SHX 或未指向配置文字样式。
+    expected_ts = (dim.get("text_style") or "SLDTEXTSTYLE0").strip()
+    expected_font = style_table.get(expected_ts, {}).get("font", "").lower()
+    default_dim_rows = []
+    for line in dim_diag.splitlines():
+        mm = re.match(r"STYLE name=(\S+)\s+.*?textStyle=(\S+)\s+textHeight=([-\d.]+)", line)
+        if mm and (mm.group(1).startswith("SLDDIMSTYLE") or mm.group(1) in ("ISO-25", "Standard")):
+            default_dim_rows.append((mm.group(1), mm.group(2)))
+    bad_styles = ["%s->%s" % (n, ts) for n, ts in default_dim_rows
+                  if ts.lower() != expected_ts.lower()]
+    std_font = style_table.get("STANDARD", {}).get("font", "").lower()
+    f3_ok = (bool(expected_font) and bool(default_dim_rows) and not bad_styles
+             and bool(std_font) and std_font == expected_font)
+    f3_detail = "目标=%s(%s) 样式=%d STANDARD=%s" % (
+        expected_ts, expected_font or "?", len(default_dim_rows), std_font or "?")
+    if bad_styles:
+        f3_detail += " 未对齐=" + ",".join(bad_styles[:5])
+    elif std_font and expected_font and std_font != expected_font:
+        f3_detail += " STANDARD字体≠目标"
+    check("F3 默认标注/文字样式与导出一致", f3_ok, f3_detail)
 
     # ---- G 数值 / 去重（用 smoke 重新跑新样本，读 stats）----
     # 自检脚本不覆盖源文件：复制到临时样本后跑后处理。
