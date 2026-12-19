@@ -25,7 +25,7 @@
 
         <StackPanel Grid.Row="0" Margin="0,0,0,8">
             <TextBlock Text="DWG 映射与样式" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Text1}"/>
-            <TextBlock Text="映射项可直接调整（含图层线宽）。修改后点“立即应用”，下一次导出即使用新值。"
+            <TextBlock Text="映射项可直接调整（含图层线宽、文本颜色）。文本颜色=256 随层时文字取线色；设为 ACI 则该图层所有文字（含人工标注）导出为该色。修改后点“立即应用”，下一次导出即使用新值。"
                        Foreground="{StaticResource Text2}" TextWrapping="Wrap" Margin="0,2,0,0"/>
         </StackPanel>
 
@@ -92,10 +92,12 @@
                           CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                           Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="图层名" Binding="{Binding Name}" Width="140" IsReadOnly="True"/>
-                        <DataGridComboBoxColumn x:Name="LayerColorColumn" Header="ACI 颜色" Width="140"
+                        <DataGridTextColumn Header="图层名" Binding="{Binding Name}" Width="130" IsReadOnly="True"/>
+                        <DataGridComboBoxColumn x:Name="LayerColorColumn" Header="线色 ACI" Width="110"
                                                 SelectedValueBinding="{Binding ColorId}" SelectedValuePath="Id" DisplayMemberPath="Label"/>
-                        <DataGridComboBoxColumn x:Name="LayerLinetypeColumn" Header="线型" Width="120"
+                        <DataGridComboBoxColumn x:Name="LayerTextColorColumn" Header="文本颜色" Width="150"
+                                                SelectedValueBinding="{Binding TextColorId}" SelectedValuePath="Id" DisplayMemberPath="Label"/>
+                        <DataGridComboBoxColumn x:Name="LayerLinetypeColumn" Header="线型" Width="110"
                                                 SelectedItemBinding="{Binding Linetype, UpdateSourceTrigger=PropertyChanged}"/>
                         <DataGridComboBoxColumn x:Name="LayerLineWeightColumn" Header="线宽 mm" Width="130"
                                                 SelectedValueBinding="{Binding LineWeightMm}" SelectedValuePath="Mm" DisplayMemberPath="Label"/>

@@ -32,105 +32,120 @@
       "color": 7,
       "linetype": "Continuous",
       "description": "CAD 默认层（不可删除）",
-      "lineweight": 0.25
+      "lineweight": 0.25,
+      "text_color": 256
     },
     {
       "name": "01粗实线层",
       "color": 7,
       "linetype": "Continuous",
       "description": "参考图层管理器：白色 Continuous 0.50",
-      "lineweight": 0.5
+      "lineweight": 0.5,
+      "text_color": 256
     },
     {
       "name": "02细实线层",
       "color": 3,
       "linetype": "Continuous",
       "description": "参考图层管理器：绿色 Continuous 0.30",
-      "lineweight": 0.3
+      "lineweight": 0.3,
+      "text_color": 256
     },
     {
       "name": "03粗虚线层",
       "color": 7,
       "linetype": "HIDDEN",
       "description": "参考图层管理器：白色 HIDDEN 0.50",
-      "lineweight": 0.5
+      "lineweight": 0.5,
+      "text_color": 256
     },
     {
       "name": "04细虚线层",
       "color": 2,
       "linetype": "HIDDEN",
       "description": "参考图层管理器：黄色 HIDDEN 0.30",
-      "lineweight": 0.3
+      "lineweight": 0.3,
+      "text_color": 256
     },
     {
       "name": "05中心线层",
       "color": 1,
       "linetype": "CENTER",
       "description": "参考图层管理器：红色 CENTER 0.30",
-      "lineweight": 0.3
+      "lineweight": 0.3,
+      "text_color": 256
     },
     {
       "name": "06粗点画线层",
       "color": 246,
       "linetype": "CENTER",
       "description": "参考图层管理器名称 06粗中心线层：ACI246 CENTER 0.30",
-      "lineweight": 0.3
+      "lineweight": 0.3,
+      "text_color": 256
     },
     {
       "name": "07细双点画线层",
       "color": 211,
       "linetype": "PHANTOM",
       "description": "参考图层管理器名称 07双点划线层：ACI211 PHANTOM 0.30",
-      "lineweight": 0.3
+      "lineweight": 0.3,
+      "text_color": 256
     },
     {
       "name": "08标注层",
       "color": 3,
       "linetype": "Continuous",
       "description": "参考图层管理器：绿色 Continuous 0.30；标注实体/样式颜色 ByLayer 随层（线绿、文字黄）",
-      "lineweight": 0.3
+      "lineweight": 0.3,
+      "text_color": 2
     },
     {
       "name": "09参考引线层",
       "color": 3,
       "linetype": "Continuous",
       "description": "引出线细实线，沿用 08标注层颜色/线宽",
-      "lineweight": 0.3
+      "lineweight": 0.3,
+      "text_color": 2
     },
     {
       "name": "10剖面线层",
       "color": 3,
       "linetype": "Continuous",
       "description": "参考图层管理器：绿色 Continuous 0.30",
-      "lineweight": 0.3
+      "lineweight": 0.3,
+      "text_color": 256
     },
     {
       "name": "11文本层",
       "color": 2,
       "linetype": "Continuous",
       "description": "参考图层管理器：黄色 Continuous 0.30",
-      "lineweight": 0.3
+      "lineweight": 0.3,
+      "text_color": 2
     },
     {
       "name": "12文本粗线层",
       "color": 1,
       "linetype": "Continuous",
       "description": "参考图层管理器名称 12 标题栏线：红色 Continuous 默认线宽",
-      "lineweight": 0.25
+      "lineweight": 0.25,
+      "text_color": 256
     },
     {
       "name": "内框层",
       "color": 7,
       "linetype": "Continuous",
       "description": "参考图层管理器：白色 Continuous 1.00",
-      "lineweight": 1.0
+      "lineweight": 1.0,
+      "text_color": 256
     },
     {
       "name": "外框层",
       "color": 3,
       "linetype": "Continuous",
       "description": "参考图层管理器：绿色 Continuous 0.50",
-      "lineweight": 0.5
+      "lineweight": 0.5,
+      "text_color": 256
     }
   ],
   "linetypes": [

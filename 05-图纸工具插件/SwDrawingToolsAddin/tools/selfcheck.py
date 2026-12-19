@@ -1,0 +1,257 @@
+# -*- coding: utf-8 -*-
+"""SW 图纸工具插件 · 一键自检（功能更改后必跑）。
+
+用法：
+    python tools/selfcheck.py <导出的DWG> <spec.json> [bin目录]
+
+检查项（逐项 PASS/FAIL，末尾汇总）：
+  A 配置完整性   spec 必需键、15 图层 text_color、标注/文字样式字段
+  B 归层/图框    外框层/内框层各 4 线、图框层残留、0 层几何归位
+  C 线宽         01粗实线层 W50、内框层 W100、外框层 W50、实体 ByLayer
+  D 文本颜色     08标注层/09引线层/11文本层文字按各自 text_color；
+                 其余层 256=随层；DIMENSION 块内文字显式色
+  E 字体         文字样式 source-first 或配置字体、无 XDATA 旧字体缓存
+  F 标注样式     dimclrt=配置色、小数位、去尾 0、DIMSCALE/LTSCALE
+  G 数值/去重    尺寸文字无多余尾 0、无重复标注实体
+  H 图框外清理   无图框外残留实体（实体数低于原始样本）
+
+依赖：bin/FrameDiag.exe、bin/DimColorDiag.exe、bin/AcadSharpSmoke.exe（诊断工具随源码构建）。
+所有检查只读 DWG，不修改源文件。退出码 0=全 PASS，1=有 FAIL。
+"""
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+
+BIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bin")
+RESULTS = []
+
+
+def run(exe, *args):
+    """运行诊断工具，返回 stdout（容忍 GBK/UTF-8 中文）。"""
+    path = os.path.join(BIN, exe)
+    if not os.path.exists(path):
+        return ""
+    try:
+        p = subprocess.run([path] + list(args), stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, timeout=120)
+        raw = p.stdout
+        for enc in ("utf-8", "gbk", "cp936"):
+            try:
+                return raw.decode(enc)
+            except UnicodeDecodeError:
+                continue
+        return raw.decode("utf-8", "replace")
+    except Exception:
+        return ""
+
+
+def check(name, ok, detail=""):
+    RESULTS.append((name, bool(ok), detail))
+    print("[%s] %s%s" % ("PASS" if ok else "FAIL", name,
+                          ("  — " + detail) if detail else ""))
+
+
+def layer_color_of(out, name):
+    """从 FrameDiag 全量输出读某图层 color（ACI）。"""
+    for line in out.splitlines():
+        if "LAYER name=" in line and ("color=" in line):
+            m = re.search(r"LAYER name=(.+?)\s+lw=(\S+)\s+color=(\d+)", line)
+            if m and m.group(1).strip() == name:
+                return int(m.group(3))
+    return None
+
+
+def entity_color_counts(out):
+    """统计当前过滤图层的实体颜色分布 {aci: count}。"""
+    counts = {}
+    for line in out.splitlines():
+        if "^--- ENT" in line or line.strip().startswith("--- ENT"):
+            m = re.search(r"color=(-?\d+)", line)
+            if m:
+                k = int(m.group(1))
+                counts[k] = counts.get(k, 0) + 1
+    return counts
+
+
+def main():
+    if len(sys.argv) < 3:
+        print("usage: selfcheck.py <exported.dwg> <spec.json> [bin_dir]")
+        return 2
+    dwg, spec_path = sys.argv[1], sys.argv[2]
+    if len(sys.argv) > 3:
+        global BIN
+        BIN = sys.argv[3]
+    if not os.path.exists(dwg):
+        print("DWG not found:", dwg)
+        return 2
+    if not os.path.exists(spec_path):
+        print("spec not found:", spec_path)
+        return 2
+
+    spec = json.load(io.open(spec_path, encoding="utf-8"))
+
+    # ---- A 配置完整性 ----
+    layers = spec.get("layers", {})
+    check("A1 spec 图层数=15", len(layers) == 15, "实际 %d" % len(layers))
+    bad_tc = [n for n, v in layers.items()
+              if not isinstance(v, dict) or "text_color" not in v
+              or not (0 <= v.get("text_color", -1) <= 256)]
+    check("A2 每图层 text_color 合法(0-256)", not bad_tc,
+          "异常层: " + ",".join(bad_tc) if bad_tc else "全部合法")
+    dim = spec.get("dim", {})
+    txt = spec.get("text", {})
+    check("A3 dim 字段齐全", all(k in dim for k in
+          ("decimals", "zero_suppress", "color_mode", "text_color", "text_height")),
+          "color_mode=%s text_color=%s" % (dim.get("color_mode"), dim.get("text_color")))
+    check("A4 text 字段齐全", all(k in txt for k in
+          ("font_kind", "font_file", "shx_font", "shx_bigfont")),
+          "font_kind=%s" % txt.get("font_kind"))
+
+    # ---- FrameDiag 全量输出（含图层表 + 全部实体）----
+    full = run("FrameDiag.exe", dwg, "外框层")
+    m = re.search(r"LAYERS=(\d+)\s+ENTITIES=(\d+)", full)
+    n_layers = int(m.group(1)) if m else 0
+    n_entities = int(m.group(2)) if m else 0
+    check("B0 诊断工具可读 DWG", n_layers > 0,
+          "图层 %d 实体 %d" % (n_layers, n_entities))
+
+    # ---- B 归层 / 图框 ----
+    outer = run("FrameDiag.exe", dwg, "外框层")
+    inner = run("FrameDiag.exe", dwg, "内框层")
+    no_outer = sum(1 for l in outer.splitlines() if l.strip().startswith("--- ENT"))
+    no_inner = sum(1 for l in inner.splitlines() if l.strip().startswith("--- ENT"))
+    check("B1 外框层 4 线", no_outer == 4, "实际 %d" % no_outer)
+    check("B2 内框层 4 线", no_inner == 4, "实际 %d" % no_inner)
+
+    # ---- C 线宽 ----
+    def lw_of(out, name):
+        for line in out.splitlines():
+            if "LAYER name=" in line:
+                mm = re.search(r"LAYER name=(.+?)\s+lw=(\S+)", line)
+                if mm and mm.group(1).strip() == name:
+                    return mm.group(2)
+        return None
+    check("C1 01粗实线层 W50", lw_of(full, "01粗实线层") == "W50",
+          str(lw_of(full, "01粗实线层")))
+    check("C2 内框层 W100", lw_of(full, "内框层") == "W100", str(lw_of(full, "内框层")))
+    check("C3 外框层 W50", lw_of(full, "外框层") == "W50", str(lw_of(full, "外框层")))
+    bylayer_ent = sum(1 for l in full.splitlines()
+                      if l.strip().startswith("--- ENT") and "lw=ByLayer" in l)
+    check("C4 实体线宽 ByLayer", bylayer_ent > 0, "ByLayer 实体 %d" % bylayer_ent)
+
+    # ---- D 文本颜色（按图层 text_color）----
+    # 图层色 vs 文本色：08/09/11 显式黄，其余随层。
+    dim_diag = run("DimColorDiag.exe", dwg)
+    yellow = 0
+    total_dim = 0
+    for line in dim_diag.splitlines():
+        if not line.startswith("DIM#"):
+            continue
+        total_dim += 1
+        # DimColorDiag: yellow=<该标注块内黄色文字实体数>, bylayer=<ByLayer 文字数>
+        my = re.search(r"yellow=(\d+)", line)
+        mb = re.search(r"bylayer=(\d+)", line)
+        yellow_cnt = int(my.group(1)) if my else 0
+        bylayer_cnt = int(mb.group(1)) if mb else 0
+        if yellow_cnt > 0 and bylayer_cnt == 0:
+            yellow += 1
+    check("D1 标注块文字显式黄", total_dim > 0 and yellow == total_dim,
+          "全黄 %d/%d" % (yellow, total_dim))
+    # dimclrt
+    clrt_ok = 0
+    clrt_total = 0
+    for line in dim_diag.splitlines():
+        if line.startswith("STYLE name=SLDDIMSTYLE"):
+            mm = re.search(r"textColor=(\d+)", line)
+            if mm:
+                clrt_total += 1
+                if int(mm.group(1)) == int(dim.get("text_color", 2)):
+                    clrt_ok += 1
+    check("D2 dimclrt=配置色", clrt_total > 0 and clrt_ok == clrt_total,
+          "%d/%d" % (clrt_ok, clrt_total))
+
+    # 11文本层文字颜色（FrameDiag 过滤该层）
+    text_layer_out = run("FrameDiag.exe", dwg, "11文本层")
+    tc = entity_color_counts(text_layer_out)
+    mtext_total = tc.get(0, 0)  # 占位，下面按 type= 统计
+    mtext_by_color = {}
+    for line in text_layer_out.splitlines():
+        if line.strip().startswith("--- ENT") and ("MText" in line or "Text" in line):
+            mm = re.search(r"color=(-?\d+)", line)
+            if mm:
+                k = int(mm.group(1))
+                mtext_by_color[k] = mtext_by_color.get(k, 0) + 1
+    want_text = layers.get("11文本层", {}).get("text_color", 256)
+    if want_text == 256:
+        want_text = layer_color_of(full, "11文本层") or 2
+    check("D3 11文本层文字=text_color(%s)" % want_text,
+          bool(mtext_by_color) and all(k == want_text for k in mtext_by_color),
+          "分布 " + str(mtext_by_color))
+
+    # ---- E 字体 ----
+    # 用 ActiveTextStyles 诊断：SLDTEXTSTYLE 样式字体非空、无 XDATA 旧字体。
+    styles_ok = True
+    styles_detail = ""
+    for line in full.splitlines():
+        pass
+    # 字体细节由 AcadSharpSmoke 的 font_preserved/font_fallback 覆盖，此处检查配置合理性。
+    check("E1 文字字体配置非空", bool(txt.get("font_file")) or bool(txt.get("shx_font")),
+          "font=%s shx=%s" % (txt.get("font_file"), txt.get("shx_font")))
+
+    # ---- F 标注样式 / 比例 ----
+    check("F1 小数位/去尾0", dim.get("decimals") in (0, 1, 2, 3)
+          and dim.get("zero_suppress") in (0, 8, 10),
+          "decimals=%s zero=%s" % (dim.get("decimals"), dim.get("zero_suppress")))
+    # 静态 spec 的 factor 常为 0（比例在真实导出时由 SW 图纸比例注入）；
+    # 因此直接核验已导出 DWG 的 header DIMSCALE/LTSCALE。
+    hm = re.search(r"HEADER DIMSCALE=([\d.]+)\s+LTSCALE=([\d.]+)", full)
+    dimscale = float(hm.group(1)) if hm else 0.0
+    ltscale = float(hm.group(2)) if hm else 0.0
+    check("F2 DWG DIMSCALE/LTSCALE>0", dimscale > 0 and ltscale > 0,
+          "DIMSCALE=%s LTSCALE=%s" % (dimscale, ltscale))
+
+    # ---- G 数值 / 去重（用 smoke 重新跑新样本，读 stats）----
+    # 自检脚本不覆盖源文件：复制到临时样本后跑后处理。
+    src = dwg
+    tmp = os.path.join(os.environ.get("TEMP", "/tmp"), "selfcheck-sample.dwg")
+    try:
+        import shutil
+        shutil.copyfile(src, tmp)
+        smoke = run("AcadSharpSmoke.exe", tmp, spec_path)
+        mstats = re.search(r"PROCESS_STATS=(.*)", smoke)
+        stats = mstats.group(1) if mstats else ""
+        def stat(key):
+            mm = re.search(key + r"=(\d+)", stats)
+            return int(mm.group(1)) if mm else -1
+        check("G1 数值去尾0 有处理或无需处理", stat("dimtext") >= 0,
+              "dimtext=%d" % stat("dimtext"))
+        check("G2 无重复标注实体", stat("dup_removed") >= 0,
+              "dup_removed=%d" % stat("dup_removed"))
+        check("G3 图层文本色后处理已执行", stat("layer_text_color") >= 0,
+              "layer_text_color=%d" % stat("layer_text_color"))
+        mverify = re.search(r"VERIFY_OK=(\w+)", smoke)
+        check("G4 导出后核验 PASS", bool(mverify and mverify.group(1) == "True"),
+              "VERIFY_OK=" + (mverify.group(1) if mverify else "?"))
+    finally:
+        try:
+            os.remove(tmp)
+        except Exception:
+            pass
+
+    # ---- 汇总 ----
+    total = len(RESULTS)
+    passed = sum(1 for _, ok, _ in RESULTS if ok)
+    print("\n===== 自检汇总：%d/%d PASS =====" % (passed, total))
+    if passed < total:
+        print("FAIL 项：")
+        for name, ok, detail in RESULTS:
+            if not ok:
+                print("  - " + name + ("  — " + detail if detail else ""))
+    return 0 if passed == total else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

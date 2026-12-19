@@ -22,6 +22,13 @@ internal static class FrameDiag
         using (DwgReader reader = new DwgReader(path)) doc = reader.Read();
 
         Console.WriteLine("FILE=" + path);
+        // Header 比例变量（自检 F2 核验 DIMSCALE/LTSCALE 是否按图纸比例写入）。
+        try
+        {
+            Console.WriteLine("HEADER DIMSCALE=" + doc.Header.DimensionScaleFactor.ToString("0.######", Inv) +
+                " LTSCALE=" + doc.Header.LineTypeScale.ToString("0.######", Inv));
+        }
+        catch (Exception) { }
         Console.WriteLine("LAYERS=" + doc.Layers.Count + " ENTITIES=" + doc.Entities.Count);
         foreach (Layer l in doc.Layers)
             Console.WriteLine("LAYER name=" + l.Name + " lw=" + l.LineWeight + " color=" + l.Color.Index + " lt=" + (l.LineType == null ? "?" : l.LineType.Name));

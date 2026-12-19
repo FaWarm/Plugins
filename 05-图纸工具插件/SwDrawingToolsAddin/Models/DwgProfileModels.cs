@@ -58,10 +58,12 @@ namespace SwDrawingToolsAddin
         }
     }
 
-    /// <summary>映射编辑器中的图层行。图层名只读，颜色/线型/线宽可改。</summary>
+    /// <summary>映射编辑器中的图层行。图层名只读，颜色/文本颜色/线型/线宽可改。
+    /// TextColorId=256 表示随层 ByLayer；其他为 ACI 显式色，用于该图层上 TEXT/MTEXT 的导出颜色。</summary>
     public sealed class LayerMapRow : INotifyPropertyChanged
     {
         private int _colorId;
+        private int _textColorId;
         private string _linetype;
         private double _lineWeightMm;
         private string _description;
@@ -76,6 +78,17 @@ namespace SwDrawingToolsAddin
                 if (_colorId == value) return;
                 _colorId = value;
                 Notify("ColorId");
+            }
+        }
+
+        public int TextColorId
+        {
+            get { return _textColorId; }
+            set
+            {
+                if (_textColorId == value) return;
+                _textColorId = value;
+                Notify("TextColorId");
             }
         }
 

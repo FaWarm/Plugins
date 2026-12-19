@@ -642,6 +642,43 @@ namespace SwDrawingToolsAddin
             stats.Append("annotation_text_color=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
+        // 按图层配置文本颜色（复刻 UI「图层/颜色/线型」→文本颜色列）。
+        // 每个图层的 TEXT/MTEXT（含人工标注、DIMENSION 关联 anonymous block 内文字）统一按该层 text_color 设色；
+        // 256=随层 ByLayer。调用点在 ApplyAnnotationTextColor 之后，故图层配置优先于全局 dim.text_color。
+        // 只改颜色，不改字体/字高/位置——保证 SW 人工标注放对应图层后，导出 DWG 字体/样式与该层一致。
+        private static void ApplyLayerTextColors(CadDocument doc, object spec, StringBuilder stats)
+        {
+            object layersNode;
+            if (!AsDict(spec).TryGetValue("layers", out layersNode)) return;
+            Dictionary<string, object> layers = AsDict(layersNode);
+            if (layers.Count == 0) return;
+
+            // 归一化：层名 -> 显式色（null=随层 ByLayer）。仅保留 text_color 有配置的层。
+            var targets = new Dictionary<string, Color>(StringComparer.OrdinalIgnoreCase);
+            foreach (KeyValuePair<string, object> kv in layers)
+            {
+                int tc = Int(kv.Value, "text_color", -1);
+                if (tc < 0) continue;                       // 未配置：不干预该层文字
+                targets[kv.Key] = tc == 256 ? Color.ByLayer : IndexColor(tc);
+            }
+            if (targets.Count == 0) return;
+
+            int changed = 0;
+            foreach (BlockRecord br in doc.BlockRecords)
+            {
+                foreach (Entity e in br.Entities)
+                {
+                    if (!(e is TextEntity) && !(e is MText)) continue;
+                    Color wanted;
+                    if (!targets.TryGetValue(LayerName(e), out wanted)) continue;
+                    if (e.Color.Index == wanted.Index) continue;
+                    try { e.Color = wanted; changed++; }
+                    catch (Exception) { }
+                }
+            }
+            stats.Append("layer_text_color=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
         private static void ApplyTextStyles(CadDocument doc, object spec, StringBuilder stats)
         {
             object textNode;
@@ -1024,6 +1061,7 @@ namespace SwDrawingToolsAddin
                 ApplyTemplateTextStyles(doc, spec, stats);
                 ApplyDrawingScaleVars(doc, spec, dimNode, scale, stats);
                 ApplyAnnotationTextColor(doc, spec, stats);
+                ApplyLayerTextColors(doc, spec, stats);
                 NormalizeDimensionText(doc, stats);
                 NormalizeEntityLineType(doc, spec, stats);
                 FixHatchInsertColor(doc, spec, stats);

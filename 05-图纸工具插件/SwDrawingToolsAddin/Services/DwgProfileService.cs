@@ -121,6 +121,27 @@ namespace SwDrawingToolsAddin
             get { return _aciColors; }
         }
 
+        /// <summary>图层文本颜色选项：ACI 1-255 + 256 随层 ByLayer（不含 0 随块）。
+        /// 用于「图层/颜色/线型」表格的文本颜色列；设 256 表示该层文字随层色。</summary>
+        private static readonly List<AciColorOption> _textAciColors = BuildTextAciColors();
+
+        public static IList<AciColorOption> TextAciColors
+        {
+            get { return _textAciColors; }
+        }
+
+        private static List<AciColorOption> BuildTextAciColors()
+        {
+            var list = new List<AciColorOption>();
+            list.Add(new AciColorOption(256, "256 - 随层 ByLayer"));
+            foreach (AciColorOption option in _aciColors)
+            {
+                if (option.Id == 0) continue; // 随块对文字无意义
+                list.Add(option);
+            }
+            return list;
+        }
+
         public static IList<string> InstalledFonts
         {
             get { return _installedFonts; }
@@ -475,6 +496,16 @@ namespace SwDrawingToolsAddin
             _aciColors.Add(new AciColorOption(id, id.ToString(CultureInfo.InvariantCulture) + " - 自定义"));
         }
 
+        private static void EnsureTextColor(int id)
+        {
+            if (id == 0) return;
+            foreach (AciColorOption option in _textAciColors)
+            {
+                if (option.Id == id) return;
+            }
+            _textAciColors.Add(new AciColorOption(id, id.ToString(CultureInfo.InvariantCulture) + " - 自定义"));
+        }
+
         private static void EnsureLineWeight(double mm)
         {
             foreach (LineWeightOption option in _lineWeights)
@@ -496,6 +527,15 @@ namespace SwDrawingToolsAddin
             return DwgMappingBuilder.LoadProfile(DefaultProfilePath);
         }
 
+        /// <summary>国标默认图层文字颜色：标注/引线/文本层=黄(2)，其余随层(256)。
+        /// 与「线绿、文字黄」一致；图框/轮廓层文字极少，默认随层保持原样。</summary>
+        internal static int DefaultTextColorForLayer(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return 256;
+            if (name == "08标注层" || name == "09参考引线层" || name == "11文本层") return 2;
+            return 256;
+        }
+
         public static void Read(object profile,
             ObservableCollection<LayerMapRow> layers,
             ObservableCollection<FontMapRow> fonts,
@@ -515,6 +555,12 @@ namespace SwDrawingToolsAddin
                 if (string.IsNullOrEmpty(name)) continue;
                 int color = ToolsJson.Int(raw, "color", 7);
                 EnsureColor(color);
+                // text_color=256 表示随层；缺失时按国标默认：标注/引线/文本层=黄(2)，其余随层。
+                int textColor = ToolsJson.Int(raw, "text_color", -1);
+                if (textColor < 0)
+                    textColor = DefaultTextColorForLayer(name);
+                if (textColor < 0 || textColor > 256) textColor = 256;
+                EnsureTextColor(textColor);
                 string description = ToolsJson.Str(raw, "description", "");
                 double lineWeight = ToolsJson.Num(raw, "lineweight", -1);
                 if (lineWeight < 0 || lineWeight > 10)
@@ -524,6 +570,7 @@ namespace SwDrawingToolsAddin
                 {
                     Name = name,
                     ColorId = color,
+                    TextColorId = textColor,
                     Linetype = ToolsJson.Str(raw, "linetype", "Continuous"),
                     LineWeightMm = lineWeight,
                     Description = description
@@ -930,10 +977,13 @@ namespace SwDrawingToolsAddin
                 for (int i = 0; i < layers.Count; i++)
                 {
                     LayerMapRow row = layers[i];
+                    int textColor = row.TextColorId;
+                    if (textColor < 0 || textColor > 256) textColor = 256;
                     layerArray[i] = new Dictionary<string, object>
                     {
                         { "name", row.Name },
                         { "color", row.ColorId },
+                        { "text_color", textColor },
                         { "linetype", string.IsNullOrEmpty(row.Linetype) ? "Continuous" : row.Linetype },
                         { "lineweight", row.LineWeightMm },
                         { "description", row.Description ?? "" }
@@ -1214,6 +1264,9 @@ namespace SwDrawingToolsAddin
                 if (!_polishLayerNames.Contains(name)) continue;
                 int color = ToolsJson.Int(raw, "color", 7);
                 if (color < 0 || color > 255) color = 7;
+                int textColor = ToolsJson.Int(raw, "text_color", -1);
+                if (textColor < 0) textColor = DefaultTextColorForLayer(name);
+                if (textColor < 0 || textColor > 256) textColor = 256;
                 string linetype = ToolsJson.Str(raw, "linetype", "Continuous");
                 if (string.IsNullOrEmpty(linetype)) linetype = "Continuous";
                 double mm = ToolsJson.Num(raw, "lineweight", 0.25);
@@ -1221,6 +1274,7 @@ namespace SwDrawingToolsAddin
                 sb.Append("    ");
                 WriteJsonString(sb, name);
                 sb.Append(": {\"color\": ").Append(color.ToString(CultureInfo.InvariantCulture))
+                  .Append(", \"text_color\": ").Append(textColor.ToString(CultureInfo.InvariantCulture))
                   .Append(", \"linetype\": ");
                 WriteJsonString(sb, linetype);
                 sb.Append(", \"lineweight\": ").Append(mm.ToString("0.##", CultureInfo.InvariantCulture))

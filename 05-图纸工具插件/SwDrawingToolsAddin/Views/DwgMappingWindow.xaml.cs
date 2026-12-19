@@ -41,6 +41,7 @@ namespace SwDrawingToolsAddin
             TemplateLeaderGrid.ItemsSource = _templateLeaderRows;
             TemplateTableGrid.ItemsSource = _templateTableRows;
             LayerColorColumn.ItemsSource = DwgProfileService.AciColors;
+            LayerTextColorColumn.ItemsSource = DwgProfileService.TextAciColors;
             LayerLineWeightColumn.ItemsSource = DwgProfileService.LineWeights;
             FontModeCombo.ItemsSource = DwgProfileService.FontModes;
             LineStyleModeCombo.ItemsSource = DwgProfileService.LineStyleModes;
