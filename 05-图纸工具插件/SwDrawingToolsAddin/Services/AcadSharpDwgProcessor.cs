@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using ACadSharp;
 using ACadSharp.Entities;
@@ -201,6 +202,9 @@ namespace SwDrawingToolsAddin
         private const string LayerLeader = "09参考引线层";
         private const string LayerHatch = "10剖面线层";
         private const string LayerText = "11文本层";
+        private const string LayerFrame = "图框层";
+        private const string LayerInnerFrame = "内框层";
+        private const string LayerOuterFrame = "外框层";
 
         // 遗留非标层 -> 标准层（与 polish_dwg.py LEGACY_LAYER_MAP 一致）。
         private static readonly Dictionary<string, string> LegacyLayers =
@@ -236,6 +240,109 @@ namespace SwDrawingToolsAddin
         private static string LayerName(Entity entity)
         {
             return entity.Layer == null ? "" : (entity.Layer.Name ?? "");
+        }
+
+        // 反射读取线端点：避免不同 ACadSharp 版本 Vector3/Point 类型名差异。
+        private static object Prop(object target, string name)
+        {
+            if (target == null) return null;
+            try
+            {
+                PropertyInfo pi = target.GetType().GetProperty(name);
+                return pi == null ? null : pi.GetValue(target, null);
+            }
+            catch (Exception) { return null; }
+        }
+
+        private static double Coord(object point, string name)
+        {
+            object v = Prop(point, name);
+            if (v == null) return 0;
+            try { return Convert.ToDouble(v, CultureInfo.InvariantCulture); }
+            catch (Exception) { return 0; }
+        }
+
+        private sealed class FrameLine
+        {
+            public Line Entity;
+            public bool Horizontal;
+            public double Level; // 水平线=Y，竖直线=X
+            public double Span;
+        }
+
+        private static bool NearLevel(double value, List<double> levels, double tol)
+        {
+            foreach (double lv in levels) if (Math.Abs(value - lv) <= tol) return true;
+            return false;
+        }
+
+        // 把图框层里的“幅面边界线”归外框层、“内框线”归内框层，标题栏/信息栏/残留线保留图框层。
+        // 判据：图框层所有线的 bbox 即幅面；沿 bbox 边且跨度≥70% 的线为外框；
+        // 严格在幅面内、跨度≥70%、且落在内缩矩形候选水平/竖直标高上的线为内框。
+        private static void RegroupFrameLines(CadDocument doc, object spec, StringBuilder stats)
+        {
+            if (!Bool(spec, "regroup_frame_lines", true)) { stats.Append("frame=off;"); return; }
+            var lines = new List<FrameLine>();
+            double minX = double.MaxValue, minY = double.MaxValue, maxX = double.MinValue, maxY = double.MinValue;
+            foreach (Entity e in doc.Entities)
+            {
+                Line line = e as Line;
+                if (line == null || !string.Equals(LayerName(line), LayerFrame, StringComparison.OrdinalIgnoreCase)) continue;
+                object sp = Prop(line, "StartPoint"), ep = Prop(line, "EndPoint");
+                double x1 = Coord(sp, "X"), y1 = Coord(sp, "Y"), x2 = Coord(ep, "X"), y2 = Coord(ep, "Y");
+                if (x1 < minX) minX = x1; if (x1 > maxX) maxX = x1;
+                if (x2 < minX) minX = x2; if (x2 > maxX) maxX = x2;
+                if (y1 < minY) minY = y1; if (y1 > maxY) maxY = y1;
+                if (y2 < minY) minY = y2; if (y2 > maxY) maxY = y2;
+                bool horizontal = Math.Abs(y2 - y1) <= Math.Abs(x2 - x1);
+                double span = horizontal ? Math.Abs(x2 - x1) : Math.Abs(y2 - y1);
+                if (span <= 0) continue;
+                lines.Add(new FrameLine { Entity = line, Horizontal = horizontal, Level = horizontal ? y1 : x1, Span = span });
+            }
+            if (lines.Count == 0) { stats.Append("frame=0;"); return; }
+            double w = maxX - minX, h = maxY - minY;
+            if (w <= 0 || h <= 0) { stats.Append("frame=degenerate;"); return; }
+
+            double tol = Math.Max(1.0, Math.Max(w, h) * 0.0005);
+            double minSpanH = w * 0.70, minSpanV = h * 0.70;
+            // 内框候选标高：严格在幅面内、跨度达 70% 的线；取最靠内的一组作为内框矩形。
+            var innerY = new List<double>();
+            var innerX = new List<double>();
+            foreach (FrameLine fl in lines)
+            {
+                if (fl.Horizontal && fl.Span >= minSpanH && fl.Level > minY + tol && fl.Level < maxY - tol)
+                    innerY.Add(fl.Level);
+                if (!fl.Horizontal && fl.Span >= minSpanV && fl.Level > minX + tol && fl.Level < maxX - tol)
+                    innerX.Add(fl.Level);
+            }
+            innerY.Sort(); innerX.Sort();
+            // 只保留内框矩形的两条边界（最小/最大候选），避免标题栏长线干扰。
+            var innerYLevels = new List<double>();
+            var innerXLevels = new List<double>();
+            if (innerY.Count > 0) { innerYLevels.Add(innerY[0]); innerYLevels.Add(innerY[innerY.Count - 1]); }
+            if (innerX.Count > 0) { innerXLevels.Add(innerX[0]); innerXLevels.Add(innerX[innerX.Count - 1]); }
+
+            Layer outerLayer = EnsureLayer(doc, LayerOuterFrame);
+            Layer innerLayer = EnsureLayer(doc, LayerInnerFrame);
+            int movedOuter = 0, movedInner = 0;
+            foreach (FrameLine fl in lines)
+            {
+                bool isOuter = false, isInner = false;
+                if (fl.Horizontal && fl.Span >= minSpanH)
+                {
+                    if (NearLevel(fl.Level, new List<double> { minY, maxY }, tol)) isOuter = true;
+                    else if (NearLevel(fl.Level, innerYLevels, tol)) isInner = true;
+                }
+                else if (!fl.Horizontal && fl.Span >= minSpanV)
+                {
+                    if (NearLevel(fl.Level, new List<double> { minX, maxX }, tol)) isOuter = true;
+                    else if (NearLevel(fl.Level, innerXLevels, tol)) isInner = true;
+                }
+                if (isOuter) { fl.Entity.Layer = outerLayer; movedOuter++; }
+                else if (isInner) { fl.Entity.Layer = innerLayer; movedInner++; }
+            }
+            stats.Append("frame_outer=").Append(movedOuter.ToString(CultureInfo.InvariantCulture))
+                 .Append(";frame_inner=").Append(movedInner.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
         private static string LineTypeName(Entity entity)
@@ -557,6 +664,8 @@ namespace SwDrawingToolsAddin
                 if (spec.TryGetValue("drawing_scale", out scaleNode))
                     scale = Num(scaleNode, "factor", 0);
 
+                // 图框归层先行：让内框层/外框层在 ApplyLayerSpec 前即存在，随后按配置写入线宽/颜色。
+                RegroupFrameLines(doc, spec, stats);
                 ApplyLayerSpec(doc, spec, stats);
                 ApplyEntities(doc, spec, stats);
                 ApplyTextStyles(doc, spec, stats);

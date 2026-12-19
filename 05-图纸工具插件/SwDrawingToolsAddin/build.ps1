@@ -38,12 +38,13 @@ $refs = @(
   "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\WindowsBase.dll",
   "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\WindowsFormsIntegration.dll",
   $dll,
+  (Join-Path $outDir "ACadSharp.dll"),
   (Join-Path $swRedist "SolidWorks.Interop.sldworks.dll"),
   (Join-Path $swRedist "SolidWorks.Interop.swconst.dll"),
   (Join-Path $swRedist "SolidWorks.Interop.swpublished.dll")
 ) | ForEach-Object { "/r:$_" }
 
-foreach ($name in @("CoreSmoke", "PaneSmoke", "PaneLive", "LiveSmoke", "AcadSharpSmoke", "_OpenKeep", "LayoutProbe", "PerViewLayoutProbe", "RegionProbe", "TemplateProbe", "RegionScanProbe", "TextProbe", "CheckProbe", "PageProbe", "PageScopeProbe", "MultiSheetProbe", "BatchProbe", "SwApiProbe", "QuickOpenProbe", "CrossFrame", "TableProbe", "EvidenceProbe")) {
+foreach ($name in @("CoreSmoke", "PaneSmoke", "PaneLive", "LiveSmoke", "AcadSharpSmoke", "FrameDiag", "_OpenKeep", "LayoutProbe", "PerViewLayoutProbe", "RegionProbe", "TemplateProbe", "RegionScanProbe", "TextProbe", "CheckProbe", "PageProbe", "PageScopeProbe", "MultiSheetProbe", "BatchProbe", "SwApiProbe", "QuickOpenProbe", "CrossFrame", "TableProbe", "EvidenceProbe")) {
   $exe = Join-Path $outDir ($name + ".exe")
   $args = @("/nologo", "/target:exe", "/codepage:65001", "/platform:x64", "/out:$exe") +
           $refs + (Join-Path $PSScriptRoot ("Tests\" + $name + ".cs"))
