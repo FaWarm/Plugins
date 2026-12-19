@@ -1005,10 +1005,11 @@ namespace SwDrawingToolsAddin
         }
 
         // 默认标注/文字样式与导出一致（保证在 AutoCAD 中人工新建标注/文字与导出实体同字体同字号）：
-        // 1) 当前/默认标注样式（header 当前样式、模板默认、ISO-25、Standard）写入同一 dim 规格与目标文字样式；
-        // 2) STANDARD 文字样式字体/大字体/宽度同步为目标文字样式（配置 dim.text_style 或图层配置），
+        // 1) 当前/默认标注样式（header 当前样式、模板默认、normalize_dim_styles 列表）写入同一 dim 规格与目标文字样式；
+        // 2) sync_standard_text_style=true 时 STANDARD 文字样式字体/大字体/宽度/倾斜同步为目标文字样式（配置 dim.text_style 或图层配置），
         //    避免 STANDARD 仍停留在 SHX/其它字体导致人工标注字体风格与导出不同；
-        // 3) header 当前标注样式指向导出实体实际用的 SLDDIMSTYLE*（数量最多者），人工标注直接继承同款样式。
+        // 3) header 当前标注样式：default_dim_style=auto 时指向导出实体实际用的 SLDDIMSTYLE*（数量最多者），
+        //    也可显式配置为具体样式名；header 当前文字样式由 default_text_style 控制（auto=STANDARD）。
         private static DimensionStyle FindDominantDimensionStyle(CadDocument doc, string prefix)
         {
             var counts = new Dictionary<DimensionStyle, int>();
@@ -1034,8 +1035,17 @@ namespace SwDrawingToolsAddin
             ACadSharp.Header.CadHeader h = doc.Header;
             object dimNode = null;
             bool hasDim = spec.TryGetValue("dim", out dimNode) && dimNode != null;
+            if (hasDim && !Bool(dimNode, "normalize_defaults", true))
+            {
+                stats.Append("default_dimstyle=disabled;");
+                return;
+            }
             string dimPrefix = hasDim ? Str(dimNode, "style_prefix", "SLDDIMSTYLE") : "SLDDIMSTYLE";
             string targetTsName = hasDim ? Str(dimNode, "text_style", null) : null;
+            string cfgDim = hasDim ? ((Str(dimNode, "default_dim_style", "auto") ?? "auto").Trim()) : "auto";
+            string cfgText = hasDim ? ((Str(dimNode, "default_text_style", "auto") ?? "auto").Trim()) : "auto";
+            string cfgNormNames = hasDim ? (Str(dimNode, "normalize_dim_styles", "Standard,ISO-25") ?? "") : "Standard,ISO-25";
+            bool syncStd = !hasDim || Bool(dimNode, "sync_standard_text_style", true);
             TextStyle targetText = FindTextStyle(doc, targetTsName);
             if (targetText == null && h != null && !string.IsNullOrEmpty(h.CurrentTextStyleName))
                 targetText = FindTextStyle(doc, h.CurrentTextStyleName);
@@ -1048,8 +1058,14 @@ namespace SwDrawingToolsAddin
                 templateDefault = Str(templateNode, "default_dim_style", null);
             if (h != null && !string.IsNullOrEmpty(h.CurrentDimensionStyleName)) names.Add(h.CurrentDimensionStyleName);
             if (!string.IsNullOrEmpty(templateDefault)) names.Add(templateDefault);
-            names.Add("Standard");
-            names.Add("ISO-25");
+            if (!string.IsNullOrEmpty(cfgNormNames))
+            {
+                foreach (string part in cfgNormNames.Split(new char[] { ',', ';', '，', '；' }))
+                {
+                    string nm = part.Trim();
+                    if (nm.Length > 0) names.Add(nm);
+                }
+            }
 
             var done = new HashSet<DimensionStyle>();
             int normalized = 0;
@@ -1068,7 +1084,7 @@ namespace SwDrawingToolsAddin
 
             int stdSynced = 0;
             TextStyle std = FindTextStyle(doc, "Standard");
-            if (std != null && targetText != null && !ReferenceEquals(std, targetText))
+            if (syncStd && std != null && targetText != null && !ReferenceEquals(std, targetText))
             {
                 try
                 {
@@ -1085,18 +1101,24 @@ namespace SwDrawingToolsAddin
             }
 
             string chosenDim = null;
-            DimensionStyle dominant = FindDominantDimensionStyle(doc, dimPrefix);
-            if (dominant != null)
+            if (!string.IsNullOrEmpty(cfgDim) && !string.Equals(cfgDim, "auto", StringComparison.OrdinalIgnoreCase))
             {
-                chosenDim = dominant.Name;
+                DimensionStyle explicitDs = FindDimStyle(doc, cfgDim);
+                if (explicitDs != null) chosenDim = explicitDs.Name;
+            }
+            DimensionStyle dominant = FindDominantDimensionStyle(doc, dimPrefix);
+            if (dominant != null && !done.Contains(dominant))
+            {
                 // 主导样式也统一到配置的文字样式/规格，避免个别 SLDDIMSTYLE 仍引用 STANDARD/其它样式。
                 try
                 {
                     ApplyDimSpec(doc, spec, dimNode, dominant, scale, stats);
                     if (targetText != null) dominant.Style = targetText;
+                    done.Add(dominant);
                 }
                 catch (Exception) { }
             }
+            if (string.IsNullOrEmpty(chosenDim) && dominant != null) chosenDim = dominant.Name;
             if (string.IsNullOrEmpty(chosenDim) && !string.IsNullOrEmpty(templateDefault))
             {
                 DimensionStyle tplDs = FindDimStyle(doc, templateDefault);
@@ -1104,27 +1126,35 @@ namespace SwDrawingToolsAddin
             }
             if (string.IsNullOrEmpty(chosenDim) && h != null) chosenDim = h.CurrentDimensionStyleName;
 
+            TextStyle chosenText = null;
+            if (!string.IsNullOrEmpty(cfgText) && !string.Equals(cfgText, "auto", StringComparison.OrdinalIgnoreCase))
+                chosenText = FindTextStyle(doc, cfgText);
+            if (chosenText == null)
+            {
+                // 自动：当前文字样式保持 STANDARD（已同步为目标字体）；若无 STANDARD 则指向目标样式。
+                if (std != null && !ReferenceEquals(std, targetText)) chosenText = std;
+                else if (std == null) chosenText = targetText;
+                else chosenText = std;
+            }
+
             if (h != null)
             {
                 try
                 {
-                    if (!string.IsNullOrEmpty(chosenDim))
-                    {
-                        h.CurrentDimensionStyleName = chosenDim;
-                    }
-                    // 当前文字样式保持默认 STANDARD（已同步为目标字体）；若无 STANDARD 则指向目标样式。
-                    if (targetText != null)
-                    {
-                        if (std != null && !ReferenceEquals(std, targetText)) h.CurrentTextStyleName = std.Name;
-                        else if (std == null) h.CurrentTextStyleName = targetText.Name;
-                    }
+                    if (!string.IsNullOrEmpty(chosenDim)) h.CurrentDimensionStyleName = chosenDim;
+                    if (chosenText != null) h.CurrentTextStyleName = chosenText.Name;
                 }
                 catch (Exception) { }
             }
             stats.Append("default_dimstyle=").Append(chosenDim ?? "").Append(";default_dimstyles=")
                  .Append(normalized.ToString(CultureInfo.InvariantCulture))
+                 .Append(";default_text_style=").Append(chosenText == null ? "" : chosenText.Name)
                  .Append(";default_text_synced=").Append(stdSynced.ToString(CultureInfo.InvariantCulture))
-                 .Append(";dim_text_style=").Append(targetText == null ? "" : targetText.Name).Append(";");
+                 .Append(";dim_text_style=").Append(targetText == null ? "" : targetText.Name)
+                 .Append(";cfg_default_dim=").Append(cfgDim)
+                 .Append(";cfg_default_text=").Append(cfgText)
+                 .Append(";cfg_norm=").Append(cfgNormNames)
+                 .Append(";cfg_sync_std=").Append(syncStd ? "true" : "false").Append(";");
         }
 
         private static void ApplyTemplateDimStyles(CadDocument doc, object spec, double scale, StringBuilder stats)

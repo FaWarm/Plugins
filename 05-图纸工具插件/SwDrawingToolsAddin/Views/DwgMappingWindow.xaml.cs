@@ -125,6 +125,21 @@ namespace SwDrawingToolsAddin
                 int.TryParse(DwgProfileService.GetPostValue(_profile, "dim", "text_color", "3"), out dimColor);
                 DimColorCombo.SelectedValue = dimColor;
                 DimHeightBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "text_height", "3.5");
+                var dimTextStyleNames = new List<string> { "SLDTEXTSTYLE0", "SLDTEXTSTYLE1", "SLDTEXTSTYLE2", "SLDTEXTSTYLE3", "SLDTEXTSTYLE4", "Standard" };
+                foreach (TextStyleRow row in _templateTextRows)
+                {
+                    if (!string.IsNullOrEmpty(row.Name) && !dimTextStyleNames.Contains(row.Name))
+                        dimTextStyleNames.Add(row.Name);
+                }
+                DimTextStyleCombo.ItemsSource = dimTextStyleNames;
+                DimTextStyleCombo.Text = DwgProfileService.GetPostValue(_profile, "dim", "text_style", "SLDTEXTSTYLE0");
+                DefaultDimStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_dim_style", "auto");
+                DefaultTextStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_text_style", "auto");
+                NormalizeDimStylesBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "normalize_dim_styles", "Standard,ISO-25");
+                NormalizeDefaultsCheck.IsChecked = ParseBool(
+                    DwgProfileService.GetPostValue(_profile, "dim", "normalize_defaults", "true"), true);
+                SyncStandardTextCheck.IsChecked = ParseBool(
+                    DwgProfileService.GetPostValue(_profile, "dim", "sync_standard_text_style", "true"), true);
                 RegroupCheck.IsChecked = ParseBool(
                     DwgProfileService.GetPostValue(_profile, "", "regroup_layer0_geometry", "true"), true);
                 EntityLwCheck.IsChecked = ParseBool(
@@ -194,6 +209,21 @@ namespace SwDrawingToolsAddin
             if (!double.TryParse(DimHeightBox.Text.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out height) || height <= 0)
                 height = 3.5;
             DwgProfileService.SetPostValue(_profile, "dim", "text_height", height);
+
+            // 默认/当前标注与文字样式（人工标注与导出一致）均为可编辑配置。
+            string dimTextStyle = (DimTextStyleCombo.Text ?? "").Trim();
+            if (dimTextStyle.Length == 0) dimTextStyle = "SLDTEXTSTYLE0";
+            DwgProfileService.SetPostValue(_profile, "dim", "text_style", dimTextStyle);
+            string defaultDimStyle = (DefaultDimStyleBox.Text ?? "").Trim();
+            if (defaultDimStyle.Length == 0) defaultDimStyle = "auto";
+            DwgProfileService.SetPostValue(_profile, "dim", "default_dim_style", defaultDimStyle);
+            string defaultTextStyle = (DefaultTextStyleBox.Text ?? "").Trim();
+            if (defaultTextStyle.Length == 0) defaultTextStyle = "auto";
+            DwgProfileService.SetPostValue(_profile, "dim", "default_text_style", defaultTextStyle);
+            string normalizeDimStyles = (NormalizeDimStylesBox.Text ?? "").Trim();
+            DwgProfileService.SetPostValue(_profile, "dim", "normalize_dim_styles", normalizeDimStyles);
+            DwgProfileService.SetPostValue(_profile, "dim", "normalize_defaults", NormalizeDefaultsCheck.IsChecked == true);
+            DwgProfileService.SetPostValue(_profile, "dim", "sync_standard_text_style", SyncStandardTextCheck.IsChecked == true);
         }
 
         private static bool ParseBool(string text, bool fallback)
@@ -389,6 +419,12 @@ namespace SwDrawingToolsAddin
         {
             if (_loadingProfile) return;
             ApplyProfileFromUi("标注文字高度");
+        }
+
+        private void PostText_DefaultStyle_Changed(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (_loadingProfile) return;
+            ApplyProfileFromUi("默认样式配置");
         }
 
         private void ApplyMap_Click(object sender, RoutedEventArgs e)

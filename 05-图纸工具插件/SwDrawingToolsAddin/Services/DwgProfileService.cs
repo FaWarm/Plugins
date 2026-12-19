@@ -1306,7 +1306,10 @@ namespace SwDrawingToolsAddin
                 { "decimals", 2 }, { "zero_suppress", 10 }, { "color_mode", "bylayer" },
                 { "text_color", 2 }, { "text_height", 3.5 }, { "fit_text_height", false },
                 { "decimal_separator", 46 }, { "linear_unit", 2 },
-                { "style_prefix", "SLDDIMSTYLE" }, { "text_style", "SLDTEXTSTYLE0" }
+                { "style_prefix", "SLDDIMSTYLE" }, { "text_style", "SLDTEXTSTYLE0" },
+                { "normalize_defaults", true }, { "default_dim_style", "auto" },
+                { "default_text_style", "auto" }, { "normalize_dim_styles", "Standard,ISO-25" },
+                { "sync_standard_text_style", true }
             };
             object textNode;
             if (post.TryGetValue("text", out textNode))
@@ -1409,7 +1412,9 @@ namespace SwDrawingToolsAddin
                 "fallback_fonts", "font_file", "font_display",
                 "shx_font", "shx_bigfont", "style_prefix" }, true);
             AppendSubObject(sb, "dim", post, new string[] { "decimals", "zero_suppress", "color_mode",
-                "text_color", "text_height", "fit_text_height", "decimal_separator", "linear_unit", "style_prefix", "text_style" }, true);
+                "text_color", "text_height", "fit_text_height", "decimal_separator", "linear_unit", "style_prefix", "text_style",
+                "normalize_defaults", "default_dim_style", "default_text_style", "normalize_dim_styles",
+                "sync_standard_text_style" }, true);
 
             // SW 图纸比例以 numerator:denominator 传入，factor = denominator / numerator
             // （1:5 -> 5；2:1 -> 0.5），后处理据此同步 DIMSCALE/LTSCALE 与标注样式 dimscale。

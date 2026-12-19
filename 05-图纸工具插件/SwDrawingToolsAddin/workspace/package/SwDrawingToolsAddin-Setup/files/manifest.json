@@ -1,9 +1,9 @@
 {
   "name": "SwDrawingToolsAddin offline installer with fonts",
   "version": "2026-12-18",
-  "built_at": "2026-12-19T16:45:58+08:00",
-  "dll_version_stamp": "20261219-1645",
-  "dll_sha256": "5665a985becb95a847db3d99220ec6f381c2c096c80f927aacb27434cb7ea8c8",
+  "built_at": "2026-12-19T16:54:38+08:00",
+  "dll_version_stamp": "20261219-1654",
+  "dll_sha256": "87d4be9929e0f1f1f0da13c6d8993a868f5eb86b3a4a4247516e23741c174c18",
   "files": {
     "install.bat": {
       "sha256": "013c2a699ddc3a227395633ecc58bb0531b1ce5cc4b83a3d56612e9515cff521",
@@ -50,8 +50,8 @@
       "bytes": 43224
     },
     "files/payload/SwDrawingToolsAddin.dll": {
-      "sha256": "5665a985becb95a847db3d99220ec6f381c2c096c80f927aacb27434cb7ea8c8",
-      "bytes": 373760
+      "sha256": "87d4be9929e0f1f1f0da13c6d8993a868f5eb86b3a4a4247516e23741c174c18",
+      "bytes": 379392
     },
     "files/payload/System.Buffers.dll": {
       "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
@@ -70,16 +70,16 @@
       "bytes": 18743
     },
     "files/payload/config/dwg-style-profile-gb14665-2012.json": {
-      "sha256": "6ea56d3ba24592aab620efd13027785c8c0b692f16b62463414d9e278e6aed2a",
-      "bytes": 59127
+      "sha256": "903b9696eb11700233f616a93656eaa170e0af02a5b3794973c88c169a318181",
+      "bytes": 59321
     },
     "files/payload/config/dwg-style-profile-reference-dwg.backup.json": {
       "sha256": "fc6659a8fd701980e8e098c1fdf2b10863374bdb185a6e9411e111c3534848cc",
       "bytes": 21574
     },
     "files/payload/config/dwg-style-profile.json": {
-      "sha256": "6ea56d3ba24592aab620efd13027785c8c0b692f16b62463414d9e278e6aed2a",
-      "bytes": 59127
+      "sha256": "903b9696eb11700233f616a93656eaa170e0af02a5b3794973c88c169a318181",
+      "bytes": 59321
     },
     "files/payload/config/尺寸标注规则与检查规范.md": {
       "sha256": "7b1786beee3f24f991a2e7911b45c5430458a3f53fd2a7a82d427f2911e68c50",

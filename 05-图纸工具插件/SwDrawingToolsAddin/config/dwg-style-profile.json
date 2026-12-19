@@ -633,7 +633,12 @@
       "style_prefix": "SLDDIMSTYLE",
       "text_style": "SLDTEXTSTYLE0",
       "decimal_separator": 46,
-      "linear_unit": 2
+      "linear_unit": 2,
+      "normalize_defaults": true,
+      "default_dim_style": "auto",
+      "default_text_style": "auto",
+      "normalize_dim_styles": "Standard,ISO-25",
+      "sync_standard_text_style": true
     }
   },
   "template_styles": {

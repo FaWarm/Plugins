@@ -116,11 +116,24 @@ namespace SwDrawingToolsAddin.Smoke
                 Check(FindWindow<ComboBox>(mapping, "DimZeroCombo") != null, "弹窗缺少标注末尾零选择框。");
                 Check(FindWindow<ComboBox>(mapping, "DimColorModeCombo") != null, "弹窗缺少标注颜色模式选择框。");
                 Check(FindWindow<ComboBox>(mapping, "DimColorCombo") != null, "弹窗缺少标注 ACI 颜色选择框。");
+                Check(FindWindow<ComboBox>(mapping, "DimTextStyleCombo") != null, "弹窗缺少标注文字样式选择框。");
+                Check(FindWindow<TextBox>(mapping, "DefaultDimStyleBox") != null, "弹窗缺少默认标注样式编辑框。");
+                Check(FindWindow<TextBox>(mapping, "DefaultTextStyleBox") != null, "弹窗缺少默认文字样式编辑框。");
+                Check(FindWindow<TextBox>(mapping, "NormalizeDimStylesBox") != null, "弹窗缺少归一化标注样式名单编辑框。");
+                Check(FindWindow<CheckBox>(mapping, "NormalizeDefaultsCheck") != null, "弹窗缺少默认样式归一化开关。");
+                Check(FindWindow<CheckBox>(mapping, "SyncStandardTextCheck") != null, "弹窗缺少 STANDARD 字体同步开关。");
                 Check(FindWindow<CheckBox>(mapping, "RegroupCheck") != null, "弹窗缺少几何归层开关。");
                 Check(FindWindow<CheckBox>(mapping, "EntityLwCheck") != null, "弹窗缺少实体线宽随层开关。");
                 mapping.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
                 Check(FindWindow<TextBlock>(mapping, "MapApplyStatus").Text != "尚未调整。",
                     "弹窗载入事件应读取配置并更新状态。");
+                Check(FindWindow<TextBox>(mapping, "DefaultDimStyleBox").Text == "auto" &&
+                      FindWindow<TextBox>(mapping, "DefaultTextStyleBox").Text == "auto" &&
+                      FindWindow<TextBox>(mapping, "NormalizeDimStylesBox").Text == "Standard,ISO-25" &&
+                      FindWindow<ComboBox>(mapping, "DimTextStyleCombo").Text == "SLDTEXTSTYLE0" &&
+                      FindWindow<CheckBox>(mapping, "NormalizeDefaultsCheck").IsChecked == true &&
+                      FindWindow<CheckBox>(mapping, "SyncStandardTextCheck").IsChecked == true,
+                    "默认标注/文字样式控件未载入默认值。");
                 ComboBox shxFont = FindWindow<ComboBox>(mapping, "ShxFontCombo");
                 bool hasDefaultShx = false;
                 foreach (object item in shxFont.Items)

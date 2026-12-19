@@ -657,6 +657,31 @@ namespace SwDrawingToolsAddin.Smoke
             string specText = File.ReadAllText(specPath, Encoding.UTF8);
             Check(specText.Contains("\"font_kind\": \"shx\"") && specText.Contains("\"shx_font\": \"gbenor.shx\""),
                   "EnsurePolishSpec 未刷新为当前配置。");
+            Check(specText.Contains("\"default_dim_style\": \"auto\"") &&
+                  specText.Contains("\"default_text_style\": \"auto\"") &&
+                  specText.Contains("\"normalize_dim_styles\": \"Standard,ISO-25\"") &&
+                  specText.Contains("\"normalize_defaults\": true") &&
+                  specText.Contains("\"sync_standard_text_style\": true"),
+                  "活动后处理配置缺少默认标注/文字样式可编辑字段；实际：" + specText);
+            // 默认样式字段可编辑：写入自定义值后应读回并进入活动后处理配置。
+            DwgProfileService.SetPostValue(profile, "dim", "default_dim_style", "SLDDIMSTYLE21");
+            DwgProfileService.SetPostValue(profile, "dim", "default_text_style", "Standard");
+            DwgProfileService.SetPostValue(profile, "dim", "normalize_dim_styles", "SLDDIMSTYLE3");
+            DwgProfileService.SetPostValue(profile, "dim", "normalize_defaults", false);
+            DwgProfileService.SetPostValue(profile, "dim", "sync_standard_text_style", false);
+            Check(DwgProfileService.GetPostValue(profile, "dim", "default_dim_style", "") == "SLDDIMSTYLE21" &&
+                  DwgProfileService.GetPostValue(profile, "dim", "default_text_style", "") == "Standard" &&
+                  DwgProfileService.GetPostValue(profile, "dim", "normalize_dim_styles", "") == "SLDDIMSTYLE3" &&
+                  DwgProfileService.GetPostValue(profile, "dim", "normalize_defaults", "") == "False" &&
+                  DwgProfileService.GetPostValue(profile, "dim", "sync_standard_text_style", "") == "False",
+                  "默认标注/文字样式配置读写不一致。");
+            string specText2 = File.ReadAllText(DwgProfileService.EnsurePolishSpec(profile, activeProfile), Encoding.UTF8);
+            Check(specText2.Contains("\"default_dim_style\": \"SLDDIMSTYLE21\"") &&
+                  specText2.Contains("\"default_text_style\": \"Standard\"") &&
+                  specText2.Contains("\"normalize_dim_styles\": \"SLDDIMSTYLE3\"") &&
+                  specText2.Contains("\"normalize_defaults\": false") &&
+                  specText2.Contains("\"sync_standard_text_style\": false"),
+                  "默认标注/文字样式编辑未同步到活动后处理配置；实际：" + specText2);
 
             string activeJson = File.ReadAllText(applied.ProfilePath, Encoding.UTF8);
             Check(activeJson.Contains("\"color\": 5"), "活动配置未保存新颜色。");
