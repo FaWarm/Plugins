@@ -28,11 +28,13 @@ namespace SwDrawingToolsAddin
             Result result = new Result();
             StringBuilder evidence = new StringBuilder();
             evidence.AppendLine("{");
-            evidence.AppendLine("  \"input\": " + Quote(dwgPath) + ",");
-            evidence.AppendLine("  \"status\": \"failed\"");
+            evidence.AppendLine("  \"input\": " + Quote(dwgPath));
             if (string.IsNullOrEmpty(dwgPath) || !File.Exists(dwgPath))
             {
                 result.Detail = "核验目标 DWG 不存在：" + dwgPath;
+                evidence.AppendLine(",");
+                evidence.AppendLine("  \"status\": \"failed\",");
+                evidence.AppendLine("  \"error\": " + Quote(result.Detail));
                 evidence.AppendLine("}");
                 WriteEvidence(result, evidence.ToString());
                 return result;
@@ -107,6 +109,7 @@ namespace SwDrawingToolsAddin
                 {
                     result.Detail = string.Join("；", errors.ToArray());
                     evidence.AppendLine(",");
+                    evidence.AppendLine("  \"status\": \"failed\",");
                     evidence.AppendLine("  \"error\": " + Quote(result.Detail));
                     evidence.AppendLine("}");
                     WriteEvidence(result, evidence.ToString());
@@ -132,6 +135,7 @@ namespace SwDrawingToolsAddin
             {
                 result.Detail = exc.GetType().Name + ": " + exc.Message;
                 evidence.AppendLine(",");
+                evidence.AppendLine("  \"status\": \"failed\",");
                 evidence.AppendLine("  \"error\": " + Quote(result.Detail));
                 evidence.AppendLine("}");
                 WriteEvidence(result, evidence.ToString());

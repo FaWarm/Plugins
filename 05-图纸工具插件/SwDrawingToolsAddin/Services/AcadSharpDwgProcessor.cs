@@ -79,7 +79,16 @@ namespace SwDrawingToolsAddin
                 if (p != null)
                 {
                     string msg = p.GetValue(e, null) as string;
-                    if (!string.IsNullOrEmpty(msg)) return msg.Replace(';', ' ');
+                    if (!string.IsNullOrEmpty(msg))
+                    {
+                        msg = msg.Replace(';', ' ');
+                        // ACadSharp 对 DWG 中未知非图形对象（如 SUN 阴影）的读取是提示而非错误；
+                        // 原英文文案含 "read as an Unknown..."，容易被误读为导出报错，统一改为中性中文提示。
+                        if (msg.IndexOf("UnknownNonGraphicalObject", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            msg.IndexOf("Unlisted object", StringComparison.OrdinalIgnoreCase) >= 0)
+                            return "读取提示：忽略未知非图形对象（不影响导出）";
+                        return msg;
+                    }
                 }
             }
             catch (Exception) { }

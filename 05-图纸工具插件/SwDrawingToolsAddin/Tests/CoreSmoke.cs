@@ -117,6 +117,13 @@ namespace SwDrawingToolsAddin.Smoke
             return Math.Abs(a - b) < 0.01;
         }
 
+        private static int CountOccurrences(string text, string token)
+        {
+            int n = 0, at = 0;
+            while ((at = text.IndexOf(token, at, StringComparison.Ordinal)) >= 0) { n++; at += token.Length; }
+            return n;
+        }
+
         private static DimItem Add(List<DimItem> items, string name, string text, double x, double y)
         {
             var item = new DimItem();
@@ -994,6 +1001,16 @@ namespace SwDrawingToolsAddin.Smoke
                 "超时必须判为核验失败。");
             Check(DwgVerificationService.ParseOutcome(0, "验证通过但没有成功标记", "", false) == "Failed",
                 "缺少成功标记必须判为核验失败。");
+            // 核验证据 JSON 必须只有一个 status 字段（旧实现先写 failed 占位再追加 passed，
+            // 导致同文件出现两个 status 且 JSON 损坏）；失败路径也必须显式写 status=failed。
+            string missingDwg = Path.Combine(temp, "verify-missing.dwg");
+            var sharpMissing = AcadSharpDwgVerifier.Verify(missingDwg, "{}");
+            Check(!sharpMissing.Ok && !string.IsNullOrEmpty(sharpMissing.EvidencePath),
+                "核验不存在的 DWG 应失败并写出证据。");
+            string evidenceFail = File.ReadAllText(sharpMissing.EvidencePath);
+            Check(CountOccurrences(evidenceFail, "\"status\"") == 1 &&
+                  evidenceFail.Contains("\"status\": \"failed\""),
+                "失败证据必须只有唯一 status=failed；实际：" + evidenceFail);
 
             var r = new ExportResult();
             r.OutputPath = "sample.dwg";

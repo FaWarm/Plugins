@@ -102,6 +102,10 @@ namespace SwDrawingToolsAddin
                     return;
                 }
                 AppendLiveLog(line);
+                // ERROR 级日志同步抬到告警条：后台线程异常即使被 catch，UI 也不再“看起来成功”。
+                if (line != null && line.IndexOf("[ERROR]", StringComparison.Ordinal) >= 0 &&
+                    line.IndexOf("LogPosted", StringComparison.Ordinal) < 0)
+                    ShowAlert(line.Length > 160 ? line.Substring(0, 160) + "…" : line, true);
             }
             catch (Exception) { }
         }
@@ -173,6 +177,64 @@ namespace SwDrawingToolsAddin
         private void Status(string text)
         {
             StatusText.Text = text;
+        }
+
+        /// <summary>异常告警条：把日志/核验中的错误信号显式呈现在 UI，默认折叠，不占用正常布局。</summary>
+        private void ShowAlert(string text, bool error)
+        {
+            try
+            {
+                if (AlertBar == null || AlertText == null) return;
+                if (string.IsNullOrWhiteSpace(text))
+                {
+                    AlertBar.Visibility = Visibility.Collapsed;
+                    AlertText.Text = "";
+                    return;
+                }
+                AlertBar.Visibility = Visibility.Visible;
+                AlertBar.Background = new System.Windows.Media.SolidColorBrush(
+                    error ? System.Windows.Media.Color.FromRgb(0xFE, 0xE2, 0xE2)
+                          : System.Windows.Media.Color.FromRgb(0xFF, 0xF7, 0xED));
+                AlertBar.BorderBrush = new System.Windows.Media.SolidColorBrush(
+                    error ? System.Windows.Media.Color.FromRgb(0xDC, 0x26, 0x26)
+                          : System.Windows.Media.Color.FromRgb(0xB4, 0x53, 0x09));
+                AlertText.Foreground = new System.Windows.Media.SolidColorBrush(
+                    error ? System.Windows.Media.Color.FromRgb(0xB9, 0x1C, 0x1C)
+                          : System.Windows.Media.Color.FromRgb(0x9A, 0x41, 0x0B));
+                AlertText.Text = (error ? "✖ 异常：" : "⚠ 提示：") + text;
+                AlertText.ToolTip = text;
+            }
+            catch (Exception) { }
+        }
+
+        /// <summary>从导出消息与核验结果中抽取需要在 UI 显式呈现的异常信号；无信号返回空串。</summary>
+        private static string CollectExportIssues(ExportResult result)
+        {
+            var issues = new List<string>();
+            if (result == null) return "导出未返回结果。";
+            if (!string.IsNullOrEmpty(result.VerificationDetail) &&
+                result.VerificationDetail.IndexOf("VERIFY_OK", StringComparison.Ordinal) < 0 &&
+                (string.Equals(result.VerificationStatus, "Failed", StringComparison.Ordinal) ||
+                 result.VerificationDetail.IndexOf("error", StringComparison.OrdinalIgnoreCase) >= 0))
+                issues.Add("核验：" + result.VerificationDetail);
+            if (string.Equals(result.VerificationStatus, "Failed", StringComparison.Ordinal))
+                issues.Add("导出核验未通过");
+            if (result.RecoveryFailed) issues.Add("环境恢复失败");
+            foreach (string raw in result.Messages ?? new List<string>())
+            {
+                string m = raw ?? "";
+                if (m.StartsWith("导出核验失败：", StringComparison.Ordinal) ||
+                    m.StartsWith("样式处理失败：", StringComparison.Ordinal) ||
+                    m.StartsWith("导出清理或恢复失败：", StringComparison.Ordinal) ||
+                    m.StartsWith("导出失败：", StringComparison.Ordinal) ||
+                    m.IndexOf("[ERROR]", StringComparison.Ordinal) >= 0 ||
+                    m.IndexOf("失败：", StringComparison.Ordinal) >= 0)
+                    issues.Add(m.Length > 120 ? m.Substring(0, 120) + "…" : m);
+                else if (m.StartsWith("字体映射：", StringComparison.Ordinal) &&
+                         (m.Contains("非阻断") || m.Contains("未合并") || m.Contains("不可写")))
+                    issues.Add("字体映射未合并（非阻断，片段已保留）");
+            }
+            return issues.Count == 0 ? "" : string.Join("  |  ", issues.Distinct().ToArray());
         }
 
         /// <summary>醒目状态提示：成功绿/失败红加粗，普通文字恢复默认色。</summary>
@@ -578,6 +640,7 @@ namespace SwDrawingToolsAddin
                 string profile = ProfileBox.Text;
                 string output = OutputBox.Text.Trim();
                 _exportRunning = true;
+                ShowAlert(null, false);
                 ExportButton.IsEnabled = false;
                 BuildMapButton.IsEnabled = false;
                 AppendLiveLog("正在导出 DWG。SolidWorks 自身转换期间可能短暂忙碌，完成后自动显示核验结果。");
@@ -650,6 +713,7 @@ namespace SwDrawingToolsAddin
                 string detail = "导出失败：" + error;
                 AppendLiveLog(detail);
                 Status(detail);
+                ShowAlert(detail, true);
                 MessageBox.Show(error, "DWG 导出", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -657,7 +721,30 @@ namespace SwDrawingToolsAddin
             AppendLiveLog("导出完成：流程 " + (result.Stages == null ? 0 : result.Stages.Count) +
                 " 步；导出核验：" + (result.VerificationStatus ?? "未执行") +
                 "；输出：" + (string.IsNullOrEmpty(result.OutputPath) ? "无" : Path.GetFileName(result.OutputPath)));
-            Status(result.Summary + (string.IsNullOrEmpty(fullLog) ? "" : "；完整日志：" + fullLog));
+            string statusText = result.Summary + (string.IsNullOrEmpty(fullLog) ? "" : "；完整日志：" + fullLog);
+            Status(statusText);
+            bool failed = string.Equals(result.VerificationStatus, "Failed", StringComparison.Ordinal) ||
+                          result.RecoveryFailed || string.IsNullOrEmpty(result.OutputPath);
+            string issues = CollectExportIssues(result);
+            if (failed)
+            {
+                ShowAlert("导出核验未通过；" + (string.IsNullOrEmpty(issues) ? result.VerificationDetail : issues) +
+                    (string.IsNullOrEmpty(fullLog) ? "" : "；完整日志：" + fullLog), true);
+                StatusBanner("导出核验未通过，请查看告警与完整日志。", false);
+                MessageBox.Show("导出核验未通过，DWG 已保留供人工复核。\n" +
+                    (string.IsNullOrEmpty(issues) ? result.VerificationDetail : issues),
+                    "DWG 导出", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else if (!string.IsNullOrEmpty(issues))
+            {
+                ShowAlert(issues + (string.IsNullOrEmpty(fullLog) ? "" : "；完整日志：" + fullLog), false);
+                StatusBanner("导出完成（有非阻断提示，请查看告警条）。", false);
+            }
+            else
+            {
+                ShowAlert(null, false);
+                StatusBanner("导出完成：核验通过。" + (string.IsNullOrEmpty(fullLog) ? "" : " 完整日志：" + fullLog), true);
+            }
         }
 
         private static string WriteExportFullLog(ExportResult result)
@@ -1069,11 +1156,16 @@ namespace SwDrawingToolsAddin
                 BatchDetailsBox.Text = report.ToText();
                 Status((string.IsNullOrEmpty(error) ? "" : error + " ") + report.Summary() +
                        "；报告：" + reportPath);
+                string batchIssues = report.FailedCount > 0 || report.PartialCount > 0
+                    ? "批量：" + report.Summary() + (string.IsNullOrEmpty(reportPath) ? "" : "；报告：" + reportPath)
+                    : (!string.IsNullOrEmpty(error) ? "批量：" + error : null);
+                ShowAlert(batchIssues, report.FailedCount > 0 || !string.IsNullOrEmpty(error));
             }
             else
             {
                 BatchSummaryText.Text = "批处理失败：" + error;
                 Status("批处理失败：" + error);
+                ShowAlert("批处理失败：" + error, true);
             }
         }
 

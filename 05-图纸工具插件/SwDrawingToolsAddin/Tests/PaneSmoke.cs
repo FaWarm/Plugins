@@ -86,6 +86,44 @@ namespace SwDrawingToolsAddin.Smoke
                 Check(Find<DataGrid>(view, "LayerGrid") == null, "映射编辑控件应迁移到独立窗口，不应留在任务窗格。");
                 Check(Find<TextBox>(view, "ResultBox") == null, "导出页执行结果文本框应已移除。");
                 Check(Find<TextBox>(view, "LiveLogBox") != null, "缺少底部实时日志框。");
+                var alertBar = Find<Border>(view, "AlertBar");
+                var alertText = Find<TextBlock>(view, "AlertText");
+                Check(alertBar != null && alertText != null, "缺少异常告警条 AlertBar/AlertText。");
+                Check(alertBar.Visibility == Visibility.Collapsed, "无异常时告警条应折叠。");
+                Check(typeof(ToolPaneView).GetMethod("ShowAlert",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic) != null,
+                    "缺少告警条显示方法 ShowAlert。");
+                var collectIssues = typeof(ToolPaneView).GetMethod("CollectExportIssues",
+                    System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+                Check(collectIssues != null, "缺少导出异常信号抽取方法 CollectExportIssues。");
+                var failedResult = new ExportResult { VerificationStatus = "Failed", VerificationDetail = "内框层 缺层" };
+                string issueText = (string)collectIssues.Invoke(null, new object[] { failedResult });
+                Check(!string.IsNullOrEmpty(issueText) && issueText.Contains("缺层"),
+                    "核验失败信号应在 UI 告警中可见；实际：" + issueText);
+                string cleanIssue = (string)collectIssues.Invoke(null, new object[] {
+                    new ExportResult { VerificationStatus = "Passed", VerificationDetail = "VERIFY_OK entities=3098" } });
+                Check(string.IsNullOrEmpty(cleanIssue), "核验通过且无异常时不应产生告警；实际：" + cleanIssue);
+                var showAlert = typeof(ToolPaneView).GetMethod("ShowAlert",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                showAlert.Invoke(view, new object[] { "核验失败：内框层 缺层", true });
+                Check(alertBar.Visibility == Visibility.Visible &&
+                      alertText.Text.Contains("异常") && alertText.Text.Contains("缺层"),
+                    "异常信号必须让告警条可见并含错误摘要；实际：" + alertText.Text);
+                if (previewFolder != null)
+                {
+                    Directory.CreateDirectory(previewFolder);
+                    var bitmap = new RenderTargetBitmap(420, 140, 96, 96, PixelFormats.Pbgra32);
+                    view.Measure(new Size(420, 140));
+                    view.Arrange(new Rect(0, 0, 420, 140));
+                    view.UpdateLayout();
+                    bitmap.Render(alertBar);
+                    var encoder = new PngBitmapEncoder();
+                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    using (var file = File.Create(Path.Combine(previewFolder, "alert-visible.png")))
+                        encoder.Save(file);
+                }
+                showAlert.Invoke(view, new object[] { null, false });
+                Check(alertBar.Visibility == Visibility.Collapsed, "清除后告警条应重新折叠。");
 
                 var mapping = new DwgMappingWindow(ToolConfig.ProfilePath, null);
                 Check(FindWindow<ComboBox>(mapping, "DwgVersionCombo") != null, "弹窗缺少 DWG 版本选择框。");

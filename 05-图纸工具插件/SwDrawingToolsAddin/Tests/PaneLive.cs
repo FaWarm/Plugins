@@ -127,7 +127,11 @@ class PaneLive
                 var openFolder=progressWindow.FindName("OpenFolderButton") as Button;
                 if(openFile==null||!openFile.IsEnabled||openFolder==null||!openFolder.IsEnabled)
                     throw new Exception("Export result buttons were not enabled");
-                Console.WriteLine("Export menu: async + UI responsive ("+pumpTicks+" dispatcher ticks) + verification passed + result actions ready");
+                var alertBar=Get<Border>(view,"AlertBar");
+                if(alertBar==null||alertBar.Visibility!=Visibility.Collapsed)
+                    throw new Exception("Alert bar should be hidden when export verification passed: "+
+                        (alertBar==null?"missing":(Get<TextBlock>(view,"AlertText").Text)));
+                Console.WriteLine("Export menu: async + UI responsive ("+pumpTicks+" dispatcher ticks) + verification passed + alert hidden + result actions ready");
                 Console.WriteLine("---EXPORT RESULT---");
                 Console.WriteLine(exportLog);
                 progressWindow.Close();
