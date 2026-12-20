@@ -64,7 +64,7 @@ class PaneLive
             var modes=Get<TabControl>(view,"ExportModeTabs");
             Get<TextBox>(view,"ProfileBox").Text=args[1];
             Click(view,"BuildMapButton");
-            string map=Get<TextBox>(view,"ResultBox").Text;
+            string map=Get<TextBox>(view,"LiveLogBox").Text;
             if(!map.Contains("字体片段"))throw new Exception("Mapping button failed");
             modes.SelectedIndex=1;
             Get<TextBox>(view,"OutputBox").Text=Path.GetDirectoryName(Path.GetFullPath(args[0]));
@@ -86,11 +86,11 @@ class PaneLive
                 " reportEnabled="+Get<Button>(view,"BatchReportButton").IsEnabled+
                 " layoutEnabled="+Get<TabItem>(view,"LayoutTab").IsEnabled+
                 " detailsLen="+Get<TextBox>(view,"BatchDetailsBox").Text.Length+
-                " resultChanged="+(map!=Get<TextBox>(view,"ResultBox").Text));
+                " resultChanged="+(map!=Get<TextBox>(view,"LiveLogBox").Text));
             if(!row.Status.Contains("失败")) throw new Exception("Batch failure isolation failed: status="+row.Status);
             if(!Get<Button>(view,"BatchReportButton").IsEnabled) throw new Exception("Batch report button disabled");
             if(!Get<TabItem>(view,"LayoutTab").IsEnabled) throw new Exception("Layout tab still disabled");
-            if(map!=Get<TextBox>(view,"ResultBox").Text) throw new Exception("Mapping result changed");
+            if(!Get<TextBox>(view,"LiveLogBox").Text.Contains("字体片段")) throw new Exception("Mapping result lost");
             if(string.IsNullOrWhiteSpace(Get<TextBox>(view,"BatchDetailsBox").Text)) throw new Exception("Batch details empty");
             Console.WriteLine("Batch menu: failure isolated, actions restored, original single-document log intact");
             if (args.Contains("--export"))
@@ -117,7 +117,7 @@ class PaneLive
                 exportTimer.Stop();
                 if(!Get<Button>(view,"ExportButton").IsEnabled)throw new Exception("Export did not finish in 180s");
                 if(pumpTicks<2)throw new Exception("UI dispatcher did not pump during export");
-                string exportLog=Get<TextBox>(view,"ResultBox").Text;
+                string exportLog=Get<TextBox>(view,"LiveLogBox").Text;
                 if(!exportLog.Contains("导出核验：Passed"))throw new Exception("Export verification did not pass: "+exportLog);
                 if(!exportLog.Contains("流程") || exportLog.Contains("公差框校准") || exportLog.Contains("LINEWEIGHTS_OK") || exportLog.Contains("完整日志"))
                     throw new Exception("Export result was not simplified: "+exportLog);

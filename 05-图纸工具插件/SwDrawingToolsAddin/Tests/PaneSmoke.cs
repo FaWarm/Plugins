@@ -84,7 +84,8 @@ namespace SwDrawingToolsAddin.Smoke
                     System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic) != null,
                     "打开日志文件夹按钮缺少点击处理。");
                 Check(Find<DataGrid>(view, "LayerGrid") == null, "映射编辑控件应迁移到独立窗口，不应留在任务窗格。");
-                Check(Find<TextBox>(view, "ResultBox") != null, "缺少执行结果文本框。");
+                Check(Find<TextBox>(view, "ResultBox") == null, "导出页执行结果文本框应已移除。");
+                Check(Find<TextBox>(view, "LiveLogBox") != null, "缺少底部实时日志框。");
 
                 var mapping = new DwgMappingWindow(ToolConfig.ProfilePath, null);
                 Check(FindWindow<ComboBox>(mapping, "DwgVersionCombo") != null, "弹窗缺少 DWG 版本选择框。");

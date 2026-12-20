@@ -1,0 +1,8 @@
+Layout menu: 298 visible dimensions
+Check menu: 27 items and locate enabled
+View scope: 16 views
+Batch diag: status=失败 summary=批量 1：成功 0，失败 1，验证失败 0，部分成功 0，跳过 0，取消 0，耗时 9 ms，峰值 70 MB reportEnabled=True layoutEnabled=True detailsLen=507 resultChanged=False
+Batch menu: failure isolated, actions restored, original single-document log intact
+Export menu: async + UI responsive (176 dispatcher ticks) + verification passed + result actions ready
+---EXPORT RESULT---
+10:07:04 映射文件：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\bin\workspace\maps\map-20261220-100704.txt；字体片段：D:\09-功能测试（临时文件）\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\bin\workspace\fonts\drawfontmap.fragment-20261220-100704.txt；图层数：15，实体映射数：30  |  10:07:05 正在导出 DWG。SolidWorks 自身转换期间可能短暂忙碌，完成后自动显示核验结果。  |  10:07:24 导出完成：流程 9 步；导出核验：Passed；输出：CJ03000218滑座-导出页布局终验.dwg

@@ -66,6 +66,44 @@ namespace SwDrawingToolsAddin
             BatchGrid.ItemsSource = _batchItems;
             PageReportBox.ItemsSource = _pageReports;
             RefreshChoices();
+            ToolConfig.LogPosted += ToolConfig_LogPosted;
+        }
+
+        private void UserControl_Unloaded(object sender, RoutedEventArgs e)
+        {
+            ToolConfig.LogPosted -= ToolConfig_LogPosted;
+        }
+
+        private readonly List<string> _liveLogs = new List<string>();
+
+        /// <summary>底部实时日志：保留最近数条，单行横向滚动显示，完整内容仍在 addin.log。</summary>
+        private void AppendLiveLog(string text)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(text) || LiveLogBox == null) return;
+                string prefix = System.Text.RegularExpressions.Regex.IsMatch(text, @"^\d{4}-\d{2}-\d{2}\s")
+                    ? "" : DateTime.Now.ToString("HH:mm:ss") + " ";
+                _liveLogs.Add(prefix + text.Trim());
+                while (_liveLogs.Count > 6) _liveLogs.RemoveAt(0);
+                LiveLogBox.Text = string.Join("  |  ", _liveLogs.ToArray());
+                LiveLogBox.ScrollToEnd();
+            }
+            catch (Exception) { }
+        }
+
+        private void ToolConfig_LogPosted(string line)
+        {
+            try
+            {
+                if (!Dispatcher.CheckAccess())
+                {
+                    Dispatcher.BeginInvoke(new Action<string>(ToolConfig_LogPosted), line);
+                    return;
+                }
+                AppendLiveLog(line);
+            }
+            catch (Exception) { }
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
@@ -496,10 +534,9 @@ namespace SwDrawingToolsAddin
                 string font = Path.Combine(ToolConfig.WorkspaceDir, "fonts", "drawfontmap.fragment-" + stamp + ".txt");
                 DwgMappingBuilder.GenerateMapFile(profile, map);
                 DwgMappingBuilder.GenerateFontFragment(profile, font);
-                ResultBox.Text = "映射文件：" + map + Environment.NewLine +
-                                 "字体片段：" + font + Environment.NewLine +
-                                 "图层数：" + ToolsJson.Array(profile, "layers").Length +
-                                 "，实体映射数：" + ToolsJson.Array(profile, "entities").Length;
+                AppendLiveLog("映射文件：" + map + "；字体片段：" + font +
+                    "；图层数：" + ToolsJson.Array(profile, "layers").Length +
+                    "，实体映射数：" + ToolsJson.Array(profile, "entities").Length);
                 Status("映射文件已生成。");
             }
             catch (Exception exc)
@@ -543,7 +580,7 @@ namespace SwDrawingToolsAddin
                 _exportRunning = true;
                 ExportButton.IsEnabled = false;
                 BuildMapButton.IsEnabled = false;
-                ResultBox.Text = "正在导出 DWG。SolidWorks 自身转换期间可能短暂忙碌，完成后自动显示核验结果。";
+                AppendLiveLog("正在导出 DWG。SolidWorks 自身转换期间可能短暂忙碌，完成后自动显示核验结果。");
                 Status("正在导出 DWG：后台执行，界面保持可操作；完成后显示核验结果。");
 
                 // 模态进度窗口：置顶 + 禁用主窗，视觉/交互等效模态；不阻塞 Dispatcher，
@@ -611,13 +648,15 @@ namespace SwDrawingToolsAddin
             if (result == null)
             {
                 string detail = "导出失败：" + error;
-                ResultBox.Text = detail;
+                AppendLiveLog(detail);
                 Status(detail);
                 MessageBox.Show(error, "DWG 导出", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             string fullLog = WriteExportFullLog(result);
-            ResultBox.Text = FormatExportResult(result);
+            AppendLiveLog("导出完成：流程 " + (result.Stages == null ? 0 : result.Stages.Count) +
+                " 步；导出核验：" + (result.VerificationStatus ?? "未执行") +
+                "；输出：" + (string.IsNullOrEmpty(result.OutputPath) ? "无" : Path.GetFileName(result.OutputPath)));
             Status(result.Summary + (string.IsNullOrEmpty(fullLog) ? "" : "；完整日志：" + fullLog));
         }
 

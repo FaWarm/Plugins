@@ -12,6 +12,9 @@ namespace SwDrawingToolsAddin
         // 后台导出/批量线程与 UI 线程可能并发写日志；锁保护轮转与追加，避免丢日志/文件占用。
         private static readonly object LogSync = new object();
 
+        /// <summary>实时日志订阅：UI 面板把每条日志追加到底部状态栏，订阅方自行切换线程。</summary>
+        public static event Action<string> LogPosted;
+
         public static string InstallDir
         {
             get
@@ -114,6 +117,13 @@ namespace SwDrawingToolsAddin
                         catch (Exception) { }
                     }
                 }
+                // 实时日志广播：订阅异常绝不影响日志落盘或导出主流程。
+                try
+                {
+                    var handler = LogPosted;
+                    if (handler != null) handler(line.Trim());
+                }
+                catch (Exception) { }
             }
             catch (Exception) { }
         }
