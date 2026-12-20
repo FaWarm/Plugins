@@ -78,6 +78,11 @@ namespace SwDrawingToolsAddin.Smoke
                 Check(Find<Button>(view, "BuildMapButton") != null, "缺少生成映射按钮。");
                 Check(Find<Button>(view, "ExportButton") != null, "缺少一键导出按钮。");
                 Check(Find<Button>(view, "MapSettingsButton") != null, "缺少映射设置弹窗入口按钮。");
+                var logButton = Find<Button>(view, "OpenLogFolderButton");
+                Check(logButton != null && logButton.Content.ToString() == "打开日志文件夹", "缺少打开日志文件夹按钮。");
+                Check(typeof(ToolPaneView).GetMethod("OpenLogFolder_Click",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic) != null,
+                    "打开日志文件夹按钮缺少点击处理。");
                 Check(Find<DataGrid>(view, "LayerGrid") == null, "映射编辑控件应迁移到独立窗口，不应留在任务窗格。");
                 Check(Find<TextBox>(view, "ResultBox") != null, "缺少执行结果文本框。");
 

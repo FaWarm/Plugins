@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -108,6 +109,27 @@ namespace SwDrawingToolsAddin
         private void MappingWindow_Closed(object sender, EventArgs e)
         {
             _mappingWindow = null;
+        }
+
+        /// <summary>打开日志目录：addin.log 与轮转日志都在 ToolConfig.WorkspaceDir 下。</summary>
+        private void OpenLogFolder_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string dir = ToolConfig.WorkspaceDir;
+                Directory.CreateDirectory(dir);
+                Process.Start(new ProcessStartInfo("explorer.exe", "\"" + dir + "\"")
+                {
+                    UseShellExecute = true
+                });
+                Status("已打开日志文件夹：" + dir);
+            }
+            catch (Exception exc)
+            {
+                Status("打开日志文件夹失败：" + exc.Message);
+                MessageBox.Show("打开日志文件夹失败：" + exc.Message, "图纸工具",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
 
         private void Status(string text)

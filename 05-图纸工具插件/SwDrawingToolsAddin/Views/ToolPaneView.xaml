@@ -437,7 +437,17 @@
         </TabControl>
 
         <Border Grid.Row="2" Background="{StaticResource Surface}" BorderBrush="{StaticResource BorderSoft}" BorderThickness="0,1,0,0" Padding="10,6">
-            <TextBlock x:Name="StatusText" Text="就绪" Foreground="{StaticResource Text2}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusText" Grid.Column="0" Text="就绪" Foreground="{StaticResource Text2}" TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <Button x:Name="OpenLogFolderButton" Grid.Column="1" Content="打开日志文件夹" Style="{StaticResource CompactButton}"
+                        Click="OpenLogFolder_Click" VerticalAlignment="Center"
+                        ToolTip="在资源管理器中打开插件日志目录（addin.log 所在文件夹）。"/>
+            </Grid>
         </Border>
     </Grid>
 </UserControl>
