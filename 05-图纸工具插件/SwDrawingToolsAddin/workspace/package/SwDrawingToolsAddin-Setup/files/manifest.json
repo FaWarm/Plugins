@@ -1,25 +1,25 @@
 {
   "name": "SwDrawingToolsAddin offline installer with fonts",
-  "version": "2026-12-18",
-  "built_at": "2026-12-20T10:38:28+08:00",
-  "dll_version_stamp": "20261220-1038",
-  "dll_sha256": "fcb8dc43ed3d9889de586f29df16498a8d22fadbef1241c737e162ae7cd56b2a",
+  "version": "2026-12-22",
+  "built_at": "2026-12-22T14:25:30+08:00",
+  "dll_version_stamp": "20261222-1425",
+  "dll_sha256": "b34d016e76ea8414b24e4e4d1a89b5c1e5a7f753f6c37b5543a9dfd433a81cb3",
   "files": {
     "install.bat": {
-      "sha256": "013c2a699ddc3a227395633ecc58bb0531b1ce5cc4b83a3d56612e9515cff521",
-      "bytes": 4405
+      "sha256": "80b73ba921b121a376213daef6a7f59168ce89e2657b9b5ad579b7d336fcedf3",
+      "bytes": 1554
     },
     "uninstall.bat": {
-      "sha256": "b10bdc5e57dea1774ce7ac2c73345a5b3b7eae87dcfe29e7ecc99e10188eaf93",
-      "bytes": 5143
+      "sha256": "856061bb02b204325830a4eb1ebd3bbfb0cde0d09e0842a276538d4da6b1c439",
+      "bytes": 1560
     },
     "files/install-hklm.reg": {
-      "sha256": "f8bdc6c12f7b154b1b9dd152264396ee010c4bd6e58ec85f6d7da66fe549a226",
+      "sha256": "905ed6f0fb211cb5109b80e13f7981cc40517a9c9708ed56c0a38441867d74b3",
       "bytes": 2164
     },
     "files/install.ps1": {
-      "sha256": "e8844296eeb113f3066bc0267ea282faab3fa0520855d0cf47bd0a8695fcf098",
-      "bytes": 12361
+      "sha256": "d7da61a4734a3b902cd35edce4ba0ff21b0f283bb1cec5a958f4f8edfceb7fc1",
+      "bytes": 12636
     },
     "files/uninstall-hklm.reg": {
       "sha256": "9b345160a7c28b04cf20b4a0e3743055558145e22f64bed8e54941345dfa469a",
@@ -30,8 +30,8 @@
       "bytes": 6839
     },
     "files/使用说明.md": {
-      "sha256": "20541019125758f72ed8fa3fcfadfc43b37855caf50b9302c4d907eb7e504ac9",
-      "bytes": 10167
+      "sha256": "59384e2ab8dd795cdc56f21aba445071ea4c7addfcc5569b200b0371e59be9f9",
+      "bytes": 12892
     },
     "files/payload/ACadSharp.dll": {
       "sha256": "c18883f545c98bae51249cca6b14f8f540474754c6a7f118095632bd80ccfaf9",
@@ -50,8 +50,8 @@
       "bytes": 43224
     },
     "files/payload/SwDrawingToolsAddin.dll": {
-      "sha256": "fcb8dc43ed3d9889de586f29df16498a8d22fadbef1241c737e162ae7cd56b2a",
-      "bytes": 397312
+      "sha256": "b34d016e76ea8414b24e4e4d1a89b5c1e5a7f753f6c37b5543a9dfd433a81cb3",
+      "bytes": 402944
     },
     "files/payload/System.Buffers.dll": {
       "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
@@ -66,20 +66,20 @@
       "bytes": 19256
     },
     "files/payload/config/GB_T_14665-2012-映射说明.md": {
-      "sha256": "48313a1333f0bbd9ca4d12983140771eb165fcdbc3e64813dbeb1bcad391e773",
-      "bytes": 18743
+      "sha256": "74b961dfc1804d969d2e00bd3402d035568fd1c5da84314c72fe30e0e3e360a4",
+      "bytes": 18892
     },
     "files/payload/config/dwg-style-profile-gb14665-2012.json": {
-      "sha256": "1fcf146dbd422873012402eb96f521f5dfa1cabbc5f87a4a65010d44bf40d830",
-      "bytes": 59333
+      "sha256": "128764c994f5612b54306a660a5acc49adc9a0cadc26e8d31a34e164297c8e0c",
+      "bytes": 59265
     },
     "files/payload/config/dwg-style-profile-reference-dwg.backup.json": {
       "sha256": "fc6659a8fd701980e8e098c1fdf2b10863374bdb185a6e9411e111c3534848cc",
       "bytes": 21574
     },
     "files/payload/config/dwg-style-profile.json": {
-      "sha256": "1fcf146dbd422873012402eb96f521f5dfa1cabbc5f87a4a65010d44bf40d830",
-      "bytes": 59333
+      "sha256": "128764c994f5612b54306a660a5acc49adc9a0cadc26e8d31a34e164297c8e0c",
+      "bytes": 59265
     },
     "files/payload/config/尺寸标注规则与检查规范.md": {
       "sha256": "7b1786beee3f24f991a2e7911b45c5430458a3f53fd2a7a82d427f2911e68c50",
@@ -228,6 +228,22 @@
     "files/payload/icons/plugin_tab.bmp": {
       "sha256": "17cf067bfe77bec3965b32b7f95f5893fcb7c5feeb0ea8069ddd8edfc5be7094",
       "bytes": 918
+    },
+    "install-win10.bat": {
+      "sha256": "22b5bb3fdc363d6704a88f428354a042bdff014608f32517ebf247d418372204",
+      "bytes": 4802
+    },
+    "uninstall-win10.bat": {
+      "sha256": "6222392293acb142410fd1418ad0d3ea40785e960213ce13cf6811712691d67a",
+      "bytes": 5392
+    },
+    "install-win11.bat": {
+      "sha256": "770681f470d423347ca03b1151d96deb1a5f2b5ce9cc29a8a9be01640c211636",
+      "bytes": 4558
+    },
+    "uninstall-win11.bat": {
+      "sha256": "1ac4ac32fe9aeba9c9f0cc0b2311359937a4e6da7632a3fd71530b79ee56762f",
+      "bytes": 5156
     }
   }
 }

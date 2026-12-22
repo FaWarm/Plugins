@@ -1,7 +1,7 @@
 import zipfile, os, json, io
 
 base = 'SwDrawingToolsAddin-Setup'
-old_zip = 'SwDrawingToolsAddin-Setup-20261217.zip'
+old_zip = 'SwDrawingToolsAddin-Setup-20261221.zip'
 tmp_zip = old_zip + '.tmp'
 prefix = base + '/'
 

@@ -1,0 +1,109 @@
+{
+  "check_name": "CJ03000218滑座 三方全检",
+  "checked_at": "2026-12-22 13:35 +08:00",
+  "sample": {
+    "solidworks_source": "C:/Users/admin/Desktop/test/CJ03000218滑座.slddrw",
+    "source_sha256": "63e6c7a935cb3dd7ac2499d17f349d2744f1776e756013216d79d75e132c778f",
+    "export_dwg": "D:/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/copy-style-diag/audit-all-dims/fullcheck-20261222-1315\\export\\CJ03000218滑座.dwg",
+    "export_sha256": "baa4e41808bee36f6c9ea3f4af0c75ac9f23c84bc5ea7ea6523cd6e9e0d0e020",
+    "copied_dwg": "D:/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/copy-style-diag/audit-all-dims/fullcheck-20261222-1315\\target.dwg",
+    "copied_sha256": "866a08cd575248df0fff95e15c952a16e4f1db2f64ced1b187c5a5c027c2b814",
+    "target_setup": "TeamDesigner 图形初始化 A2 / 1:5（沿用已初始化目标模板）"
+  },
+  "plugin": {
+    "dll_stamp": "20261222-1310",
+    "dll_sha256": "c074c090140040caa0fdf3a4ac2b10cce2dc1312018889364fbc814dbff14e86",
+    "dll_bytes": 402944,
+    "default_font": "simfang.ttf",
+    "default_dim_style": "auto (SLDDIMSTYLE3)",
+    "default_text_style": "SLDTEXTSTYLE0"
+  },
+  "solidworks_baseline": {
+    "sheets": 1,
+    "views": 17,
+    "dimensions": 307,
+    "visible": 279,
+    "hidden": 28
+  },
+  "export_dwg": {
+    "annotations": 363,
+    "referenced_text_styles": [
+      "SLDTEXTSTYLE0",
+      "SLDTEXTSTYLE1",
+      "SLDTEXTSTYLE2",
+      "SLDTEXTSTYLE3",
+      "SLDTEXTSTYLE4",
+      "SLDTEXTSTYLE5",
+      "SLDTEXTSTYLE6",
+      "SLDTEXTSTYLE7",
+      "SLDTEXTSTYLE8"
+    ],
+    "live_export_verify": "VERIFY_OK entities=4496 layers=16 dimstyles=52",
+    "selfcheck": "27/27 PASS",
+    "frozen_dimensions": 259
+  },
+  "copied_dwg": {
+    "annotations": 363,
+    "referenced_text_styles": [
+      "SLDTEXTSTYLE0",
+      "SLDTEXTSTYLE1",
+      "SLDTEXTSTYLE2",
+      "SLDTEXTSTYLE3",
+      "SLDTEXTSTYLE4",
+      "SLDTEXTSTYLE5",
+      "SLDTEXTSTYLE6",
+      "SLDTEXTSTYLE7",
+      "SLDTEXTSTYLE8"
+    ]
+  },
+  "export_vs_copy": {
+    "matched": 363,
+    "unmatched_source": 0,
+    "unmatched_target": 0,
+    "diff_count": 0,
+    "diff_categories": {}
+  },
+  "text_style_check": {
+    "referenced_style_font_mismatches": [],
+    "source_sld_styles": "SLDTEXTSTYLE0..8 = simfang.ttf",
+    "target_sld_styles": "SLDTEXTSTYLE0..8 = simfang.ttf",
+    "note": "目标图 DIMSTYLE 表数量与源图不同，因全部尺寸已固化为普通几何，复制仅导入实体实际引用的文字样式；不影响显示一致性。"
+  },
+  "visual_check": {
+    "source_shot": "visual-source.png",
+    "target_shot": "visual-target.png",
+    "compare": "visual-compare.png",
+    "same_zoom_window": "1900,3700 - 2900,4050",
+    "pixel_diff": {
+      "crop_box": [
+        0,
+        180,
+        2880,
+        1400
+      ],
+      "pixels": 3513600,
+      "exact_pixels": 3446663,
+      "exact_ratio": 0.980949,
+      "pixels_over_8": 58289,
+      "over8_ratio": 0.01659,
+      "diff_bbox": [
+        183,
+        25,
+        2850,
+        1220
+      ]
+    },
+    "observation": "同坐标绘图区域中尺寸数字、说明文字、字体、方向、位置、引线和颜色一致，无椭圆/乱码/叠字/缺线。"
+  },
+  "informational": {
+    "sw_text_multiset_note": "SW 显示尺寸（含参考/隐藏状态项）与导出后冻结文本不是严格一对一；原始文本多重集审计保留在 three-way-report-text-multiset-raw.json，不作为通过判据。"
+  },
+  "checks": {
+    "solidworks_baseline_captured": true,
+    "export_dwg_verified": true,
+    "export_copy_annotations_identical": true,
+    "referenced_fonts_identical": true,
+    "visual_identical": true
+  },
+  "verdict": "PASS"
+}

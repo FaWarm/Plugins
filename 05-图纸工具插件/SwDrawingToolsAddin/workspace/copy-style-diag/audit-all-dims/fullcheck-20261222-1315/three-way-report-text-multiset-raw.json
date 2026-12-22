@@ -1,0 +1,177 @@
+{
+  "solidworks": {
+    "sheets": 1,
+    "views": 17,
+    "dimensions": 307,
+    "visible": 279,
+    "hidden": 28
+  },
+  "export_dwg": {
+    "annotations": 363,
+    "referenced_text_styles": [
+      "SLDTEXTSTYLE0",
+      "SLDTEXTSTYLE1",
+      "SLDTEXTSTYLE2",
+      "SLDTEXTSTYLE3",
+      "SLDTEXTSTYLE4",
+      "SLDTEXTSTYLE5",
+      "SLDTEXTSTYLE6",
+      "SLDTEXTSTYLE7",
+      "SLDTEXTSTYLE8"
+    ]
+  },
+  "copied_dwg": {
+    "annotations": 363,
+    "referenced_text_styles": [
+      "SLDTEXTSTYLE0",
+      "SLDTEXTSTYLE1",
+      "SLDTEXTSTYLE2",
+      "SLDTEXTSTYLE3",
+      "SLDTEXTSTYLE4",
+      "SLDTEXTSTYLE5",
+      "SLDTEXTSTYLE6",
+      "SLDTEXTSTYLE7",
+      "SLDTEXTSTYLE8"
+    ]
+  },
+  "sw_to_export_text_multiset": {
+    "sw_unique_texts": 137,
+    "missing_unique_texts": 57,
+    "missing_samples": [
+      {
+        "text": "5",
+        "sw_count": 10,
+        "export_count": 8,
+        "missing": 2
+      },
+      {
+        "text": "两侧对称2×8-M5-6H深10",
+        "sw_count": 1,
+        "export_count": 0,
+        "missing": 1
+      },
+      {
+        "text": "25",
+        "sw_count": 9,
+        "export_count": 8,
+        "missing": 1
+      },
+      {
+        "text": "51.75",
+        "sw_count": 3,
+        "export_count": 2,
+        "missing": 1
+      },
+      {
+        "text": "7×84=",
+        "sw_count": 1,
+        "export_count": 0,
+        "missing": 1
+      },
+      {
+        "text": "84",
+        "sw_count": 4,
+        "export_count": 3,
+        "missing": 1
+      },
+      {
+        "text": "45",
+        "sw_count": 4,
+        "export_count": 1,
+        "missing": 3
+      },
+      {
+        "text": "8×40=",
+        "sw_count": 1,
+        "export_count": 0,
+        "missing": 1
+      },
+      {
+        "text": "<MOD-DIAM>6.80<HOLE-DEPTH>19.75M8-6H<HOLE-DEPTH>16",
+        "sw_count": 1,
+        "export_count": 0,
+        "missing": 1
+      },
+      {
+        "text": "两侧对称2x21-M8-6H深16",
+        "sw_count": 1,
+        "export_count": 0,
+        "missing": 1
+      },
+      {
+        "text": "30",
+        "sw_count": 15,
+        "export_count": 9,
+        "missing": 6
+      },
+      {
+        "text": "60",
+        "sw_count": 10,
+        "export_count": 9,
+        "missing": 1
+      },
+      {
+        "text": "9×60（=）",
+        "sw_count": 3,
+        "export_count": 0,
+        "missing": 3
+      },
+      {
+        "text": "10×60（=）",
+        "sw_count": 2,
+        "export_count": 0,
+        "missing": 2
+      },
+      {
+        "text": "50",
+        "sw_count": 9,
+        "export_count": 7,
+        "missing": 2
+      },
+      {
+        "text": "12×50（=）",
+        "sw_count": 1,
+        "export_count": 0,
+        "missing": 1
+      },
+      {
+        "text": "配作2-锥销孔<MOD-DIAM>8深16",
+        "sw_count": 1,
+        "export_count": 0,
+        "missing": 1
+      },
+      {
+        "text": "35",
+        "sw_count": 3,
+        "export_count": 2,
+        "missing": 1
+      },
+      {
+        "text": "10",
+        "sw_count": 10,
+        "export_count": 7,
+        "missing": 3
+      },
+      {
+        "text": "2×4-<MOD-DIAM>",
+        "sw_count": 1,
+        "export_count": 0,
+        "missing": 1
+      }
+    ]
+  },
+  "export_to_copy": {
+    "matched": 363,
+    "unmatched_source": 0,
+    "unmatched_target": 0,
+    "diff_count": 0,
+    "diff_categories": {}
+  },
+  "referenced_style_font_mismatches": [],
+  "verdict": {
+    "sw_dimensions_baseline_ok": true,
+    "sw_texts_all_present_in_export": false,
+    "export_copy_identical": true,
+    "referenced_fonts_identical": true
+  }
+}

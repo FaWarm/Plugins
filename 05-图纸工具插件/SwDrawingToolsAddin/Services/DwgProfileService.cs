@@ -1294,11 +1294,11 @@ namespace SwDrawingToolsAddin
             // Defaults for text/dim so the spec is valid even when a custom profile omits postprocess.
             var textDefaults = new Dictionary<string, object>
             {
-                { "font_kind", "ttf" }, { "prefer_source_font", true },
+                { "font_kind", "shx" }, { "prefer_source_font", false },
                 { "compensate_text_height", true },
-                { "fallback_fonts", new object[] { "hyswlongfangsong.ttf", "simfang.ttf" } },
-                { "font_file", "hyswlongfangsong.ttf" }, { "font_display", "汉仪长仿宋体" },
-                { "shx_font", "gbenor.shx" }, { "shx_bigfont", "gbcbig.shx" },
+                { "fallback_fonts", new object[0] },
+                { "font_file", "gbenor.shx" }, { "font_display", "GBENOR.SHX + GBCBIG.SHX" },
+                { "shx_font", "GBENOR.SHX" }, { "shx_bigfont", "GBCBIG.SHX" },
                 { "style_prefix", "SLDTEXTSTYLE" }
             };
             var dimDefaults = new Dictionary<string, object>
@@ -1307,9 +1307,10 @@ namespace SwDrawingToolsAddin
                 { "text_color", 2 }, { "text_height", 3.5 }, { "fit_text_height", false },
                 { "decimal_separator", 46 }, { "linear_unit", 2 },
                 { "style_prefix", "SLDDIMSTYLE" }, { "text_style", "SLDTEXTSTYLE0" },
-                { "normalize_defaults", true }, { "default_dim_style", "线性标注" },
-                { "default_text_style", "Standard" }, { "normalize_dim_styles", "Standard,ISO-25" },
-                { "sync_standard_text_style", true }
+                { "normalize_defaults", true }, { "default_dim_style", "auto" },
+                { "default_text_style", "SLDTEXTSTYLE0" }, { "normalize_dim_styles", "Standard,ISO-25" },
+                { "sync_standard_text_style", true }, { "force_horizontal_dim_text", false },
+                { "freeze_note_dimensions", true }
             };
             object textNode;
             if (post.TryGetValue("text", out textNode))
@@ -1325,6 +1326,18 @@ namespace SwDrawingToolsAddin
                 if (dd != null)
                     foreach (var kv in dd) dimDefaults[kv.Key] = kv.Value;
             }
+            // 固定模式：使用新建 A2/1:5 初始化图中“线性标注”的 DIMTXSTY=Standard 对应字体。
+            // 实测该样式字体为 GBENOR.SHX + GBCBIG.SHX；不跟随配置字体或源字体。
+            textDefaults["font_kind"] = "shx";
+            textDefaults["prefer_source_font"] = false;
+            textDefaults["font_file"] = "gbenor.shx";
+            textDefaults["font_display"] = "GBENOR.SHX + GBCBIG.SHX";
+            textDefaults["shx_font"] = "GBENOR.SHX";
+            textDefaults["shx_bigfont"] = "GBCBIG.SHX";
+            textDefaults["fallback_fonts"] = new object[0];
+            textDefaults["style_prefix"] = "SLDTEXTSTYLE";
+            dimDefaults["text_style"] = "SLDTEXTSTYLE0";
+            dimDefaults["default_text_style"] = "SLDTEXTSTYLE0";
             post["text"] = textDefaults;
             post["dim"] = dimDefaults;
 
@@ -1414,7 +1427,7 @@ namespace SwDrawingToolsAddin
             AppendSubObject(sb, "dim", post, new string[] { "decimals", "zero_suppress", "color_mode",
                 "text_color", "text_height", "fit_text_height", "decimal_separator", "linear_unit", "style_prefix", "text_style",
                 "normalize_defaults", "default_dim_style", "default_text_style", "normalize_dim_styles",
-                "sync_standard_text_style" }, true);
+                "sync_standard_text_style", "force_horizontal_dim_text", "freeze_note_dimensions" }, true);
 
             // SW 图纸比例以 numerator:denominator 传入，factor = denominator / numerator
             // （1:5 -> 5；2:1 -> 0.5），后处理据此同步 DIMSCALE/LTSCALE 与标注样式 dimscale。

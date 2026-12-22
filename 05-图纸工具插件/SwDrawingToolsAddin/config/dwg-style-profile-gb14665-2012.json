@@ -609,17 +609,14 @@
       "Defpoints"
     ],
     "text": {
-      "font_kind": "ttf",
-      "prefer_source_font": true,
+      "font_kind": "shx",
+      "prefer_source_font": false,
       "compensate_text_height": true,
-      "fallback_fonts": [
-        "hyswlongfangsong.ttf",
-        "simfang.ttf"
-      ],
-      "font_file": "hyswlongfangsong.ttf",
-      "font_display": "汉仪长仿宋体",
-      "shx_font": "gbenor.shx",
-      "shx_bigfont": "gbcbig.shx",
+      "fallback_fonts": [],
+      "font_file": "gbenor.shx",
+      "font_display": "GBENOR.SHX + GBCBIG.SHX",
+      "shx_font": "GBENOR.SHX",
+      "shx_bigfont": "GBCBIG.SHX",
       "shx_search_paths": [],
       "style_prefix": "SLDTEXTSTYLE"
     },
@@ -635,8 +632,8 @@
       "decimal_separator": 46,
       "linear_unit": 2,
       "normalize_defaults": true,
-      "default_dim_style": "线性标注",
-      "default_text_style": "Standard",
+      "default_dim_style": "auto",
+      "default_text_style": "SLDTEXTSTYLE0",
       "normalize_dim_styles": "Standard,ISO-25",
       "sync_standard_text_style": true
     }

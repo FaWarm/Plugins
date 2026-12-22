@@ -571,6 +571,285 @@ namespace SwDrawingToolsAddin
             stats.Append("dimtext=").Append(changed.ToString(CultureInfo.InvariantCulture)).Append(";");
         }
 
+        // 说明类尺寸（直径/半径标注里塞了 M5/深/配作等文字）在 AutoCAD 跨图粘贴时会被重建，
+        // 引线和文字横线位置随之改变。把这类尺寸按已有 _D 块原样固化成普通线段/文字，避免二次重建。
+        private static readonly Regex DescriptiveDimTextRe =
+            new Regex(@"[A-Za-z\u4e00-\u9fff]", RegexOptions.Compiled);
+
+        private static bool IsDescriptiveDimText(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+            string s = text.Replace("<>", "")
+                            .Replace("\\P", "")
+                            .Replace("%%c", "")
+                            .Replace("%%C", "")
+                            .Replace("\\A0", "")
+                            .Replace("\\A1", "");
+            if (DescriptiveDimTextRe.IsMatch(s)) return true;
+            // 自定义文字替代（如 9×60（=<>）/12×50（=<>）/7×84=<>）去掉 <> 后只剩数字+乘号+括号，
+            // 不含字母/汉字。这类尺寸跨图复制时 AutoCAD 会把（=<>）求值成（=[540]）或移位，
+            // 同样需要冻结成普通几何。含全角括号或乘号即视为自定义格式；纯 <> 不处理。
+            if (s.IndexOf('（') >= 0 || s.IndexOf('）') >= 0 || s.IndexOf('×') >= 0 || s.IndexOf('x') >= 0)
+                return true;
+            return false;
+        }
+
+        // 说明尺寸块里紧贴文字下方的水平段是 AutoCAD 重建时新增的“下划线”，
+        // 源图渲染时它与文字底线重合不可见；固化时丢弃这段，只保留斜引线和文字。
+        private static bool IsLeaderUnderline(Line line, CSMath.XYZ textMid, double textHeight)
+        {
+            if (line == null || textMid == null) return false;
+            double y1 = line.StartPoint.Y, y2 = line.EndPoint.Y;
+            if (Math.Abs(y1 - y2) > 0.5) return false;
+            double y = (y1 + y2) / 2.0;
+            double tol = Math.Max(textHeight, 5.0);
+            if (Math.Abs(y - textMid.Y) > tol) return false;
+            return Math.Abs(line.EndPoint.X - line.StartPoint.X) > 20.0;
+        }
+
+        // 说明类尺寸的块内文字是多段 MTEXT 碎片（"2-锥销孔" / "%%c" / "8深 16" / "配作"）。
+        // 正常尺寸实体由 AutoCAD 按这些碎片渲染；<> 已在块内碎片中固化为实际值（如 16），
+        // 不能用 dim.Measurement（半径标注测的是半径 3.4，与显示的 16 不符）。
+        // 直接克隆碎片会把独立的 "%%c"（特殊字体）显示成绿色三角，故按 Y 分行、X 排序拼成一个
+        // 完整 MTEXT，%%c 合并到同一行后即可正确解析为直径符号。
+        private sealed class DimTextFrag
+        {
+            public string Text;
+            public double X, Y, Rotation;
+        }
+
+        private static string BuildFullDimText(Dimension dim, out CSMath.XYZ firstIns, out double rotation, bool vertical)
+        {
+            firstIns = dim == null ? default(CSMath.XYZ) : dim.TextMiddlePoint;
+            rotation = 0;
+            if (dim == null || dim.Block == null) return "";
+            var frags = new List<DimTextFrag>();
+            foreach (Entity child in dim.Block.Entities)
+            {
+                string val = null;
+                CSMath.XYZ ins = default(CSMath.XYZ);
+                bool hasIns = false;
+                double rot = 0;
+                MText mt = child as MText;
+                if (mt != null) { val = mt.Value; ins = mt.InsertPoint; hasIns = true; rot = mt.Rotation; }
+                else
+                {
+                    TextEntity te = child as TextEntity;
+                    if (te != null) { val = te.Value; ins = te.InsertPoint; hasIns = true; rot = te.Rotation; }
+                }
+                if (string.IsNullOrEmpty(val) || !hasIns) continue;
+                frags.Add(new DimTextFrag { Text = val, X = ins.X, Y = ins.Y, Rotation = rot });
+            }
+            if (frags.Count == 0)
+            {
+                // 兜底：块内无碎片时用 TextOverride，<> 用测量值替换。
+                string t = dim.Text ?? "";
+                if (t.IndexOf("<>") >= 0)
+                    t = t.Replace("<>", dim.Measurement.ToString("0.##", CultureInfo.InvariantCulture));
+                while (t.EndsWith("\\P", StringComparison.Ordinal)) t = t.Substring(0, t.Length - 2);
+                return t;
+            }
+            rotation = frags[0].Rotation;
+
+            if (vertical)
+            {
+                // 竖排：碎片沿 Y 排列，按 Y 升序（从下往上）拼成单行，无 \P。
+                // 插入点取最底部（Y 最小）碎片的插入点，旋转角沿用碎片（90°）。
+                frags.Sort(delegate(DimTextFrag a, DimTextFrag b) { return a.Y.CompareTo(b.Y); });
+                DimTextFrag bottom = frags[0];
+                firstIns = new CSMath.XYZ(bottom.X, bottom.Y, 0);
+                StringBuilder sb = new StringBuilder();
+                foreach (DimTextFrag f in frags) sb.Append(f.Text);
+                return sb.ToString();
+            }
+
+            // 横排：按 Y 聚类成行（容差 2.0），行内按 X 排序。
+            frags.Sort(delegate(DimTextFrag a, DimTextFrag b)
+            {
+                // Y 降序：AutoCAD 文字 Y 越大越靠上，第一行应是 Y 最大的碎片。
+                int cy = b.Y.CompareTo(a.Y);
+                if (Math.Abs(a.Y - b.Y) <= 2.0) cy = 0;
+                return cy != 0 ? cy : a.X.CompareTo(b.X);
+            });
+            // 第一行（Y 最大）中最左碎片的插入点作为合并 MTEXT 的插入点。
+            double topY = frags[0].Y;
+            bool hasFirst = false;
+            DimTextFrag first = frags[0];
+            foreach (DimTextFrag f in frags)
+            {
+                if (f.Y > topY + 2.0) break;
+                if (!hasFirst || f.X < first.X) { first = f; hasFirst = true; }
+            }
+            if (hasFirst) firstIns = new CSMath.XYZ(first.X, first.Y, 0);
+
+            var lines = new List<string>();
+            string curLine = "";
+            double curY = double.NaN;
+            foreach (DimTextFrag f in frags)
+            {
+                if (double.IsNaN(curY) || Math.Abs(f.Y - curY) > 2.0)
+                {
+                    if (curLine.Length > 0) lines.Add(curLine);
+                    curLine = f.Text;
+                    curY = f.Y;
+                }
+                else
+                {
+                    curLine += f.Text;
+                }
+            }
+            if (curLine.Length > 0) lines.Add(curLine);
+            return string.Join("\\P", lines.ToArray());
+        }
+
+        // 取块内第一个文字碎片的文字样式（多为 SLDTEXTSTYLE0），用于重建完整 MTEXT。
+        private static TextStyle FindNoteTextStyle(Dimension dim)
+        {
+            if (dim == null || dim.Block == null) return null;
+            foreach (Entity child in dim.Block.Entities)
+            {
+                TextEntity te = child as TextEntity;
+                if (te != null && te.Style != null) return te.Style;
+                MText mt = child as MText;
+                if (mt != null && mt.Style != null) return mt.Style;
+            }
+            return dim.Style == null ? null : dim.Style.Style;
+        }
+
+        // 取块内第一个文字碎片的颜色，避免合并后文字随尺寸实体 ByLayer 变色。
+        private static Color FindNoteTextColor(Dimension dim)
+        {
+            if (dim == null || dim.Block == null) return dim == null ? Color.ByLayer : dim.Color;
+            foreach (Entity child in dim.Block.Entities)
+            {
+                TextEntity te = child as TextEntity;
+                if (te != null) return te.Color;
+                MText mt = child as MText;
+                if (mt != null) return mt.Color;
+            }
+            return dim.Color;
+        }
+
+        // 判断块内文字碎片是否竖排（插入点 X 基本相同、Y 分散）。竖排尺寸（如 9×60（=540））
+        // 的碎片沿 Y 逐个排列形成竖排效果，且都是普通文字，直接克隆原样即可，不能合并成一行。
+        private static bool IsVerticalTextFragments(Dimension dim)
+        {
+            if (dim == null || dim.Block == null) return false;
+            var pts = new List<CSMath.XYZ>();
+            foreach (Entity child in dim.Block.Entities)
+            {
+                MText mt = child as MText;
+                if (mt != null) { pts.Add(mt.InsertPoint); continue; }
+                TextEntity te = child as TextEntity;
+                if (te != null) pts.Add(te.InsertPoint);
+            }
+            if (pts.Count < 2) return false;
+            double minX = double.MaxValue, maxX = double.MinValue;
+            double minY = double.MaxValue, maxY = double.MinValue;
+            foreach (CSMath.XYZ p in pts)
+            {
+                minX = Math.Min(minX, p.X); maxX = Math.Max(maxX, p.X);
+                minY = Math.Min(minY, p.Y); maxY = Math.Max(maxY, p.Y);
+            }
+            // X 跨度很小（同一列）且 Y 跨度明显大于 X 跨度 → 竖排。
+            double spanX = maxX - minX, spanY = maxY - minY;
+            return spanX < 2.0 && spanY > spanX * 3.0 && spanY > 20.0;
+        }
+
+        private static void FreezeNoteDimensions(CadDocument doc, object spec, StringBuilder stats)
+        {
+            if (!Bool(spec, "freeze_note_dimensions", true))
+            {
+                stats.Append("note_freeze=off;");
+                return;
+            }
+            var doomed = new List<Dimension>();
+            var additions = new List<Entity>();
+            foreach (Entity e in doc.Entities)
+            {
+                Dimension dim = e as Dimension;
+                if (dim == null || dim.Block == null) continue;
+                double styleScale = dim.Style == null || dim.Style.ScaleFactor <= 0
+                    ? 1.0 : dim.Style.ScaleFactor;
+                double textHeight = dim.Style == null ? 17.5 : dim.Style.TextHeight * styleScale;
+
+                // 全部尺寸都固化：AutoCAD 跨图粘贴会重建 DIMENSION 匿名块，
+                // 即使方向变量正确也会重新计算文字位置，导致逐项比对出现偏移。
+                foreach (Entity child in dim.Block.Entities)
+                {
+                    if (child is TextEntity || child is MText) continue;
+                    Entity clone = child.Clone() as Entity;
+                    if (clone != null) additions.Add(clone);
+                }
+
+                var textFrags = new List<Entity>();
+                foreach (Entity child in dim.Block.Entities)
+                    if (child is TextEntity || child is MText) textFrags.Add(child);
+
+                if (textFrags.Count == 1)
+                {
+                    // 单段文字直接克隆，保留 SolidWorks 原块中的旋转、插入点和字体样式。
+                    Entity clone = textFrags[0].Clone() as Entity;
+                    if (clone != null)
+                    {
+                        clone.Layer = doc.Layers[LayerText];
+                        additions.Add(clone);
+                    }
+                }
+                else if (textFrags.Count > 1 && IsVerticalTextFragments(dim))
+                {
+                    // 竖排多段碎片按完整文本 + 90° 旋转重建，避免碎片间距/重叠问题。
+                    CSMath.XYZ mergeIns;
+                    double mergeRot;
+                    string fullText = BuildFullDimText(dim, out mergeIns, out mergeRot, true);
+                    if (fullText.Length > 0)
+                    {
+                        TextEntity merged = new TextEntity();
+                        merged.Value = fullText;
+                        merged.InsertPoint = mergeIns;
+                        merged.Height = textHeight;
+                        merged.Rotation = mergeRot;
+                        merged.Style = FindNoteTextStyle(dim);
+                        merged.Layer = doc.Layers[LayerText];
+                        merged.Color = FindNoteTextColor(dim);
+                        additions.Add(merged);
+                    }
+                }
+                else
+                {
+                    // 横排多段碎片或无碎片：合并为单个 MTEXT，%%c 等控制符在同一实体内正确解析。
+                    CSMath.XYZ mergeIns;
+                    double mergeRot;
+                    string fullText = BuildFullDimText(dim, out mergeIns, out mergeRot, false);
+                    if (fullText.Length > 0)
+                    {
+                        MText merged = new MText();
+                        merged.Value = fullText;
+                        merged.InsertPoint = mergeIns;
+                        merged.Height = textHeight;
+                        merged.Style = FindNoteTextStyle(dim);
+                        merged.Layer = doc.Layers[LayerText];
+                        merged.Color = FindNoteTextColor(dim);
+                        merged.AttachmentPoint = AttachmentPointType.TopLeft;
+                        additions.Add(merged);
+                    }
+                }
+                doomed.Add(dim);
+            }
+            foreach (Entity child in additions)
+            {
+                try { doc.Entities.Add(child); }
+                catch (Exception) { }
+            }
+            foreach (Dimension dim in doomed)
+            {
+                try { doc.Entities.Remove(dim); }
+                catch (Exception) { }
+            }
+            stats.Append("note_freeze=").Append(doomed.Count.ToString(CultureInfo.InvariantCulture))
+                 .Append(";note_freeze_entities=").Append(additions.Count.ToString(CultureInfo.InvariantCulture)).Append(";");
+        }
+
         // 实体线型与所在层一致时改 ByLayer（复刻 polish_dwg.py 0.5 步）。
         private static void NormalizeEntityLineType(CadDocument doc, object spec, StringBuilder stats)
         {
@@ -1013,6 +1292,13 @@ namespace SwDrawingToolsAddin
                 style.TextColor = IndexColor(textColor);
             }
             if (scale > 0) style.ScaleFactor = scale;
+            // 复制粘贴时 AutoCAD 会按 DIMTIH/DIMTOH 重建尺寸块；默认保持 0（文字随尺寸线方向），
+            // 否则竖向尺寸会被强制改成横向。说明类文字已由 freeze_note_dimensions 固化为普通几何。
+            if (Bool(dimNode, "force_horizontal_dim_text", false))
+            {
+                style.TextInsideHorizontal = true;
+                style.TextOutsideHorizontal = true;
+            }
             // 配置的标注文字样式（dim.text_style）：所有标注样式统一引用，含原 SW 标注样式未指向目标样式的情况。
             string textStyleName = Str(dimNode, "text_style", null);
             if (!string.IsNullOrEmpty(textStyleName))
@@ -1410,6 +1696,11 @@ namespace SwDrawingToolsAddin
                         style.TextHeight = paperLetter;
                     }
                     if (dsepCfg != '\0') style.DecimalSeparator = dsepCfg;
+                    if (dimNode != null && Bool(dimNode, "force_horizontal_dim_text", false))
+                    {
+                        style.TextInsideHorizontal = true;
+                        style.TextOutsideHorizontal = true;
+                    }
                     style.DimensionLineColor = Color.ByLayer;
                     style.ExtensionLineColor = Color.ByLayer;
                     style.TextColor = fixedColor ? IndexColor(textColor) : Color.ByLayer;
@@ -1858,6 +2149,7 @@ namespace SwDrawingToolsAddin
                 NormalizeEntityLineType(doc, spec, stats);
                 FixHatchInsertColor(doc, spec, stats);
                 DedupeAnnotationEntities(doc, spec, stats);
+                FreezeNoteDimensions(doc, spec, stats);
                 ApplyTableStyles(doc, spec, stats);
 
                 string dir = Path.GetDirectoryName(targetPath);

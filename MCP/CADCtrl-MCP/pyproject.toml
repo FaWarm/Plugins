@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cadctrl-mcp"
+version = "1.0.0"
+description = "AutoCAD control MCP server over COM (Windows), with structured logging"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3,<3",
+    "pywin32>=306; sys_platform == 'win32'",
+    "pydantic>=2.5",
+    "Pillow>=10",
+]
+
+[project.scripts]
+cadctrl-mcp = "cadctrl.server:main"
+
+[tool.setuptools]
+packages = ["cadctrl"]
+
+[tool.setuptools.package-data]
+cadctrl = ["config.json"]

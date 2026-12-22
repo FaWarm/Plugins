@@ -1,0 +1,9796 @@
+{
+  "dwg": "D:/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/copy-style-diag/audit-all-dims/fullcheck-20261222-1417/export/CJ03000218滑座.dwg",
+  "count": 363,
+  "rows": [
+    {
+      "idx": 62,
+      "handle": "B9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        844.586,
+        1208.816,
+        0.0
+      ],
+      "bbox_max": [
+        867.169,
+        1227.281,
+        0.0
+      ],
+      "TextString": "长向",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        844.586,
+        1227.281,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 63,
+      "handle": "BA",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5767.268,
+        4082.658,
+        0.0
+      ],
+      "bbox_max": [
+        5799.047,
+        4107.521,
+        0.0
+      ],
+      "TextString": "其余",
+      "Rotation": 0.0,
+      "Height": 23.812,
+      "InsertionPoint": [
+        5767.268,
+        4107.521,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 65,
+      "handle": "C8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        43.773,
+        3004.699,
+        0.0
+      ],
+      "bbox_max": [
+        62.431,
+        3067.043,
+        0.0
+      ],
+      "TextString": "线性尺寸未",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        43.773,
+        3035.871,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 66,
+      "handle": "C9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        68.773,
+        3007.281,
+        0.0
+      ],
+      "bbox_max": [
+        87.045,
+        3056.306,
+        0.0
+      ],
+      "TextString": "注公差值",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        68.773,
+        3031.793,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 67,
+      "handle": "CA",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        117.922,
+        3824.207,
+        0.0
+      ],
+      "bbox_max": [
+        137.159,
+        4093.184,
+        0.0
+      ],
+      "TextString": "角度尺寸的未注公差按GB/T1184的H级规定",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        117.922,
+        3824.207,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 68,
+      "handle": "CB",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        117.309,
+        3433.988,
+        0.0
+      ],
+      "bbox_max": [
+        136.16,
+        3677.873,
+        0.0
+      ],
+      "TextString": "形位公差未注值按GB/T1184的H级规定",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        117.309,
+        3433.988,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 69,
+      "handle": "CC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        116.086,
+        3303.149,
+        0.0
+      ],
+      "bbox_max": [
+        134.744,
+        3395.774,
+        0.0
+      ],
+      "TextString": "孔定位误差±0.1",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        116.086,
+        3303.149,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 70,
+      "handle": "CD",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        118.417,
+        3203.176,
+        0.0
+      ],
+      "bbox_max": [
+        136.882,
+        3276.543,
+        0.0
+      ],
+      "TextString": "倒角1×45°",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        118.417,
+        3203.176,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 71,
+      "handle": "CE",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        124.558,
+        3105.137,
+        0.0
+      ],
+      "bbox_max": [
+        142.251,
+        3137.477,
+        0.0
+      ],
+      "TextString": "-公差",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        124.558,
+        3105.137,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 72,
+      "handle": "D0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE2",
+      "bbox_min": [
+        105.252,
+        3106.019,
+        0.0
+      ],
+      "bbox_max": [
+        122.752,
+        3122.072,
+        0.0
+      ],
+      "TextString": "+0",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        105.252,
+        3106.019,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 73,
+      "handle": "D1",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        115.132,
+        3078.94,
+        0.0
+      ],
+      "bbox_max": [
+        133.211,
+        3093.802,
+        0.0
+      ],
+      "TextString": "轴：",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        115.132,
+        3078.94,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 74,
+      "handle": "D2",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE2",
+      "bbox_min": [
+        126.67,
+        3012.309,
+        0.0
+      ],
+      "bbox_max": [
+        144.17,
+        3028.362,
+        0.0
+      ],
+      "TextString": "-0",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        126.67,
+        3012.309,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 75,
+      "handle": "D3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        107.023,
+        3011.241,
+        0.0
+      ],
+      "bbox_max": [
+        124.716,
+        3043.581,
+        0.0
+      ],
+      "TextString": "+公差",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        107.023,
+        3011.241,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 76,
+      "handle": "D4",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        115.334,
+        2980.904,
+        0.0
+      ],
+      "bbox_max": [
+        133.992,
+        2995.767,
+        0.0
+      ],
+      "TextString": "孔：",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        115.334,
+        2980.904,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 77,
+      "handle": "D5",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE2",
+      "bbox_min": [
+        72.729,
+        4050.841,
+        0.0
+      ],
+      "bbox_max": [
+        90.229,
+        4063.966,
+        0.0
+      ],
+      "TextString": "±1",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        72.729,
+        4050.841,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 78,
+      "handle": "D6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE2",
+      "bbox_min": [
+        74.439,
+        3872.762,
+        0.0
+      ],
+      "bbox_max": [
+        91.939,
+        3903.991,
+        0.0
+      ],
+      "TextString": "±0.5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        74.439,
+        3872.762,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 79,
+      "handle": "D7",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE2",
+      "bbox_min": [
+        79.94,
+        3717.036,
+        0.0
+      ],
+      "bbox_max": [
+        97.44,
+        3748.265,
+        0.0
+      ],
+      "TextString": "±0.3",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        79.94,
+        3717.036,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 80,
+      "handle": "D8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE2",
+      "bbox_min": [
+        79.94,
+        3584.262,
+        0.0
+      ],
+      "bbox_max": [
+        97.44,
+        3615.763,
+        0.0
+      ],
+      "TextString": "±0.2",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        79.94,
+        3584.262,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 81,
+      "handle": "D9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE2",
+      "bbox_min": [
+        76.719,
+        3458.074,
+        0.0
+      ],
+      "bbox_max": [
+        94.219,
+        3496.594,
+        0.0
+      ],
+      "TextString": "±0.15",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        76.719,
+        3458.074,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 82,
+      "handle": "DA",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE2",
+      "bbox_min": [
+        75.914,
+        3339.766,
+        0.0
+      ],
+      "bbox_max": [
+        93.414,
+        3367.475,
+        0.0
+      ],
+      "TextString": "±0.1",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        75.914,
+        3339.766,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 83,
+      "handle": "DB",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE2",
+      "bbox_min": [
+        76.108,
+        3209.934,
+        0.0
+      ],
+      "bbox_max": [
+        93.608,
+        3251.372,
+        0.0
+      ],
+      "TextString": "±0.05",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        76.108,
+        3209.934,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 84,
+      "handle": "DC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        72.176,
+        3072.826,
+        0.0
+      ],
+      "bbox_max": [
+        90.448,
+        3142.689,
+        0.0
+      ],
+      "TextString": "公差值 mm",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        72.176,
+        3072.826,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 85,
+      "handle": "DD",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        42.402,
+        3831.471,
+        0.0
+      ],
+      "bbox_max": [
+        59.902,
+        3931.593,
+        0.0
+      ],
+      "TextString": "＞1000～2000",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        42.402,
+        3831.471,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 86,
+      "handle": "DE",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        39.941,
+        3674.65,
+        0.0
+      ],
+      "bbox_max": [
+        57.441,
+        3766.022,
+        0.0
+      ],
+      "TextString": "＞400～1000",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        39.941,
+        3674.65,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 87,
+      "handle": "DF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        42.402,
+        3551.825,
+        0.0
+      ],
+      "bbox_max": [
+        59.902,
+        3632.988,
+        0.0
+      ],
+      "TextString": "＞120～400",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        42.402,
+        3551.825,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 88,
+      "handle": "E0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        40.583,
+        3449.481,
+        0.0
+      ],
+      "bbox_max": [
+        58.083,
+        3518.978,
+        0.0
+      ],
+      "TextString": "＞30～120",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        40.583,
+        3449.481,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 89,
+      "handle": "E1",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        39.941,
+        3330.344,
+        0.0
+      ],
+      "bbox_max": [
+        57.441,
+        3382.341,
+        0.0
+      ],
+      "TextString": "＞6～30",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        39.941,
+        3330.344,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 90,
+      "handle": "E2",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        37.515,
+        3212.572,
+        0.0
+      ],
+      "bbox_max": [
+        55.015,
+        3256.671,
+        0.0
+      ],
+      "TextString": "0.5～6",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        37.515,
+        3212.572,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 91,
+      "handle": "E3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        35.746,
+        3072.862,
+        0.0
+      ],
+      "bbox_max": [
+        54.404,
+        3147.637,
+        0.0
+      ],
+      "TextString": "尺寸分段mm",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        35.746,
+        3072.862,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 92,
+      "handle": "E4",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE1",
+      "bbox_min": [
+        32.167,
+        4043.006,
+        0.0
+      ],
+      "bbox_max": [
+        49.667,
+        4092.473,
+        0.0
+      ],
+      "TextString": "＞2000",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        32.167,
+        4043.006,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 93,
+      "handle": "E6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE3",
+      "bbox_min": [
+        5450.765,
+        105.26,
+        0.0
+      ],
+      "bbox_max": [
+        5453.265,
+        120.26,
+        0.0
+      ],
+      "TextString": "1",
+      "Rotation": 0.0,
+      "Height": 15.0,
+      "InsertionPoint": [
+        5450.765,
+        120.26,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 94,
+      "handle": "E7",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5696.388,
+        94.398,
+        0.0
+      ],
+      "bbox_max": [
+        5856.204,
+        118.387,
+        0.0
+      ],
+      "TextString": "上海上机科技有限公司",
+      "Rotation": 0.0,
+      "Height": 22.5,
+      "InsertionPoint": [
+        5696.388,
+        118.387,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 95,
+      "handle": "E8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5003.079,
+        128.935,
+        0.0
+      ],
+      "bbox_max": [
+        5051.719,
+        147.979,
+        0.0
+      ],
+      "TextString": "产品设计",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5003.079,
+        147.979,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 96,
+      "handle": "E9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5010.08,
+        107.058,
+        0.0
+      ],
+      "bbox_max": [
+        5049.67,
+        125.33,
+        0.0
+      ],
+      "TextString": "校  对",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5010.08,
+        125.33,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 97,
+      "handle": "EA",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5010.723,
+        81.47,
+        0.0
+      ],
+      "bbox_max": [
+        5049.348,
+        100.128,
+        0.0
+      ],
+      "TextString": "审  核",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5010.723,
+        100.128,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 98,
+      "handle": "EC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5316.927,
+        79.228,
+        0.0
+      ],
+      "bbox_max": [
+        5333.497,
+        100.903,
+        0.0
+      ],
+      "TextString": "kg",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5316.927,
+        100.903,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 99,
+      "handle": "ED",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5003.079,
+        54.585,
+        0.0
+      ],
+      "bbox_max": [
+        5052.105,
+        73.437,
+        0.0
+      ],
+      "TextString": "零件性质",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5003.079,
+        73.437,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 100,
+      "handle": "EE",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5161.236,
+        55.294,
+        0.0
+      ],
+      "bbox_max": [
+        5208.91,
+        73.952,
+        0.0
+      ],
+      "TextString": "毛坯类别",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5161.236,
+        73.952,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 101,
+      "handle": "EF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5321.203,
+        55.294,
+        0.0
+      ],
+      "bbox_max": [
+        5370.036,
+        73.952,
+        0.0
+      ],
+      "TextString": "下料尺寸",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5321.203,
+        73.952,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 102,
+      "handle": "F0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5548.488,
+        54.908,
+        0.0
+      ],
+      "bbox_max": [
+        5584.389,
+        73.952,
+        0.0
+      ],
+      "TextString": "版本号",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5548.488,
+        73.952,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 103,
+      "handle": "F1",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5654.324,
+        55.68,
+        0.0
+      ],
+      "bbox_max": [
+        5675.942,
+        73.952,
+        0.0
+      ],
+      "TextString": "图幅",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5654.324,
+        73.952,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 104,
+      "handle": "F2",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5024.383,
+        154.87,
+        0.0
+      ],
+      "bbox_max": [
+        5055.566,
+        173.142,
+        0.0
+      ],
+      "TextString": "设 计 ",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5039.974,
+        173.142,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 105,
+      "handle": "F3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5008.756,
+        179.827,
+        0.0
+      ],
+      "bbox_max": [
+        5081.266,
+        198.871,
+        0.0
+      ],
+      "TextString": "更 改 单 号",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5008.756,
+        198.871,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 106,
+      "handle": "F4",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5280.971,
+        180.02,
+        0.0
+      ],
+      "bbox_max": [
+        5435.683,
+        198.871,
+        0.0
+      ],
+      "TextString": "主  要  更  改  内  容",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5280.971,
+        198.871,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 107,
+      "handle": "F5",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5626.062,
+        180.02,
+        0.0
+      ],
+      "bbox_max": [
+        5675.666,
+        198.871,
+        0.0
+      ],
+      "TextString": "更改台份",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5626.062,
+        198.871,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 108,
+      "handle": "F6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5716.87,
+        179.827,
+        0.0
+      ],
+      "bbox_max": [
+        5769.198,
+        198.871,
+        0.0
+      ],
+      "TextString": "更 改 者",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5716.87,
+        198.871,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 109,
+      "handle": "F7",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5816.513,
+        179.827,
+        0.0
+      ],
+      "bbox_max": [
+        5868.842,
+        198.871,
+        0.0
+      ],
+      "TextString": "校 对 者",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5816.513,
+        198.871,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 110,
+      "handle": "F8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5173.004,
+        154.318,
+        0.0
+      ],
+      "bbox_max": [
+        5220.872,
+        173.362,
+        0.0
+      ],
+      "TextString": "产品工艺",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5173.004,
+        173.362,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 111,
+      "handle": "F9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5167.341,
+        129.514,
+        0.0
+      ],
+      "bbox_max": [
+        5229.105,
+        147.979,
+        0.0
+      ],
+      "TextString": "标准化检查",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5167.341,
+        147.979,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 112,
+      "handle": "FA",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5182.987,
+        105.551,
+        0.0
+      ],
+      "bbox_max": [
+        5221.997,
+        124.016,
+        0.0
+      ],
+      "TextString": "批  准",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5182.987,
+        124.016,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 113,
+      "handle": "FB",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5182.817,
+        80.477,
+        0.0
+      ],
+      "bbox_max": [
+        5222.213,
+        98.943,
+        0.0
+      ],
+      "TextString": "重  量",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5182.817,
+        98.943,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 114,
+      "handle": "FC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5354.14,
+        154.897,
+        0.0
+      ],
+      "bbox_max": [
+        5392.764,
+        173.362,
+        0.0
+      ],
+      "TextString": "比  例",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5354.14,
+        173.362,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 115,
+      "handle": "FD",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5353.605,
+        129.596,
+        0.0
+      ],
+      "bbox_max": [
+        5393.194,
+        148.447,
+        0.0
+      ],
+      "TextString": "材  料",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5353.605,
+        148.447,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 116,
+      "handle": "FE",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5353.639,
+        104.694,
+        0.0
+      ],
+      "bbox_max": [
+        5393.228,
+        123.545,
+        0.0
+      ],
+      "TextString": "数  量",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5353.639,
+        123.545,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 117,
+      "handle": "FF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5337.613,
+        82.438,
+        0.0
+      ],
+      "bbox_max": [
+        5408.9,
+        100.903,
+        0.0
+      ],
+      "TextString": "共      页",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5337.613,
+        100.903,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 118,
+      "handle": "101",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE5",
+      "bbox_min": [
+        5708.287,
+        55.48,
+        0.0
+      ],
+      "bbox_max": [
+        5727.257,
+        72.98,
+        0.0
+      ],
+      "TextString": "A0",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5717.772,
+        72.98,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 119,
+      "handle": "102",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5575.373,
+        93.239,
+        0.0
+      ],
+      "bbox_max": [
+        5703.298,
+        117.051,
+        0.0
+      ],
+      "TextString": "CJ03000218",
+      "Rotation": 0.0,
+      "Height": 23.812,
+      "InsertionPoint": [
+        5639.336,
+        117.051,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 120,
+      "handle": "103",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5115.808,
+        154.788,
+        0.0
+      ],
+      "bbox_max": [
+        5151.516,
+        173.253,
+        0.0
+      ],
+      "TextString": "薛怀曦",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5133.662,
+        173.253,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 121,
+      "handle": "104",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5757.872,
+        140.151,
+        0.0
+      ],
+      "bbox_max": [
+        5922.575,
+        163.964,
+        0.0
+      ],
+      "TextString": " PJ0101010004",
+      "Rotation": 0.0,
+      "Height": 23.812,
+      "InsertionPoint": [
+        5840.223,
+        163.964,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 122,
+      "handle": "105",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5594.199,
+        139.1,
+        0.0
+      ],
+      "bbox_max": [
+        5626.503,
+        163.964,
+        0.0
+      ],
+      "TextString": "滑座",
+      "Rotation": 0.0,
+      "Height": 23.812,
+      "InsertionPoint": [
+        5610.351,
+        163.964,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 123,
+      "handle": "107",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE6",
+      "bbox_min": [
+        5372.453,
+        83.593,
+        0.0
+      ],
+      "bbox_max": [
+        5374.953,
+        98.593,
+        0.0
+      ],
+      "TextString": "1",
+      "Rotation": 0.0,
+      "Height": 15.0,
+      "InsertionPoint": [
+        5372.453,
+        98.593,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 124,
+      "handle": "108",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5444.007,
+        129.294,
+        0.0
+      ],
+      "bbox_max": [
+        5505.964,
+        148.338,
+        0.0
+      ],
+      "TextString": "矿物质铸件",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5474.985,
+        148.338,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 125,
+      "handle": "109",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE3",
+      "bbox_min": [
+        5442.819,
+        154.972,
+        0.0
+      ],
+      "bbox_max": [
+        5458.337,
+        169.972,
+        0.0
+      ],
+      "TextString": "1:5",
+      "Rotation": 0.0,
+      "Height": 15.0,
+      "InsertionPoint": [
+        5442.819,
+        169.972,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 126,
+      "handle": "10A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5284.87,
+        104.971,
+        0.0
+      ],
+      "bbox_max": [
+        5320.577,
+        123.436,
+        0.0
+      ],
+      "TextString": "刘开娣",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5302.723,
+        123.436,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 127,
+      "handle": "10B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5284.43,
+        129.019,
+        0.0
+      ],
+      "bbox_max": [
+        5320.716,
+        147.87,
+        0.0
+      ],
+      "TextString": "张艳春",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5302.573,
+        147.87,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 128,
+      "handle": "10C",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5284.931,
+        154.788,
+        0.0
+      ],
+      "bbox_max": [
+        5320.446,
+        173.253,
+        0.0
+      ],
+      "TextString": "陆晓辉",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5302.688,
+        173.253,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 129,
+      "handle": "10D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5115.785,
+        82.071,
+        0.0
+      ],
+      "bbox_max": [
+        5151.493,
+        100.536,
+        0.0
+      ],
+      "TextString": "刘开娣",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5133.639,
+        100.536,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 130,
+      "handle": "10E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5115.345,
+        106.758,
+        0.0
+      ],
+      "bbox_max": [
+        5151.632,
+        125.61,
+        0.0
+      ],
+      "TextString": "张艳春",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5133.489,
+        125.61,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 131,
+      "handle": "10F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5115.808,
+        130.888,
+        0.0
+      ],
+      "bbox_max": [
+        5151.516,
+        149.353,
+        0.0
+      ],
+      "TextString": "薛怀曦",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5133.662,
+        149.353,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 132,
+      "handle": "110",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5269.934,
+        83.513,
+        0.0
+      ],
+      "bbox_max": [
+        5337.017,
+        101.013,
+        0.0
+      ],
+      "TextString": "1157.848",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5303.475,
+        101.013,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 133,
+      "handle": "111",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE6",
+      "bbox_min": [
+        5450.999,
+        84.5,
+        0.0
+      ],
+      "bbox_max": [
+        5453.499,
+        99.5,
+        0.0
+      ],
+      "TextString": "1",
+      "Rotation": 0.0,
+      "Height": 15.0,
+      "InsertionPoint": [
+        5450.999,
+        99.5,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 134,
+      "handle": "113",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE7",
+      "bbox_min": [
+        5420.49,
+        83.176,
+        0.0
+      ],
+      "bbox_max": [
+        5468.339,
+        99.5,
+        0.0
+      ],
+      "TextString": "第    页",
+      "Rotation": 0.0,
+      "Height": 15.0,
+      "InsertionPoint": [
+        5420.49,
+        99.5,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 135,
+      "handle": "115",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE8",
+      "bbox_min": [
+        279.048,
+        4110.264,
+        0.0
+      ],
+      "bbox_max": [
+        342.164,
+        4129.308,
+        0.0
+      ],
+      "TextString": "“图样代号”",
+      "Rotation": 180.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        310.606,
+        4110.264,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 388,
+      "handle": "52B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2638.904,
+        3898.129,
+        0.0
+      ],
+      "bbox_max": [
+        2687.544,
+        3916.594,
+        0.0
+      ],
+      "TextString": "两侧对称",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2638.904,
+        3916.594,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 589,
+      "handle": "1152",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2481.988,
+        3901.153,
+        0.0
+      ],
+      "bbox_max": [
+        2494.488,
+        3926.153,
+        0.0
+      ],
+      "TextString": "A",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        2481.988,
+        3926.153,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 590,
+      "handle": "1153",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2494.967,
+        2841.273,
+        0.0
+      ],
+      "bbox_max": [
+        2507.467,
+        2866.273,
+        0.0
+      ],
+      "TextString": "A",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        2494.967,
+        2866.273,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 597,
+      "handle": "115A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3152.386,
+        3633.147,
+        0.0
+      ],
+      "bbox_max": [
+        3162.802,
+        3658.147,
+        0.0
+      ],
+      "TextString": "B",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        3152.386,
+        3658.147,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 598,
+      "handle": "115B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1862.814,
+        3633.147,
+        0.0
+      ],
+      "bbox_max": [
+        1873.231,
+        3658.147,
+        0.0
+      ],
+      "TextString": "B",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        1862.814,
+        3658.147,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 617,
+      "handle": "2E45",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2132.479,
+        3181.595,
+        0.0
+      ],
+      "bbox_max": [
+        2149.979,
+        3197.648,
+        0.0
+      ],
+      "TextString": "30",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2132.479,
+        3181.595,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 625,
+      "handle": "2E3D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        1753.451,
+        3944.062,
+        0.0
+      ],
+      "bbox_max": [
+        1932.075,
+        3991.694,
+        0.0
+      ],
+      "TextString": "2 x 21- M8 - 6H深 16\\P两侧对称",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1753.451,
+        3991.694,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 632,
+      "handle": "2E36",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2506.911,
+        4073.977,
+        0.0
+      ],
+      "bbox_max": [
+        2533.776,
+        4091.477,
+        0.0
+      ],
+      "TextString": "980",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2506.911,
+        4091.477,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 638,
+      "handle": "2E30",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2953.768,
+        3007.378,
+        0.0
+      ],
+      "bbox_max": [
+        2977.112,
+        3024.878,
+        0.0
+      ],
+      "TextString": "100",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2953.768,
+        3024.878,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 644,
+      "handle": "2E2A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2085.282,
+        3025.996,
+        0.0
+      ],
+      "bbox_max": [
+        2106.303,
+        3043.496,
+        0.0
+      ],
+      "TextString": "115",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2085.282,
+        3043.496,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 650,
+      "handle": "2E24",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2132.479,
+        3104.356,
+        0.0
+      ],
+      "bbox_max": [
+        2149.979,
+        3110.794,
+        0.0
+      ],
+      "TextString": "5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2132.479,
+        3104.356,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 657,
+      "handle": "2E1D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3038.524,
+        3479.024,
+        0.0
+      ],
+      "bbox_max": [
+        3056.024,
+        3502.369,
+        0.0
+      ],
+      "TextString": "180",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3038.524,
+        3479.024,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 663,
+      "handle": "2E17",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3038.524,
+        3544.035,
+        0.0
+      ],
+      "bbox_max": [
+        3056.024,
+        3560.459,
+        0.0
+      ],
+      "TextString": "20",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3038.524,
+        3544.035,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 671,
+      "handle": "2E0F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3038.524,
+        3345.728,
+        0.0
+      ],
+      "bbox_max": [
+        3056.024,
+        3362.151,
+        0.0
+      ],
+      "TextString": "20",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3038.524,
+        3345.728,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 679,
+      "handle": "2E07",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2865.886,
+        3991.915,
+        0.0
+      ],
+      "bbox_max": [
+        2882.902,
+        4009.415,
+        0.0
+      ],
+      "TextString": "25",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2865.886,
+        4009.415,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 687,
+      "handle": "2DFF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3051.171,
+        3231.424,
+        0.0
+      ],
+      "bbox_max": [
+        3068.671,
+        3248.924,
+        0.0
+      ],
+      "TextString": "84",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3051.171,
+        3231.424,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 693,
+      "handle": "2DF9",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3060.674,
+        3357.089,
+        0.0
+      ],
+      "bbox_max": [
+        3075.025,
+        3438.37,
+        0.0
+      ],
+      "TextString": "7×84=588",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3075.15,
+        3354.902,
+        0.0
+      ]
+    },
+    {
+      "idx": 1044,
+      "handle": "177B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        928.083,
+        4033.438,
+        0.0
+      ],
+      "bbox_max": [
+        973.916,
+        4058.438,
+        0.0
+      ],
+      "TextString": "A-A",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        951.0,
+        4058.438,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 1237,
+      "handle": "1947",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        964.802,
+        2636.068,
+        0.0
+      ],
+      "bbox_max": [
+        993.613,
+        2662.447,
+        0.0
+      ],
+      "TextString": "K向",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        979.207,
+        2662.447,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 1305,
+      "handle": "1E01",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1608.911,
+        2387.231,
+        0.0
+      ],
+      "bbox_max": [
+        1618.215,
+        2412.231,
+        0.0
+      ],
+      "TextString": "C",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        1608.911,
+        2412.231,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1306,
+      "handle": "1E02",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        319.385,
+        2387.231,
+        0.0
+      ],
+      "bbox_max": [
+        328.689,
+        2412.231,
+        0.0
+      ],
+      "TextString": "C",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        319.385,
+        2412.231,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1466,
+      "handle": "2023",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        3955.561,
+        2648.122,
+        0.0
+      ],
+      "bbox_max": [
+        3984.268,
+        2674.501,
+        0.0
+      ],
+      "TextString": "P向",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        3969.914,
+        2674.501,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 1659,
+      "handle": "2215",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        984.996,
+        1375.421,
+        0.0
+      ],
+      "bbox_max": [
+        1026.662,
+        1400.421,
+        0.0
+      ],
+      "TextString": "B-B",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        1005.829,
+        1400.421,
+        0.0
+      ],
+      "AttachmentPoint": 2
+    },
+    {
+      "idx": 1674,
+      "handle": "227B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        803.733,
+        1033.536,
+        0.0
+      ],
+      "bbox_max": [
+        814.15,
+        1058.536,
+        0.0
+      ],
+      "TextString": "H",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        803.733,
+        1058.536,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1675,
+      "handle": "227C",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        348.402,
+        1032.847,
+        0.0
+      ],
+      "bbox_max": [
+        358.818,
+        1057.847,
+        0.0
+      ],
+      "TextString": "H",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        348.402,
+        1057.847,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1677,
+      "handle": "227E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        353.195,
+        864.179,
+        0.0
+      ],
+      "bbox_max": [
+        353.195,
+        889.179,
+        0.0
+      ],
+      "TextString": "I",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        353.195,
+        889.179,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1679,
+      "handle": "2280",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1594.402,
+        931.901,
+        0.0
+      ],
+      "bbox_max": [
+        1600.652,
+        956.901,
+        0.0
+      ],
+      "TextString": "II",
+      "Rotation": 0.0,
+      "Height": 25.0,
+      "InsertionPoint": [
+        1594.402,
+        956.901,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1797,
+      "handle": "2687",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        393.054,
+        0.0
+      ],
+      "bbox_max": [
+        4236.294,
+        418.179,
+        0.0
+      ],
+      "TextString": "技术要求：",
+      "Rotation": 0.0,
+      "Height": 23.812,
+      "InsertionPoint": [
+        4163.806,
+        418.179,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1798,
+      "handle": "2688",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        365.998,
+        0.0
+      ],
+      "bbox_max": [
+        4291.025,
+        385.042,
+        0.0
+      ],
+      "TextString": "1.采用矿物质铸件制作；",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        385.042,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1799,
+      "handle": "2689",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        341.191,
+        0.0
+      ],
+      "bbox_max": [
+        4447.179,
+        360.042,
+        0.0
+      ],
+      "TextString": "2.所有螺孔及螺钉安装孔须预埋，预埋件必须可靠；",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        360.042,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1800,
+      "handle": "268A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        316.191,
+        0.0
+      ],
+      "bbox_max": [
+        4395.853,
+        335.042,
+        0.0
+      ],
+      "TextString": "3.滑座预埋冷却水管与油管，参照管路图；",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        335.042,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1801,
+      "handle": "268B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        290.998,
+        0.0
+      ],
+      "bbox_max": [
+        4308.139,
+        310.042,
+        0.0
+      ],
+      "TextString": "4.定位销预埋件铸铁制作；",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        310.042,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1802,
+      "handle": "268C",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        265.805,
+        0.0
+      ],
+      "bbox_max": [
+        4599.162,
+        285.042,
+        0.0
+      ],
+      "TextString": "5.B-B剖视图中电机安装面对基准C与D的平行度允差可降低至0.005mm；",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        285.042,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1803,
+      "handle": "268D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        241.577,
+        0.0
+      ],
+      "bbox_max": [
+        4651.848,
+        260.042,
+        0.0
+      ],
+      "TextString": "6.基准A与基准B等高允差≤0.0015mm；基准C与基准D等高允差≤0.0015mm；",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        260.042,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1804,
+      "handle": "268E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        216.384,
+        0.0
+      ],
+      "bbox_max": [
+        4200.715,
+        235.042,
+        0.0
+      ],
+      "TextString": "7.尺寸",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        235.042,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1805,
+      "handle": "268F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4209.72,
+        217.469,
+        0.0
+      ],
+      "bbox_max": [
+        4235.981,
+        234.969,
+        0.0
+      ],
+      "TextString": "330",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4209.72,
+        234.969,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1806,
+      "handle": "2690",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4248.074,
+        215.998,
+        0.0
+      ],
+      "bbox_max": [
+        4527.237,
+        235.042,
+        0.0
+      ],
+      "TextString": "根据静压导轨块尺寸制作，要求比导轨块高0.03；",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4248.074,
+        235.042,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1807,
+      "handle": "2691",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        191.504,
+        0.0
+      ],
+      "bbox_max": [
+        4315.13,
+        209.969,
+        0.0
+      ],
+      "TextString": "8.图中未注圆角R10～15；",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        209.969,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1808,
+      "handle": "2692",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        165.739,
+        0.0
+      ],
+      "bbox_max": [
+        4375.354,
+        184.969,
+        0.0
+      ],
+      "TextString": "9.外购件:整套生产，并保证加工精度；",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        184.969,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 1809,
+      "handle": "2693",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4163.806,
+        140.925,
+        0.0
+      ],
+      "bbox_max": [
+        4596.159,
+        159.969,
+        0.0
+      ],
+      "TextString": "10.此图为技术交流使用，非最终版图纸，待双方确认完成后，释放最终版本。",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4163.806,
+        159.969,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2275,
+      "handle": "288B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4599.618,
+        1178.852,
+        0.0
+      ],
+      "bbox_max": [
+        4647.156,
+        1203.715,
+        0.0
+      ],
+      "TextString": "轴测图",
+      "Rotation": 0.0,
+      "Height": 23.812,
+      "InsertionPoint": [
+        4599.618,
+        1203.715,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2564,
+      "handle": "29AC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        5368.888,
+        1165.171,
+        0.0
+      ],
+      "bbox_max": [
+        5416.426,
+        1190.034,
+        0.0
+      ],
+      "TextString": "轴测图",
+      "Rotation": 0.0,
+      "Height": 23.812,
+      "InsertionPoint": [
+        5368.888,
+        1190.034,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2756,
+      "handle": "2DF3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3075.15,
+        3135.655,
+        0.0
+      ],
+      "bbox_max": [
+        3092.65,
+        3174.176,
+        0.0
+      ],
+      "TextString": "51.75",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3075.15,
+        3135.655,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2762,
+      "handle": "2DED",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2916.187,
+        2940.809,
+        0.0
+      ],
+      "bbox_max": [
+        2939.532,
+        2958.309,
+        0.0
+      ],
+      "TextString": "120",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2916.187,
+        2958.309,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2767,
+      "handle": "2DE8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2131.321,
+        2946.338,
+        0.0
+      ],
+      "bbox_max": [
+        2155.629,
+        2963.838,
+        0.0
+      ],
+      "TextString": "215",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2131.321,
+        2963.838,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2772,
+      "handle": "2DE3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1917.643,
+        3006.116,
+        0.0
+      ],
+      "bbox_max": [
+        1935.143,
+        3034.799,
+        0.0
+      ],
+      "TextString": "245",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1917.643,
+        3006.116,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2778,
+      "handle": "2DDD",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        1745.037,
+        3748.617,
+        0.0
+      ],
+      "bbox_max": [
+        1879.199,
+        3767.468,
+        0.0
+      ],
+      "TextString": "2 - M5 - 6H深10",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1745.037,
+        3767.468,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2785,
+      "handle": "2DD6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        3034.524,
+        3687.669,
+        0.0
+      ],
+      "bbox_max": [
+        3171.216,
+        3706.52,
+        0.0
+      ],
+      "TextString": "4 - M3 - 6H 深6",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3034.524,
+        3706.52,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2792,
+      "handle": "2DCF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1962.865,
+        3438.924,
+        0.0
+      ],
+      "bbox_max": [
+        1980.365,
+        3467.015,
+        0.0
+      ],
+      "TextString": "240",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1962.865,
+        3438.924,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2798,
+      "handle": "2DC9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1962.865,
+        3236.084,
+        0.0
+      ],
+      "bbox_max": [
+        1980.365,
+        3263.309,
+        0.0
+      ],
+      "TextString": "225",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1962.865,
+        3236.084,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2804,
+      "handle": "2DC3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3114.672,
+        3200.418,
+        0.0
+      ],
+      "bbox_max": [
+        3132.172,
+        3224.725,
+        0.0
+      ],
+      "TextString": "215",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3114.672,
+        3200.418,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2810,
+      "handle": "2DBD",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2506.911,
+        4047.836,
+        0.0
+      ],
+      "bbox_max": [
+        2534.619,
+        4065.336,
+        0.0
+      ],
+      "TextString": "848",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2506.911,
+        4065.336,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2816,
+      "handle": "2DB7",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        1764.935,
+        3884.338,
+        0.0
+      ],
+      "bbox_max": [
+        1914.024,
+        3931.97,
+        0.0
+      ],
+      "TextString": "2×8-M5 - 6H 深10\\P两侧对称",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1764.935,
+        3931.97,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2823,
+      "handle": "2DB0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1917.643,
+        3494.512,
+        0.0
+      ],
+      "bbox_max": [
+        1935.143,
+        3522.824,
+        0.0
+      ],
+      "TextString": "745",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1917.643,
+        3494.512,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2831,
+      "handle": "2DA8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2051.583,
+        2907.874,
+        0.0
+      ],
+      "bbox_max": [
+        2069.083,
+        2914.311,
+        0.0
+      ],
+      "TextString": "5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2051.583,
+        2907.874,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2839,
+      "handle": "2DA0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2499.086,
+        2808.48,
+        0.0
+      ],
+      "bbox_max": [
+        2525.718,
+        2825.98,
+        0.0
+      ],
+      "TextString": "200",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2499.086,
+        2825.98,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2845,
+      "handle": "2D9A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2454.659,
+        2943.669,
+        0.0
+      ],
+      "bbox_max": [
+        2478.004,
+        2961.169,
+        0.0
+      ],
+      "TextString": "100",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2454.659,
+        2961.169,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 2850,
+      "handle": "2D95",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2582.013,
+        3013.601,
+        0.0
+      ],
+      "bbox_max": [
+        2609.356,
+        3031.101,
+        0.0
+      ],
+      "TextString": "256",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2582.013,
+        3031.101,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3021,
+      "handle": "2D64",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        3098.887,
+        1280.605,
+        0.0
+      ],
+      "bbox_max": [
+        3145.111,
+        1305.993,
+        0.0
+      ],
+      "TextString": "管路图",
+      "Rotation": 0.0,
+      "Height": 23.812,
+      "InsertionPoint": [
+        3098.887,
+        1305.993,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3025,
+      "handle": "2E4B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2059.743,
+        3231.424,
+        0.0
+      ],
+      "bbox_max": [
+        2077.243,
+        3248.35,
+        0.0
+      ],
+      "TextString": "60",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2059.743,
+        3231.424,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3031,
+      "handle": "2E51",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2022.599,
+        3411.675,
+        0.0
+      ],
+      "bbox_max": [
+        2037.255,
+        3513.062,
+        0.0
+      ],
+      "TextString": "9×60（=540）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2037.275,
+        3410.04,
+        0.0
+      ]
+    },
+    {
+      "idx": 3037,
+      "handle": "2E57",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2174.608,
+        3204.387,
+        0.0
+      ],
+      "bbox_max": [
+        2192.108,
+        3221.313,
+        0.0
+      ],
+      "TextString": "60",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2174.608,
+        3204.387,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3043,
+      "handle": "2E5D",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2179.011,
+        3354.428,
+        0.0
+      ],
+      "bbox_max": [
+        2192.956,
+        3461.045,
+        0.0
+      ],
+      "TextString": "10×60（=600）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2193.68,
+        3352.241,
+        0.0
+      ]
+    },
+    {
+      "idx": 3051,
+      "handle": "2E65",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2142.645,
+        3991.915,
+        0.0
+      ],
+      "bbox_max": [
+        2159.661,
+        4009.415,
+        0.0
+      ],
+      "TextString": "25",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2142.645,
+        4009.415,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3057,
+      "handle": "2E6B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2506.923,
+        3991.915,
+        0.0
+      ],
+      "bbox_max": [
+        2534.097,
+        4009.415,
+        0.0
+      ],
+      "TextString": "698",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2506.923,
+        4009.415,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3064,
+      "handle": "2E72",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2166.874,
+        3892.791,
+        0.0
+      ],
+      "bbox_max": [
+        2279.873,
+        3911.642,
+        0.0
+      ],
+      "TextString": "20-M8-6H深16",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2166.874,
+        3911.642,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3070,
+      "handle": "2E78",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2433.815,
+        3231.424,
+        0.0
+      ],
+      "bbox_max": [
+        2451.315,
+        3248.35,
+        0.0
+      ],
+      "TextString": "60",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2433.815,
+        3231.424,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3076,
+      "handle": "2E7E",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2445.373,
+        3432.916,
+        0.0
+      ],
+      "bbox_max": [
+        2460.029,
+        3534.303,
+        0.0
+      ],
+      "TextString": "9×60（=540）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2460.05,
+        3431.281,
+        0.0
+      ]
+    },
+    {
+      "idx": 3084,
+      "handle": "2E86",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2303.018,
+        3938.501,
+        0.0
+      ],
+      "bbox_max": [
+        2320.034,
+        3956.001,
+        0.0
+      ],
+      "TextString": "25",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2303.018,
+        3956.001,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3090,
+      "handle": "2E8C",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2303.042,
+        3963.803,
+        0.0
+      ],
+      "bbox_max": [
+        2319.084,
+        3981.303,
+        0.0
+      ],
+      "TextString": "78",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2303.042,
+        3981.303,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3098,
+      "handle": "2E94",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2326.938,
+        3938.501,
+        0.0
+      ],
+      "bbox_max": [
+        2343.35,
+        3956.001,
+        0.0
+      ],
+      "TextString": "28",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2326.938,
+        3956.001,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3104,
+      "handle": "2E9A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2689.099,
+        3216.639,
+        0.0
+      ],
+      "bbox_max": [
+        2706.599,
+        3232.692,
+        0.0
+      ],
+      "TextString": "50",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2689.099,
+        3216.639,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3110,
+      "handle": "2EA0",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2612.969,
+        3452.949,
+        0.0
+      ],
+      "bbox_max": [
+        2627.513,
+        3559.566,
+        0.0
+      ],
+      "TextString": "12×50（=600）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2627.638,
+        3450.762,
+        0.0
+      ]
+    },
+    {
+      "idx": 3116,
+      "handle": "2EA6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3194.181,
+        3445.628,
+        0.0
+      ],
+      "bbox_max": [
+        3211.681,
+        3472.762,
+        0.0
+      ],
+      "TextString": "680",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3194.181,
+        3445.628,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3122,
+      "handle": "2EAC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2582.28,
+        3479.037,
+        0.0
+      ],
+      "bbox_max": [
+        2599.78,
+        3506.171,
+        0.0
+      ],
+      "TextString": "670",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2582.28,
+        3479.037,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3129,
+      "handle": "2EB3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2551.04,
+        3839.942,
+        0.0
+      ],
+      "bbox_max": [
+        2717.051,
+        3858.793,
+        0.0
+      ],
+      "TextString": "13 -  M6 - 6H 深 12",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2551.04,
+        3858.793,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3135,
+      "handle": "2EB9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2506.923,
+        4017.852,
+        0.0
+      ],
+      "bbox_max": [
+        2533.224,
+        4035.352,
+        0.0
+      ],
+      "TextString": "798",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2506.923,
+        4035.352,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3143,
+      "handle": "2EC1",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2051.118,
+        3141.999,
+        0.0
+      ],
+      "bbox_max": [
+        2068.618,
+        3158.052,
+        0.0
+      ],
+      "TextString": "30",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2051.118,
+        3141.999,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3151,
+      "handle": "2EC9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3020.273,
+        3147.152,
+        0.0
+      ],
+      "bbox_max": [
+        3037.773,
+        3163.205,
+        0.0
+      ],
+      "TextString": "30",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3020.273,
+        3147.152,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3155,
+      "handle": "2ECD",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2379.043,
+        3807.714,
+        0.0
+      ],
+      "bbox_max": [
+        2495.988,
+        3855.539,
+        0.0
+      ],
+      "TextString": "2-锥销孔%%c8深 16\\P配作",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2379.043,
+        3855.539,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3161,
+      "handle": "2ED3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2792.795,
+        3243.438,
+        0.0
+      ],
+      "bbox_max": [
+        2810.295,
+        3266.834,
+        0.0
+      ],
+      "TextString": "190",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2792.795,
+        3243.438,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3169,
+      "handle": "2EDB",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2627.638,
+        3158.02,
+        0.0
+      ],
+      "bbox_max": [
+        2645.138,
+        3175.531,
+        0.0
+      ],
+      "TextString": "40",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2627.638,
+        3158.02,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3176,
+      "handle": "2EE2",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2132.479,
+        3153.512,
+        0.0
+      ],
+      "bbox_max": [
+        2149.979,
+        3170.158,
+        0.0
+      ],
+      "TextString": "35",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2132.479,
+        3153.512,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3182,
+      "handle": "2EE8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2087.602,
+        3153.899,
+        0.0
+      ],
+      "bbox_max": [
+        2100.738,
+        3171.399,
+        0.0
+      ],
+      "TextString": "10",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2087.602,
+        3171.399,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3190,
+      "handle": "2EF0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2792.795,
+        3158.074,
+        0.0
+      ],
+      "bbox_max": [
+        2810.295,
+        3174.498,
+        0.0
+      ],
+      "TextString": "20",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2792.795,
+        3158.074,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3196,
+      "handle": "2EF6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2792.795,
+        3471.179,
+        0.0
+      ],
+      "bbox_max": [
+        2810.295,
+        3494.575,
+        0.0
+      ],
+      "TextString": "190",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2792.795,
+        3471.179,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3202,
+      "handle": "2EFC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2792.795,
+        3645.397,
+        0.0
+      ],
+      "bbox_max": [
+        2810.295,
+        3668.793,
+        0.0
+      ],
+      "TextString": "190",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2792.795,
+        3645.397,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3209,
+      "handle": "2F03",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2627.937,
+        3925.979,
+        0.0
+      ],
+      "bbox_max": [
+        2699.984,
+        3943.479,
+        0.0
+      ],
+      "TextString": "2×4-%%c15",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2627.937,
+        3943.479,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3215,
+      "handle": "2F09",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2499.086,
+        2760.435,
+        0.0
+      ],
+      "bbox_max": [
+        2523.295,
+        2777.935,
+        0.0
+      ],
+      "TextString": "512",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2499.086,
+        2777.935,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3222,
+      "handle": "2F10",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2609.055,
+        3039.424,
+        0.0
+      ],
+      "bbox_max": [
+        2659.021,
+        3056.924,
+        0.0
+      ],
+      "TextString": "2-%%c20",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2609.055,
+        3056.924,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3228,
+      "handle": "2F16",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2409.457,
+        3938.501,
+        0.0
+      ],
+      "bbox_max": [
+        2433.395,
+        3956.001,
+        0.0
+      ],
+      "TextString": "165",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2409.457,
+        3956.001,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3233,
+      "handle": "2F1B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2379.49,
+        3013.211,
+        0.0
+      ],
+      "bbox_max": [
+        2406.715,
+        3030.711,
+        0.0
+      ],
+      "TextString": "235",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2379.49,
+        3030.711,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3239,
+      "handle": "2F21",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2529.354,
+        3097.737,
+        0.0
+      ],
+      "bbox_max": [
+        2553.563,
+        3115.237,
+        0.0
+      ],
+      "TextString": "512",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2529.354,
+        3115.237,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3244,
+      "handle": "2F26",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2810.627,
+        3023.057,
+        0.0
+      ],
+      "bbox_max": [
+        2828.127,
+        3039.714,
+        0.0
+      ],
+      "TextString": "90",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2810.627,
+        3023.057,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3250,
+      "handle": "2F2C",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2174.608,
+        3024.983,
+        0.0
+      ],
+      "bbox_max": [
+        2192.108,
+        3048.328,
+        0.0
+      ],
+      "TextString": "150",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2174.608,
+        3024.983,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3256,
+      "handle": "2F32",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2433.815,
+        3137.205,
+        0.0
+      ],
+      "bbox_max": [
+        2451.315,
+        3153.258,
+        0.0
+      ],
+      "TextString": "50",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2433.815,
+        3137.205,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3264,
+      "handle": "2F3A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2433.815,
+        3187.873,
+        0.0
+      ],
+      "bbox_max": [
+        2451.315,
+        3203.926,
+        0.0
+      ],
+      "TextString": "30",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2433.815,
+        3187.873,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3272,
+      "handle": "2F42",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2380.164,
+        3216.639,
+        0.0
+      ],
+      "bbox_max": [
+        2397.664,
+        3232.692,
+        0.0
+      ],
+      "TextString": "30",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2380.164,
+        3216.639,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3278,
+      "handle": "2F48",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2383.731,
+        3479.035,
+        0.0
+      ],
+      "bbox_max": [
+        2398.386,
+        3580.422,
+        0.0
+      ],
+      "TextString": "9×60（=540）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2398.407,
+        3477.4,
+        0.0
+      ]
+    },
+    {
+      "idx": 3284,
+      "handle": "2F4E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2380.164,
+        3273.042,
+        0.0
+      ],
+      "bbox_max": [
+        2397.664,
+        3289.967,
+        0.0
+      ],
+      "TextString": "60",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2380.164,
+        3273.042,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3292,
+      "handle": "2F56",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2792.795,
+        3093.298,
+        0.0
+      ],
+      "bbox_max": [
+        2810.295,
+        3107.027,
+        0.0
+      ],
+      "TextString": "15",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2792.795,
+        3093.298,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3301,
+      "handle": "2F5F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2773.946,
+        3118.37,
+        0.0
+      ],
+      "bbox_max": [
+        2787.082,
+        3135.87,
+        0.0
+      ],
+      "TextString": "10",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2773.946,
+        3135.87,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3306,
+      "handle": "2F64",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2031.924,
+        2123.704,
+        0.0
+      ],
+      "bbox_max": [
+        2049.424,
+        2149.965,
+        0.0
+      ],
+      "TextString": "570",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2031.924,
+        2123.704,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3311,
+      "handle": "2F69",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2951.037,
+        2181.258,
+        0.0
+      ],
+      "bbox_max": [
+        2968.537,
+        2207.519,
+        0.0
+      ],
+      "TextString": "570",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2951.037,
+        2181.258,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3317,
+      "handle": "2F6F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2503.372,
+        2570.633,
+        0.0
+      ],
+      "bbox_max": [
+        2530.238,
+        2588.133,
+        0.0
+      ],
+      "TextString": "980",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2503.372,
+        2588.133,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3323,
+      "handle": "2F75",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2512.196,
+        1445.44,
+        0.0
+      ],
+      "bbox_max": [
+        2542.832,
+        1462.94,
+        0.0
+      ],
+      "TextString": "1100",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2512.196,
+        1462.94,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3329,
+      "handle": "2F7B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2503.36,
+        2540.633,
+        0.0
+      ],
+      "bbox_max": [
+        2529.621,
+        2558.133,
+        0.0
+      ],
+      "TextString": "750",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2503.36,
+        2558.133,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3333,
+      "handle": "2F7F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2529.408,
+        2302.183,
+        0.0
+      ],
+      "bbox_max": [
+        2557.128,
+        2319.683,
+        0.0
+      ],
+      "TextString": "430",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2529.408,
+        2319.683,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3337,
+      "handle": "2F83",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2564.994,
+        1911.583,
+        0.0
+      ],
+      "bbox_max": [
+        2592.714,
+        1929.083,
+        0.0
+      ],
+      "TextString": "400",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2564.994,
+        1929.083,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3341,
+      "handle": "2F87",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2915.959,
+        1924.336,
+        0.0
+      ],
+      "bbox_max": [
+        2946.94,
+        1960.879,
+        0.0
+      ],
+      "TextString": "135°",
+      "Rotation": 299.36,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2931.212,
+        1960.879,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3345,
+      "handle": "2F8B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2067.594,
+        1915.872,
+        0.0
+      ],
+      "bbox_max": [
+        2095.84,
+        1952.175,
+        0.0
+      ],
+      "TextString": "135°",
+      "Rotation": 68.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2067.594,
+        1922.428,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3352,
+      "handle": "2F92",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1887.531,
+        1833.225,
+        0.0
+      ],
+      "bbox_max": [
+        1982.319,
+        1852.076,
+        0.0
+      ],
+      "TextString": "2-%%c80深400",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1887.531,
+        1852.076,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3358,
+      "handle": "2F98",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2565.019,
+        1868.802,
+        0.0
+      ],
+      "bbox_max": [
+        2591.28,
+        1886.302,
+        0.0
+      ],
+      "TextString": "760",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2565.019,
+        1886.302,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3364,
+      "handle": "2F9E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2748.009,
+        1878.126,
+        0.0
+      ],
+      "bbox_max": [
+        2765.509,
+        1905.35,
+        0.0
+      ],
+      "TextString": "265",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2748.009,
+        1878.126,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3370,
+      "handle": "2FA4",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2748.009,
+        2093.251,
+        0.0
+      ],
+      "bbox_max": [
+        2765.509,
+        2116.596,
+        0.0
+      ],
+      "TextString": "100",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2748.009,
+        2093.251,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3376,
+      "handle": "2FAA",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2748.009,
+        2253.262,
+        0.0
+      ],
+      "bbox_max": [
+        2765.509,
+        2281.945,
+        0.0
+      ],
+      "TextString": "245",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2748.009,
+        2253.262,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3381,
+      "handle": "2FAF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2083.276,
+        1699.079,
+        0.0
+      ],
+      "bbox_max": [
+        2100.776,
+        1723.871,
+        0.0
+      ],
+      "TextString": "147",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2083.276,
+        1699.079,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3385,
+      "handle": "2FB3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2395.113,
+        2197.825,
+        0.0
+      ],
+      "bbox_max": [
+        2419.42,
+        2215.325,
+        0.0
+      ],
+      "TextString": "215",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2395.113,
+        2215.325,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3391,
+      "handle": "2FB9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3144.023,
+        1669.006,
+        0.0
+      ],
+      "bbox_max": [
+        3167.368,
+        1715.672,
+        0.0
+      ],
+      "TextString": "120\\P2-",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3144.023,
+        1715.672,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3397,
+      "handle": "2FBF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2516.073,
+        1490.633,
+        0.0
+      ],
+      "bbox_max": [
+        2542.374,
+        1508.133,
+        0.0
+      ],
+      "TextString": "798",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2516.073,
+        1508.133,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3401,
+      "handle": "2FC3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2422.992,
+        1961.754,
+        0.0
+      ],
+      "bbox_max": [
+        2449.624,
+        1979.254,
+        0.0
+      ],
+      "TextString": "200",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2422.992,
+        1979.254,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3406,
+      "handle": "2FC8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2212.912,
+        1612.939,
+        0.0
+      ],
+      "bbox_max": [
+        2229.827,
+        1630.439,
+        0.0
+      ],
+      "TextString": "68",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2212.912,
+        1630.439,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3413,
+      "handle": "2FCF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2343.732,
+        1712.542,
+        0.0
+      ],
+      "bbox_max": [
+        2419.614,
+        1731.007,
+        0.0
+      ],
+      "TextString": "2-%%c25贯穿",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2343.732,
+        1731.007,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3418,
+      "handle": "2FD4",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2462.223,
+        1655.834,
+        0.0
+      ],
+      "bbox_max": [
+        2479.723,
+        1673.084,
+        0.0
+      ],
+      "TextString": "95",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2462.223,
+        1655.834,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3426,
+      "handle": "2FDC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2265.565,
+        1800.198,
+        0.0
+      ],
+      "bbox_max": [
+        2283.021,
+        1817.698,
+        0.0
+      ],
+      "TextString": "29",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2265.565,
+        1817.698,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3430,
+      "handle": "2FE0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2534.334,
+        1646.725,
+        0.0
+      ],
+      "bbox_max": [
+        2551.834,
+        1662.778,
+        0.0
+      ],
+      "TextString": "50",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2534.334,
+        1646.725,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3435,
+      "handle": "2FE5",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2748.009,
+        2462.184,
+        0.0
+      ],
+      "bbox_max": [
+        2765.509,
+        2478.237,
+        0.0
+      ],
+      "TextString": "50",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2748.009,
+        2462.184,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3441,
+      "handle": "2FEB",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2516.048,
+        1530.469,
+        0.0
+      ],
+      "bbox_max": [
+        2546.088,
+        1547.969,
+        0.0
+      ],
+      "TextString": "644",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2516.048,
+        1547.969,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3448,
+      "handle": "2FF2",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        3135.673,
+        1520.072,
+        0.0
+      ],
+      "bbox_max": [
+        3309.939,
+        1567.704,
+        0.0
+      ],
+      "TextString": "2x 4- M10 - 6H 深20\\P两侧对称",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3135.673,
+        1567.704,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3454,
+      "handle": "2FF8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3023.549,
+        1849.251,
+        0.0
+      ],
+      "bbox_max": [
+        3040.475,
+        1866.751,
+        0.0
+      ],
+      "TextString": "60",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3023.549,
+        1866.751,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3460,
+      "handle": "2FFE",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3106.51,
+        1710.276,
+        0.0
+      ],
+      "bbox_max": [
+        3124.01,
+        1726.33,
+        0.0
+      ],
+      "TextString": "50",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3106.51,
+        1710.276,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3466,
+      "handle": "3004",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2503.348,
+        2510.052,
+        0.0
+      ],
+      "bbox_max": [
+        2526.693,
+        2527.552,
+        0.0
+      ],
+      "TextString": "150",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2503.348,
+        2527.552,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3472,
+      "handle": "300A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3180.506,
+        2005.147,
+        0.0
+      ],
+      "bbox_max": [
+        3198.006,
+        2031.459,
+        0.0
+      ],
+      "TextString": "890",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3180.506,
+        2005.147,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3478,
+      "handle": "3010",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2658.185,
+        1572.89,
+        0.0
+      ],
+      "bbox_max": [
+        2685.31,
+        1590.39,
+        0.0
+      ],
+      "TextString": "322",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2658.185,
+        1590.39,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3484,
+      "handle": "3016",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3144.023,
+        1620.539,
+        0.0
+      ],
+      "bbox_max": [
+        3161.523,
+        1638.057,
+        0.0
+      ],
+      "TextString": "65",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3144.023,
+        1620.539,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3492,
+      "handle": "301E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3065.911,
+        1650.565,
+        0.0
+      ],
+      "bbox_max": [
+        3083.411,
+        1657.002,
+        0.0
+      ],
+      "TextString": "5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3065.911,
+        1650.565,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3500,
+      "handle": "3026",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3106.51,
+        1663.305,
+        0.0
+      ],
+      "bbox_max": [
+        3124.01,
+        1694.534,
+        0.0
+      ],
+      "TextString": "37.5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3106.51,
+        1663.305,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3506,
+      "handle": "302C",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2983.322,
+        1490.197,
+        0.0
+      ],
+      "bbox_max": [
+        3032.051,
+        1507.697,
+        0.0
+      ],
+      "TextString": "106.75",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2983.322,
+        1507.697,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3514,
+      "handle": "3034",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2983.31,
+        1550.633,
+        0.0
+      ],
+      "bbox_max": [
+        3035.326,
+        1568.133,
+        0.0
+      ],
+      "TextString": "23.375",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2983.31,
+        1568.133,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3520,
+      "handle": "303A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        367.095,
+        3791.676,
+        0.0
+      ],
+      "bbox_max": [
+        384.595,
+        3817.072,
+        0.0
+      ],
+      "TextString": "145",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        367.095,
+        3791.676,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3526,
+      "handle": "3040",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        930.024,
+        3958.48,
+        0.0
+      ],
+      "bbox_max": [
+        957.732,
+        3975.98,
+        0.0
+      ],
+      "TextString": "847",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        930.024,
+        3975.98,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3534,
+      "handle": "3048",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        930.024,
+        3988.48,
+        0.0
+      ],
+      "bbox_max": [
+        956.336,
+        4005.98,
+        0.0
+      ],
+      "TextString": "890",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        930.024,
+        4005.98,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3540,
+      "handle": "304E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1262.999,
+        3928.48,
+        0.0
+      ],
+      "bbox_max": [
+        1286.332,
+        3945.98,
+        0.0
+      ],
+      "TextString": "137",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1262.999,
+        3945.98,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3544,
+      "handle": "3052",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1273.604,
+        3015.175,
+        0.0
+      ],
+      "bbox_max": [
+        1297.542,
+        3032.675,
+        0.0
+      ],
+      "TextString": "135",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1273.604,
+        3032.675,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3550,
+      "handle": "3058",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1377.704,
+        3062.745,
+        0.0
+      ],
+      "bbox_max": [
+        1395.204,
+        3086.089,
+        0.0
+      ],
+      "TextString": "160",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1377.704,
+        3062.745,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3556,
+      "handle": "305E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1377.704,
+        2921.782,
+        0.0
+      ],
+      "bbox_max": [
+        1395.204,
+        2945.127,
+        0.0
+      ],
+      "TextString": "100",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1377.704,
+        2921.782,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3562,
+      "handle": "3064",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        451.862,
+        2925.634,
+        0.0
+      ],
+      "bbox_max": [
+        469.362,
+        2942.28,
+        0.0
+      ],
+      "TextString": "85",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        451.862,
+        2925.634,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3570,
+      "handle": "306C",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1346.672,
+        2799.579,
+        0.0
+      ],
+      "bbox_max": [
+        1353.109,
+        2817.079,
+        0.0
+      ],
+      "TextString": "5",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1346.672,
+        2817.079,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3574,
+      "handle": "3070",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        866.131,
+        3596.065,
+        0.0
+      ],
+      "bbox_max": [
+        889.476,
+        3613.565,
+        0.0
+      ],
+      "TextString": "100",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        866.131,
+        3613.565,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3578,
+      "handle": "3074",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        525.93,
+        3596.065,
+        0.0
+      ],
+      "bbox_max": [
+        549.275,
+        3613.565,
+        0.0
+      ],
+      "TextString": "100",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        525.93,
+        3613.565,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3584,
+      "handle": "307A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        414.048,
+        3021.953,
+        0.0
+      ],
+      "bbox_max": [
+        431.548,
+        3048.585,
+        0.0
+      ],
+      "TextString": "250",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        414.048,
+        3021.953,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3590,
+      "handle": "3080",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        878.282,
+        2799.579,
+        0.0
+      ],
+      "bbox_max": [
+        906.002,
+        2817.079,
+        0.0
+      ],
+      "TextString": "840",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        878.282,
+        2817.079,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3597,
+      "handle": "3087",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1305.405,
+        3109.226,
+        0.0
+      ],
+      "bbox_max": [
+        1312.485,
+        3126.726,
+        0.0
+      ],
+      "TextString": "2",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1305.405,
+        3126.726,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3603,
+      "handle": "308D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1290.473,
+        3902.925,
+        0.0
+      ],
+      "bbox_max": [
+        1307.722,
+        3920.425,
+        0.0
+      ],
+      "TextString": "95",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1290.473,
+        3920.425,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3609,
+      "handle": "3093",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        743.314,
+        3596.065,
+        0.0
+      ],
+      "bbox_max": [
+        771.997,
+        3613.565,
+        0.0
+      ],
+      "TextString": "245",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        743.314,
+        3613.565,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3613,
+      "handle": "3097",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1070.438,
+        3596.065,
+        0.0
+      ],
+      "bbox_max": [
+        1097.662,
+        3613.565,
+        0.0
+      ],
+      "TextString": "265",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1070.438,
+        3613.565,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3617,
+      "handle": "309B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1277.814,
+        3596.065,
+        0.0
+      ],
+      "bbox_max": [
+        1302.617,
+        3613.565,
+        0.0
+      ],
+      "TextString": "140",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1277.814,
+        3613.565,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3623,
+      "handle": "30A1",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1355.708,
+        3596.093,
+        0.0
+      ],
+      "bbox_max": [
+        1373.219,
+        3613.593,
+        0.0
+      ],
+      "TextString": "40",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1355.708,
+        3613.593,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3627,
+      "handle": "30A5",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1291.37,
+        3513.516,
+        0.0
+      ],
+      "bbox_max": [
+        1321.459,
+        3540.55,
+        0.0
+      ],
+      "TextString": "80°",
+      "Rotation": 332.24,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1299.521,
+        3540.55,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3635,
+      "handle": "30AD",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1128.821,
+        3284.013,
+        0.0
+      ],
+      "bbox_max": [
+        1158.591,
+        3301.513,
+        0.0
+      ],
+      "TextString": "%%c25",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1128.821,
+        3301.513,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3643,
+      "handle": "30B5",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        394.042,
+        3889.454,
+        0.0
+      ],
+      "bbox_max": [
+        411.542,
+        3896.534,
+        0.0
+      ],
+      "TextString": "2",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        394.042,
+        3889.454,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3650,
+      "handle": "30BC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        725.7,
+        2489.502,
+        0.0
+      ],
+      "bbox_max": [
+        868.596,
+        2537.133,
+        0.0
+      ],
+      "TextString": "2-  M8 - 6H 深16\\P两侧对称",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        725.7,
+        2537.133,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3658,
+      "handle": "30C4",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        608.679,
+        2509.978,
+        0.0
+      ],
+      "bbox_max": [
+        626.19,
+        2527.478,
+        0.0
+      ],
+      "TextString": "40",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        608.679,
+        2527.478,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3666,
+      "handle": "30CC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1309.982,
+        2504.347,
+        0.0
+      ],
+      "bbox_max": [
+        1327.494,
+        2521.847,
+        0.0
+      ],
+      "TextString": "40",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1309.982,
+        2521.847,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3674,
+      "handle": "30D4",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1374.991,
+        2456.469,
+        0.0
+      ],
+      "bbox_max": [
+        1392.491,
+        2473.485,
+        0.0
+      ],
+      "TextString": "25",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1374.991,
+        2456.469,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3681,
+      "handle": "30DB",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        288.902,
+        2489.527,
+        0.0
+      ],
+      "bbox_max": [
+        487.96,
+        2537.159,
+        0.0
+      ],
+      "TextString": "2 x20-  M10 - 6H 深 20\\P两侧对称",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        288.902,
+        2537.159,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3689,
+      "handle": "30E3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        669.865,
+        2458.958,
+        0.0
+      ],
+      "bbox_max": [
+        687.365,
+        2475.974,
+        0.0
+      ],
+      "TextString": "25",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        669.865,
+        2458.958,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3697,
+      "handle": "30EB",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        362.665,
+        2377.606,
+        0.0
+      ],
+      "bbox_max": [
+        380.165,
+        2408.835,
+        0.0
+      ],
+      "TextString": "32.5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        362.665,
+        2377.606,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3705,
+      "handle": "30F3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        362.665,
+        2350.541,
+        0.0
+      ],
+      "bbox_max": [
+        380.165,
+        2368.052,
+        0.0
+      ],
+      "TextString": "40",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        362.665,
+        2350.541,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3711,
+      "handle": "30F9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        326.747,
+        2335.048,
+        0.0
+      ],
+      "bbox_max": [
+        344.247,
+        2351.101,
+        0.0
+      ],
+      "TextString": "80",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        326.747,
+        2335.048,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3717,
+      "handle": "30FF",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        272.4,
+        1982.533,
+        0.0
+      ],
+      "bbox_max": [
+        287.055,
+        2082.462,
+        0.0
+      ],
+      "TextString": "9×80（=720）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        287.076,
+        1980.898,
+        0.0
+      ]
+    },
+    {
+      "idx": 3723,
+      "handle": "3105",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        612.985,
+        2291.084,
+        0.0
+      ],
+      "bbox_max": [
+        630.485,
+        2307.137,
+        0.0
+      ],
+      "TextString": "80",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        612.985,
+        2291.084,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3729,
+      "handle": "310B",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        627.903,
+        2019.11,
+        0.0
+      ],
+      "bbox_max": [
+        642.558,
+        2119.039,
+        0.0
+      ],
+      "TextString": "9×80（=720）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        642.579,
+        2017.475,
+        0.0
+      ]
+    },
+    {
+      "idx": 3735,
+      "handle": "3111",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        956.377,
+        2545.529,
+        0.0
+      ],
+      "bbox_max": [
+        983.402,
+        2563.029,
+        0.0
+      ],
+      "TextString": "796",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        956.377,
+        2563.029,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3743,
+      "handle": "3119",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        547.198,
+        2545.529,
+        0.0
+      ],
+      "bbox_max": [
+        564.71,
+        2563.029,
+        0.0
+      ],
+      "TextString": "40",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        547.198,
+        2563.029,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3751,
+      "handle": "3121",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1379.552,
+        2545.573,
+        0.0
+      ],
+      "bbox_max": [
+        1397.064,
+        2563.073,
+        0.0
+      ],
+      "TextString": "40",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1379.552,
+        2563.073,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3758,
+      "handle": "3128",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        1078.191,
+        2492.168,
+        0.0
+      ],
+      "bbox_max": [
+        1232.77,
+        2511.019,
+        0.0
+      ],
+      "TextString": "20-M10 - 6H 深 20",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1078.191,
+        2511.019,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3764,
+      "handle": "312E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        959.979,
+        2513.885,
+        0.0
+      ],
+      "bbox_max": [
+        981.272,
+        2531.385,
+        0.0
+      ],
+      "TextString": "112",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        959.979,
+        2531.385,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3769,
+      "handle": "3133",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        808.211,
+        2400.653,
+        0.0
+      ],
+      "bbox_max": [
+        825.711,
+        2417.57,
+        0.0
+      ],
+      "TextString": "52",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        808.211,
+        2400.653,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3775,
+      "handle": "3139",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        939.015,
+        2483.27,
+        0.0
+      ],
+      "bbox_max": [
+        955.78,
+        2500.77,
+        0.0
+      ],
+      "TextString": "56",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        939.015,
+        2500.77,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3783,
+      "handle": "3141",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        959.979,
+        1541.48,
+        0.0
+      ],
+      "bbox_max": [
+        986.611,
+        1558.98,
+        0.0
+      ],
+      "TextString": "200",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        959.979,
+        1558.98,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3789,
+      "handle": "3147",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        873.174,
+        2332.54,
+        0.0
+      ],
+      "bbox_max": [
+        890.674,
+        2350.04,
+        0.0
+      ],
+      "TextString": "84",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        873.174,
+        2332.54,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3795,
+      "handle": "314D",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        793.535,
+        1994.119,
+        0.0
+      ],
+      "bbox_max": [
+        808.19,
+        2095.506,
+        0.0
+      ],
+      "TextString": "9×84（=756）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        808.211,
+        1992.485,
+        0.0
+      ]
+    },
+    {
+      "idx": 3801,
+      "handle": "3153",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        227.076,
+        2004.95,
+        0.0
+      ],
+      "bbox_max": [
+        244.576,
+        2031.804,
+        0.0
+      ],
+      "TextString": "825",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        227.076,
+        2004.95,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3807,
+      "handle": "3159",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3339.408,
+        2377.979,
+        0.0
+      ],
+      "bbox_max": [
+        3356.908,
+        2401.324,
+        0.0
+      ],
+      "TextString": "120",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3339.408,
+        2377.979,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3813,
+      "handle": "315F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3339.408,
+        2284.093,
+        0.0
+      ],
+      "bbox_max": [
+        3356.908,
+        2300.146,
+        0.0
+      ],
+      "TextString": "70",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3339.408,
+        2284.093,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3819,
+      "handle": "3165",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4569.408,
+        2390.134,
+        0.0
+      ],
+      "bbox_max": [
+        4586.908,
+        2413.479,
+        0.0
+      ],
+      "TextString": "120",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4569.408,
+        2390.134,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3824,
+      "handle": "316A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3500.995,
+        2344.058,
+        0.0
+      ],
+      "bbox_max": [
+        3518.495,
+        2371.402,
+        0.0
+      ],
+      "TextString": "266",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3500.995,
+        2344.058,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3829,
+      "handle": "316F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4399.592,
+        2357.576,
+        0.0
+      ],
+      "bbox_max": [
+        4417.092,
+        2384.92,
+        0.0
+      ],
+      "TextString": "266",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4399.592,
+        2357.576,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3835,
+      "handle": "3175",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4569.408,
+        2292.762,
+        0.0
+      ],
+      "bbox_max": [
+        4586.908,
+        2308.815,
+        0.0
+      ],
+      "TextString": "70",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4569.408,
+        2292.762,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3841,
+      "handle": "317B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3945.801,
+        2564.472,
+        0.0
+      ],
+      "bbox_max": [
+        3972.666,
+        2581.972,
+        0.0
+      ],
+      "TextString": "980",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3945.801,
+        2581.972,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3849,
+      "handle": "3183",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3422.228,
+        2564.472,
+        0.0
+      ],
+      "bbox_max": [
+        3439.154,
+        2581.972,
+        0.0
+      ],
+      "TextString": "60",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3422.228,
+        2581.972,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3857,
+      "handle": "318B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4484.758,
+        2564.472,
+        0.0
+      ],
+      "bbox_max": [
+        4501.684,
+        2581.972,
+        0.0
+      ],
+      "TextString": "60",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4484.758,
+        2581.972,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3865,
+      "handle": "3193",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3361.885,
+        2475.713,
+        0.0
+      ],
+      "bbox_max": [
+        3379.385,
+        2478.63,
+        0.0
+      ],
+      "TextString": "1",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3361.885,
+        2475.713,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3869,
+      "handle": "3197",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3527.444,
+        2198.473,
+        0.0
+      ],
+      "bbox_max": [
+        3560.558,
+        2234.685,
+        0.0
+      ],
+      "TextString": "135°",
+      "Rotation": 53.64,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3527.444,
+        2208.848,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3873,
+      "handle": "319B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4376.04,
+        2201.7,
+        0.0
+      ],
+      "bbox_max": [
+        4406.209,
+        2238.231,
+        0.0
+      ],
+      "TextString": "135°",
+      "Rotation": 297.03,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4391.628,
+        2238.231,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3878,
+      "handle": "31A0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3606.624,
+        2417.568,
+        0.0
+      ],
+      "bbox_max": [
+        3624.124,
+        2433.621,
+        0.0
+      ],
+      "TextString": "50",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3606.624,
+        2417.568,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3884,
+      "handle": "31A6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3945.801,
+        2517.982,
+        0.0
+      ],
+      "bbox_max": [
+        3973.146,
+        2535.482,
+        0.0
+      ],
+      "TextString": "599",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3945.801,
+        2535.482,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3888,
+      "handle": "31AA",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3818.818,
+        2349.481,
+        0.0
+      ],
+      "bbox_max": [
+        3860.728,
+        2366.981,
+        0.0
+      ],
+      "TextString": "299.5",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3818.818,
+        2366.981,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3892,
+      "handle": "31AE",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4066.053,
+        2349.481,
+        0.0
+      ],
+      "bbox_max": [
+        4094.143,
+        2366.981,
+        0.0
+      ],
+      "TextString": "240",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4066.053,
+        2366.981,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3899,
+      "handle": "31B5",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4559.23,
+        1858.194,
+        0.0
+      ],
+      "bbox_max": [
+        4652.559,
+        1877.046,
+        0.0
+      ],
+      "TextString": "2-%%c80深770",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4559.23,
+        1877.046,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3905,
+      "handle": "31BB",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4497.899,
+        1774.457,
+        0.0
+      ],
+      "bbox_max": [
+        4515.399,
+        1797.802,
+        0.0
+      ],
+      "TextString": "100",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4497.899,
+        1774.457,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3913,
+      "handle": "31C3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4472.374,
+        1653.327,
+        0.0
+      ],
+      "bbox_max": [
+        4485.511,
+        1670.827,
+        0.0
+      ],
+      "TextString": "10",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4472.374,
+        1670.827,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3919,
+      "handle": "31C9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4267.681,
+        1618.622,
+        0.0
+      ],
+      "bbox_max": [
+        4285.181,
+        1645.847,
+        0.0
+      ],
+      "TextString": "265",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4267.681,
+        1618.622,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3925,
+      "handle": "31CF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4177.129,
+        1669.579,
+        0.0
+      ],
+      "bbox_max": [
+        4193.775,
+        1687.079,
+        0.0
+      ],
+      "TextString": "35",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4177.129,
+        1687.079,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3930,
+      "handle": "31D4",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4096.874,
+        1478.233,
+        0.0
+      ],
+      "bbox_max": [
+        4114.374,
+        1495.752,
+        0.0
+      ],
+      "TextString": "65",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4096.874,
+        1478.233,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3936,
+      "handle": "31DA",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3929.407,
+        1477.656,
+        0.0
+      ],
+      "bbox_max": [
+        3946.907,
+        1495.76,
+        0.0
+      ],
+      "TextString": "45",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3929.407,
+        1477.656,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3941,
+      "handle": "31DF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3808.912,
+        1479.65,
+        0.0
+      ],
+      "bbox_max": [
+        3826.412,
+        1497.168,
+        0.0
+      ],
+      "TextString": "65",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3808.912,
+        1479.65,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3948,
+      "handle": "31E6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3781.776,
+        1602.125,
+        0.0
+      ],
+      "bbox_max": [
+        3831.741,
+        1619.625,
+        0.0
+      ],
+      "TextString": "2-%%c20",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3781.776,
+        1619.625,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3954,
+      "handle": "31EC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3414.379,
+        1748.244,
+        0.0
+      ],
+      "bbox_max": [
+        3431.879,
+        1771.589,
+        0.0
+      ],
+      "TextString": "100",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3414.379,
+        1748.244,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3961,
+      "handle": "31F3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3443.91,
+        1846.173,
+        0.0
+      ],
+      "bbox_max": [
+        3457.046,
+        1863.673,
+        0.0
+      ],
+      "TextString": "10",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3443.91,
+        1863.673,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3968,
+      "handle": "31FA",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3447.75,
+        2019.905,
+        0.0
+      ],
+      "bbox_max": [
+        3454.187,
+        2037.405,
+        0.0
+      ],
+      "TextString": "5",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3447.75,
+        2037.405,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3974,
+      "handle": "3200",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3373.138,
+        1898.354,
+        0.0
+      ],
+      "bbox_max": [
+        3390.638,
+        1924.616,
+        0.0
+      ],
+      "TextString": "330",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3373.138,
+        1898.354,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3982,
+      "handle": "3208",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3373.138,
+        2042.287,
+        0.0
+      ],
+      "bbox_max": [
+        3390.638,
+        2059.303,
+        0.0
+      ],
+      "TextString": "25",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3373.138,
+        2042.287,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3987,
+      "handle": "320D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3494.718,
+        1875.341,
+        0.0
+      ],
+      "bbox_max": [
+        3512.218,
+        1901.973,
+        0.0
+      ],
+      "TextString": "260",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3494.718,
+        1875.341,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3993,
+      "handle": "3213",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3984.701,
+        2055.026,
+        0.0
+      ],
+      "bbox_max": [
+        4010.962,
+        2072.526,
+        0.0
+      ],
+      "TextString": "800",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3984.701,
+        2072.526,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 3999,
+      "handle": "3219",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3972.647,
+        1592.884,
+        0.0
+      ],
+      "bbox_max": [
+        3995.992,
+        1610.384,
+        0.0
+      ],
+      "TextString": "100",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3972.647,
+        1610.384,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4003,
+      "handle": "321D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3984.689,
+        2215.966,
+        0.0
+      ],
+      "bbox_max": [
+        4010.95,
+        2233.466,
+        0.0
+      ],
+      "TextString": "330",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3984.689,
+        2233.466,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4007,
+      "handle": "3221",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3868.008,
+        2183.117,
+        0.0
+      ],
+      "bbox_max": [
+        3891.946,
+        2200.617,
+        0.0
+      ],
+      "TextString": "165",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3868.008,
+        2200.617,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4015,
+      "handle": "3229",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4524.282,
+        2471.806,
+        0.0
+      ],
+      "bbox_max": [
+        4541.782,
+        2474.723,
+        0.0
+      ],
+      "TextString": "1",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4524.282,
+        2471.806,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4022,
+      "handle": "3230",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3538.443,
+        1738.87,
+        0.0
+      ],
+      "bbox_max": [
+        3555.943,
+        1745.307,
+        0.0
+      ],
+      "TextString": "5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3538.443,
+        1738.87,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4029,
+      "handle": "3237",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4335.546,
+        1737.13,
+        0.0
+      ],
+      "bbox_max": [
+        4353.046,
+        1743.567,
+        0.0
+      ],
+      "TextString": "5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4335.546,
+        1737.13,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4041,
+      "handle": "3243",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1557.613,
+        1030.876,
+        0.0
+      ],
+      "bbox_max": [
+        1575.113,
+        1048.387,
+        0.0
+      ],
+      "TextString": "40",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1557.613,
+        1030.876,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4045,
+      "handle": "3247",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1005.052,
+        778.593,
+        0.0
+      ],
+      "bbox_max": [
+        1032.772,
+        796.093,
+        0.0
+      ],
+      "TextString": "400",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1005.052,
+        796.093,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4049,
+      "handle": "324B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1005.052,
+        551.825,
+        0.0
+      ],
+      "bbox_max": [
+        1028.397,
+        569.325,
+        0.0
+      ],
+      "TextString": "310",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1005.052,
+        569.325,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4053,
+      "handle": "324F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1005.052,
+        344.527,
+        0.0
+      ],
+      "bbox_max": [
+        1032.772,
+        362.027,
+        0.0
+      ],
+      "TextString": "430",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1005.052,
+        362.027,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4057,
+      "handle": "3253",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        942.121,
+        207.519,
+        0.0
+      ],
+      "bbox_max": [
+        968.383,
+        225.019,
+        0.0
+      ],
+      "TextString": "330",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        942.121,
+        225.019,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4061,
+      "handle": "3257",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        876.61,
+        837.641,
+        0.0
+      ],
+      "bbox_max": [
+        903.242,
+        855.141,
+        0.0
+      ],
+      "TextString": "200",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        876.61,
+        855.141,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4065,
+      "handle": "325B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        980.197,
+        940.768,
+        0.0
+      ],
+      "bbox_max": [
+        1006.459,
+        958.268,
+        0.0
+      ],
+      "TextString": "330",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        980.197,
+        958.268,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4071,
+      "handle": "3261",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4970.638,
+        3602.187,
+        0.0
+      ],
+      "bbox_max": [
+        4984.367,
+        3619.687,
+        0.0
+      ],
+      "TextString": "91",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4970.638,
+        3619.687,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4078,
+      "handle": "3268",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4965.214,
+        3417.764,
+        0.0
+      ],
+      "bbox_max": [
+        4982.714,
+        3435.052,
+        0.0
+      ],
+      "TextString": "22",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4965.214,
+        3417.764,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4088,
+      "handle": "3272",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5103.338,
+        3659.963,
+        0.0
+      ],
+      "bbox_max": [
+        5110.417,
+        3677.463,
+        0.0
+      ],
+      "TextString": "2",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5103.338,
+        3677.463,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4094,
+      "handle": "3278",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5178.687,
+        3602.187,
+        0.0
+      ],
+      "bbox_max": [
+        5195.333,
+        3619.687,
+        0.0
+      ],
+      "TextString": "75",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5178.687,
+        3619.687,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4100,
+      "handle": "327E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5320.146,
+        3543.854,
+        0.0
+      ],
+      "bbox_max": [
+        5351.647,
+        3619.687,
+        0.0
+      ],
+      "TextString": "+0.3\\P50 \\P+0.2",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5320.146,
+        3619.687,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4108,
+      "handle": "3286",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5259.09,
+        3423.586,
+        0.0
+      ],
+      "bbox_max": [
+        5266.17,
+        3441.086,
+        0.0
+      ],
+      "TextString": "2",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5259.09,
+        3441.086,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4116,
+      "handle": "328E",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5412.493,
+        3602.187,
+        0.0
+      ],
+      "bbox_max": [
+        5419.922,
+        3619.687,
+        0.0
+      ],
+      "TextString": "6",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5412.493,
+        3619.687,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4124,
+      "handle": "3296",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5441.431,
+        3602.187,
+        0.0
+      ],
+      "bbox_max": [
+        5457.855,
+        3619.687,
+        0.0
+      ],
+      "TextString": "20",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5441.431,
+        3619.687,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4134,
+      "handle": "32A0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5487.907,
+        3632.019,
+        0.0
+      ],
+      "bbox_max": [
+        5494.345,
+        3649.519,
+        0.0
+      ],
+      "TextString": "3",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5487.907,
+        3649.519,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4140,
+      "handle": "32A6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5570.069,
+        3602.187,
+        0.0
+      ],
+      "bbox_max": [
+        5586.11,
+        3619.687,
+        0.0
+      ],
+      "TextString": "78",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5570.069,
+        3619.687,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4148,
+      "handle": "32AE",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5711.051,
+        3483.468,
+        0.0
+      ],
+      "bbox_max": [
+        5728.551,
+        3489.906,
+        0.0
+      ],
+      "TextString": "3",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5711.051,
+        3483.468,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4156,
+      "handle": "32B6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5202.864,
+        3413.936,
+        0.0
+      ],
+      "bbox_max": [
+        5220.364,
+        3434.956,
+        0.0
+      ],
+      "TextString": "5.5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5202.864,
+        3413.936,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4164,
+      "handle": "32BE",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5484.065,
+        3404.153,
+        0.0
+      ],
+      "bbox_max": [
+        5501.565,
+        3420.576,
+        0.0
+      ],
+      "TextString": "20",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5484.065,
+        3404.153,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4172,
+      "handle": "32C6",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5255.25,
+        3572.254,
+        0.0
+      ],
+      "bbox_max": [
+        5268.979,
+        3589.754,
+        0.0
+      ],
+      "TextString": "15",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5255.25,
+        3589.754,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4178,
+      "handle": "32CC",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5289.625,
+        3480.758,
+        0.0
+      ],
+      "bbox_max": [
+        5307.125,
+        3511.987,
+        0.0
+      ],
+      "TextString": "37.5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5289.625,
+        3480.758,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4184,
+      "handle": "32D2",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5024.303,
+        3501.597,
+        0.0
+      ],
+      "bbox_max": [
+        5041.803,
+        3518.682,
+        0.0
+      ],
+      "TextString": "39",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5024.303,
+        3501.597,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4190,
+      "handle": "32D8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5163.797,
+        3494.041,
+        0.0
+      ],
+      "bbox_max": [
+        5181.297,
+        3510.094,
+        0.0
+      ],
+      "TextString": "30",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5163.797,
+        3494.041,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4198,
+      "handle": "32E0",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5213.356,
+        3572.254,
+        0.0
+      ],
+      "bbox_max": [
+        5227.086,
+        3589.754,
+        0.0
+      ],
+      "TextString": "15",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5213.356,
+        3589.754,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4206,
+      "handle": "32E8",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5055.407,
+        3537.695,
+        0.0
+      ],
+      "bbox_max": [
+        5072.907,
+        3544.133,
+        0.0
+      ],
+      "TextString": "5",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5055.407,
+        3537.695,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4211,
+      "handle": "32ED",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4926.991,
+        3455.162,
+        0.0
+      ],
+      "bbox_max": [
+        4944.491,
+        3472.681,
+        0.0
+      ],
+      "TextString": "65",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4926.991,
+        3455.162,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4217,
+      "handle": "32F3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5456.176,
+        2291.682,
+        0.0
+      ],
+      "bbox_max": [
+        5469.906,
+        2309.182,
+        0.0
+      ],
+      "TextString": "91",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5456.176,
+        2309.182,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4223,
+      "handle": "32F9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4941.314,
+        2291.682,
+        0.0
+      ],
+      "bbox_max": [
+        4957.367,
+        2309.182,
+        0.0
+      ],
+      "TextString": "30",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4941.314,
+        2309.182,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4230,
+      "handle": "3300",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4852.125,
+        2119.274,
+        0.0
+      ],
+      "bbox_max": [
+        4869.625,
+        2122.191,
+        0.0
+      ],
+      "TextString": "1",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4852.125,
+        2119.274,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4240,
+      "handle": "330A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4965.884,
+        2329.138,
+        0.0
+      ],
+      "bbox_max": [
+        4972.964,
+        2346.638,
+        0.0
+      ],
+      "TextString": "2",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4965.884,
+        2346.638,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4248,
+      "handle": "3312",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5008.079,
+        2291.682,
+        0.0
+      ],
+      "bbox_max": [
+        5024.503,
+        2309.182,
+        0.0
+      ],
+      "TextString": "20",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5008.079,
+        2309.182,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4256,
+      "handle": "331A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5041.172,
+        2291.682,
+        0.0
+      ],
+      "bbox_max": [
+        5048.602,
+        2309.182,
+        0.0
+      ],
+      "TextString": "6",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5041.172,
+        2309.182,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4264,
+      "handle": "3322",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5242.423,
+        2107.192,
+        0.0
+      ],
+      "bbox_max": [
+        5259.923,
+        2113.629,
+        0.0
+      ],
+      "TextString": "3",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5242.423,
+        2107.192,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4272,
+      "handle": "332A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5217.08,
+        2062.073,
+        0.0
+      ],
+      "bbox_max": [
+        5234.58,
+        2079.089,
+        0.0
+      ],
+      "TextString": "25",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5217.08,
+        2062.073,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4279,
+      "handle": "3331",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5465.113,
+        2070.711,
+        0.0
+      ],
+      "bbox_max": [
+        5482.613,
+        2087.999,
+        0.0
+      ],
+      "TextString": "22",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5465.113,
+        2070.711,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4289,
+      "handle": "333B",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5345.505,
+        2335.945,
+        0.0
+      ],
+      "bbox_max": [
+        5352.584,
+        2353.445,
+        0.0
+      ],
+      "TextString": "2",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5345.505,
+        2353.445,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4294,
+      "handle": "3340",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5523.905,
+        2134.173,
+        0.0
+      ],
+      "bbox_max": [
+        5541.405,
+        2151.692,
+        0.0
+      ],
+      "TextString": "65",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5523.905,
+        2134.173,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4300,
+      "handle": "3346",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5087.344,
+        2233.349,
+        0.0
+      ],
+      "bbox_max": [
+        5118.845,
+        2309.182,
+        0.0
+      ],
+      "TextString": "+0.3\\P50 \\P+0.2",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5087.344,
+        2309.182,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4306,
+      "handle": "334C",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5111.882,
+        2017.519,
+        0.0
+      ],
+      "bbox_max": [
+        5128.528,
+        2035.019,
+        0.0
+      ],
+      "TextString": "55",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5111.882,
+        2035.019,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4314,
+      "handle": "3354",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5005.488,
+        2134.161,
+        0.0
+      ],
+      "bbox_max": [
+        5022.988,
+        2147.298,
+        0.0
+      ],
+      "TextString": "10",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5005.488,
+        2134.161,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4320,
+      "handle": "335A",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4957.186,
+        2070.711,
+        0.0
+      ],
+      "bbox_max": [
+        4974.686,
+        2087.135,
+        0.0
+      ],
+      "TextString": "20",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4957.186,
+        2070.711,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4326,
+      "handle": "3360",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        5257.313,
+        2291.682,
+        0.0
+      ],
+      "bbox_max": [
+        5273.959,
+        2309.182,
+        0.0
+      ],
+      "TextString": "75",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        5257.313,
+        2309.182,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4333,
+      "handle": "3367",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4463.092,
+        3859.327,
+        0.0
+      ],
+      "bbox_max": [
+        4642.598,
+        3906.958,
+        0.0
+      ],
+      "TextString": "2 x8-  M6 - 6H 深 12\\P两侧对称",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4463.092,
+        3906.958,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4339,
+      "handle": "336D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4418.528,
+        3129.199,
+        0.0
+      ],
+      "bbox_max": [
+        4436.028,
+        3167.72,
+        0.0
+      ],
+      "TextString": "51.75",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4418.528,
+        3129.199,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4345,
+      "handle": "3373",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4418.528,
+        3219.408,
+        0.0
+      ],
+      "bbox_max": [
+        4436.028,
+        3236.908,
+        0.0
+      ],
+      "TextString": "84",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4418.528,
+        3219.408,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4351,
+      "handle": "3379",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        4447.963,
+        3512.304,
+        0.0
+      ],
+      "bbox_max": [
+        4462.507,
+        3613.087,
+        0.0
+      ],
+      "TextString": "7×84（=588）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4462.632,
+        3510.117,
+        0.0
+      ]
+    },
+    {
+      "idx": 4357,
+      "handle": "337F",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3442.632,
+        3684.146,
+        0.0
+      ],
+      "bbox_max": [
+        3460.132,
+        3711.0,
+        0.0
+      ],
+      "TextString": "375",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3442.632,
+        3684.146,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4365,
+      "handle": "3387",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4006.928,
+        4001.985,
+        0.0
+      ],
+      "bbox_max": [
+        4033.24,
+        4019.485,
+        0.0
+      ],
+      "TextString": "890",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4006.928,
+        4019.485,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4371,
+      "handle": "338D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3829.03,
+        3933.273,
+        0.0
+      ],
+      "bbox_max": [
+        3856.164,
+        3950.773,
+        0.0
+      ],
+      "TextString": "680",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3829.03,
+        3950.773,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4376,
+      "handle": "3392",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3740.797,
+        3635.567,
+        0.0
+      ],
+      "bbox_max": [
+        3767.047,
+        3653.067,
+        0.0
+      ],
+      "TextString": "568",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3740.797,
+        3653.067,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4382,
+      "handle": "3398",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4121.843,
+        3635.567,
+        0.0
+      ],
+      "bbox_max": [
+        4146.052,
+        3653.067,
+        0.0
+      ],
+      "TextString": "122",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4121.843,
+        3653.067,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4387,
+      "handle": "339D",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3812.914,
+        3285.806,
+        0.0
+      ],
+      "bbox_max": [
+        3830.414,
+        3313.031,
+        0.0
+      ],
+      "TextString": "255",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3812.914,
+        3285.806,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4393,
+      "handle": "33A3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3812.914,
+        3412.828,
+        0.0
+      ],
+      "bbox_max": [
+        3830.414,
+        3429.754,
+        0.0
+      ],
+      "TextString": "60",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3812.914,
+        3412.828,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4399,
+      "handle": "33A9",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3540.204,
+        2838.48,
+        0.0
+      ],
+      "bbox_max": [
+        3556.258,
+        2855.98,
+        0.0
+      ],
+      "TextString": "50",
+      "Rotation": 360.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3540.204,
+        2855.98,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4405,
+      "handle": "33AF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        3909.192,
+        2838.48,
+        0.0
+      ],
+      "bbox_max": [
+        3936.9,
+        2855.98,
+        0.0
+      ],
+      "TextString": "747",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        3909.192,
+        2855.98,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4413,
+      "handle": "33B7",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        4378.074,
+        3077.88,
+        0.0
+      ],
+      "bbox_max": [
+        4383.907,
+        3095.38,
+        0.0
+      ],
+      "TextString": "7",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        4378.074,
+        3095.38,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4421,
+      "handle": "33BF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2051.382,
+        870.294,
+        0.0
+      ],
+      "bbox_max": [
+        2058.461,
+        887.794,
+        0.0
+      ],
+      "TextString": "2",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2051.382,
+        887.794,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4429,
+      "handle": "33C7",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2019.992,
+        960.964,
+        0.0
+      ],
+      "bbox_max": [
+        2036.045,
+        978.464,
+        0.0
+      ],
+      "TextString": "30",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2019.992,
+        978.464,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4435,
+      "handle": "33CD",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2068.618,
+        749.484,
+        0.0
+      ],
+      "bbox_max": [
+        2086.118,
+        765.537,
+        0.0
+      ],
+      "TextString": "30",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2068.618,
+        749.484,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4443,
+      "handle": "33D5",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2019.992,
+        900.964,
+        0.0
+      ],
+      "bbox_max": [
+        2033.721,
+        918.464,
+        0.0
+      ],
+      "TextString": "15",
+      "Rotation": 0.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2019.992,
+        918.464,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4451,
+      "handle": "33DD",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        1950.022,
+        753.595,
+        0.0
+      ],
+      "bbox_max": [
+        1967.522,
+        770.611,
+        0.0
+      ],
+      "TextString": "25",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        1950.022,
+        753.595,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4457,
+      "handle": "33E3",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2174.802,
+        618.244,
+        0.0
+      ],
+      "bbox_max": [
+        2192.302,
+        646.837,
+        0.0
+      ],
+      "TextString": "640",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2174.802,
+        618.244,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4465,
+      "handle": "33EB",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2068.618,
+        782.09,
+        0.0
+      ],
+      "bbox_max": [
+        2086.118,
+        795.227,
+        0.0
+      ],
+      "TextString": "10",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2068.618,
+        782.09,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4471,
+      "handle": "33F1",
+      "type": "AcDbText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE0",
+      "bbox_min": [
+        2125.235,
+        570.272,
+        0.0
+      ],
+      "bbox_max": [
+        2139.18,
+        676.888,
+        0.0
+      ],
+      "TextString": "10×60（=600）",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2139.904,
+        568.084,
+        0.0
+      ]
+    },
+    {
+      "idx": 4477,
+      "handle": "33F7",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2107.193,
+        726.417,
+        0.0
+      ],
+      "bbox_max": [
+        2124.693,
+        743.343,
+        0.0
+      ],
+      "TextString": "60",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2107.193,
+        726.417,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4485,
+      "handle": "33FF",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2174.802,
+        799.671,
+        0.0
+      ],
+      "bbox_max": [
+        2192.302,
+        812.807,
+        0.0
+      ],
+      "TextString": "10",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2174.802,
+        799.671,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    },
+    {
+      "idx": 4495,
+      "handle": "3409",
+      "type": "AcDbMText",
+      "layer": "11文本层",
+      "color": 2,
+      "style": "SLDTEXTSTYLE4",
+      "bbox_min": [
+        2174.802,
+        376.352,
+        0.0
+      ],
+      "bbox_max": [
+        2192.302,
+        392.776,
+        0.0
+      ],
+      "TextString": "20",
+      "Rotation": 90.0,
+      "Height": 17.5,
+      "InsertionPoint": [
+        2174.802,
+        376.352,
+        0.0
+      ],
+      "AttachmentPoint": 1
+    }
+  ]
+}

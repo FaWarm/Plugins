@@ -1,0 +1,55 @@
+SOLIDS near note text region center 2443.0 3855.0
+  SOLID 147 no pts layer=09参考引线层
+  SOLID 150 no pts layer=09参考引线层
+  SOLID 153 no pts layer=09参考引线层
+  SOLID 156 no pts layer=09参考引线层
+  SOLID 159 no pts layer=09参考引线层
+  SOLID 162 no pts layer=09参考引线层
+  SOLID 165 no pts layer=09参考引线层
+  SOLID 650 no pts layer=01粗实线层
+  SOLID 652 no pts layer=01粗实线层
+  SOLID 658 no pts layer=01粗实线层
+  SOLID 660 no pts layer=01粗实线层
+  SOLID 669 no pts layer=08标注层
+  SOLID 672 no pts layer=08标注层
+  SOLID 1364 no pts layer=01粗实线层
+  SOLID 1366 no pts layer=01粗实线层
+  SOLID 1777 no pts layer=01粗实线层
+  SOLID 1779 no pts layer=01粗实线层
+  SOLID 2921 no pts layer=08标注层
+  SOLID 2922 no pts layer=08标注层
+  SOLID 2930 no pts layer=08标注层
+  SOLID 2931 no pts layer=08标注层
+  SOLID 2936 no pts layer=08标注层
+  SOLID 2937 no pts layer=08标注层
+  SOLID 2943 no pts layer=08标注层
+  SOLID 2944 no pts layer=08标注层
+  SOLID 2950 no pts layer=08标注层
+  SOLID 2951 no pts layer=08标注层
+  SOLID 2957 no pts layer=08标注层
+  SOLID 2958 no pts layer=08标注层
+  SOLID 2966 no pts layer=08标注层
+  SOLID 2967 no pts layer=08标注层
+  SOLID 2975 no pts layer=08标注层
+  SOLID 2976 no pts layer=08标注层
+  SOLID 2987 no pts layer=08标注层
+  SOLID 2988 no pts layer=08标注层
+  SOLID 2993 no pts layer=08标注层
+  SOLID 2994 no pts layer=08标注层
+  SOLID 3000 no pts layer=08标注层
+  SOLID 3001 no pts layer=08标注层
+  SOLID 3006 no pts layer=08标注层
+  SOLID 3007 no pts layer=08标注层
+  SOLID 3012 no pts layer=08标注层
+  SOLID 3013 no pts layer=08标注层
+  SOLID 3019 no pts layer=08标注层
+  SOLID 3020 no pts layer=08标注层
+--- BLOCKREFERENCE near region ---
+  BLK 514 layer=05中心线层 d=207.0 ins=(2320.1, 3688.4) name=SW_CENTERMARKSYMBOL_59
+  BLK 515 layer=05中心线层 d=201.3 ins=(2295.1, 3718.4) name=SW_CENTERMARKSYMBOL_60
+  BLK 575 layer=05中心线层 d=207.0 ins=(2320.1, 3688.4) name=SW_CENTERMARKSYMBOL_120
+  BLK 576 layer=05中心线层 d=201.3 ins=(2295.1, 3718.4) name=SW_CENTERMARKSYMBOL_121
+  BLK 635 layer=05中心线层 d=207.0 ins=(2320.1, 3688.4) name=SW_CENTERMARKSYMBOL_180
+  BLK 636 layer=05中心线层 d=201.3 ins=(2295.1, 3718.4) name=SW_CENTERMARKSYMBOL_181
+  BLK 641 layer=05中心线层 d=216.8 ins=(2257.1, 3743.4) name=SW_CENTERMARKSYMBOL_186
+  BLK 675 layer=08标注层 d=162.7 ins=(2320.1, 3748.4) name=SW_DOWELSYMBOL_0

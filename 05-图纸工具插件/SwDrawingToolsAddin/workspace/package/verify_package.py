@@ -1,6 +1,6 @@
 import zipfile, hashlib, json, io, os
 
-ZIP = 'SwDrawingToolsAddin-Setup-20261217.zip'
+ZIP = 'SwDrawingToolsAddin-Setup-20261221.zip'
 PREFIX = 'SwDrawingToolsAddin-Setup/'
 MANIFEST = PREFIX + 'files/manifest.json'
 
@@ -9,10 +9,12 @@ with zipfile.ZipFile(ZIP, 'r') as z:
     print('ENTRIES', len(names))
     print('TESTZIP', z.testzip())
 
-    # Outer layer: only two bat files.
+    # Outer layer: smart entries + Win10/Win11 variants.
     root_files = sorted(n[len(PREFIX):] for n in names if n.startswith(PREFIX) and '/' not in n[len(PREFIX):])
     print('ROOT FILES', root_files)
-    assert root_files == ['install.bat', 'uninstall.bat'], 'root must contain only the two bat files'
+    expected_root = ['install-win10.bat', 'install-win11.bat', 'install.bat',
+                     'uninstall-win10.bat', 'uninstall-win11.bat', 'uninstall.bat']
+    assert root_files == expected_root, 'root must contain the six bat files'
 
     manifest = json.load(io.TextIOWrapper(z.open(MANIFEST), encoding='utf-8'))
     print('MANIFEST version', manifest['version'])

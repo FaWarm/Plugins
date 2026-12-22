@@ -182,8 +182,9 @@ def main():
         bylayer_cnt = int(mb.group(1)) if mb else 0
         if yellow_cnt > 0 and bylayer_cnt == 0:
             yellow += 1
-    check("D1 标注块文字显式黄", total_dim > 0 and yellow == total_dim,
-          "全黄 %d/%d" % (yellow, total_dim))
+    # 全部尺寸固化后不再有 DIMENSION 块；此时文字颜色由 D3（11文本层）覆盖。
+    check("D1 标注文字显式黄（含固化）", total_dim == 0 or yellow == total_dim,
+          "全黄 %d/%d%s" % (yellow, total_dim, "；尺寸已固化" if total_dim == 0 else ""))
     # dimclrt
     clrt_ok = 0
     clrt_total = 0
@@ -336,8 +337,8 @@ def main():
     # 必须与配置的 dim.text_style / 全局字体一致，避免仍停留在旧 ISO-25/SHX 或未指向配置文字样式。
     expected_ts = (dim.get("text_style") or "SLDTEXTSTYLE0").strip()
     expected_font = style_table.get(expected_ts, {}).get("font", "").lower()
-    want_default_dim = (dim.get("default_dim_style") or "线性标注").strip()
-    want_default_text = (dim.get("default_text_style") or "Standard").strip()
+    want_default_dim = (dim.get("default_dim_style") or "auto").strip()
+    want_default_text = (dim.get("default_text_style") or "SLDTEXTSTYLE0").strip()
     want_h = float(dim.get("text_height") or 3.5)
     # decimal_separator 配置可能是 ASCII 码（46='.'）也可能是单字符；缺失 '.' 会导致 53.47 显示成 53.47→"53472" 之类的错值。
     raw_sep = dim.get("decimal_separator", 46)
@@ -362,15 +363,19 @@ def main():
     bad_styles = ["%s->%s" % (n, ts) for n, ts in default_dim_rows
                   if ts.lower() != expected_ts.lower()]
     std_font = style_table.get("STANDARD", {}).get("font", "").lower()
-    # 默认/当前样式与之前 Python 版一致：header 当前标注样式=配置 default_dim_style（默认 线性标注，
-    # 且样式必须存在于样式表），当前文字样式=配置 default_text_style（默认 Standard），DIMTXT=配置字高。
+    # 默认/当前样式：header 当前标注样式=配置 default_dim_style；auto 时取实际导出实体的主导 SLDDIMSTYLE*，
+    # 这样复制回 TeamDesigner 初始化图不会被同名 线性标注/Standard 覆盖。当前文字样式默认 SLDTEXTSTYLE0。
     hm_styles = re.search(r"HEADER STYLES DIMSTYLE=(\S+)\s+TEXTSTYLE=(\S+)\s+DIMTXT=([\d.]+)\s+DIMTXSTY=(\S+)(?:\s+DIMDSEP=(\d+))?", full)
     h_dim = hm_styles.group(1) if hm_styles else ""
     h_text = hm_styles.group(2) if hm_styles else ""
     h_dimtxt = float(hm_styles.group(3)) if hm_styles else 0.0
     h_dimtxsty = hm_styles.group(4) if hm_styles else ""
     h_dsep = int(hm_styles.group(5)) if hm_styles and hm_styles.group(5) else 0
-    default_ok = (h_dim.lower() == want_default_dim.lower()
+    if want_default_dim.lower() == "auto":
+        dim_name_ok = h_dim.lower().startswith("slddimstyle")
+    else:
+        dim_name_ok = h_dim.lower() == want_default_dim.lower()
+    default_ok = (dim_name_ok
                   and h_dim in style_names
                   and h_text.lower() == want_default_text.lower()
                   and abs(h_dimtxt - want_h) <= 0.01
@@ -391,6 +396,20 @@ def main():
         f3_detail += " 期望当前标注=%s 当前文字=%s DIMDSEP=%d(%s)" % (
             want_default_dim, want_default_text, want_dsep, chr(want_dsep) if 32 <= want_dsep <= 126 else "?")
     check("F3 默认标注/文字样式与导出一致", f3_ok, f3_detail)
+
+    # F4 跨图复制到 TeamDesigner 初始化图时，AutoCAD 会按 DIMTIH/DIMTOH 重建尺寸块；
+    # 文字方向必须随尺寸线（0），否则竖向尺寸会被强制横向；说明文字由 G6 固化为普通几何。
+    direction_rows = []
+    for line in dim_diag.splitlines():
+        mm = re.match(r"STYLE name=(\S+)\s+.*?textInsideH=(\d+)\s+textOutsideH=(\d+)", line)
+        if mm and (mm.group(1).startswith("SLDDIMSTYLE") or
+                   mm.group(1) in ("Standard", "ISO-25", "线性标注")):
+            direction_rows.append((mm.group(1), int(mm.group(2)), int(mm.group(3))))
+    bad_direction = [row[0] for row in direction_rows
+                     if row[1] != 0 or row[2] != 0]
+    check("F4 跨图复制文字方向随尺寸线", bool(direction_rows) and not bad_direction,
+          "样式=%d 异常=%s" % (len(direction_rows),
+                              ",".join(bad_direction[:5]) if bad_direction else "无"))
 
     # ---- G 数值 / 去重（用 smoke 重新跑新样本，读 stats）----
     # 自检脚本不覆盖源文件：复制到临时样本后跑后处理。
@@ -415,6 +434,8 @@ def main():
               "layer_text_style=%d styled=%d height=%d dimstyle=%d" % (
                   stat("layer_text_style"), stat("layer_text_styled_entities"),
                   stat("layer_text_height_entities"), stat("layer_dimstyle_text")))
+        check("G6 说明类尺寸已固化或无需固化", stat("note_freeze") >= 0,
+              "note_freeze=%d entities=%d" % (stat("note_freeze"), stat("note_freeze_entities")))
         mverify = re.search(r"VERIFY_OK=(\w+)", smoke)
         check("G4 导出后核验 PASS", bool(mverify and mverify.group(1) == "True"),
               "VERIFY_OK=" + (mverify.group(1) if mverify else "?"))

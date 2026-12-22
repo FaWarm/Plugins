@@ -1,0 +1,65 @@
+FILE=D:\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\copy-style-diag\bak-noprocess.dwg
+=== DIM 1 type=DimensionDiameter text='2×8-M5 - 6H 深10\P两侧对称\P' meas=4.2 ===
+  textMid=1833.45,3909.41 insert=0,0 def=2087.42,3769.47
+  BLOCK=_D_5 children=8
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=2090.71,3766.87 e=2115.65,3747.21
+    B4|Line|layer=08标注层|bbox=?|s=2087.42,3769.47 e=1909.91,3909.42
+    B5|Line|layer=08标注层|bbox=?|s=2090.71,3766.87 e=2087.42,3769.47
+    B6|Line|layer=08标注层|bbox=?|s=1909.91,3909.42 e=1764.94,3909.42
+    B7|MText|layer=08标注层|bbox=?|text='2×8-M5 - 6H 深10' h=17.5 ins=1764.94,3931.97 rot=0 attach=TopLeft style=SLDTEXTSTYLE0
+    B8|MText|layer=08标注层|bbox=?|text='两侧对称' h=17.5 ins=1802.85,3910.31 rot=0 attach=TopLeft style=SLDTEXTSTYLE0
+=== DIM 2 type=DimensionLinear text='7×84=<>' meas=588 ===
+  textMid=3097.71,3390.97 insert=0,0 def=3097.71,3180.17
+  BLOCK=_D_16 children=7
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=2941.66,3768.17 e=3107.71,3768.17
+    B4|Line|layer=08标注层|bbox=?|s=2941.66,3180.17 e=3107.71,3180.17
+    B5|Line|layer=08标注层|bbox=?|s=3097.71,3768.17 e=3097.71,3180.17
+    B6|MText|layer=08标注层|bbox=?|text='7×84=' h=17.5 ins=3075.15,3354.9 rot=90 attach=TopLeft style=SLDTEXTSTYLE4
+    B7|MText|layer=08标注层|bbox=?|text='588' h=17.5 ins=3075.15,3404.05 rot=90 attach=TopLeft style=SLDTEXTSTYLE4
+=== DIM 3 type=DimensionDiameter text='2 x 21- M8 - 6H深 16\P两侧对称\P' meas=6.8 ===
+  textMid=1833.45,3969.14 insert=0,0 def=2161.39,3780.52
+  BLOCK=_D_26 children=8
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=2166.74,3776.32 e=2191.7,3756.7
+    B4|Line|layer=08标注层|bbox=?|s=2161.39,3780.52 e=1921.39,3969.14
+    B5|Line|layer=08标注层|bbox=?|s=2166.74,3776.32 e=2161.39,3780.52
+    B6|Line|layer=08标注层|bbox=?|s=1921.39,3969.14 e=1753.45,3969.14
+    B7|MText|layer=08标注层|bbox=?|text='2 x 21- M8 - 6H深 16' h=17.5 ins=1753.45,3991.69 rot=0 attach=TopLeft style=SLDTEXTSTYLE0
+    B8|MText|layer=08标注层|bbox=?|text='两侧对称' h=17.5 ins=1802.85,3970.04 rot=0 attach=TopLeft style=SLDTEXTSTYLE0
+=== DIM 4 type=DimensionLinear text='9×60（=<>）' meas=540 ===
+  textMid=2059.83,3461.45 insert=0,0 def=2059.83,3208.42
+  BLOCK=_D_29 children=8
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=2133.16,3748.42 e=2049.83,3748.42
+    B4|Line|layer=08标注层|bbox=?|s=2133.16,3208.42 e=2049.83,3208.42
+    B5|Line|layer=08标注层|bbox=?|s=2059.83,3748.42 e=2059.83,3208.42
+    B6|MText|layer=08标注层|bbox=?|text='9×60（=' h=17.5 ins=2037.28,3410.04 rot=90 attach=TopLeft style=SLDTEXTSTYLE0
+    B7|MText|layer=08标注层|bbox=?|text='540' h=17.5 ins=2037.28,3474.5 rot=90 attach=TopLeft style=SLDTEXTSTYLE4
+    B8|MText|layer=08标注层|bbox=?|text='）' h=17.5 ins=2037.28,3497.54 rot=90 attach=TopLeft style=SLDTEXTSTYLE0
+=== DIM 5 type=DimensionLinear text='10×60（=<>）' meas=600 ===
+  textMid=2216.24,3407.49 insert=0,0 def=2216.24,3178.42
+  BLOCK=_D_31 children=8
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=2169.96,3778.42 e=2226.24,3778.42
+    B4|Line|layer=08标注层|bbox=?|s=2169.96,3178.42 e=2226.24,3178.42
+    B5|Line|layer=08标注层|bbox=?|s=2216.24,3778.42 e=2216.24,3178.42
+    B6|MText|layer=08标注层|bbox=?|text='10×60（=' h=17.5 ins=2193.68,3352.24 rot=90 attach=TopLeft style=SLDTEXTSTYLE0
+    B7|MText|layer=08标注层|bbox=?|text='600' h=17.5 ins=2193.68,3424.4 rot=90 attach=TopLeft style=SLDTEXTSTYLE4
+    B8|MText|layer=08标注层|bbox=?|text='）' h=17.5 ins=2193.68,3447.42 rot=90 attach=TopLeft style=SLDTEXTSTYLE0
+=== DIM 6 type=DimensionDiameter text='20-M8-6H深16\P' meas=6.8 ===
+  textMid=2216.24,3899.91 insert=0,0 def=2294.42,3781.76
+  BLOCK=_D_34 children=7
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=2295.71,3775.08 e=2301.77,3743.92
+    B4|Line|layer=08标注层|bbox=?|s=2294.42,3781.76 e=2273.54,3889.09
+    B5|Line|layer=08标注层|bbox=?|s=2295.71,3775.08 e=2294.42,3781.76
+    B6|Line|layer=08标注层|bbox=?|s=2273.54,3889.09 e=2166.87,3889.09
+    B7|MText|layer=08标注层|bbox=?|text='20-M8-6H深16' h=17.5 ins=2166.87,3911.64 rot=0 attach=TopLeft style=SLDTEXTSTYLE0

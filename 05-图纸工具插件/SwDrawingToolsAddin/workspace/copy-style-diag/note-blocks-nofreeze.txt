@@ -1,0 +1,64 @@
+FILE=D:\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\copy-style-diag\export-horizontal\CJ03000218滑座-水平文字.dwg
+=== DIM 1 type=DimensionDiameter text='2 x 21- M8 - 6H深 16\P两侧对称\P' meas=6.8 ===
+  textMid=1833.45,3969.14 insert=0,0 def=2161.39,3780.52
+  BLOCK=_D_26 children=8
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=2166.74,3776.32 e=2191.7,3756.7
+    B4|Line|layer=08标注层|bbox=?|s=2161.39,3780.52 e=1921.39,3969.14
+    B5|Line|layer=08标注层|bbox=?|s=2166.74,3776.32 e=2161.39,3780.52
+    B6|Line|layer=08标注层|bbox=?|s=1921.39,3969.14 e=1753.45,3969.14
+    B7|MText|layer=08标注层|bbox=?|text='2 x 21- M8 - 6H深 16' h=17.5 ins=1753.45,3991.69 style=SLDTEXTSTYLE0
+    B8|MText|layer=08标注层|bbox=?|text='两侧对称' h=17.5 ins=1802.85,3970.04 style=SLDTEXTSTYLE0
+=== DIM 2 type=DimensionDiameter text='20-M8-6H深16\P' meas=6.8 ===
+  textMid=2216.24,3899.91 insert=0,0 def=2294.42,3781.76
+  BLOCK=_D_34 children=7
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=2295.71,3775.08 e=2301.77,3743.92
+    B4|Line|layer=08标注层|bbox=?|s=2294.42,3781.76 e=2273.54,3889.09
+    B5|Line|layer=08标注层|bbox=?|s=2295.71,3775.08 e=2294.42,3781.76
+    B6|Line|layer=08标注层|bbox=?|s=2273.54,3889.09 e=2166.87,3889.09
+    B7|MText|layer=08标注层|bbox=?|text='20-M8-6H深16' h=17.5 ins=2166.87,3911.64 style=SLDTEXTSTYLE0
+=== DIM 3 type=DimensionDiameter text='13 -  M6 - 6H 深 12\P' meas=5 ===
+  textMid=2627.21,3847.06 insert=0,0 def=2740.81,3785.58
+  BLOCK=_D_44 children=7
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=2743.32,3781.26 e=2759.29,3753.82
+    B4|Line|layer=08标注层|bbox=?|s=2740.81,3785.58 e=2711.32,3836.24
+    B5|Line|layer=08标注层|bbox=?|s=2743.32,3781.26 e=2740.81,3785.58
+    B6|Line|layer=08标注层|bbox=?|s=2711.32,3836.24 e=2551.04,3836.24
+    B7|MText|layer=08标注层|bbox=?|text='13 -  M6 - 6H 深 12' h=17.5 ins=2551.04,3858.79 style=SLDTEXTSTYLE0
+=== DIM 4 type=DimensionRadius text='2-锥销孔%%c8深 <>\P配作\P' meas=3.4 ===
+  textMid=2444.5,3834.69 insert=0,0 def=2320.06,3748.42
+  BLOCK=_D_48 children=7
+    B1|Line|layer=08标注层|bbox=?|s=2321.77,3751.36 e=2371.11,3836.41
+    B2|Line|layer=08标注层|bbox=?|s=2320.06,3748.42 e=2321.77,3751.36
+    B3|Line|layer=08标注层|bbox=?|s=2371.11,3836.41 e=2509.96,3836.41
+    B4|MText|layer=08标注层|bbox=?|text='2-锥销孔' h=17.5 ins=2379.04,3855.54 style=SLDTEXTSTYLE0
+    B5|MText|layer=08标注层|bbox=?|text='%%c' h=17.5 ins=2443.43,3855.61 style=SLDTEXTSTYLE4
+    B6|MText|layer=08标注层|bbox=?|text='8深 16' h=17.5 ins=2464,3855.54 style=SLDTEXTSTYLE0
+    B7|MText|layer=08标注层|bbox=?|text='配作' h=17.5 ins=2429.2,3833.88 style=SLDTEXTSTYLE0
+=== DIM 5 type=DimensionDiameter text='2-  M8 - 6H 深16\P两侧对称\P' meas=6.8 ===
+  textMid=790.37,2514.57 insert=0,0 def=610.58,2453.11
+  BLOCK=_D_141 children=8
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=604.69,2449.73 e=577.14,2433.93
+    B4|Line|layer=08标注层|bbox=?|s=610.58,2453.11 e=717.76,2514.58
+    B5|Line|layer=08标注层|bbox=?|s=604.69,2449.73 e=610.58,2453.11
+    B6|Line|layer=08标注层|bbox=?|s=717.76,2514.58 e=855.03,2514.58
+    B7|MText|layer=08标注层|bbox=?|text='2-  M8 - 6H 深16' h=17.5 ins=725.7,2537.13 style=SLDTEXTSTYLE0
+    B8|MText|layer=08标注层|bbox=?|text='两侧对称' h=17.5 ins=759.76,2515.48 style=SLDTEXTSTYLE0
+=== DIM 6 type=DimensionDiameter text='2 x8-  M6 - 6H 深 12\P两侧对称\P' meas=5 ===
+  textMid=4543.08,3884.4 insert=0,0 def=4348.89,3770
+  BLOCK=_D_245 children=8
+    B1|Solid|layer=08标注层|bbox=?|solid
+    B2|Solid|layer=08标注层|bbox=?|solid
+    B3|Line|layer=08标注层|bbox=?|s=4345.49,3766.34 e=4323.88,3743.08
+    B4|Line|layer=08标注层|bbox=?|s=4348.89,3770 e=4455.15,3884.41
+    B5|Line|layer=08标注层|bbox=?|s=4345.49,3766.34 e=4348.89,3770
+    B6|Line|layer=08标注层|bbox=?|s=4455.15,3884.41 e=4623.07,3884.41
+    B7|MText|layer=08标注层|bbox=?|text='2 x8-  M6 - 6H 深 12' h=17.5 ins=4463.09,3906.96 style=SLDTEXTSTYLE0
+    B8|MText|layer=08标注层|bbox=?|text='两侧对称' h=17.5 ins=4512.48,3885.3 style=SLDTEXTSTYLE0

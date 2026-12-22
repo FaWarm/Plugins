@@ -103,19 +103,22 @@ namespace SwDrawingToolsAddin
 
                 // postprocess 文字/标注设置
                 PostEnabledCheck.IsChecked = ParseBool(DwgProfileService.GetPostValue(_profile, "", "enabled", "true"), true);
-                string fontKind = DwgProfileService.GetPostValue(_profile, "text", "font_kind", "ttf");
-                TextFontKindCombo.SelectedValue = string.Equals(fontKind, "shx", StringComparison.OrdinalIgnoreCase)
-                    ? "shx" : "ttf";
-                string cadFont = DwgProfileService.GetPostValue(_profile, "text", "font_file", "hyswlongfangsong.ttf");
-                CadFontCombo.SelectedValue = cadFont;
-                if (CadFontCombo.SelectedValue == null) CadFontCombo.Text = cadFont;
-                string shxFont = DwgProfileService.GetPostValue(_profile, "text", "shx_font", "gbenor.shx");
+                // 固定模式：使用新建 A2/1:5 初始化图中 DIMTXSTY=Standard 对应的 GBENOR.SHX + GBCBIG.SHX。
+                // 字体参数写死，界面不允许更改。
+                TextFontKindCombo.SelectedValue = "shx";
+                CadFontCombo.SelectedValue = "gbenor.shx";
+                if (CadFontCombo.SelectedValue == null) CadFontCombo.Text = "gbenor.shx";
+                string shxFont = "GBENOR.SHX";
                 ShxFontCombo.SelectedValue = shxFont;
                 if (ShxFontCombo.SelectedValue == null) ShxFontCombo.Text = shxFont;
-                string shxBigFont = DwgProfileService.GetPostValue(_profile, "text", "shx_bigfont", "gbcbig.shx");
+                string shxBigFont = "GBCBIG.SHX";
                 ShxBigFontCombo.SelectedValue = shxBigFont;
                 if (ShxBigFontCombo.SelectedValue == null) ShxBigFontCombo.Text = shxBigFont;
                 UpdateFontKindUi();
+                TextFontKindCombo.IsEnabled = false;
+                CadFontCombo.IsEnabled = false;
+                ShxFontCombo.IsEnabled = false;
+                ShxBigFontCombo.IsEnabled = false;
                 DimDecimalsCombo.SelectedItem = FindByTag(DimDecimalsCombo,
                     DwgProfileService.GetPostValue(_profile, "dim", "decimals", "2"));
                 DimZeroCombo.SelectedItem = FindByTag(DimZeroCombo,
@@ -133,8 +136,8 @@ namespace SwDrawingToolsAddin
                 }
                 DimTextStyleCombo.ItemsSource = dimTextStyleNames;
                 DimTextStyleCombo.Text = DwgProfileService.GetPostValue(_profile, "dim", "text_style", "SLDTEXTSTYLE0");
-                DefaultDimStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_dim_style", "线性标注");
-                DefaultTextStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_text_style", "Standard");
+                DefaultDimStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_dim_style", "auto");
+                DefaultTextStyleBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "default_text_style", "SLDTEXTSTYLE0");
                 NormalizeDimStylesBox.Text = DwgProfileService.GetPostValue(_profile, "dim", "normalize_dim_styles", "Standard,ISO-25");
                 NormalizeDefaultsCheck.IsChecked = ParseBool(
                     DwgProfileService.GetPostValue(_profile, "dim", "normalize_defaults", "true"), true);
@@ -183,18 +186,12 @@ namespace SwDrawingToolsAddin
             DwgProfileService.SetPostFlag(_profile, "regroup_layer0_geometry", RegroupCheck.IsChecked == true);
             DwgProfileService.SetPostFlag(_profile, "entity_lineweight_bylayer", EntityLwCheck.IsChecked == true);
 
-            string cadFont = CadFontCombo.SelectedValue as string;
-            if (string.IsNullOrEmpty(cadFont)) cadFont = CadFontCombo.Text.Trim();
-            if (string.IsNullOrEmpty(cadFont)) cadFont = "hyswlongfangsong.ttf";
-            DwgProfileService.SetPostValue(_profile, "text", "font_file", cadFont);
-
-            string fontKind = Convert.ToString(TextFontKindCombo.SelectedValue, CultureInfo.InvariantCulture);
-            if (string.IsNullOrEmpty(fontKind)) fontKind = "ttf";
-            DwgProfileService.SetPostValue(_profile, "text", "font_kind", fontKind);
-            string shxFont = ShxFontCombo.Text.Trim();
-            if (string.IsNullOrEmpty(shxFont)) shxFont = "gbenor.shx";
-            DwgProfileService.SetPostValue(_profile, "text", "shx_font", shxFont);
-            DwgProfileService.SetPostValue(_profile, "text", "shx_bigfont", ShxBigFontCombo.Text.Trim());
+            // 字体参数由程序写死，界面禁用，不保存用户选择。
+            DwgProfileService.SetPostValue(_profile, "text", "font_kind", "shx");
+            DwgProfileService.SetPostValue(_profile, "text", "font_file", "gbenor.shx");
+            DwgProfileService.SetPostValue(_profile, "text", "font_display", "GBENOR.SHX + GBCBIG.SHX");
+            DwgProfileService.SetPostValue(_profile, "text", "shx_font", "GBENOR.SHX");
+            DwgProfileService.SetPostValue(_profile, "text", "shx_bigfont", "GBCBIG.SHX");
 
             DwgProfileService.SetPostValue(_profile, "dim", "decimals", TagInt(DimDecimalsCombo, 2));
             DwgProfileService.SetPostValue(_profile, "dim", "zero_suppress", TagInt(DimZeroCombo, 10));
@@ -215,10 +212,10 @@ namespace SwDrawingToolsAddin
             if (dimTextStyle.Length == 0) dimTextStyle = "SLDTEXTSTYLE0";
             DwgProfileService.SetPostValue(_profile, "dim", "text_style", dimTextStyle);
             string defaultDimStyle = (DefaultDimStyleBox.Text ?? "").Trim();
-            if (defaultDimStyle.Length == 0) defaultDimStyle = "线性标注";
+            if (defaultDimStyle.Length == 0) defaultDimStyle = "auto";
             DwgProfileService.SetPostValue(_profile, "dim", "default_dim_style", defaultDimStyle);
             string defaultTextStyle = (DefaultTextStyleBox.Text ?? "").Trim();
-            if (defaultTextStyle.Length == 0) defaultTextStyle = "Standard";
+            if (defaultTextStyle.Length == 0) defaultTextStyle = "SLDTEXTSTYLE0";
             DwgProfileService.SetPostValue(_profile, "dim", "default_text_style", defaultTextStyle);
             string normalizeDimStyles = (NormalizeDimStylesBox.Text ?? "").Trim();
             DwgProfileService.SetPostValue(_profile, "dim", "normalize_dim_styles", normalizeDimStyles);

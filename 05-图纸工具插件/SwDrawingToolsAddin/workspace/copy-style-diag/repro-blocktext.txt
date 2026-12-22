@@ -1,0 +1,17 @@
+=== SOURCE dim styles for 9x60 ===
+  SRC style=SLDDIMSTYLE3 override='9×60（=<>）' textpos=(2059.8, 3461.4, 0.0)
+  SRC style=SLDDIMSTYLE3 override='9×60（=<>）' textpos=(2482.6, 3482.7, 0.0)
+  SRC style=SLDDIMSTYLE3 override='9×60（=<>）' textpos=(2421.0, 3528.8, 0.0)
+=== TARGET dim styles for 9x60 ===
+  TGT style=SLDDIMSTYLE3 override='9×60（=<>）' textpos=(2059.8, 3461.4, 0.0)
+  TGT style=SLDDIMSTYLE3 override='9×60（=<>）' textpos=(2482.6, 3482.7, 0.0)
+  TGT style=SLDDIMSTYLE3 override='9×60（=<>）' textpos=(2421.0, 3528.8, 0.0)
+=== TARGET DIMSTYLE 线性标注 vars ===
+   DIMPOST = 
+   DIMAPOST = 
+   DIMTOL = 0
+   DIMLIM = 0
+   DIMTOLJ = 0
+   DIMDEC = 2
+   DIMTDDEC ERR
+   DIMTXSTY = Standard

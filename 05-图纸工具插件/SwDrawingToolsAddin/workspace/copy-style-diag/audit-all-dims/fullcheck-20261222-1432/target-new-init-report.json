@@ -1,0 +1,46 @@
+{
+  "dwg": "D:/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/copy-style-diag/audit-all-dims/fullcheck-20261222-1408\\target-new-init2.dwg",
+  "current_text_style": "楷体",
+  "current_dim_style": "线性标注",
+  "dimscale": 5.0,
+  "ltscale": 5.0,
+  "text_styles": {
+    "Standard": {
+      "font": "GBENOR.SHX",
+      "bigfont": "GBCBIG.SHX"
+    },
+    "": {
+      "font": "ltypeshp.shx",
+      "bigfont": ""
+    },
+    "楷体": {
+      "font": "simkai.ttf",
+      "bigfont": ""
+    },
+    "宋体": {
+      "font": "",
+      "bigfont": ""
+    },
+    "仿宋": {
+      "font": "simfang.ttf",
+      "bigfont": ""
+    },
+    "黑体": {
+      "font": "simhei.ttf",
+      "bigfont": ""
+    },
+    "西文": {
+      "font": "gbenor.shx",
+      "bigfont": "gbcbig.shx"
+    },
+    "TemplText": {
+      "font": "simfang.ttf",
+      "bigfont": ""
+    },
+    "标题栏文字": {
+      "font": "",
+      "bigfont": ""
+    }
+  },
+  "modelspace_entities": 2
+}

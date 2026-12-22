@@ -1,0 +1,218 @@
+{
+  "generated_at": "2026-12-22T14:24:43+08:00",
+  "sample": {
+    "slddrw": "D:/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/copy-style-diag/audit-all-dims/fullcheck-20261222-1417\\CJ03000218滑座.slddrw",
+    "sha256": "9069a77481ca0c38871f493d37e58c1dd85a8ed3afc8ef17623e0a45ac21d075"
+  },
+  "solidworks_baseline": {
+    "dimensions": 307,
+    "views": 17,
+    "sheets": 1
+  },
+  "exported_dwg": {
+    "path": "D:/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/copy-style-diag/audit-all-dims/fullcheck-20261222-1417\\export\\CJ03000218滑座.dwg",
+    "sha256": "01569ec8096a2e197e0e5792221461aed7c4be7b7869711eeb5dc474b8ebe72b",
+    "annotation_entities": 363,
+    "selfcheck": "27/27 PASS"
+  },
+  "copied_dwg": {
+    "path": "D:/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/copy-style-diag/audit-all-dims/fullcheck-20261222-1417\\target.dwg",
+    "sha256": "d2ce6c4558f8f46bf67954fd67a0b2afbce68d0ed6c1b5551861ad1f3ac5cd32",
+    "annotation_entities": 363,
+    "modelspace_entities": 4498
+  },
+  "entity_comparison": {
+    "source_count": 363,
+    "target_count": 363,
+    "matched": 363,
+    "unmatched_source": 0,
+    "unmatched_target": 0,
+    "diff_count": 0,
+    "diff_categories": {},
+    "unmatched_samples": [],
+    "diff_samples": []
+  },
+  "font_policy": {
+    "mode": "fixed_from_new_initialized_dwg",
+    "ui_editable": false,
+    "evidence": {
+      "source": "new A2/1:5 DWG initialized by TDMINIT",
+      "current_text_style": "楷体",
+      "current_text_style_font": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "current_dim_style": "线性标注",
+      "dimtxsty": "Standard",
+      "dimtxsty_font": {
+        "font": "GBENOR.SHX",
+        "bigfont": "GBCBIG.SHX"
+      },
+      "dimscale": 5.0,
+      "ltscale": 5.0
+    },
+    "hardcoded": {
+      "font_kind": "shx",
+      "font_file": "gbenor.shx",
+      "font_display": "GBENOR.SHX + GBCBIG.SHX",
+      "shx_font": "GBENOR.SHX",
+      "shx_bigfont": "GBCBIG.SHX",
+      "prefer_source_font": false,
+      "fallback_fonts": []
+    }
+  },
+  "style_check": {
+    "used_annotation_styles": [
+      "SLDTEXTSTYLE0",
+      "SLDTEXTSTYLE1",
+      "SLDTEXTSTYLE2",
+      "SLDTEXTSTYLE3",
+      "SLDTEXTSTYLE4",
+      "SLDTEXTSTYLE5",
+      "SLDTEXTSTYLE6",
+      "SLDTEXTSTYLE7",
+      "SLDTEXTSTYLE8"
+    ],
+    "source_style_counts": {
+      "SLDTEXTSTYLE0": 74,
+      "SLDTEXTSTYLE1": 19,
+      "SLDTEXTSTYLE2": 9,
+      "SLDTEXTSTYLE3": 2,
+      "SLDTEXTSTYLE4": 254,
+      "SLDTEXTSTYLE5": 1,
+      "SLDTEXTSTYLE6": 2,
+      "SLDTEXTSTYLE7": 1,
+      "SLDTEXTSTYLE8": 1
+    },
+    "target_style_counts": {
+      "SLDTEXTSTYLE0": 74,
+      "SLDTEXTSTYLE1": 19,
+      "SLDTEXTSTYLE2": 9,
+      "SLDTEXTSTYLE3": 2,
+      "SLDTEXTSTYLE4": 254,
+      "SLDTEXTSTYLE5": 1,
+      "SLDTEXTSTYLE6": 2,
+      "SLDTEXTSTYLE7": 1,
+      "SLDTEXTSTYLE8": 1
+    },
+    "used_style_fonts_equal": true,
+    "used_style_fonts": {
+      "SLDTEXTSTYLE0": {
+        "source": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        },
+        "target": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        }
+      },
+      "SLDTEXTSTYLE1": {
+        "source": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        },
+        "target": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        }
+      },
+      "SLDTEXTSTYLE2": {
+        "source": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        },
+        "target": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        }
+      },
+      "SLDTEXTSTYLE3": {
+        "source": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        },
+        "target": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        }
+      },
+      "SLDTEXTSTYLE4": {
+        "source": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        },
+        "target": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        }
+      },
+      "SLDTEXTSTYLE5": {
+        "source": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        },
+        "target": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        }
+      },
+      "SLDTEXTSTYLE6": {
+        "source": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        },
+        "target": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        }
+      },
+      "SLDTEXTSTYLE7": {
+        "source": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        },
+        "target": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        }
+      },
+      "SLDTEXTSTYLE8": {
+        "source": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        },
+        "target": {
+          "font": "GBENOR.SHX",
+          "bigfont": "GBCBIG.SHX"
+        }
+      }
+    },
+    "note": "Unused legacy styles and STANDARD/Standard case variant are not referenced by copied annotations."
+  },
+  "visual_check": {
+    "crop_box": [
+      180,
+      205,
+      1900,
+      850
+    ],
+    "pixels": 1109400,
+    "exact_pixels": 1109055,
+    "exact_ratio": 0.999689,
+    "pixels_over_8": 345,
+    "over8_ratio": 0.000311,
+    "diff_bbox": [
+      3,
+      0,
+      49,
+      18
+    ],
+    "mean_diff": [
+      0.0352,
+      0.0329,
+      0.0286
+    ]
+  },
+  "status": "PASS"
+}

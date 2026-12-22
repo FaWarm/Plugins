@@ -1,0 +1,38 @@
+{
+  "server": {
+    "name": "CADCtrl MCP",
+    "version": "1.0.0",
+    "transport": "stdio",
+    "host": "127.0.0.1",
+    "port": 8730
+  },
+  "cad": {
+    "type": "AUTOCAD",
+    "progid": "",
+    "visible": true,
+    "startup_wait_time": 20,
+    "command_delay": 0.5,
+    "connect_retry": 20,
+    "connect_retry_delay": 0.5,
+    "kill_existing_on_start": false,
+    "cold_start": true,
+    "dismiss_popups": true,
+    "dismiss_timeout": 60,
+    "plot_device": "PublishToWeb PNG.pc3",
+    "allow_pngout": false,
+    "acad_exe": [
+      "C:/SoftwareInstall/AutoCAD2021/AutoCAD 2021/acad.exe"
+    ]
+  },
+  "logging": {
+    "level": "INFO",
+    "directory": "logs",
+    "max_bytes": 10485760,
+    "backup_count": 5,
+    "tool_jsonl": true
+  },
+  "output": {
+    "directory": "./output",
+    "default_filename": "cad_drawing.dwg"
+  }
+}

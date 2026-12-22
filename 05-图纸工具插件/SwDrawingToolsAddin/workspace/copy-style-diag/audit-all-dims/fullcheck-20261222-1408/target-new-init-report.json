@@ -1,0 +1,17 @@
+{
+  "dwg": "D:/SW插件研究/05-图纸工具插件/SwDrawingToolsAddin/workspace/copy-style-diag/audit-all-dims/fullcheck-20261222-1408\\target-new-init.dwg",
+  "current_text_style": "Standard",
+  "current_dim_style": "ISO-25",
+  "dimscale": 1.0,
+  "ltscale": 1.0,
+  "text_styles": {
+    "Standard": {
+      "font": "txt",
+      "bigfont": ""
+    },
+    "Annotative": {
+      "font": "txt",
+      "bigfont": ""
+    }
+  }
+}

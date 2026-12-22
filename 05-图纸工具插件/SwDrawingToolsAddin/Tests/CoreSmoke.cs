@@ -631,14 +631,14 @@ namespace SwDrawingToolsAddin.Smoke
                   activePolish.Contains("zero_suppress") && activePolish.Contains("font_file"),
                   "活动样式后处理配置缺少字体/标注/归层设置。");
             Check(activePolish.Contains("\"font_kind\": \"shx\"") &&
-                  activePolish.Contains("\"shx_font\": \"gbenor.shx\"") &&
-                  activePolish.Contains("\"shx_bigfont\": \"gbcbig.shx\""),
-                  "活动样式后处理配置缺少 SHX 字形/大字体设置；实际：" + activePolish);
-            Check(activePolish.Contains("\"prefer_source_font\": true") &&
-                  activePolish.Contains("\"fallback_fonts\"") &&
-                  activePolish.Contains("hyswlongfangsong.ttf") &&
-                  activePolish.Contains("simfang.ttf"),
-                  "活动样式后处理配置缺少 SolidWorks 字体优先/长仿宋回退设置；实际：" + activePolish);
+                  activePolish.Contains("\"shx_font\": \"GBENOR.SHX\"") &&
+                  activePolish.Contains("\"shx_bigfont\": \"GBCBIG.SHX\"") &&
+                  activePolish.Contains("\"font_display\": \"GBENOR.SHX + GBCBIG.SHX\""),
+                  "活动样式后处理配置缺少固定 SHX 字形设置；实际：" + activePolish);
+            Check(activePolish.Contains("\"prefer_source_font\": false") &&
+                  activePolish.Contains("\"font_file\": \"gbenor.shx\"") &&
+                  activePolish.Contains("\"fallback_fonts\": []"),
+                  "活动样式后处理配置缺少固定字体参数（GBENOR.SHX + GBCBIG.SHX）；实际：" + activePolish);
             Check(activePolish.Contains("\"color\": 246") &&
                   activePolish.Contains("\"linetype\": \"PHANTOM\"") &&
                   activePolish.Contains("\"lineweight\": 1") &&
@@ -662,13 +662,18 @@ namespace SwDrawingToolsAddin.Smoke
             // 回归：EnsurePolishSpec 必须每次按当前配置重写，不能沿用旧缓存。
             string specPath = DwgProfileService.EnsurePolishSpec(profile, activeProfile);
             string specText = File.ReadAllText(specPath, Encoding.UTF8);
-            Check(specText.Contains("\"font_kind\": \"shx\"") && specText.Contains("\"shx_font\": \"gbenor.shx\""),
-                  "EnsurePolishSpec 未刷新为当前配置。");
-            Check(specText.Contains("\"default_dim_style\": \"线性标注\"") &&
-                  specText.Contains("\"default_text_style\": \"Standard\"") &&
+            Check(specText.Contains("\"font_kind\": \"shx\"") &&
+                  specText.Contains("\"shx_font\": \"GBENOR.SHX\"") &&
+                  specText.Contains("\"shx_bigfont\": \"GBCBIG.SHX\"") &&
+                  specText.Contains("\"font_display\": \"GBENOR.SHX + GBCBIG.SHX\""),
+                  "EnsurePolishSpec 未刷新为固定 SHX 配置。");
+            Check(specText.Contains("\"default_dim_style\": \"auto\"") &&
+                  specText.Contains("\"default_text_style\": \"SLDTEXTSTYLE0\"") &&
                   specText.Contains("\"normalize_dim_styles\": \"Standard,ISO-25\"") &&
                   specText.Contains("\"normalize_defaults\": true") &&
-                  specText.Contains("\"sync_standard_text_style\": true"),
+                  specText.Contains("\"sync_standard_text_style\": true") &&
+                  specText.Contains("\"force_horizontal_dim_text\": false") &&
+                  specText.Contains("\"freeze_note_dimensions\": true"),
                   "活动后处理配置缺少默认标注/文字样式可编辑字段；实际：" + specText);
             // 默认样式字段可编辑：写入自定义值后应读回并进入活动后处理配置。
             DwgProfileService.SetPostValue(profile, "dim", "default_dim_style", "SLDDIMSTYLE21");

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "swdotnetctrl": {
+      "command": "D:/AI/MCP/SwDotNetCtrl-Mcp/bin/SwDotNetCtrl-Mcp.exe",
+      "args": []
+    }
+  }
+}

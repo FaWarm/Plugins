@@ -1,0 +1,19 @@
+{
+  "crop_box": [
+    0,
+    180,
+    2880,
+    1400
+  ],
+  "pixels": 3513600,
+  "exact_pixels": 3446663,
+  "exact_ratio": 0.980949,
+  "pixels_over_8": 58289,
+  "over8_ratio": 0.01659,
+  "diff_bbox": [
+    183,
+    25,
+    2850,
+    1220
+  ]
+}

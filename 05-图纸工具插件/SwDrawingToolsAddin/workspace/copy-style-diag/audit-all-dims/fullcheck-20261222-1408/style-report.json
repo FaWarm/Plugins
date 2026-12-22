@@ -1,0 +1,298 @@
+{
+  "source": {
+    "text_styles": {
+      "STANDARD": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE0": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE1": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE2": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE3": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE4": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE5": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE6": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE7": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE8": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "楷体": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "宋体": {
+        "font": "",
+        "bigfont": ""
+      },
+      "仿宋": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "黑体": {
+        "font": "simhei.ttf",
+        "bigfont": ""
+      },
+      "西文": {
+        "font": "gbenor.shx",
+        "bigfont": "gbcbig.shx"
+      },
+      "TemplText": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "标题栏文字": {
+        "font": "",
+        "bigfont": ""
+      },
+      "DXFS": {
+        "font": "gbenor.shx",
+        "bigfont": "gbcbig.shx"
+      },
+      "00A-SCALE": {
+        "font": "gbenor.shx",
+        "bigfont": "gbcbig.shx"
+      },
+      "GB": {
+        "font": "gbenor.shx",
+        "bigfont": "GBCBIG.SHX"
+      },
+      "SLDTEXTSTYLE9": {
+        "font": "TXT",
+        "bigfont": "bigfont"
+      }
+    },
+    "dim_style_count": 52,
+    "sld_dim_styles": [
+      "SLDDIMSTYLE0",
+      "SLDDIMSTYLE1",
+      "SLDDIMSTYLE10",
+      "SLDDIMSTYLE11",
+      "SLDDIMSTYLE12",
+      "SLDDIMSTYLE13",
+      "SLDDIMSTYLE14",
+      "SLDDIMSTYLE15",
+      "SLDDIMSTYLE16",
+      "SLDDIMSTYLE17",
+      "SLDDIMSTYLE18",
+      "SLDDIMSTYLE19",
+      "SLDDIMSTYLE2",
+      "SLDDIMSTYLE20",
+      "SLDDIMSTYLE21",
+      "SLDDIMSTYLE22",
+      "SLDDIMSTYLE23",
+      "SLDDIMSTYLE24",
+      "SLDDIMSTYLE25",
+      "SLDDIMSTYLE26",
+      "SLDDIMSTYLE27",
+      "SLDDIMSTYLE28",
+      "SLDDIMSTYLE29",
+      "SLDDIMSTYLE3",
+      "SLDDIMSTYLE30",
+      "SLDDIMSTYLE31",
+      "SLDDIMSTYLE32",
+      "SLDDIMSTYLE33",
+      "SLDDIMSTYLE34",
+      "SLDDIMSTYLE4",
+      "SLDDIMSTYLE5",
+      "SLDDIMSTYLE6",
+      "SLDDIMSTYLE7",
+      "SLDDIMSTYLE8",
+      "SLDDIMSTYLE9"
+    ],
+    "current_dim_style": "SLDDIMSTYLE3",
+    "current_text_style": "SLDTEXTSTYLE0"
+  },
+  "target": {
+    "text_styles": {
+      "Standard": {
+        "font": "GBENOR.SHX",
+        "bigfont": "GBCBIG.SHX"
+      },
+      "": {
+        "font": "ltypeshp.shx",
+        "bigfont": ""
+      },
+      "楷体": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "宋体": {
+        "font": "",
+        "bigfont": ""
+      },
+      "仿宋": {
+        "font": "simfang.ttf",
+        "bigfont": ""
+      },
+      "黑体": {
+        "font": "simhei.ttf",
+        "bigfont": ""
+      },
+      "西文": {
+        "font": "gbenor.shx",
+        "bigfont": "gbcbig.shx"
+      },
+      "TemplText": {
+        "font": "simfang.ttf",
+        "bigfont": ""
+      },
+      "标题栏文字": {
+        "font": "",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE0": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE1": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE2": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE3": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE4": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE5": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE6": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE7": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "SLDTEXTSTYLE8": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      }
+    },
+    "dim_style_count": 15,
+    "sld_dim_styles": [
+      "SLDDIMSTYLE0",
+      "SLDDIMSTYLE1",
+      "SLDDIMSTYLE21",
+      "SLDDIMSTYLE3",
+      "SLDDIMSTYLE30"
+    ],
+    "current_dim_style": "线性标注",
+    "current_text_style": "楷体"
+  },
+  "text_style_diffs": [
+    {
+      "style": "",
+      "source": null,
+      "target": {
+        "font": "ltypeshp.shx",
+        "bigfont": ""
+      }
+    },
+    {
+      "style": "00A-SCALE",
+      "source": {
+        "font": "gbenor.shx",
+        "bigfont": "gbcbig.shx"
+      },
+      "target": null
+    },
+    {
+      "style": "DXFS",
+      "source": {
+        "font": "gbenor.shx",
+        "bigfont": "gbcbig.shx"
+      },
+      "target": null
+    },
+    {
+      "style": "GB",
+      "source": {
+        "font": "gbenor.shx",
+        "bigfont": "GBCBIG.SHX"
+      },
+      "target": null
+    },
+    {
+      "style": "SLDTEXTSTYLE9",
+      "source": {
+        "font": "TXT",
+        "bigfont": "bigfont"
+      },
+      "target": null
+    },
+    {
+      "style": "STANDARD",
+      "source": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "target": null
+    },
+    {
+      "style": "Standard",
+      "source": null,
+      "target": {
+        "font": "GBENOR.SHX",
+        "bigfont": "GBCBIG.SHX"
+      }
+    },
+    {
+      "style": "TemplText",
+      "source": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "target": {
+        "font": "simfang.ttf",
+        "bigfont": ""
+      }
+    },
+    {
+      "style": "仿宋",
+      "source": {
+        "font": "simkai.ttf",
+        "bigfont": ""
+      },
+      "target": {
+        "font": "simfang.ttf",
+        "bigfont": ""
+      }
+    }
+  ],
+  "dim_style_count_equal": false,
+  "sld_dim_styles_equal": false
+}

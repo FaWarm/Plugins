@@ -27,7 +27,9 @@ internal static class DimColorDiag
                 " textHeight=" + s.TextHeight.ToString("0.###", Inv) +
                 " dsep=" + ((int)s.DecimalSeparator) +
                 " dec=" + s.DecimalPlaces + " zin=" + ((int)s.ZeroHandling) +
-                " lfac=" + s.LinearScaleFactor.ToString("0.###", Inv));
+                " lfac=" + s.LinearScaleFactor.ToString("0.###", Inv) +
+                " textInsideH=" + (s.TextInsideHorizontal ? 1 : 0) +
+                " textOutsideH=" + (s.TextOutsideHorizontal ? 1 : 0));
 
         Console.WriteLine("=== DIMENSION ENTITIES ===");
         int n = 0, withBlock = 0;

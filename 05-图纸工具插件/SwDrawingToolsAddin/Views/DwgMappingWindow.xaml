@@ -276,11 +276,11 @@
                                           ToolTip="标注样式统一引用的文字样式名（dim.text_style），默认 SLDTEXTSTYLE0。"/>
 
                                 <TextBlock Text="默认标注样式" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"
-                                           ToolTip="人工新建标注继承的当前标注样式名（default_dim_style）；默认 线性标注（模板默认样式，与之前 Python 版一致）；auto=自动取导出实体使用最多的 SLDDIMSTYLE*，也可填具体样式名如 SLDDIMSTYLE3、Standard。"/>
+                                           ToolTip="人工新建标注继承的当前标注样式名（default_dim_style）；默认 auto，自动取导出实体使用最多的 SLDDIMSTYLE*，避免复制回 TeamDesigner 初始化图时被同名 线性标注 覆盖；也可填具体样式名。"/>
                                 <TextBox x:Name="DefaultDimStyleBox" Grid.Row="3" Grid.Column="1" Margin="0,0,8,4"
                                          TextChanged="PostText_DefaultStyle_Changed"/>
                                 <TextBlock Text="默认文字样式" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center"
-                                           ToolTip="人工新建文字/标注继承的当前文字样式名（default_text_style）；默认 Standard（已同步字体，与之前 Python 版一致）；auto=STANDARD。"/>
+                                           ToolTip="人工新建文字/标注继承的当前文字样式名（default_text_style）；默认 SLDTEXTSTYLE0，避免复制回 TeamDesigner 初始化图时被同名 Standard 覆盖；auto=STANDARD。"/>
                                 <TextBox x:Name="DefaultTextStyleBox" Grid.Row="3" Grid.Column="3" Margin="0,0,0,4"
                                          TextChanged="PostText_DefaultStyle_Changed"/>
 

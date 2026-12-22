@@ -1,0 +1,18 @@
+===== NO_PROCESS_BAK
+  DIM 422 AcDbDiametricDimension ins=(0, 0, 0) override='20-M8-6H深16\\P' layer=08标注层
+  DIM 432 AcDbDiametricDimension ins=(0, 0, 0) override='13 -  M6 - 6H 深 12\\P' layer=08标注层
+  DIM 436 AcDbRadialDimension ins=(0, 0, 0) override='2-锥销孔%%c8深 <>\\P配作\\P' layer=08标注层
+  DIM 1172 AcDbRotatedDimension ins=(0, 0, 0) override='(%%c<>)' layer=08标注层
+===== HORIZONTAL_NOFREEZE
+  DIM 422 AcDbDiametricDimension ins=(0, 0, 0) override='20-M8-6H深16\\P' layer=08标注层
+  DIM 432 AcDbDiametricDimension ins=(0, 0, 0) override='13 -  M6 - 6H 深 12\\P' layer=08标注层
+  DIM 436 AcDbRadialDimension ins=(0, 0, 0) override='2-锥销孔%%c8深 <>\\P配作\\P' layer=08标注层
+  DIM 1089 AcDbRotatedDimension ins=(0, 0, 0) override='(%%c<>)' layer=08标注层
+===== CURRENT_FREEZE
+  TXT 2977 ins=(2429.2, 3833.9, 0.0) txt='配作' layer=08标注层
+  TXT 2978 ins=(2464.0, 3855.5, 0.0) txt='8深 16' layer=08标注层
+  TXT 2979 ins=(2443.4, 3855.6, 0.0) txt='%%c' layer=08标注层
+  TXT 2980 ins=(2379.0, 3855.5, 0.0) txt='2-锥销孔' layer=08标注层
+  TXT 2983 ins=(2551.0, 3858.8, 0.0) txt='13 -  M6 - 6H 深 12' layer=08标注层
+  TXT 2989 ins=(2166.9, 3911.6, 0.0) txt='20-M8-6H深16' layer=08标注层
+  DIM 1084 AcDbRotatedDimension ins=(0, 0, 0) override='(%%c<>)' layer=08标注层

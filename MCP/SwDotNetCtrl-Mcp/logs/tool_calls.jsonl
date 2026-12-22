@@ -1,0 +1,118 @@
+﻿{"ts":"2026-12-14T09:01:12.4029355Z","tool":"swdotnet_server_info","ok":true,"ms":24,"args":{},"error":null}
+{"ts":"2026-12-14T09:01:12.4109354Z","tool":"swdotnet_tpl_list","ok":true,"ms":7,"args":{},"error":null}
+{"ts":"2026-12-14T09:01:59.3873903Z","tool":"swdotnet_server_info","ok":true,"ms":25,"args":{},"error":null}
+{"ts":"2026-12-14T09:01:59.3963909Z","tool":"swdotnet_tpl_health","ok":true,"ms":7,"args":{},"error":null}
+{"ts":"2026-12-14T12:12:45.6160227Z","tool":"swdotnet_server_info","ok":true,"ms":22,"args":{},"error":null}
+{"ts":"2026-12-14T12:12:45.6250262Z","tool":"swdotnet_tpl_health","ok":true,"ms":7,"args":{},"error":null}
+{"ts":"2026-12-14T12:14:34.3980484Z","tool":"swdotnet_server_info","ok":true,"ms":23,"args":{},"error":null}
+{"ts":"2026-12-14T12:14:34.4080483Z","tool":"swdotnet_tpl_health","ok":true,"ms":7,"args":{},"error":null}
+{"ts":"2026-12-14T12:14:40.0548837Z","tool":"swdotnet_tpl_capture_thumbnail","ok":false,"ms":17,"args":{"code":"RP-11-16(马达90W,1350转)"},"error":"操作无法使用 (异常来自 HRESULT:0x800401E3 (MK_E_UNAVAILABLE))"}
+{"ts":"2026-12-14T12:14:57.6886216Z","tool":"swdotnet_tpl_capture_thumbnail","ok":false,"ms":17,"args":{"code":"RP-11-16(马达90W,1350转)"},"error":"无法连接运行中的 SolidWorks，请先启动 SolidWorks：操作无法使用 (异常来自 HRESULT:0x800401E3 (MK_E_UNAVAILABLE))"}
+{"ts":"2026-12-14T12:20:14.8089729Z","tool":"swdotnet_status","ok":true,"ms":17,"args":{},"error":null}
+{"ts":"2026-12-14T12:20:26.4021434Z","tool":"swdotnet_tpl_capture_thumbnail","ok":true,"ms":82,"args":{"code":"RP-11-16(马达90W,1350转)_20261214193204"},"error":null}
+{"ts":"2026-12-14T12:20:38.6056081Z","tool":"swdotnet_tpl_capture_thumbnail","ok":true,"ms":66,"args":{"code":"RP-11-6(15导轨)"},"error":null}
+{"ts":"2026-12-14T12:22:37.8014684Z","tool":"swdotnet_tpl_capture_thumbnail","ok":true,"ms":66,"args":{"code":"RP-11-6(15导轨)"},"error":null}
+{"ts":"2026-12-14T12:22:37.8344657Z","tool":"swdotnet_tpl_capture_thumbnail","ok":true,"ms":29,"args":{"code":"RP-11-16(马达90W,1350转)_20261214193204"},"error":null}
+{"ts":"2026-12-14T12:23:36.8004064Z","tool":"swdotnet_server_info","ok":true,"ms":34,"args":{},"error":null}
+{"ts":"2026-12-14T12:23:36.8104076Z","tool":"swdotnet_tpl_health","ok":true,"ms":8,"args":{},"error":null}
+{"ts":"2026-12-15T00:57:54.0498440Z","tool":"swdotnet_tpl_open","ok":true,"ms":948,"args":{"code":"RP-11-6(15导轨)"},"error":null}
+{"ts":"2026-12-15T00:57:54.2297433Z","tool":"swdotnet_tpl_set_param","ok":true,"ms":176,"args":{"session_id":44,"name":"D1@草图1","value":25},"error":null}
+{"ts":"2026-12-15T00:57:55.7164663Z","tool":"swdotnet_tpl_drawing_open","ok":true,"ms":1483,"args":{"session_id":44},"error":null}
+{"ts":"2026-12-15T00:58:03.5872590Z","tool":"swdotnet_tpl_drawing_apply","ok":true,"ms":7869,"args":{"session_id":44},"error":null}
+{"ts":"2026-12-15T00:58:47.3764356Z","tool":"swdotnet_tpl_open","ok":false,"ms":55,"args":{"code":"RP-11-6(15导轨)"},"error":"打开副本失败：\u0027RP-11-6(15导轨).SLDPRT\u0027 已在 SolidWorks 中打开；同文件名文档不能并存。"}
+{"ts":"2026-12-15T00:58:56.0701006Z","tool":"swdotnet_tpl_close","ok":true,"ms":468,"args":{"session_id":44},"error":null}
+{"ts":"2026-12-15T00:58:56.9116437Z","tool":"swdotnet_tpl_open","ok":true,"ms":838,"args":{"code":"RP-11-6(15导轨)"},"error":null}
+{"ts":"2026-12-15T00:58:57.0928566Z","tool":"swdotnet_tpl_set_param","ok":true,"ms":179,"args":{"session_id":45,"name":"D1@草图1","value":25},"error":null}
+{"ts":"2026-12-15T00:58:58.6582814Z","tool":"swdotnet_tpl_drawing_open","ok":true,"ms":1564,"args":{"session_id":45},"error":null}
+{"ts":"2026-12-15T00:59:01.9380717Z","tool":"swdotnet_tpl_drawing_apply","ok":true,"ms":3277,"args":{"session_id":45},"error":null}
+{"ts":"2026-12-15T00:59:02.2714075Z","tool":"swdotnet_tpl_close","ok":true,"ms":332,"args":{"session_id":45},"error":null}
+{"ts":"2026-12-15T01:07:54.0645581Z","tool":"swdotnet_tpl_set_param","ok":false,"ms":0,"args":{"session_id":0,"name":"D1@草图1","value":25},"error":"问题原因：会话编号无效：0\r\n操作阶段：入参校验\r\n处理建议：请先在左侧模板列表选择模板并点击“打开副本”，再执行当前操作。"}
+{"ts":"2026-12-15T01:07:54.0660725Z","tool":"swdotnet_tpl_set_param","ok":false,"ms":0,"args":{"session_id":45,"name":"","value":25},"error":"问题原因：缺少必填参数：name\r\n操作阶段：入参校验\r\n处理建议：请通过工具 schema 传入 name 后重试。"}
+{"ts":"2026-12-15T01:07:54.0761888Z","tool":"swdotnet_tpl_drawing_apply","ok":false,"ms":9,"args":{"session_id":999999},"error":"问题原因：编辑会话 999999 不存在或已关闭\r\n操作阶段：入参校验\r\n处理建议：请先在左侧模板列表选择模板并点击“打开副本”，再执行当前操作。"}
+{"ts":"2026-12-15T01:07:54.0963848Z","tool":"swdotnet_set_dimension","ok":false,"ms":19,"args":{"name":"D1@草图1","value":"NaN"},"error":"问题原因：当前没有已保存的活动文档。\r\n处理建议：请检查输入后重试；若反复出现，请把 %LOCALAPPDATA%\\SwTplAddin\\logs 下的日志发给维护人员。"}
+{"ts":"2026-12-15T01:08:01.3356248Z","tool":"swdotnet_tpl_set_param","ok":false,"ms":1,"args":{"session_id":45,"name":"D1@草图1","value":"NaN"},"error":"问题原因：value必须是有限数值\r\n操作阶段：入参校验\r\n处理建议：请输入普通数字（不要输入 NaN、无穷大或空值）。"}
+{"ts":"2026-12-15T01:10:55.8381939Z","tool":"swdotnet_tpl_health","ok":true,"ms":26,"args":{},"error":null}
+{"ts":"2026-12-15T01:12:38.7631651Z","tool":"swdotnet_tpl_health","ok":true,"ms":22,"args":{},"error":null}
+{"ts":"2026-12-15T01:29:06.6851805Z","tool":"swdotnet_tpl_health","ok":true,"ms":29,"args":{},"error":null}
+{"ts":"2026-12-15T01:29:06.7112055Z","tool":"swdotnet_tpl_close","ok":true,"ms":21,"args":{"session_id":46},"error":null}
+{"ts":"2026-12-15T01:29:09.3105361Z","tool":"swdotnet_tpl_open","ok":true,"ms":2598,"args":{"code":"RP-11-6(15导轨)"},"error":null}
+{"ts":"2026-12-15T01:29:15.8174993Z","tool":"swdotnet_tpl_drawing_apply","ok":true,"ms":6505,"args":{"session_id":48},"error":null}
+{"ts":"2026-12-15T01:29:16.1633408Z","tool":"swdotnet_tpl_close","ok":true,"ms":343,"args":{"session_id":48},"error":null}
+{"ts":"2026-12-15T01:29:40.8142718Z","tool":"swdotnet_tpl_open","ok":true,"ms":989,"args":{"code":"RP-11-1(直档）"},"error":null}
+{"ts":"2026-12-15T01:29:40.8307928Z","tool":"swdotnet_tpl_drawing_apply","ok":false,"ms":8,"args":{"session_id":49},"error":"问题原因：该模板没有关联图纸，无法执行图纸同步\r\n操作阶段：入参校验\r\n处理建议：请先在“模板管理”中为该模板关联 .slddrw 图纸，再执行同步。"}
+{"ts":"2026-12-15T01:29:40.9627084Z","tool":"swdotnet_tpl_close","ok":true,"ms":131,"args":{"session_id":49},"error":null}
+{"ts":"2026-12-15T01:32:13.4759281Z","tool":"swdotnet_tpl_health","ok":true,"ms":26,"args":{},"error":null}
+{"ts":"2026-12-15T01:37:56.7049511Z","tool":"swdotnet_tpl_health","ok":true,"ms":25,"args":{},"error":null}
+{"ts":"2026-12-15T01:37:56.7315240Z","tool":"swdotnet_tpl_close","ok":true,"ms":22,"args":{"session_id":50},"error":null}
+{"ts":"2026-12-15T01:37:59.4121399Z","tool":"swdotnet_tpl_open","ok":true,"ms":2679,"args":{"code":"RP-11-6(15导轨)"},"error":null}
+{"ts":"2026-12-15T01:37:59.6120746Z","tool":"swdotnet_tpl_set_param","ok":true,"ms":198,"args":{"session_id":51,"name":"D1@草图1","value":35},"error":null}
+{"ts":"2026-12-15T01:38:05.9735188Z","tool":"swdotnet_tpl_drawing_apply","ok":true,"ms":6360,"args":{"session_id":51},"error":null}
+{"ts":"2026-12-15T01:38:06.3005640Z","tool":"swdotnet_tpl_close","ok":true,"ms":325,"args":{"session_id":51},"error":null}
+{"ts":"2026-12-15T01:51:39.3689446Z","tool":"swdotnet_tpl_health","ok":true,"ms":52,"args":{},"error":null}
+{"ts":"2026-12-15T01:52:54.4969112Z","tool":"swdotnet_tpl_health","ok":true,"ms":26,"args":{},"error":null}
+{"ts":"2026-12-15T02:04:52.1599601Z","tool":"swdotnet_tpl_source_list","ok":true,"ms":1,"args":{},"error":null}
+{"ts":"2026-12-15T02:04:52.1689884Z","tool":"swdotnet_tpl_list","ok":true,"ms":5,"args":{"status":"active"},"error":null}
+{"ts":"2026-12-15T02:05:10.0461908Z","tool":"swdotnet_tpl_source_add","ok":true,"ms":25,"args":{"label":"除尘设备源","root_path":"D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备","note":"RP-11 系列原始模型"},"error":null}
+{"ts":"2026-12-15T02:05:10.0572276Z","tool":"swdotnet_tpl_source_add","ok":false,"ms":2,"args":{"label":"库内副本源","root_path":"D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\parts"},"error":"问题原因：constraint failed\r\nUNIQUE constraint failed: template_source.code\r\n处理建议：请检查输入后重试；若反复出现，请把 %LOCALAPPDATA%\\SwTplAddin\\logs 下的日志发给维护人员。"}
+{"ts":"2026-12-15T02:05:10.0607362Z","tool":"swdotnet_tpl_source_list","ok":true,"ms":2,"args":{},"error":null}
+{"ts":"2026-12-15T02:05:10.0693759Z","tool":"swdotnet_tpl_source_set","ok":true,"ms":7,"args":{"code":"RP-11-18C(把手)","source_id":1},"error":null}
+{"ts":"2026-12-15T02:05:10.0693759Z","tool":"swdotnet_tpl_source_set","ok":false,"ms":0,"args":{"code":"RP-11-18D(脚杯板)","source_id":null},"error":"问题原因：缺少必填参数：source_id\r\n操作阶段：入参校验\r\n处理建议：请通过工具 schema 传入 source_id 后重试。"}
+{"ts":"2026-12-15T02:05:10.0724234Z","tool":"swdotnet_tpl_detail","ok":true,"ms":1,"args":{"code":"RP-11-18C(把手)"},"error":null}
+{"ts":"2026-12-15T02:05:10.0734282Z","tool":"swdotnet_tpl_source_delete","ok":false,"ms":0,"args":{"source_id":1},"error":"问题原因：该源下仍有 1 个模板，不能删除\r\n操作阶段：入参校验\r\n处理建议：请先把这些模板切换到其它源，再删除本源。"}
+{"ts":"2026-12-15T02:05:10.0795184Z","tool":"swdotnet_tpl_source_set","ok":true,"ms":5,"args":{"code":"RP-11-18C(把手)","source_id":0},"error":null}
+{"ts":"2026-12-15T02:05:10.0855390Z","tool":"swdotnet_tpl_source_set","ok":true,"ms":5,"args":{"code":"RP-11-18D(脚杯板)","source_id":0},"error":null}
+{"ts":"2026-12-15T02:05:10.0926091Z","tool":"swdotnet_tpl_source_delete","ok":true,"ms":5,"args":{"source_id":1},"error":null}
+{"ts":"2026-12-15T02:05:10.0936089Z","tool":"swdotnet_tpl_source_delete","ok":false,"ms":0,"args":{"source_id":null},"error":"问题原因：缺少必填参数：source_id\r\n操作阶段：入参校验\r\n处理建议：请通过工具 schema 传入 source_id 后重试。"}
+{"ts":"2026-12-15T02:05:10.0936089Z","tool":"swdotnet_tpl_source_list","ok":true,"ms":0,"args":{},"error":null}
+{"ts":"2026-12-15T02:05:57.4939286Z","tool":"swdotnet_tpl_source_add","ok":true,"ms":23,"args":{"label":"除尘设备源","root_path":"D:\\09-功能测试（临时文件）\\09-Solidwoks接入测试\\3D模型与自动出图纸\\除尘设备","note":"RP-11 系列原始模型"},"error":null}
+{"ts":"2026-12-15T02:05:57.5054631Z","tool":"swdotnet_tpl_source_add","ok":true,"ms":7,"args":{"label":"库内副本源","root_path":"D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\parts"},"error":null}
+{"ts":"2026-12-15T02:05:57.5090689Z","tool":"swdotnet_tpl_source_list","ok":true,"ms":2,"args":{},"error":null}
+{"ts":"2026-12-15T02:05:57.5170912Z","tool":"swdotnet_tpl_source_set","ok":true,"ms":7,"args":{"code":"RP-11-18C(把手)","source_id":1},"error":null}
+{"ts":"2026-12-15T02:05:57.5231132Z","tool":"swdotnet_tpl_source_set","ok":true,"ms":5,"args":{"code":"RP-11-18D(脚杯板)","source_id":2},"error":null}
+{"ts":"2026-12-15T02:05:57.5261180Z","tool":"swdotnet_tpl_detail","ok":true,"ms":1,"args":{"code":"RP-11-18C(把手)"},"error":null}
+{"ts":"2026-12-15T02:05:57.5321373Z","tool":"swdotnet_tpl_source_delete","ok":false,"ms":0,"args":{"source_id":1},"error":"问题原因：该源下仍有 1 个模板，不能删除\r\n操作阶段：入参校验\r\n处理建议：请先把这些模板切换到其它源，再删除本源。"}
+{"ts":"2026-12-15T02:05:57.5381615Z","tool":"swdotnet_tpl_source_set","ok":true,"ms":5,"args":{"code":"RP-11-18C(把手)","source_id":0},"error":null}
+{"ts":"2026-12-15T02:05:57.5452260Z","tool":"swdotnet_tpl_source_set","ok":true,"ms":6,"args":{"code":"RP-11-18D(脚杯板)","source_id":0},"error":null}
+{"ts":"2026-12-15T02:05:57.5522485Z","tool":"swdotnet_tpl_source_delete","ok":true,"ms":6,"args":{"source_id":1},"error":null}
+{"ts":"2026-12-15T02:05:57.5598230Z","tool":"swdotnet_tpl_source_delete","ok":true,"ms":6,"args":{"source_id":2},"error":null}
+{"ts":"2026-12-15T02:05:57.5598230Z","tool":"swdotnet_tpl_source_list","ok":true,"ms":0,"args":{},"error":null}
+{"ts":"2026-12-15T02:07:11.8731463Z","tool":"swdotnet_tpl_health","ok":true,"ms":21,"args":{},"error":null}
+{"ts":"2026-12-15T03:08:42.4382920Z","tool":"swdotnet_status","ok":true,"ms":20,"args":{},"error":null}
+{"ts":"2026-12-15T03:08:42.5902635Z","tool":"swdotnet_list_documents","ok":true,"ms":20,"args":{},"error":null}
+{"ts":"2026-12-15T03:08:42.7491742Z","tool":"swdotnet_tpl_health","ok":true,"ms":22,"args":{},"error":null}
+{"ts":"2026-12-15T03:09:14.5725535Z","tool":"swdotnet_tpl_list","ok":true,"ms":4,"args":{},"error":null}
+{"ts":"2026-12-15T03:10:21.8026203Z","tool":"swdotnet_tpl_open","ok":true,"ms":1189,"args":{"code":"CJ01006327防撞块2"},"error":null}
+{"ts":"2026-12-15T03:10:21.9514815Z","tool":"swdotnet_tpl_drawing_status","ok":false,"ms":6,"args":{"session_id":61},"error":"问题原因：尚未打开该会话的图纸副本\r\n处理建议：请先在左侧模板列表选择模板并点击“打开副本”，再执行当前操作。"}
+{"ts":"2026-12-15T03:10:22.0946713Z","tool":"swdotnet_tpl_drawing_diff","ok":false,"ms":5,"args":{"session_id":61},"error":"问题原因：尚未打开该会话的图纸副本\r\n处理建议：请先在左侧模板列表选择模板并点击“打开副本”，再执行当前操作。"}
+{"ts":"2026-12-15T03:11:05.2715939Z","tool":"swdotnet_tpl_drawing_open","ok":true,"ms":3087,"args":{"session_id":61},"error":null}
+{"ts":"2026-12-15T03:11:07.6070471Z","tool":"swdotnet_tpl_drawing_status","ok":true,"ms":1995,"args":{"session_id":61},"error":null}
+{"ts":"2026-12-15T03:16:27.6145127Z","tool":"swdotnet_part_snapshot","ok":false,"ms":0,"args":{"path":"D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\parts\\CJ01006327防撞块2\\CJ01006327防撞块2.SLDPRT"},"error":"问题原因：只允许操作 template_lib/workspace 下的副本：D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\parts\\CJ01006327防撞块2\\CJ01006327防撞块2.SLDPRT\r\n处理建议：请在“模板管理”中核对模板文件/SHA256，必要时重新导入模板。"}
+{"ts":"2026-12-15T03:17:06.9701350Z","tool":"swdotnet_tpl_drawing_diff","ok":true,"ms":4291,"args":{"session_id":61},"error":null}
+{"ts":"2026-12-15T03:17:26.5267302Z","tool":"swdotnet_tpl_set_param","ok":true,"ms":427,"args":{"session_id":61,"name":"D1@草图1","value":60},"error":null}
+{"ts":"2026-12-15T03:17:29.0145969Z","tool":"swdotnet_tpl_drawing_status","ok":true,"ms":2313,"args":{"session_id":61},"error":null}
+{"ts":"2026-12-15T03:17:36.1458162Z","tool":"swdotnet_tpl_drawing_apply","ok":true,"ms":6783,"args":{"session_id":61},"error":null}
+{"ts":"2026-12-15T03:17:38.5115437Z","tool":"swdotnet_tpl_drawing_status","ok":true,"ms":2024,"args":{"session_id":61},"error":null}
+{"ts":"2026-12-15T03:18:08.0639224Z","tool":"swdotnet_tpl_open","ok":false,"ms":61,"args":{"code":"CJ01006327防撞块2"},"error":"问题原因：打开副本失败：\u0027CJ01006327防撞块2.SLDPRT\u0027 已在 SolidWorks 中打开；同文件名文档不能并存。\r\n处理建议：请检查输入后重试；若反复出现，请把 %LOCALAPPDATA%\\SwTplAddin\\logs 下的日志发给维护人员。"}
+{"ts":"2026-12-15T03:18:13.4138446Z","tool":"swdotnet_tpl_close","ok":true,"ms":487,"args":{"session_id":61},"error":null}
+{"ts":"2026-12-15T03:18:14.6373742Z","tool":"swdotnet_tpl_open","ok":true,"ms":1027,"args":{"code":"CJ01006327防撞块2"},"error":null}
+{"ts":"2026-12-15T03:18:36.3269452Z","tool":"swdotnet_part_snapshot","ok":true,"ms":1348,"args":{"path":"D:\\09-功能测试（临时文件）\\SW插件研究\\02-模板库服务\\template_lib\\workspace\\yujia\\CJ01006327防撞块2-20261215-111813\\CJ01006327防撞块2.SLDPRT"},"error":null}
+{"ts":"2026-12-15T03:18:36.8150204Z","tool":"swdotnet_tpl_close","ok":true,"ms":195,"args":{"session_id":62},"error":null}
+{"ts":"2026-12-15T03:18:49.2797169Z","tool":"swdotnet_tpl_open","ok":true,"ms":1115,"args":{"code":"CJ01006327防撞块2"},"error":null}
+{"ts":"2026-12-15T03:18:52.6648492Z","tool":"swdotnet_tpl_drawing_open","ok":true,"ms":3232,"args":{"session_id":63},"error":null}
+{"ts":"2026-12-15T03:18:53.4820668Z","tool":"swdotnet_tpl_set_param","ok":true,"ms":453,"args":{"session_id":63,"name":"D1@草图1","value":60},"error":null}
+{"ts":"2026-12-15T03:18:56.0150218Z","tool":"swdotnet_tpl_drawing_status","ok":true,"ms":2366,"args":{"session_id":63},"error":null}
+{"ts":"2026-12-15T03:19:00.6862545Z","tool":"swdotnet_tpl_drawing_diff","ok":true,"ms":4315,"args":{"session_id":63},"error":null}
+{"ts":"2026-12-15T03:19:07.7375124Z","tool":"swdotnet_tpl_drawing_apply","ok":true,"ms":6702,"args":{"session_id":63},"error":null}
+{"ts":"2026-12-15T03:19:10.1198442Z","tool":"swdotnet_tpl_drawing_status","ok":true,"ms":2031,"args":{"session_id":63},"error":null}
+{"ts":"2026-12-15T03:19:10.8719726Z","tool":"swdotnet_tpl_close","ok":true,"ms":414,"args":{"session_id":63},"error":null}
+{"ts":"2026-12-15T03:19:32.6644116Z","tool":"swdotnet_list_documents","ok":true,"ms":21,"args":{},"error":null}
+{"ts":"2026-12-15T03:20:40.4794552Z","tool":"swdotnet_tpl_health","ok":true,"ms":26,"args":{},"error":null}
+{"ts":"2026-12-15T03:20:40.6317252Z","tool":"swdotnet_status","ok":true,"ms":19,"args":{},"error":null}
+{"ts":"2026-12-15T03:20:58.4236928Z","tool":"swdotnet_tpl_open","ok":true,"ms":2873,"args":{"code":"RP-11-6(15导轨)"},"error":null}
+{"ts":"2026-12-15T03:21:02.0495329Z","tool":"swdotnet_tpl_drawing_open","ok":true,"ms":3485,"args":{"session_id":64},"error":null}
+{"ts":"2026-12-15T03:21:02.7776163Z","tool":"swdotnet_tpl_set_param","ok":true,"ms":438,"args":{"session_id":64,"name":"D1@草图1","value":35},"error":null}
+{"ts":"2026-12-15T03:21:06.0205241Z","tool":"swdotnet_tpl_drawing_diff","ok":true,"ms":3053,"args":{"session_id":64},"error":null}
+{"ts":"2026-12-15T03:21:10.8118554Z","tool":"swdotnet_tpl_drawing_apply","ok":true,"ms":4450,"args":{"session_id":64},"error":null}
+{"ts":"2026-12-15T03:21:11.5381621Z","tool":"swdotnet_tpl_close","ok":true,"ms":389,"args":{"session_id":64},"error":null}
+{"ts":"2026-12-15T03:21:22.6944361Z","tool":"swdotnet_list_documents","ok":true,"ms":19,"args":{},"error":null}
+{"ts":"2026-12-15T03:21:22.8496071Z","tool":"swdotnet_tpl_health","ok":true,"ms":22,"args":{},"error":null}

@@ -62,9 +62,9 @@ internal static class StyleDumpDiag
                 string txt = ""; try { txt = dim.Text ?? ""; } catch { }
                 if (Math.Abs(m - Math.Round(m)) < 1e-9 && string.IsNullOrEmpty(txt)) continue;
                 Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
-                    "  DIM block={0} style={1} layer={2} type={3} meas={4} override='{5}'",
+                    "  DIM block={0} style={1} layer={2} type={3} meas={4} override='{5}' textMid={6} insert={7} def={8}",
                     br.Name, dim.Style == null ? "?" : dim.Style.Name, e.Layer == null ? "?" : e.Layer.Name,
-                    dim.GetType().Name, m, txt));
+                    dim.GetType().Name, m, txt, dim.TextMiddlePoint, dim.InsertionPoint, dim.DefinitionPoint));
                 if (++dimShown >= 40) break;
             }
             if (dimShown >= 40) break;

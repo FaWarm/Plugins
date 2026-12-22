@@ -1,0 +1,4 @@
+OPENED_SRC D:\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\copy-style-diag\audit-all-dims\fullcheck-20261222-1432\export\CJ03000218滑座.dwg
+OPENED_TGT D:\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\copy-style-diag\audit-all-dims\fullcheck-20261222-1432\target.dwg
+SAVED_TGT D:\SW插件研究\05-图纸工具插件\SwDrawingToolsAddin\workspace\copy-style-diag\audit-all-dims\fullcheck-20261222-1432\target.dwg modelspace 4498
+COPY_ERR com_error(-2147418111, '被呼叫方拒绝接收呼叫。', None, None)
